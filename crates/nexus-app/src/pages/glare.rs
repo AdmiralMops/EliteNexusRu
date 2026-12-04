@@ -9,6 +9,7 @@ use egui_phosphor::regular as icon;
 use nexus_hud::OverrideFile;
 use nexus_hud::install::GameInstall;
 use nexus_hud::tone::{self, Defaults, Tone};
+use nexus_i18n_macros::tr;
 
 pub struct GlareUi {
     /// What the file sets now (`Tone::default()` = the game's own values).
@@ -66,7 +67,7 @@ pub fn show(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
         widgets::page_gap(ui);
     }
     if playing {
-        widgets::state_banner(ui, "glare.game-running", "The game is running:", "it reads these values only when it starts, so quit to the desktop and start it again.");
+        widgets::state_banner(ui, "glare.game-running", crate::i18n::t("The game is running:"), crate::i18n::t("it reads these values only when it starts, so quit to the desktop and start it again."));
         widgets::page_gap(ui);
     }
     let from = st.defaults_from.clone();
@@ -76,7 +77,7 @@ pub fn show(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
 fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile, String>>, playing: bool) {
     let d = st.defaults;
     let eff = st.edit.effective(&d);
-    card(ui, "Glare and exposure", |ui| {
+    card(ui, crate::i18n::t("Glare and exposure"), |ui| {
         let picked = tone::PRESETS.iter().position(|p| st.edit.normalized(&d) == p.tone.normalized(&d)).unwrap_or(usize::MAX);
         let icons = [icon::MONITOR, icon::SUN_DIM, icon::SLIDERS_HORIZONTAL];
         let options: Vec<widgets::Choice<usize>> =
@@ -88,14 +89,14 @@ fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
         ui.add_space(space::S12);
         group(ui, |g| {
             let detail = format!("The game uses {}; lower means less glare around bright lights.", trim(d.glare));
-            g.row("Glare from lights", &detail, |ui| {
+            g.row(crate::i18n::t("Glare from lights"), &detail, |ui| {
                 let mut v = f64::from(eff.glare);
                 if widgets::number_field(ui, &mut v, 0.0..=2.0, Steps::By(0.1), 2, "").on_hover_text("Frontier publishes no range for this value; players use 1.0.").changed() {
                     st.edit.glare = Some((v as f32 * 100.0).round() / 100.0);
                 }
             });
             let mut standard = near(&eff.aces, &tone::STANDARD_ACES);
-            g.row("Standard ACES curve", &curve_detail(&d), |ui| {
+            g.row(crate::i18n::t("Standard ACES curve"), &curve_detail(&d), |ui| {
                 if widgets::switch(ui, &mut standard).changed() {
                     st.edit.aces = standard.then_some(tone::STANDARD_ACES);
                 }
@@ -104,7 +105,7 @@ fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
         ui.add_space(space::S8);
         widgets::disclosure(ui, &mut st.more, "Auto-exposure targets");
         if st.more {
-            ui.add(egui::Label::new(role::SECONDARY.paragraph(format!("The three points of the picture's brightness the auto-exposure is set from. What each one means isn't documented; the game uses {}.", list(&d.percentiles)))).wrap());
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(tr!("The three points of the picture's brightness the auto-exposure is set from. What each one means isn't documented; the game uses {}.", list(&d.percentiles)))).wrap());
             ui.add_space(space::S8);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = egui::vec2(space::S8, space::S8);
@@ -125,7 +126,7 @@ fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
         widgets::divider(ui);
         apply_bar(ui, st, file, playing);
     });
-    footnote(ui, "Changes the whole picture, not only the cockpit: space, stations and planets too.");
+    footnote(ui, crate::i18n::t("Changes the whole picture, not only the cockpit: space, stations and planets too."));
 }
 
 /// What the file holds now, and Apply / Undo.
@@ -143,15 +144,15 @@ fn apply_bar(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFil
         widgets::block_gap(ui);
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = space::S8;
-            if widgets::primary_button(ui, &format!("{} Apply to Elite Dangerous", icon::CHECK)).clicked() {
+            if widgets::primary_button(ui, &tr!("{} Apply to Elite Dangerous", icon::CHECK)).clicked() {
                 st.apply(file);
             }
-            if widgets::button(ui, "Undo changes").clicked() {
+            if widgets::button(ui, crate::i18n::t("Undo changes")).clicked() {
                 st.edit = st.current.clone().unwrap_or_default().normalized(&d);
                 st.status = None;
             }
             if st.status.is_none() {
-                widgets::badge(ui, "Not applied yet", pal::WARN);
+                widgets::badge(ui, crate::i18n::t("Not applied yet"), pal::WARN);
             }
         });
     }
@@ -160,13 +161,13 @@ fn apply_bar(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFil
         super::hud::outcome(ui, *ok, msg);
     }
     if !playing {
-        footnote(ui, "The game reads these values when it starts.");
+        footnote(ui, crate::i18n::t("The game reads these values when it starts."));
     }
 }
 
 /// `defaults_from`: the game file its own values were read from, if found.
 fn explain(ui: &mut Ui, defaults_from: Option<&str>) {
-    card(ui, "What these settings do, and what they can't", |ui| {
+    card(ui, crate::i18n::t("What these settings do, and what they can't"), |ui| {
         points(
             ui,
             role::BODY,
@@ -178,7 +179,7 @@ fn explain(ui: &mut Ui, defaults_from: Option<&str>) {
                 "These are the game's own tone-mapping values (HDRNode_Reference). Frontier doesn't document them, so treat them as an experiment: if you don't like the result, pick Game default and apply.",
             ],
         );
-        subhead(ui, "Not here");
+        subhead(ui, crate::i18n::t("Not here"));
         points(
             ui,
             role::SECONDARY,

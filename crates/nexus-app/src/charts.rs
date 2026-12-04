@@ -30,6 +30,7 @@ use egui::{Align, Color32, CornerRadius, Galley, Id, Key, LayerId, Layout, Mesh,
 use std::fmt::Debug;
 use std::hash::Hash;
 use std::sync::Arc;
+use nexus_i18n_macros::tr;
 
 // ---------------------------------------------------------------------------------------------
 // The rules
@@ -1220,8 +1221,8 @@ pub fn kit(ui: &mut Ui) {
     let mut seed = Seed(90_210);
     // Sample days up to 5 Nov 2026, as the redesign canvas has them.
     let end = LocalDays::default().day(nexus_journal::Timestamp(1_793_880_000));
-    let date = |d: i64| LocalDays::label(d, "%d %b");
-    let long = |d: i64| LocalDays::label(d, "%d %b %Y");
+    let date = |d: i64| LocalDays::label(d, crate::i18n::t("%d %b"));
+    let long = |d: i64| LocalDays::label(d, crate::i18n::t("%d %b %Y"));
 
     let colours_note = "Series take these in order; status colours never stand in for a series. Amounts on a heat map go from grey for none to the brightest blue; in and out are two hues either side of a grey line.";
     widgets::panel(ui, "Data colours", colours_note, |_| {}, |ui| {
@@ -1231,7 +1232,7 @@ pub fn kit(ui: &mut Ui) {
                 ui.vertical(|ui| {
                     let (r, _) = ui.allocate_exact_size(Vec2::new(96.0, 40.0), Sense::hover());
                     ui.painter().rect_filled(r, corner::CONTROL, series_color(i));
-                    ui.label(role::LABEL.semibold().with_color(pal::TEXT).text(format!("{} {name}", i + 1)));
+                    ui.label(role::LABEL.semibold().with_color(pal::TEXT).text(tr!("{} {name}", i + 1)));
                     let c = series_color(i);
                     ui.label(role::MONO.with_color(pal::DIM).text(format!("#{:02X}{:02X}{:02X}", c.r(), c.g(), c.b())));
                 });

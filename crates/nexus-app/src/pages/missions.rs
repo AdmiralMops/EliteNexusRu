@@ -14,6 +14,7 @@ use nexus_model::missions::{MassacreStack, Mission, MissionOutcome, MissionRecor
 use nexus_model::GameState;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
+use nexus_i18n_macros::tr;
 
 /// The Missions page's state: "where to get it" for the goods your missions ask for, and how to take back a Clear just
 /// made.
@@ -116,11 +117,11 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, prefs: &mut Missio
 /// A massacre stack: the faction to hunt and where, the kills still to make as figures and a meter, and each issuing
 /// faction's share as a table.
 fn stack_card(ui: &mut Ui, s: &MassacreStack) {
-    widgets::card(ui, "Massacre stack", |ui| {
+    widgets::card(ui, crate::i18n::t("Massacre stack"), |ui| {
         widgets::beside(ui, |ui| stack_summary(ui, s), |ui| stack_table(ui, s));
         widgets::block_gap(ui);
         widgets::card_bottom(ui, |ui| {
-            widgets::footnote(ui, "Each kill counts once for every issuing faction (its oldest open mission). The stack is done after the largest per-faction requirement.");
+            widgets::footnote(ui, crate::i18n::t("Each kill counts once for every issuing faction (its oldest open mission). The stack is done after the largest per-faction requirement."));
         });
     });
 }
@@ -233,7 +234,7 @@ fn active_panel(ui: &mut Ui, gs: &GameState) {
     };
     widgets::panel(ui, "Active missions", &note, |_| {}, |ui| {
         if n == 0 {
-            widgets::empty(ui, icon::TARGET, "No active missions", "Missions you accept show here, with their time left and how far along they are.");
+            widgets::empty(ui, icon::TARGET, crate::i18n::t("No active missions"), crate::i18n::t("Missions you accept show here, with their time left and how far along they are."));
             return;
         }
         let now = Timestamp::now();
@@ -270,7 +271,7 @@ fn active_panel(ui: &mut Ui, gs: &GameState) {
                                             ui.add(Label::new(role::BODY.text(&m.title)).truncate());
                                         });
                                         if m.wing {
-                                            widgets::badge(ui, "Wing", pal::TEXT).on_hover_text("A wing mission: you can share it with your wing");
+                                            widgets::badge(ui, crate::i18n::t("Wing"), pal::TEXT).on_hover_text("A wing mission: you can share it with your wing");
                                         }
                                     });
                                     ui.add(Label::new(role::LABEL.text(&m.faction)).truncate());
@@ -306,7 +307,7 @@ fn active_panel(ui: &mut Ui, gs: &GameState) {
                                 if let Some((text, ink)) = expires(m, now) {
                                     let shown = widgets::td_num(ui, role::BODY.tabular().with_color(ink).text(text));
                                     if let Some(e) = m.expiry {
-                                        shown.on_hover_text(format!("Expires {}", e.to_local_string("%A %-d %B, %H:%M")));
+                                        shown.on_hover_text(tr!("Expires {}", e.to_local_string("%A %-d %B, %H:%M")));
                                     }
                                 }
                             });
@@ -382,7 +383,7 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, prefs: &mut Mission
     }
     let (mut clear, mut undo, mut show_all) = (false, false, false);
     let right = |ui: &mut Ui| {
-        if !list.is_empty() && widgets::button(ui, "Clear").on_hover_text(CLEAR_TIP).clicked() {
+        if !list.is_empty() && widgets::button(ui, crate::i18n::t("Clear")).on_hover_text(CLEAR_TIP).clicked() {
             clear = true;
         }
     };
@@ -397,24 +398,24 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, prefs: &mut Mission
         // MissionCompleted line, the others get none (docs/research/journal.md §5.6).
         let shared = "A mission a wingmate shared and handed in isn't counted: the game writes nothing about it in your journal.";
         if all.is_empty() {
-            ui.add(Label::new(PARA.paragraph("None recorded.")).wrap());
+            ui.add(Label::new(PARA.paragraph(crate::i18n::t("None recorded."))).wrap());
             widgets::block_gap(ui);
             widgets::footnote(ui, shared);
             return;
         }
         let hidden_text = hidden_note(hidden);
         if list.is_empty() {
-            widgets::empty(ui, icon::CHECK_CIRCLE, "History cleared", "Missions you complete, fail or abandon from now on show here.");
+            widgets::empty(ui, icon::CHECK_CIRCLE, crate::i18n::t("History cleared"), crate::i18n::t("Missions you complete, fail or abandon from now on show here."));
             ui.vertical_centered(|ui| match &st.undo {
                 Some(u) => {
-                    undo = widgets::button(ui, "Undo").on_hover_text("Bring back the missions you just cleared").clicked();
+                    undo = widgets::button(ui, crate::i18n::t("Undo")).on_hover_text("Bring back the missions you just cleared").clicked();
                     // An earlier Clear hid more than Undo brings back.
                     if u.before.is_some() {
                         ui.add_space(space::S8);
-                        show_all = widgets::button(ui, "Show them again").on_hover_text(SHOW_AGAIN_TIP).clicked();
+                        show_all = widgets::button(ui, crate::i18n::t("Show them again")).on_hover_text(SHOW_AGAIN_TIP).clicked();
                     }
                 }
-                None => show_all = widgets::button(ui, "Show them again").on_hover_text(SHOW_AGAIN_TIP).clicked(),
+                None => show_all = widgets::button(ui, crate::i18n::t("Show them again")).on_hover_text(SHOW_AGAIN_TIP).clicked(),
             });
             widgets::block_gap(ui);
             widgets::footnote(ui, &hidden_text);
@@ -471,7 +472,7 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, prefs: &mut Mission
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S12;
                 ui.label(role::SECONDARY.text(&hidden_text));
-                show_all = widgets::button(ui, "Show them again").on_hover_text(SHOW_AGAIN_TIP).clicked();
+                show_all = widgets::button(ui, crate::i18n::t("Show them again")).on_hover_text(SHOW_AGAIN_TIP).clicked();
             });
         }
         widgets::block_gap(ui);
@@ -581,7 +582,7 @@ fn goods(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, src: &Sources) -> Opt
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     ui.spacing_mut().item_spacing.x = space::S16;
                     st.get.button(ui, w.symbol);
-                    ui.label(role::BODY.semibold().tabular().text(format!("{} t", group_digits(w.tonnes))));
+                    ui.label(role::BODY.semibold().tabular().text(tr!("{} t", group_digits(w.tonnes))));
                     ui.with_layout(egui::Layout::left_to_right(egui::Align::Center), |ui| {
                         two_lines(ui, |ui| {
                             ui.add(Label::new(role::BODY.semibold().text(&w.name)).truncate());
@@ -600,7 +601,7 @@ fn goods(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, src: &Sources) -> Opt
         }
         ui.spacing_mut().item_spacing.y = space::S8;
         widgets::block_gap(ui);
-        widgets::footnote(ui, "What your missions ask you to source, mine or donate. A delivery's cargo is handed to you with the mission, so it isn't here.");
+        widgets::footnote(ui, crate::i18n::t("What your missions ask you to source, mine or donate. A delivery's cargo is handed to you with the mission, so it isn't here."));
     });
     goto
 }

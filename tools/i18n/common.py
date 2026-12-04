@@ -66,7 +66,12 @@ def rust_files(root=ROOT):
 
 
 def literals(source):
-    """Every string literal as `(text, offset, line)`, skipping comments and character literals."""
+    """Every string literal as `(text, start, end, line)`, skipping comments and character literals.
+
+    `start` is the offset of the opening quote and `end` the offset just past the closing one, so the
+    literal's own source text is `source[start:end]`: `wrap.py` puts `t(...)` around exactly that, escapes
+    and all, instead of rewriting the string.
+    """
     out = []
     i, n, line = 0, len(source), 1
     while i < n:
@@ -113,7 +118,7 @@ def literals(source):
                     line += 1
                 buf.append(ch)
                 i += 1
-            out.append(("".join(buf), offset, line))
+            out.append(("".join(buf), offset, i, line))
             continue
         if c == "r" and i + 1 < n and source[i + 1] in '#"':
             j = i + 1
@@ -129,7 +134,7 @@ def literals(source):
                 if end == -1:
                     end = n
                 text = source[j:end]
-                out.append((text, offset, line))
+                out.append((text, offset, end + len(term), line))
                 line += text.count("\n")
                 i = end + len(term)
                 continue

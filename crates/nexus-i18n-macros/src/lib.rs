@@ -56,9 +56,20 @@ pub fn tr(input: TokenStream) -> TokenStream {
     }
 
     let russian = catalog.plain.get(english.as_str()).map(String::as_str).unwrap_or(english.as_str());
-    if args.is_empty() {
+    if args.is_empty() && !english.contains('{') {
         // Nothing to fill: the row itself is the string, the same answer `t` gives at run time.
         return quote_str(russian).parse().expect("tr!: a string literal");
+    }
+    if args.is_empty() {
+        // Inline captures (`"{n} jumps"`): the names are in scope where the macro expands, so both branches
+        // can be plain `format!` calls with no argument list.
+        return format!(
+            "if crate::i18n::is_russian() {{ format!({}) }} else {{ format!({}) }}",
+            quote_str(russian),
+            quote_str(english.as_str()),
+        )
+        .parse()
+        .expect("tr!: the two branches are valid Rust");
     }
     format!(
         "if crate::i18n::is_russian() {{ format!({}, {args_text}) }} else {{ format!({}, {args_text}) }}",

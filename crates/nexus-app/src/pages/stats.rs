@@ -20,6 +20,7 @@ use nexus_model::period::{Day, Money, Records, Summary, Window};
 use nexus_model::ships::ShipSummary;
 use nexus_model::GameState;
 use std::sync::Arc;
+use nexus_i18n_macros::tr;
 
 const CAREER: u8 = 0;
 const ACTIVITY: u8 = 1;
@@ -167,7 +168,7 @@ fn rank_meter(ui: &mut Ui, gs: &GameState, kind: RankKind) {
     };
     ui.scope(|ui| {
         ui.spacing_mut().item_spacing.y = 7.0;
-        widgets::kv_line(ui, &format!("{} rank", kind.label()), VALUE.text(format!("{} · {how}", kind.name_of(r))));
+        widgets::kv_line(ui, &format!("{} rank", kind.label()), VALUE.text(tr!("{} · {how}", kind.name_of(r))));
         widgets::bar(ui, frac, pal::ACCENT, 6.0, None).on_hover_text(tip);
     });
 }
@@ -211,7 +212,7 @@ fn breakdown(ui: &mut Ui, id: impl std::hash::Hash + std::fmt::Debug, parts: &[P
     };
     let mut list: Vec<charts::ShareRow> = parts[..named].iter().map(|p| row(p.label.clone(), p.amount)).collect();
     if named < parts.len() {
-        list.push(row(format!("{} more", parts.len() - named), parts[named..].iter().map(|p| p.amount).sum()));
+        list.push(row(tr!("{} more", parts.len() - named), parts[named..].iter().map(|p| p.amount).sum()));
     }
     charts::share_list(ui, id, &list);
 }
@@ -252,8 +253,8 @@ fn career_tab(ui: &mut Ui, gs: &GameState) {
         widgets::empty(
             ui,
             icon::CHART_BAR,
-            "No career figures yet",
-            "The game writes your statistics each time you log in, and they show here: start Elite Dangerous and load your commander. The Activity tab already counts what your journals hold.",
+            crate::i18n::t("No career figures yet"),
+            crate::i18n::t("The game writes your statistics each time you log in, and they show here: start Elite Dangerous and load your commander. The Activity tab already counts what your journals hold."),
         );
         return;
     };
@@ -711,7 +712,7 @@ fn record_row(ui: &mut Ui, m: &MyRecord) {
 fn milestones_card(ui: &mut Ui, list: &[career::Milestone]) {
     widgets::panel(ui, "Milestones within reach", "The next round number on your main counters, nearest first", |_| {}, |ui| {
         if list.is_empty() {
-            ui.add(egui::Label::new(role::SECONDARY.paragraph("Your career counters are all at zero so far.")).wrap());
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Your career counters are all at zero so far."))).wrap());
             return;
         }
         ui.scope(|ui| {
@@ -721,8 +722,8 @@ fn milestones_card(ui: &mut Ui, list: &[career::Milestone]) {
                 let show = |v: f64| if m.unit == Unit::Seconds { format!("{} h", group_digits((v / 3_600.0).round() as i64)) } else { career::show(v, m.unit) };
                 ui.scope(|ui| {
                     ui.spacing_mut().item_spacing.y = 7.0;
-                    widgets::kv_line(ui, m.label, VALUE.text(format!("{} of {}", show(m.value), show(m.target))));
-                    widgets::bar(ui, m.progress() as f32, pal::ACCENT, 6.0, None).on_hover_text(format!("{} to go", show(m.target - m.value)));
+                    widgets::kv_line(ui, m.label, VALUE.text(tr!("{} of {}", show(m.value), show(m.target))));
+                    widgets::bar(ui, m.progress() as f32, pal::ACCENT, 6.0, None).on_hover_text(tr!("{} to go", show(m.target - m.value)));
                 });
             }
         });
@@ -969,7 +970,7 @@ fn balance_panel(ui: &mut Ui, b: &Balance, sources: &str) {
             if !table.get() {
                 ui.add_space(space::S8);
                 let mut on = log.get();
-                if widgets::toggle(ui, &mut on, "Log scale").on_hover_text("Each step up the axis is ten times more: small and large balances both show").changed() {
+                if widgets::toggle(ui, &mut on, crate::i18n::t("Log scale")).on_hover_text("Each step up the axis is ten times more: small and large balances both show").changed() {
                     log.set(on);
                     ui.data_mut(|d| d.insert_persisted(log_id, on));
                 }
@@ -986,7 +987,7 @@ fn balance_panel(ui: &mut Ui, b: &Balance, sources: &str) {
 /// The Balance panel's line or table.
 fn balance_body(ui: &mut Ui, b: &Balance, log: &std::cell::Cell<bool>, table: &std::cell::Cell<bool>) {
     if b.line[0].points.len() < 2 {
-        ui.add(egui::Label::new(role::SECONDARY.paragraph("Your journals hold no balance for this period.")).wrap());
+        ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Your journals hold no balance for this period."))).wrap());
         return;
     }
     // As tall as the canvas draws it, or taller to reach the bottom of the row (a long list of money in and
@@ -1002,15 +1003,15 @@ fn balance_body(ui: &mut Ui, b: &Balance, log: &std::cell::Cell<bool>, table: &s
             let v = at(i).unwrap_or_default();
             let before = if i == 0 { Some(b.opening) } else { at(i - 1) };
             let change = before.map_or(String::new(), |p| format!("{}{}", if v > p { "+" } else { "" }, compact_credits((v - p).round() as i64)));
-            vec![LocalDays::label(b.days[i], "%d %b %Y"), group_digits(v.round() as i64), change]
+            vec![LocalDays::label(b.days[i], crate::i18n::t("%d %b %Y")), group_digits(v.round() as i64), change]
         };
         charts::table(ui, "stats-balance", &["Day", "Balance, Cr", "Change, Cr"], n, &row, height);
         return;
     }
-    let label = |i: usize| LocalDays::label(b.days[i], "%d %b");
+    let label = |i: usize| LocalDays::label(b.days[i], crate::i18n::t("%d %b"));
     let tip = |i: usize, v: &[Option<f64>]| {
         let when = if i + 1 == b.days.len() { "now" } else { "end of day" };
-        (format!("{}, {when}", LocalDays::label(b.days[i], "%d %b %Y")), v.iter().map(|v| v.map_or(String::new(), |v| format!("{} Cr", group_digits(v.round() as i64)))).collect())
+        (format!("{}, {when}", LocalDays::label(b.days[i], crate::i18n::t("%d %b %Y"))), v.iter().map(|v| v.map_or(String::new(), |v| format!("{} Cr", group_digits(v.round() as i64)))).collect())
     };
     let money = |v: f64| compact_credits(v.round() as i64);
     let y = credit_axis(b.lo, b.hi, log.get(), &money);
@@ -1133,7 +1134,7 @@ fn money_panel(ui: &mut Ui, gs: &GameState, p: &Period, span: &str) {
         }
         if m.moved != 0 {
             let what = if m.moved < 0 { format!("{} moved to your fleet carrier", short_credits(-m.moved)) } else { format!("{} taken from your fleet carrier", short_credits(m.moved)) };
-            ui.add(egui::Label::new(role::SECONDARY.paragraph(format!("{what} isn't counted: it stays yours."))).wrap());
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(tr!("{what} isn't counted: it stays yours."))).wrap());
         }
         widgets::card_bottom(ui, |ui| {
             widgets::explain(
@@ -1175,7 +1176,7 @@ fn by_day(ui: &mut Ui, gs: &GameState, p: &Period) {
                 2 => short_credits(d.earned),
                 _ => career::duration(d.play_secs),
             };
-            format!("Most: {amount} on {}", LocalDays::label(p.first + i as i64, "%-d %b"))
+            format!("Most: {amount} on {}", LocalDays::label(p.first + i as i64, crate::i18n::t("%-d %b")))
         }
         None => "Nothing in this period".into(),
     };
@@ -1213,7 +1214,7 @@ fn by_day(ui: &mut Ui, gs: &GameState, p: &Period) {
                 }
                 let row = |i: usize| {
                     let (day, d) = list[i];
-                    vec![LocalDays::label(*day, "%d %b %Y"), group_digits(i64::from(d.jumps)), format!("{:.0}", d.ly), earned(d.earned), career::duration(d.play_secs)]
+                    vec![LocalDays::label(*day, crate::i18n::t("%d %b %Y")), group_digits(i64::from(d.jumps)), format!("{:.0}", d.ly), earned(d.earned), career::duration(d.play_secs)]
                 };
                 charts::table(ui, "stats-by-day", &["Day", "Jumps", "Light years", "Earned", "Time"], list.len(), &row, 236.0);
                 return;
@@ -1227,7 +1228,7 @@ fn by_day(ui: &mut Ui, gs: &GameState, p: &Period) {
             // period's days edge to edge, an empty one too.
             let first = p.first;
             let values: Vec<f64> = p.days.iter().map(value).collect();
-            let label = |i: usize| LocalDays::label(first + i as i64, "%d %b");
+            let label = |i: usize| LocalDays::label(first + i as i64, crate::i18n::t("%d %b"));
             let mark = |i: usize| match metric {
                 0 => group_digits(values[i].round() as i64),
                 1 => format!("{:.0} ly", values[i]),
@@ -1250,7 +1251,7 @@ fn by_day(ui: &mut Ui, gs: &GameState, p: &Period) {
                     }
                     None => vec!["nothing recorded".to_string()],
                 };
-                (LocalDays::label(day, "%d %b"), facts)
+                (LocalDays::label(day, crate::i18n::t("%d %b")), facts)
             };
             let axis = |v: f64| match metric {
                 2 => compact_credits(v.round() as i64),
@@ -1391,7 +1392,7 @@ fn period_activities(ui: &mut Ui, gs: &GameState, p: &Period, span: &str) {
     let (shown, quiet): (Vec<Activity>, Vec<Activity>) = list.into_iter().partition(Activity::any);
     if shown.is_empty() {
         let why = why_empty(gs, p.window).unwrap_or_else(|| "You played, but none of what these cards count: no jumps, docking, trade, kills, scans, samples, mining or missions.".into());
-        widgets::empty(ui, icon::CALENDAR_BLANK, &format!("Nothing in {span}"), &why);
+        widgets::empty(ui, icon::CALENDAR_BLANK, &tr!("Nothing in {span}"), &why);
         return;
     }
     if !quiet.is_empty() {
@@ -1443,7 +1444,7 @@ fn ships_tab(ui: &mut Ui, gs: &GameState) {
     let rows: Vec<ShipRow> = summaries.iter().cloned().map(|s| ship_row(gs, s)).collect();
     if rows.iter().all(|r| r.s.ship.is_none()) {
         let why = why_empty(gs, window).unwrap_or_else(|| "Your journals don't show you in one of your ships in it.".into());
-        widgets::empty(ui, icon::ROCKET_LAUNCH, &format!("No ship flown in {span}"), &why);
+        widgets::empty(ui, icon::ROCKET_LAUNCH, &tr!("No ship flown in {span}"), &why);
         return;
     }
     widgets::page_gap(ui);
@@ -1670,23 +1671,23 @@ fn ship_detail(ui: &mut Ui, gs: &GameState, r: &ShipRow) {
             0.5,
             300.0,
             |ui| {
-                heading(ui, "Where its credits came from");
+                heading(ui, crate::i18n::t("Where its credits came from"));
                 if earned.is_empty() {
-                    ui.add(egui::Label::new(role::SECONDARY.paragraph("Nothing earned in it in this period.")).wrap());
+                    ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Nothing earned in it in this period."))).wrap());
                 } else {
                     breakdown(ui, ("ship-earned", s.ship), &earned, 6);
                 }
             },
             |ui| {
-                heading(ui, "What it cost");
+                heading(ui, crate::i18n::t("What it cost"));
                 if costs.is_empty() {
-                    ui.add(egui::Label::new(role::SECONDARY.paragraph("Nothing paid for it in this period.")).wrap());
+                    ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Nothing paid for it in this period."))).wrap());
                 } else {
                     breakdown(ui, ("ship-costs", s.ship), &costs, 4);
                 }
                 if !did.is_empty() {
                     widgets::block_gap(ui);
-                    heading(ui, "What it did");
+                    heading(ui, crate::i18n::t("What it did"));
                     facts(ui, &did);
                 }
             },
@@ -1699,7 +1700,7 @@ fn ship_detail(ui: &mut Ui, gs: &GameState, r: &ShipRow) {
 
 fn all_tab(ui: &mut Ui, gs: &GameState) {
     let Some(stats) = gs.cmdr.statistics.as_deref() else {
-        widgets::empty(ui, icon::LIST_BULLETS, "No statistics yet", "The game writes them each time you log in: start Elite Dangerous and load your commander.");
+        widgets::empty(ui, icon::LIST_BULLETS, crate::i18n::t("No statistics yet"), crate::i18n::t("The game writes them each time you log in: start Elite Dangerous and load your commander."));
         return;
     };
     let c = Career::new(stats);
@@ -1708,12 +1709,12 @@ fn all_tab(ui: &mut Ui, gs: &GameState) {
     let mut zeros: bool = ui.data_mut(|d| *d.get_persisted_mut_or(zeros_id, false));
     let mut search: String = ui.data(|d| d.get_temp::<String>(search_id)).unwrap_or_default();
     widgets::filter_card(ui, |f| {
-        f.field("Find a statistic", "Matches a figure's name, or its group's", |ui| {
+        f.field(crate::i18n::t("Find a statistic"), crate::i18n::t("Matches a figure's name, or its group's"), |ui| {
             if widgets::search_field(ui, &mut search, "A name or a group", 280.0).changed() {
                 ui.data_mut(|d| d.insert_temp(search_id, search.clone()));
             }
         });
-        f.field("Show zeros", "Figures at zero are put away, and each group says how many: this lists them too (remembered)", |ui| {
+        f.field(crate::i18n::t("Show zeros"), crate::i18n::t("Figures at zero are put away, and each group says how many: this lists them too (remembered)"), |ui| {
             if widgets::switch(ui, &mut zeros).changed() {
                 ui.data_mut(|d| d.insert_persisted(zeros_id, zeros));
             }
@@ -1755,7 +1756,7 @@ fn all_tab(ui: &mut Ui, gs: &GameState) {
             (false, false) => format!("Only figures at zero match \u{201c}{}\u{201d}: turn on Show zeros to see them.", search.trim()),
             (false, true) => format!("No statistic matches \u{201c}{}\u{201d}.", search.trim()),
         };
-        widgets::empty(ui, icon::MAGNIFYING_GLASS, "Nothing to show", &hint);
+        widgets::empty(ui, icon::MAGNIFYING_GLASS, crate::i18n::t("Nothing to show"), &hint);
         return;
     }
     widgets::masonry(ui, 3, 300.0, &groups, |ui, (title, figures, zero)| {
@@ -1766,7 +1767,7 @@ fn all_tab(ui: &mut Ui, gs: &GameState) {
             facts(ui, &rows);
             if !zeros && *zero > 0 {
                 ui.add_space(space::S4);
-                ui.label(role::SECONDARY.text(format!("and {zero} at zero")));
+                ui.label(role::SECONDARY.text(tr!("and {zero} at zero")));
             }
         });
     });

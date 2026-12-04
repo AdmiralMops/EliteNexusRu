@@ -13,6 +13,7 @@ use nexus_model::fleet::Ship;
 use nexus_model::GameState;
 use panels::{Panel, PowerEdit, Reported};
 use saved::{Builds, SavedBuild};
+use nexus_i18n_macros::tr;
 
 mod compare;
 mod hulls;
@@ -297,7 +298,7 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) -> Option<PlanOut> {
         if !figures.unknown.is_empty() {
             let names: Vec<String> = figures.unknown.iter().map(|s| outfitting::display_name(s)).collect();
             widgets::page_gap(ui);
-            widgets::banner(ui, Tone::Warn, &format!("No figures for {}:", names.join(", ")), "newer than this version's data, so their mass, power and the rest aren't counted.");
+            widgets::banner(ui, Tone::Warn, &tr!("No figures for {}:", names.join(", ")), crate::i18n::t("newer than this version's data, so their mass, power and the rest aren't counted."));
         }
         widgets::page_gap(ui);
         let (base, owned, source, game) = (st.base.clone(), st.owned(), st.source.clone(), st.game);
@@ -461,10 +462,10 @@ fn saved_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
                                 ui.spacing_mut().item_spacing.x = 6.0;
                                 // Delete asks again; rename has its own buttons.
                                 if st.deleting == Some(i) {
-                                    if widgets::button(ui, &format!("{} Delete", icon::TRASH)).on_hover_text("Delete this saved build for good").clicked() {
+                                    if widgets::button(ui, &tr!("{} Delete", icon::TRASH)).on_hover_text("Delete this saved build for good").clicked() {
                                         delete = Some(i);
                                     }
-                                    if widgets::button(ui, "Keep").clicked() {
+                                    if widgets::button(ui, crate::i18n::t("Keep")).clicked() {
                                         st.deleting = None;
                                     }
                                     return;
@@ -472,23 +473,23 @@ fn saved_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
                                 if let Some((at, text)) = &st.renaming
                                     && *at == i
                                 {
-                                    if widgets::button(ui, "Rename").clicked() {
+                                    if widgets::button(ui, crate::i18n::t("Rename")).clicked() {
                                         rename = Some((i, text.clone()));
                                     }
-                                    if widgets::button(ui, "Cancel").clicked() {
+                                    if widgets::button(ui, crate::i18n::t("Cancel")).clicked() {
                                         cancel = true;
                                     }
                                     return;
                                 }
-                                if widgets::button(ui, "Open").on_hover_text("Plan from this build").clicked() {
+                                if widgets::button(ui, crate::i18n::t("Open")).on_hover_text("Plan from this build").clicked() {
                                     open = Some(i);
                                 }
-                                if widgets::icon_button(ui, icon::PENCIL_SIMPLE, "Rename").clicked() {
+                                if widgets::icon_button(ui, icon::PENCIL_SIMPLE, crate::i18n::t("Rename")).clicked() {
                                     st.renaming = Some((i, b.name.clone()));
                                     st.deleting = None;
                                     ui.memory_mut(|m| m.request_focus(field(i)));
                                 }
-                                if widgets::icon_button(ui, icon::TRASH, "Delete").clicked() {
+                                if widgets::icon_button(ui, icon::TRASH, crate::i18n::t("Delete")).clicked() {
                                     st.deleting = Some(i);
                                     st.renaming = None;
                                 }
@@ -501,9 +502,9 @@ fn saved_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
             st.renaming = None;
         }
         if let Some(p) = &st.rename_problem {
-            ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(format!("{} {p}", icon::WARNING_CIRCLE))).wrap());
+            ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(tr!("{} {p}", icon::WARNING_CIRCLE))).wrap());
         }
-        footnote(ui, "Saved on this computer, in Elite Nexus's data folder (builds.json), with the engineering planned for each.");
+        footnote(ui, crate::i18n::t("Saved on this computer, in Elite Nexus's data folder (builds.json), with the engineering planned for each."));
         if let Some((i, name)) = rename {
             // A name taken already keeps the field open, saying so.
             match st.builds.rename(i, &name) {
@@ -531,8 +532,8 @@ fn saved_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
 
 /// Where to start: a new hull, one of your ships, or a pasted build.
 fn start_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
-    card(ui, "Plan a loadout", |ui| {
-        ui.add(Label::new(role::BODY.with_color(pal::DIM).paragraph("Plan a ship's modules and see what they come to as you change them: jump range, speed, shields, armour, power, mass and cost. Then find the stations that sell what you'd buy.")).wrap());
+    card(ui, crate::i18n::t("Plan a loadout"), |ui| {
+        ui.add(Label::new(role::BODY.with_color(pal::DIM).paragraph(crate::i18n::t("Plan a ship's modules and see what they come to as you change them: jump range, speed, shields, armour, power, mass and cost. Then find the stations that sell what you'd buy."))).wrap());
         widgets::block_gap(ui);
         // Three ways to start, each under its label (docs/DESIGN.md › Fields: the label above, help under it).
         let done = widgets::labelled(ui, "Start from a new hull", |ui| {
@@ -575,7 +576,7 @@ fn start_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
             }
             let without = gs.fleet.ships.len() - mine.len();
             if without > 0 {
-                footnote(ui, &format!("{without} more of your ships have no recorded build: the game writes a ship's modules to its journal only while you fly it. Fly one once and it appears here."));
+                footnote(ui, &tr!("{without} more of your ships have no recorded build: the game writes a ship's modules to its journal only while you fly it. Fly one once and it appears here."));
             }
         }
         widgets::block_gap(ui);
@@ -588,7 +589,7 @@ fn start_card(ui: &mut Ui, gs: &GameState, st: &mut PlanUi) {
                 }
             }
             if let Some(e) = &st.error {
-                ui.add(Label::new(role::SECONDARY.with_color(pal::BAD_TEXT).paragraph(format!("{} {e}", icon::WARNING_CIRCLE))).wrap());
+                ui.add(Label::new(role::SECONDARY.with_color(pal::BAD_TEXT).paragraph(tr!("{} {e}", icon::WARNING_CIRCLE))).wrap());
             }
         });
     });
@@ -613,7 +614,7 @@ fn header(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &Hull, plan: &Plan
         ui,
         "Build",
         |ui| {
-            badge(ui, &format!("{} pad", hull.pad), pal::GRAY).on_hover_text("The landing pad this hull needs");
+            badge(ui, &tr!("{} pad", hull.pad), pal::GRAY).on_hover_text("The landing pad this hull needs");
         },
         |ui| {
             ui.label(role::HEADING.text(&hull.name));
@@ -622,20 +623,20 @@ fn header(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &Hull, plan: &Plan
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
                 let loadout = plan.to_loadout().to_string();
-                if widgets::primary_button(ui, &format!("{} Where to buy it", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage").clicked() {
+                if widgets::primary_button(ui, &tr!("{} Where to buy it", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage").clicked() {
                     out = Some(PlanOut::Buy { loadout: loadout.clone(), source: format!("planned ({})", st.saved_as.clone().unwrap_or_else(|| st.source.clone())) });
                 }
-                if widgets::button(ui, &format!("{} Save", icon::FLOPPY_DISK)).on_hover_text("Keep this build on this computer, with the engineering planned for it, to open, compare or share later").clicked() {
+                if widgets::button(ui, &tr!("{} Save", icon::FLOPPY_DISK)).on_hover_text("Keep this build on this computer, with the engineering planned for it, to open, compare or share later").clicked() {
                     st.builds.ensure_loaded();
                     let next = if st.save_name.is_some() { None } else { Some(st.saved_as.clone().unwrap_or_else(|| default_name(gs, st, hull))) };
                     st.save_name = next;
                 }
                 // Shared with the engineering planned here, which EDSY and Coriolis show; Where to buy needs only the modules.
                 share_menu(ui, &plan.to_loadout_planned().to_string());
-                if st.start.is_some() && st.plan.as_ref() != st.start.as_ref() && widgets::button(ui, &format!("{} Undo changes", icon::ARROW_COUNTER_CLOCKWISE)).on_hover_text(format!("Back to {}", st.saved_as.as_ref().map_or_else(|| st.source.clone(), |n| format!("\u{201c}{n}\u{201d} as it was saved")))).clicked() {
+                if st.start.is_some() && st.plan.as_ref() != st.start.as_ref() && widgets::button(ui, &tr!("{} Undo changes", icon::ARROW_COUNTER_CLOCKWISE)).on_hover_text(tr!("Back to {}", st.saved_as.as_ref().map_or_else(|| st.source.clone(), |n| format!("\u{201c}{n}\u{201d} as it was saved")))).clicked() {
                     st.plan = st.start.clone();
                 }
-                reset = widgets::button(ui, "Start over").on_hover_text("Pick another hull, ship or saved build").clicked();
+                reset = widgets::button(ui, crate::i18n::t("Start over")).on_hover_text("Pick another hull, ship or saved build").clicked();
             });
             if st.save_name.is_some() {
                 save_row(ui, st, plan);
@@ -720,7 +721,7 @@ fn compare_panel(ui: &mut Ui, hull: &Hull, figures: &Figures, with: &CompareWith
     let mut picked_now = None;
     // What to compare with scopes the table under it: a card above it, the control under its label.
     widgets::filter_card(ui, |f| {
-        f.field("Compare with", "Your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships", |ui| {
+        f.field(crate::i18n::t("Compare with"), crate::i18n::t("Your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships"), |ui| {
             // What the field takes besides `width` (its ▾ and the gap before it), so the card keeps the column's edge.
             let width = (ui.available_width() - 48.0).clamp(200.0, 420.0);
             let done = ui
@@ -735,7 +736,7 @@ fn compare_panel(ui: &mut Ui, hull: &Hull, figures: &Figures, with: &CompareWith
         });
     });
     widgets::page_gap(ui);
-    widgets::results_note(ui, "fleet.plan-compare", "Put the plan beside your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships.", "", "");
+    widgets::results_note(ui, "fleet.plan-compare", crate::i18n::t("Put the plan beside your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships."), "", "");
     widgets::page_gap(ui);
     let theirs_hull = fitting::hull(&with.plan.hull);
     match fitting::figures_with(&with.plan, setup) {
@@ -747,11 +748,11 @@ fn compare_panel(ui: &mut Ui, hull: &Hull, figures: &Figures, with: &CompareWith
             };
             widgets::panel(ui, "Side by side", &format!("This plan beside {}", lower_first(&label)), |_| {}, |ui| {
                 compare::table(ui, figures, &label, &with.short, &theirs);
-                footnote(ui, "Green where this plan does better, red where it does worse. Both at the same pips, cargo, fuel and discount.");
+                footnote(ui, crate::i18n::t("Green where this plan does better, red where it does worse. Both at the same pips, cargo, fuel and discount."));
             });
         }
         None => {
-            card(ui, "Side by side", |ui| {
+            card(ui, crate::i18n::t("Side by side"), |ui| {
                 ui.label(role::BODY.with_color(pal::DIM).text("This version of Elite Nexus has no figures for that hull."));
             });
         }
@@ -778,10 +779,10 @@ fn save_row(ui: &mut Ui, st: &mut PlanUi, plan: &Plan) {
             save = edit.lost_focus() && ui.input(|k| k.key_pressed(egui::Key::Enter));
             let ok = !name.trim().is_empty();
             // A secondary button: the view's one primary is Where to buy it.
-            if ui.add_enabled_ui(ok, |ui| widgets::button(ui, &format!("{} Save", icon::FLOPPY_DISK))).inner.clicked() {
+            if ui.add_enabled_ui(ok, |ui| widgets::button(ui, &tr!("{} Save", icon::FLOPPY_DISK))).inner.clicked() {
                 save = true;
             }
-            cancel = widgets::button(ui, "Cancel").clicked();
+            cancel = widgets::button(ui, crate::i18n::t("Cancel")).clicked();
         });
     });
     if cancel {
@@ -791,7 +792,7 @@ fn save_row(ui: &mut Ui, st: &mut PlanUi, plan: &Plan) {
     let Some(name) = st.save_name.clone() else { return };
     let taken = st.builds.find(&name).is_some();
     if taken {
-        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(format!("{} Saving replaces your saved build \u{201c}{}\u{201d}.", icon::INFO, name.trim()))).wrap());
+        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(tr!("{} Saving replaces your saved build \u{201c}{}\u{201d}.", icon::INFO, name.trim()))).wrap());
     }
     let mut failed = None;
     if save && !name.trim().is_empty() {
@@ -809,17 +810,17 @@ fn save_row(ui: &mut Ui, st: &mut PlanUi, plan: &Plan) {
         }
     }
     if let Some(p) = failed.or_else(|| st.builds.problem.clone().filter(|_| st.save_name.is_some())) {
-        ui.add(Label::new(role::SECONDARY.with_color(pal::BAD_TEXT).paragraph(format!("{} {p}", icon::WARNING_CIRCLE))).wrap());
+        ui.add(Label::new(role::SECONDARY.with_color(pal::BAD_TEXT).paragraph(tr!("{} {p}", icon::WARNING_CIRCLE))).wrap());
     }
 }
 
 /// Share: open the build in EDSY or Coriolis, or copy it in the game's format or as SLEF, with the engineering on its
 /// modules and the engineering planned here, written as the game writes engineering.
 fn share_menu(ui: &mut Ui, loadout: &str) {
-    let button = widgets::button(ui, &format!("{} Share {}", icon::SHARE_NETWORK, icon::CARET_DOWN)).on_hover_text("Open this build in EDSY or Coriolis, or copy it");
+    let button = widgets::button(ui, &tr!("{} Share {}", icon::SHARE_NETWORK, icon::CARET_DOWN)).on_hover_text("Open this build in EDSY or Coriolis, or copy it");
     egui::Popup::menu(&button).frame(widgets::popover_frame(ui.style())).gap(6.0).show(|ui| {
         ui.set_min_width(250.0);
-        let item = |ui: &mut Ui, glyph: &str, text: &str, tip: &str| ui.add(egui::Button::new(role::BODY.text(format!("{glyph}  {text}"))).frame(false).min_size(Vec2::new(0.0, 30.0))).on_hover_text(tip);
+        let item = |ui: &mut Ui, glyph: &str, text: &str, tip: &str| ui.add(egui::Button::new(role::BODY.text(tr!("{glyph}  {text}"))).frame(false).min_size(Vec2::new(0.0, 30.0))).on_hover_text(tip);
         if item(ui, icon::ARROW_SQUARE_OUT, "Open in EDSY", "Opens edsy.org in your browser with this build").clicked()
             && let Some(url) = crate::export::edsy_url(loadout)
         {
@@ -841,7 +842,7 @@ fn share_menu(ui: &mut Ui, loadout: &str) {
             widgets::toast(ui.ctx(), "Copied the build as SLEF");
         }
         ui.add_space(space::S4);
-        ui.add(Label::new(role::SECONDARY.paragraph("With the engineering on its modules, and the engineering planned here at the rolls you set, as the game writes engineering.")).wrap());
+        ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::t("With the engineering on its modules, and the engineering planned here at the rolls you set, as the game writes engineering."))).wrap());
     });
 }
 
@@ -850,7 +851,7 @@ fn share_menu(ui: &mut Ui, loadout: &str) {
 fn slots(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &Hull, plan: &Plan, reference: Option<&Plan>, out: &mut Option<PlanOut>) -> Option<Plan> {
     let mut changed = None;
     // Bulkheads first, as in the game.
-    card(ui, "Bulkheads", |ui| {
+    card(ui, crate::i18n::t("Bulkheads"), |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
             for b in &hull.bulkheads {
@@ -999,20 +1000,20 @@ fn slot_row(ui: &mut Ui, s: &SlotDef, fitted: Option<&Fitted>, before: Option<&F
                         ui.add(Label::new(role::SECONDARY.text("· switched off")).selectable(false));
                     }
                     if new {
-                        badge(ui, "New", pal::ACCENT);
+                        badge(ui, crate::i18n::t("New"), pal::ACCENT);
                     }
                     match (&f.goal, &f.blueprint) {
                         (Some(g), _) => {
                             let tip = if fitting::has_figures(&f.item, &g.blueprint, g.grade) { "Planned engineering: the figures include it, rolled as set" } else { "Planned engineering: this version's data has no figures for it, so it adds up its materials but doesn't change the figures" };
-                            badge(ui, &format!("Plan: G{} {}", g.grade, nexus_data::engineering::blueprint_name(&f.item, &g.blueprint)), pal::ACCENT).on_hover_text(tip);
+                            badge(ui, &tr!("Plan: G{} {}", g.grade, nexus_data::engineering::blueprint_name(&f.item, &g.blueprint)), pal::ACCENT).on_hover_text(tip);
                         }
                         (None, Some((bp, grade))) => {
-                            badge(ui, &format!("G{grade} {}", nexus_data::engineering::blueprint_name(&f.item, bp)), pal::TEXT).on_hover_text("Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.");
+                            badge(ui, &tr!("G{grade} {}", nexus_data::engineering::blueprint_name(&f.item, bp)), pal::TEXT).on_hover_text("Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.");
                         }
                         (None, None) => {}
                     }
                     if data.is_none() {
-                        badge(ui, "No figures", pal::WARN).on_hover_text("This module is newer than the figures in this version of Elite Nexus: its mass, power and the rest aren't counted.");
+                        badge(ui, crate::i18n::t("No figures"), pal::WARN).on_hover_text("This module is newer than the figures in this version of Elite Nexus: its mass, power and the rest aren't counted.");
                     }
                 });
                 if let Some(m) = data {
@@ -1076,7 +1077,7 @@ fn goal_picker(ui: &mut Ui, gs: &GameState, item: &str, goal: Option<&Goal>, don
     widgets::section(ui, "Engineering to plan");
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(6.0, 6.0);
-        if widgets::pill(ui, goal.is_none(), "None").clicked() && goal.is_some() {
+        if widgets::pill(ui, goal.is_none(), crate::i18n::t("None")).clicked() && goal.is_some() {
             edit = Some(None);
         }
         for bp in &blueprints {
@@ -1121,7 +1122,7 @@ fn goal_picker(ui: &mut Ui, gs: &GameState, item: &str, goal: Option<&Goal>, don
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(6.0, 6.0);
             ui.label(role::SECONDARY.text("Experimental"));
-            if widgets::pill(ui, g.experimental.is_none(), "None").clicked() && g.experimental.is_some() {
+            if widgets::pill(ui, g.experimental.is_none(), crate::i18n::t("None")).clicked() && g.experimental.is_some() {
                 edit = Some(Some(Goal { experimental: None, exact: Vec::new(), ..g.clone() }));
             }
             for x in experimentals {
@@ -1134,11 +1135,11 @@ fn goal_picker(ui: &mut Ui, gs: &GameState, item: &str, goal: Option<&Goal>, don
     }
     if !fitting::has_figures(item, &g.blueprint, g.grade) {
         ui.add_space(4.0);
-        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(format!("{} This version's data has no figures for this blueprint at this grade: it adds up its materials, but the figures stay as they are.", icon::INFO))).wrap());
+        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(tr!("{} This version's data has no figures for this blueprint at this grade: it adds up its materials, but the figures stay as they are.", icon::INFO))).wrap());
     } else if let Some(x) = g.experimental.as_deref().filter(|x| !fitting::effect_has_figures(x)) {
         let name = nexus_data::engineering::experimental(x).map_or_else(|| x.to_string(), |e| e.name.clone());
         ui.add_space(4.0);
-        ui.add(Label::new(role::SECONDARY.paragraph(format!("{} {name} changes what the figures here don't show (how the weapon behaves), so it adds up its materials only.", icon::INFO))).wrap());
+        ui.add(Label::new(role::SECONDARY.paragraph(tr!("{} {name} changes what the figures here don't show (how the weapon behaves), so it adds up its materials only.", icon::INFO))).wrap());
     }
     if let Some(e) = exact_figures(ui, item, g) {
         edit = Some(Some(e));
@@ -1223,8 +1224,8 @@ fn exact_figures(ui: &mut Ui, item: &str, g: &Goal) -> Option<Goal> {
                 out = Some(Goal { exact, ..g.clone() });
             }
             ui.horizontal(|ui| {
-                ui.label(role::SECONDARY.tabular().text(format!("from {:.*}{unit}", *decimals, base * scale)));
-                if typed && widgets::icon_button(ui, icon::ARROW_COUNTER_CLOCKWISE, "Back to the roll's value").clicked() {
+                ui.label(role::SECONDARY.tabular().text(tr!("from {:.*}{unit}", *decimals, base * scale)));
+                if typed && widgets::icon_button(ui, icon::ARROW_COUNTER_CLOCKWISE, crate::i18n::t("Back to the roll's value")).clicked() {
                     out = Some(Goal { exact: g.exact.iter().filter(|(x, _)| x != k).cloned().collect(), ..g.clone() });
                 }
             });
@@ -1251,7 +1252,7 @@ fn engineers_line(ui: &mut Ui, gs: &GameState, bp: &nexus_data::engineering::Blu
     ui.add_space(space::S4);
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(6.0, 4.0);
-        ui.label(role::SECONDARY.text(format!("G{grade} from")));
+        ui.label(role::SECONDARY.text(tr!("G{grade} from")));
         if who.is_empty() {
             ui.label(RichText::new("no engineer this version knows of").color(pal::WARN));
             return;
@@ -1298,10 +1299,10 @@ fn module_list(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &Hull, plan: 
             ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
             widgets::search_field(ui, &mut st.filter, "Filter: 5A, gimballed, scoop…", 260.0);
             if let Some(f) = fitted {
-                if s.kind != SlotKind::Core && widgets::button(ui, "Empty this slot").clicked() {
+                if s.kind != SlotKind::Core && widgets::button(ui, crate::i18n::t("Empty this slot")).clicked() {
                     pick = Some(SlotEdit::Module(None));
                 }
-                if widgets::button(ui, &format!("{} Where to buy it", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell the module in this slot").clicked() {
+                if widgets::button(ui, &tr!("{} Where to buy it", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell the module in this slot").clicked() {
                     *out = Some(PlanOut::BuyOne(f.item.clone()));
                 }
             }
@@ -1421,7 +1422,7 @@ fn materials_card(ui: &mut Ui, gs: &GameState, plan: &Plan) {
         });
         footnote(
             ui,
-            &format!("Each planned blueprint from the grade above the one the module has of it, {} rolls a grade as the Engineering page plans, and each new experimental effect. The figures include planned engineering at the roll set, and Share takes it to EDSY and Coriolis. Materials as your journal last listed them.", fitting::ROLLS_PER_GRADE),
+            &tr!("Each planned blueprint from the grade above the one the module has of it, {} rolls a grade as the Engineering page plans, and each new experimental effect. The figures include planned engineering at the roll set, and Share takes it to EDSY and Coriolis. Materials as your journal last listed them.", fitting::ROLLS_PER_GRADE),
         );
     });
 }
@@ -1455,7 +1456,7 @@ fn whats_new(ui: &mut Ui, hull: &Hull, reference: Option<&Plan>, owned: bool, so
         ui,
         title,
         |ui| {
-            if anything && widgets::button(ui, &format!("{} Find stations", icon::MAGNIFYING_GLASS)).on_hover_text("Search Where to buy for stations that sell it").clicked() {
+            if anything && widgets::button(ui, &tr!("{} Find stations", icon::MAGNIFYING_GLASS)).on_hover_text("Search Where to buy for stations that sell it").clicked() {
                 out = Some(PlanOut::Buy { loadout: plan.to_loadout().to_string(), source: format!("planned ({source})") });
             }
         },

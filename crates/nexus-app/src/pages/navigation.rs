@@ -19,6 +19,7 @@ use nexus_model::carrier::CarrierKind;
 use nexus_model::location::distance;
 use nexus_model::GameState;
 use nexus_spansh::{CarrierRouteRequest, GalaxyAlgorithm, GalaxyRouteRequest, NeutronRouteRequest, RouteWaypoints, ServiceQuery, ShipProfile, Spansh};
+use nexus_i18n_macros::tr;
 
 /// A route waypoint, whichever planner produced it.
 #[derive(Debug, Clone)]
@@ -557,11 +558,11 @@ fn tours_line(ui: &mut Ui, st: &mut NavUi) {
     let line = ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing.x = space::S4;
         ui.label(role::SECONDARY.text("Looking for something to scan? Plan a tour in"));
-        if widgets::link(ui, "Exploration › Find valuable bodies").clicked() {
+        if widgets::link(ui, crate::i18n::t("Exploration › Find valuable bodies")).clicked() {
             st.goto = Some(Goto::Exploration);
         }
         ui.label(role::SECONDARY.text("or"));
-        if widgets::link(ui, "Exobiology › Find planets").clicked() {
+        if widgets::link(ui, crate::i18n::t("Exobiology › Find planets")).clicked() {
             st.goto = Some(Goto::Exobiology);
         }
         ui.label(role::SECONDARY.text("and it shows up here."));
@@ -922,7 +923,7 @@ fn form_footer_rows(ui: &mut Ui, auto_copy: &mut bool, source: &str) -> bool {
     let mut changed = false;
     let source_label = |ui: &mut Ui| {
         if !source.is_empty() {
-            ui.add(egui::Label::new(NOTE.text(format!("{}  {source}", icon::INFO))).selectable(false));
+            ui.add(egui::Label::new(NOTE.text(tr!("{}  {source}", icon::INFO))).selectable(false));
         }
     };
     if switch_w + space::S12 + source_w <= avail {
@@ -1014,7 +1015,7 @@ fn para(ui: &mut Ui, text: &str) {
 /// plans with, and a route for your ship to it.
 fn carrier_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, kind: Option<CarrierKind>) {
     let Some(kind) = kind else {
-        widgets::card(ui, "Fleet carrier", |ui| {
+        widgets::card(ui, crate::i18n::t("Fleet carrier"), |ui| {
             ui.add(egui::Label::new(role::HEADING.text("No fleet carrier in your journal")).wrap());
             ui.add_space(space::S4 - ui.spacing().item_spacing.y + 4.0);
             para(ui, "Your carrier shows here once the game reports it: it does when you log in, and when you open the carrier management screen. The planner still works without one: Spansh works out the tritium an empty carrier needs.");
@@ -1081,14 +1082,14 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, kind: Option<Carrie
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
                     if !here
-                        && widgets::button(ui, &format!("{} Route my ship here", icon::NAVIGATION_ARROW))
-                            .on_hover_text(format!("Plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", gs.location.system))
+                        && widgets::button(ui, &tr!("{} Route my ship here", icon::NAVIGATION_ARROW))
+                            .on_hover_text(tr!("Plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", gs.location.system))
                             .clicked()
                     {
                         st.route_ship_to(&sys);
                     }
                     if let Some(next) = &leaving
-                        && widgets::button(ui, &format!("{} Route to {next}", icon::ARROW_FAT_RIGHT)).on_hover_text("Where the carrier is jumping to.").clicked()
+                        && widgets::button(ui, &tr!("{} Route to {next}", icon::ARROW_FAT_RIGHT)).on_hover_text("Where the carrier is jumping to.").clicked()
                     {
                         st.route_ship_to(next);
                     }
@@ -1133,12 +1134,12 @@ fn admin_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, kind: Option<CarrierK
             ui.horizontal(|ui| {
                 let (r, _) = ui.allocate_exact_size(Vec2::splat(16.0), Sense::hover());
                 widgets::spinner(ui, r.center(), 7.0);
-                ui.label(role::SECONDARY.text(format!("Asking Spansh for the stations nearest {reference}…")));
+                ui.label(role::SECONDARY.text(tr!("Asking Spansh for the stations nearest {reference}…")));
             });
         }
         // After an error or a local answer, the search can be asked again.
         let retry = |ui: &mut Ui, st: &mut NavUi| {
-            if !st.admin.job.busy() && widgets::button(ui, &format!("{} Try Spansh again", icon::ARROWS_CLOCKWISE)).clicked() {
+            if !st.admin.job.busy() && widgets::button(ui, &tr!("{} Try Spansh again", icon::ARROWS_CLOCKWISE)).clicked() {
                 st.admin.key = None;
             }
         };
@@ -1181,15 +1182,15 @@ fn admin_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, kind: Option<CarrierK
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
                 if !here
-                    && widgets::button(ui, &format!("{} Route my ship there", icon::NAVIGATION_ARROW))
-                        .on_hover_text(format!("Plots a route to {} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", a.system))
+                    && widgets::button(ui, &tr!("{} Route my ship there", icon::NAVIGATION_ARROW))
+                        .on_hover_text(tr!("Plots a route to {} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", a.system))
                         .clicked()
                 {
                     st.route_ship_to(&a.system);
                 }
                 if !carrier_there
-                    && (widgets::button(ui, &format!("{} Plan the carrier's jumps there", icon::ANCHOR))
-                        .on_hover_text(format!("Plots the carrier's jumps to {} with its tritium and cargo, in the form at the top of the tab.", a.system))
+                    && (widgets::button(ui, &tr!("{} Plan the carrier's jumps there", icon::ANCHOR))
+                        .on_hover_text(tr!("Plots the carrier's jumps to {} with its tritium and cargo, in the form at the top of the tab.", a.system))
                         .clicked()
                         || st.to_admin == Some(true))
                 {
@@ -1499,13 +1500,13 @@ fn route_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, auto_copy: bool) {
         let card_dump = widgets::card_frame().show(ui, |ui| {
             ui.set_width(ui.available_width());
             if complete {
-                back = widgets::empty_with(ui, icon::FLAG_CHECKERED, "Route complete", "You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above.", Some("Back to the in-game route"));
+                back = widgets::empty_with(ui, icon::FLAG_CHECKERED, crate::i18n::t("Route complete"), crate::i18n::t("You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above."), Some("Back to the in-game route"));
             } else {
                 let hint = match st.planner {
                     Planner::InGame => "This shows the route plotted in the game's galaxy map, and nothing is plotted there now. Plot one in the galaxy map and it appears here at once, or let a planner above plan one.",
                     _ => "Plot one above, or in the game's galaxy map: either shows here.",
                 };
-                widgets::empty(ui, icon::NAVIGATION_ARROW, "No route plotted", hint);
+                widgets::empty(ui, icon::NAVIGATION_ARROW, crate::i18n::t("No route plotted"), hint);
             }
         });
         crate::layout_dump::mark(ui, "card_raw", card_dump.response.rect);
@@ -1618,9 +1619,9 @@ fn next_chip(ui: &mut Ui, st: &mut NavUi, next: &str, room: f32, auto_copy: bool
     }
     let after = if auto_copy { " With the switch on, the next system is copied as you arrive in each one." } else { "" };
     if copied {
-        resp.on_hover_text(format!("{next} is the last thing Elite Nexus copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}"));
+        resp.on_hover_text(tr!("{next} is the last thing Elite Nexus copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}"));
     } else {
-        resp.on_hover_text(format!("Click to copy {next}, to paste into the galaxy map.{after}"));
+        resp.on_hover_text(tr!("Click to copy {next}, to paste into the galaxy map.{after}"));
     }
 }
 
@@ -2083,11 +2084,11 @@ fn waypoint_table(ui: &mut Ui, st: &mut NavUi, shown: &Shown, kind: &str) {
                         }
                         Col::Distance => {
                             if let Some(l) = shown.legs[i] {
-                                widgets::td_num(ui, role::BODY.with_color(ink).text(format!("{} ly", widgets::grouped(l, 1))));
+                                widgets::td_num(ui, role::BODY.with_color(ink).text(tr!("{} ly", widgets::grouped(l, 1))));
                             }
                         }
                         Col::Remaining => {
-                            widgets::td_num(ui, role::BODY.with_color(ink).text(format!("{} ly", widgets::grouped(left[i].max(0.0), 1))));
+                            widgets::td_num(ui, role::BODY.with_color(ink).text(tr!("{} ly", widgets::grouped(left[i].max(0.0), 1))));
                         }
                         Col::Status => {
                             ui.add_space(status_pad);
@@ -2203,7 +2204,7 @@ fn route_footer(ui: &mut Ui, p: &PlannedRoute) -> bool {
         back = widgets::ghost_button(ui, &format!("{} Back to the in-game route", icon::ARROW_U_UP_LEFT)).on_hover_text("Drops this route: the route plotted in the game's galaxy map shows here again.").clicked();
         if !p.web_url.is_empty() {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if widgets::link(ui, &format!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&p.web_url).clicked() {
+                if widgets::link(ui, &tr!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&p.web_url).clicked() {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(&p.web_url));
                 }
             });

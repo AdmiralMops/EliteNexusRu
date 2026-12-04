@@ -13,6 +13,8 @@ use nexus_binds::{Bindings, Input};
 use nexus_hud::dimmer::{self, Calibration, Dimmer, HookConfig, Removed, Status};
 use nexus_hud::install::GameInstall;
 use std::path::{Path, PathBuf};
+use crate::i18n::t;
+use nexus_i18n_macros::tr;
 
 /// The game folder the HUD & cockpit page works on: the live (Odyssey) client, else the first found.
 pub fn game_folder(installs: &[GameInstall]) -> Option<PathBuf> {
@@ -267,16 +269,16 @@ fn banners(ui: &mut Ui, st: &CockpitUi, playing: bool) {
     let mut shown = false;
     if st.folder.is_none() {
         let why = if nexus_hud::install::game_dir().is_some() { "" } else { crate::folders::game_not_found() };
-        widgets::banner(ui, Tone::Warn, "The dimmer goes into Elite Dangerous's folder.", why);
+        widgets::banner(ui, Tone::Warn, t("The dimmer goes into Elite Dangerous's folder."), why);
         shown = true;
     }
     if let Some(Status::Foreign { edhm }) = st.status {
         let what = if edhm { "EDHM is installed in the game folder." } else { "Another 3Dmigoto mod is installed in the game folder." };
-        widgets::banner(ui, Tone::Warn, what, "Elite Nexus leaves it alone: two mods can't share the game's d3d11.dll. To use Elite Nexus's dimmer instead, remove that mod first.");
+        widgets::banner(ui, Tone::Warn, what, t("Elite Nexus leaves it alone: two mods can't share the game's d3d11.dll. To use Elite Nexus's dimmer instead, remove that mod first."));
         shown = true;
     }
     if playing && st.confirm_install && matches!(st.status, Some(Status::None) | None) && st.folder.is_some() {
-        widgets::state_banner(ui, "cockpit.game-running", "The game is running:", "calibrating starts with its next start, so quit it after installing.");
+        widgets::state_banner(ui, "cockpit.game-running", t("The game is running:"), t("calibrating starts with its next start, so quit it after installing."));
         shown = true;
     }
     if shown {
@@ -286,7 +288,7 @@ fn banners(ui: &mut Ui, st: &CockpitUi, playing: bool) {
 
 fn controls(ui: &mut Ui, st: &mut CockpitUi, installs: &[GameInstall], playing: bool, game: GameBuild, rt: &tokio::runtime::Handle) {
     let Some(folder) = st.folder.clone() else {
-        card(ui, "Cockpit-light dimmer", |ui| {
+        card(ui, t("Cockpit-light dimmer"), |ui| {
             let mut dir = nexus_hud::install::game_dir();
             if crate::folders::choose_game_folder(ui, &mut st.picker, &mut dir) {
                 st.game_dir_picked = Some(dir);
@@ -299,7 +301,7 @@ fn controls(ui: &mut Ui, st: &mut CockpitUi, installs: &[GameInstall], playing: 
         Some(Status::Unmanaged { .. }) => installed(ui, st, &folder, installs, playing, game, true),
         Some(Status::Foreign { .. }) => {
             // What's there is said at the top of the tab; the card names the folder.
-            card(ui, "Cockpit-light dimmer", |ui| {
+            card(ui, t("Cockpit-light dimmer"), |ui| {
                 folder_line(ui, &folder);
                 message(ui, st);
             });
@@ -344,13 +346,13 @@ const PROTON_NOTE: &str = if cfg!(target_os = "macos") {
 };
 
 fn not_installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, rt: &tokio::runtime::Handle) {
-    card(ui, "Cockpit-light dimmer", |ui| {
-        heading(ui, icon::LIGHTBULB, "Not installed", folder);
+    card(ui, t("Cockpit-light dimmer"), |ui| {
+        heading(ui, icon::LIGHTBULB, t("Not installed"), folder);
         widgets::block_gap(ui);
-        ui.add(egui::Label::new(role::BODY.paragraph("Dims your cockpit's own lights (lamps, panel glow, indicator lights) and nothing else: stations, carriers, planets and the HUD stay as they are.")).wrap());
+        ui.add(egui::Label::new(role::BODY.paragraph(t("Dims your cockpit's own lights (lamps, panel glow, indicator lights) and nothing else: stations, carriers, planets and the HUD stay as they are."))).wrap());
         if !st.confirm_install {
             widgets::block_gap(ui);
-            if widgets::primary_button(ui, &format!("{} Install the dimmer", icon::DOWNLOAD_SIMPLE)).clicked() {
+            if widgets::primary_button(ui, &tr!("{} Install the dimmer", icon::DOWNLOAD_SIMPLE)).clicked() {
                 st.confirm_install = true;
                 st.message = None;
             }
@@ -361,7 +363,7 @@ fn not_installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, rt: &tokio::run
         return;
     }
     widgets::page_gap(ui);
-    card(ui, "Before you install", |ui| {
+    card(ui, t("Before you install"), |ui| {
         let mut list = vec![
             format!("Elite Nexus downloads 3Dmigoto {} (4.7 MB) from its official GitHub release and checks it against a pinned checksum. 3Dmigoto is an open-source (GPL-3.0) graphics modding tool; Elite Nexus uses it to load its own fixes, nothing else.", dimmer::MIGOTO_VERSION),
             format!("It puts d3d11.dll, d3dcompiler_47.dll, {}, {} and a ShaderFixes folder next to EliteDangerous64.exe, in the folder above. Remove takes them out again.", dimmer::CONFIG, dimmer::MANIFEST),
@@ -384,11 +386,11 @@ fn not_installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, rt: &tokio::run
                 ui.spinner();
                 ui.label(role::SECONDARY.text("Downloading and checking 3Dmigoto…"));
             } else {
-                if widgets::primary_button(ui, &format!("{} Download and install", icon::CHECK)).clicked() {
+                if widgets::primary_button(ui, &tr!("{} Download and install", icon::CHECK)).clicked() {
                     st.message = None;
                     st.download.run_async(ui.ctx(), rt, fetch());
                 }
-                if widgets::button(ui, "Cancel").clicked() {
+                if widgets::button(ui, t("Cancel")).clicked() {
                     st.confirm_install = false;
                 }
             }
@@ -421,7 +423,7 @@ fn repairs(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameInsta
         (true, false) => "Update and calibrate",
         _ => "Put the hook back",
     };
-    if widgets::primary_button(ui, &format!("{} {label}", icon::WRENCH)).clicked() {
+    if widgets::primary_button(ui, &tr!("{} {label}", icon::WRENCH)).clicked() {
         // The config first: the hook never comes back with the old patterns in place.
         let result = (if st.old_patterns { dimmer::start_recording(folder) } else { Ok(()) }).and_then(|()| if st.hook_missing { dimmer::restore_dll(folder) } else { Ok(true) });
         st.message = Some(match result {
@@ -443,7 +445,7 @@ fn outdated(st: &CockpitUi, (_, build): GameBuild) -> bool {
 /// The calibration, in a card of its own: what was found and for which game build, the steps while one records, and
 /// the button that starts one.
 fn calibration(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameInstall], playing: bool, game: GameBuild) {
-    card(ui, "Calibration", |ui| {
+    card(ui, t("Calibration"), |ui| {
         if st.recording() {
             let steps = [
                 "Start the game (if it's running, quit it first: it reads the setting when it starts).",
@@ -455,16 +457,16 @@ fn calibration(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameI
             points(ui, role::BODY, &refs);
             widgets::block_gap(ui);
             widgets::figure_row(ui, &[widgets::Figure::new(&st.recorded.to_string(), "Shaders recorded so far").zero(st.recorded == 0)]);
-            footnote(ui, "The dimmer is off while calibrating.");
+            footnote(ui, t("The dimmer is off while calibrating."));
             widgets::block_gap(ui);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S8;
-                let finish_button = ui.add_enabled_ui(st.recorded > 0, |ui| widgets::primary_button(ui, &format!("{} Finish calibration", icon::CHECK))).inner;
+                let finish_button = ui.add_enabled_ui(st.recorded > 0, |ui| widgets::primary_button(ui, &tr!("{} Finish calibration", icon::CHECK))).inner;
                 let tip = if playing { "Works while the game runs too, once you have been in your cockpit; the fix takes effect from the next game start." } else { "Uses the shaders the game recorded." };
                 if finish_button.on_hover_text(tip).on_disabled_hover_text("Start the game and get into your cockpit first.").clicked() {
                     finish(st, ui.ctx(), installs, game);
                 }
-                if widgets::button(ui, "Cancel").on_hover_text("Stop calibrating; the previous fixes (if any) come back").clicked() {
+                if widgets::button(ui, t("Cancel")).on_hover_text("Stop calibrating; the previous fixes (if any) come back").clicked() {
                     st.message = Some(match dimmer::cancel_recording(folder) {
                         Ok(()) => (true, "Calibration cancelled.".into()),
                         Err(e) => (false, e.to_string()),
@@ -502,7 +504,7 @@ fn calibration(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameI
         }
         widgets::block_gap(ui);
         let label = if st.calibration.is_some() { "Calibrate again" } else { "Calibrate" };
-        let clicked = if outdated || st.calibration.is_none() { widgets::primary_button(ui, &format!("{} {label}", icon::CROSSHAIR)) } else { widgets::button(ui, &format!("{} {label}", icon::CROSSHAIR)) }
+        let clicked = if outdated || st.calibration.is_none() { widgets::primary_button(ui, &tr!("{} {label}", icon::CROSSHAIR)) } else { widgets::button(ui, &tr!("{} {label}", icon::CROSSHAIR)) }
             .on_hover_text("For one game session the game records the shaders it loads; Elite Nexus then finds the ones it needs")
             .clicked();
         if clicked {
@@ -517,15 +519,15 @@ fn calibration(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameI
 
 fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameInstall], playing: bool, game: GameBuild, unmanaged: bool) {
     if unmanaged {
-        card(ui, "Cockpit-light dimmer", |ui| {
-            heading(ui, icon::LIGHTBULB, "The test version you put in by hand is installed.", folder);
+        card(ui, t("Cockpit-light dimmer"), |ui| {
+            heading(ui, icon::LIGHTBULB, t("The test version you put in by hand is installed."), folder);
             widgets::block_gap(ui);
             ui.add(
-                egui::Label::new(role::BODY.paragraph("Let Elite Nexus manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded."))
+                egui::Label::new(role::BODY.paragraph(t("Let Elite Nexus manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded.")))
                     .wrap(),
             );
             widgets::block_gap(ui);
-            if widgets::primary_button(ui, &format!("{} Let Elite Nexus manage it", icon::CHECK)).clicked() {
+            if widgets::primary_button(ui, &tr!("{} Let Elite Nexus manage it", icon::CHECK)).clicked() {
                 let protect = match &st.status {
                     Some(Status::Unmanaged { config }) => config.protect,
                     _ => Default::default(),
@@ -543,8 +545,8 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
     let on = st.edit.on;
     let glyph = if on { icon::LIGHTBULB_FILAMENT } else { icon::LIGHTBULB };
     if st.old_patterns || st.hook_missing {
-        card(ui, "Cockpit-light dimmer", |ui| {
-            heading(ui, glyph, "Installed", folder);
+        card(ui, t("Cockpit-light dimmer"), |ui| {
+            heading(ui, glyph, t("Installed"), folder);
             widgets::block_gap(ui);
             repairs(ui, st, folder, installs);
             message(ui, st);
@@ -561,18 +563,18 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
     let saved = matches!(&st.status, Some(Status::Installed { config }) if config.dimmer == st.edit) && !st.keys_outdated;
     // HUD colours' "Keep hostile red..." runs on the same install.
     let protecting = matches!(&st.status, Some(Status::Installed { config }) if config.protect.on);
-    card(ui, "Cockpit-light dimmer", |ui| {
-        heading(ui, glyph, "Installed", folder);
+    card(ui, t("Cockpit-light dimmer"), |ui| {
+        heading(ui, glyph, t("Installed"), folder);
         widgets::block_gap(ui);
         group(ui, |g| {
-            g.switch(&mut st.edit.on, "Dim the cockpit lights", "Off keeps 3Dmigoto installed but changes nothing.");
-            g.row("Light kept", "0 % switches the cockpit lights off.", |ui| {
+            g.switch(&mut st.edit.on, t("Dim the cockpit lights"), t("Off keeps 3Dmigoto installed but changes nothing."));
+            g.row(t("Light kept"), t("0 % switches the cockpit lights off."), |ui| {
                 let mut pct = f64::from(st.edit.strength * 100.0);
                 if widgets::number_field(ui, &mut pct, 0.0..=100.0, Steps::By(5.0), 0, " %").changed() {
                     st.edit.strength = (pct as f32 / 100.0).clamp(0.0, 1.0);
                 }
             });
-            g.row("Reach", "Lights closer to your eyes than this are dimmed. About 5 m covers most cockpits; big ships need more.", |ui| {
+            g.row(t("Reach"), t("Lights closer to your eyes than this are dimmed. About 5 m covers most cockpits; big ships need more."), |ui| {
                 let mut reach = f64::from(st.edit.reach);
                 if widgets::number_field(ui, &mut reach, 2.0..=15.0, Steps::By(0.5), 1, " m").changed() {
                     st.edit.reach = (reach as f32 * 2.0).round() / 2.0;
@@ -584,7 +586,7 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
             widgets::block_gap(ui);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S8;
-                if !saved && widgets::primary_button(ui, &format!("{} Save", icon::CHECK)).clicked() {
+                if !saved && widgets::primary_button(ui, &tr!("{} Save", icon::CHECK)).clicked() {
                     // Read what's there now, so the HUD colours' settings in the same file are kept.
                     let result = match dimmer::status(folder) {
                         Status::Installed { config } => dimmer::save_config(folder, &HookConfig { dimmer: st.edit, ..config }),
@@ -600,7 +602,7 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
                     st.confirm_remove = true;
                 }
                 if !saved {
-                    widgets::badge(ui, "Not saved yet", pal::WARN);
+                    widgets::badge(ui, t("Not saved yet"), pal::WARN);
                 }
             });
         }
@@ -626,7 +628,7 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
                     st.confirm_remove = false;
                     st.refresh(ui.ctx(), installs);
                 }
-                if widgets::button(ui, "Cancel").clicked() {
+                if widgets::button(ui, t("Cancel")).clicked() {
                     st.confirm_remove = false;
                 }
             });
@@ -637,9 +639,9 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
             widgets::divider(ui);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S12;
-                ui.label(role::SECONDARY.text(format!("Capture files from the setup are still in the game folder ({}).", megabytes(leftover))));
+                ui.label(role::SECONDARY.text(tr!("Capture files from the setup are still in the game folder ({}).", megabytes(leftover))));
                 let tip = "Frame captures (FrameAnalysis-…) and the game's shaders as 3Dmigoto exported them (ShaderCache), written while the dimmer was being worked out. The dimmer doesn't use them.";
-                if widgets::button(ui, &format!("{} Delete them", icon::TRASH)).on_hover_text(tip).clicked() {
+                if widgets::button(ui, &tr!("{} Delete them", icon::TRASH)).on_hover_text(tip).clicked() {
                     let folder = folder.to_path_buf();
                     st.message = None;
                     st.cleanup.run(ui.ctx(), move || dimmer::remove_leftovers(&folder).map_err(|e| e.to_string()));
@@ -663,7 +665,7 @@ fn installed(ui: &mut Ui, st: &mut CockpitUi, folder: &Path, installs: &[GameIns
 
 /// The dimmer's keys, what each does, and what else uses them.
 fn keys(ui: &mut Ui, st: &CockpitUi) {
-    card(ui, "Keys in the game", |ui| {
+    card(ui, t("Keys in the game"), |ui| {
         for (i, (key, what)) in st.keys.iter().enumerate() {
             if i > 0 {
                 ui.add_space(space::S8);
@@ -700,12 +702,12 @@ fn keys(ui: &mut Ui, st: &CockpitUi) {
             widgets::callout(ui, Tone::Warn, &format!("Couldn't check these keys against the control presets the game uses ({e})."), "", "");
         }
         widgets::block_gap(ui);
-        footnote(ui, "The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Elite Nexus can't keep a key from the game: the game gets every press too. It never changes your controls.");
+        footnote(ui, t("The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Elite Nexus can't keep a key from the game: the game gets every press too. It never changes your controls."));
     });
 }
 
 fn explain(ui: &mut Ui) {
-    card(ui, "What the dimmer does, and what it can't", |ui| {
+    card(ui, t("What the dimmer does, and what it can't"), |ui| {
         let mut lines = vec![
             "The game has no setting for its cockpit lights. 3Dmigoto, a Direct3D 11 hook that sits next to the game, lets Elite Nexus change one step of how the game lights the cockpit: lights within the reach of your eyes keep only part of their light.",
             "Only the cockpit's own lights change. Stations, carriers, planets, the HUD and everything else stay exactly as the game draws them.",
@@ -722,7 +724,7 @@ fn explain(ui: &mut Ui) {
         }
         points(ui, role::BODY, &lines);
         widgets::block_gap(ui);
-        if widgets::link(ui, &format!("{} 3Dmigoto on GitHub", icon::ARROW_SQUARE_OUT)).on_hover_text(dimmer::MIGOTO_SOURCE).clicked() {
+        if widgets::link(ui, &tr!("{} 3Dmigoto on GitHub", icon::ARROW_SQUARE_OUT)).on_hover_text(dimmer::MIGOTO_SOURCE).clicked() {
             ui.ctx().open_url(egui::OpenUrl::new_tab(dimmer::MIGOTO_SOURCE));
         }
     });

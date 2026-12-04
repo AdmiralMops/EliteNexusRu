@@ -20,6 +20,7 @@ use nexus_model::history::LedgerCategory;
 use nexus_model::{FeedItem, GameState};
 use parking_lot::RwLock;
 use std::sync::Arc;
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -146,7 +147,7 @@ impl Needle {
 
 /// The filter found nothing: says what it looked for.
 fn nothing_matches(ui: &mut Ui, hint: &str) {
-    widgets::empty(ui, icon::MAGNIFYING_GLASS, "Nothing matches", hint);
+    widgets::empty(ui, icon::MAGNIFYING_GLASS, crate::i18n::t("Nothing matches"), hint);
 }
 
 /// "3 Mar 2023": how far back a list goes.
@@ -213,7 +214,7 @@ fn no_number(ui: &mut Ui, why: &str) {
 /// The activity feed in full: the Dashboard's rows, newest first, under the name of their day.
 fn activity(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let Some(oldest) = gs.feed.front() else {
-        widgets::empty(ui, icon::PULSE, "Nothing yet", "What happens in the game shows here as you play, and from your journals once Elite Nexus has read them.");
+        widgets::empty(ui, icon::PULSE, crate::i18n::t("Nothing yet"), crate::i18n::t("What happens in the game shows here as you play, and from your journals once Elite Nexus has read them."));
         return;
     };
     find(ui, &mut st.filter, "Find", "Matches a line's words (a system, a station, a ship, what happened) and the journal event behind it (FSDJump, Docked, MarketSell…)", "A system, a station, what happened");
@@ -245,8 +246,8 @@ fn activity(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
                     let name = match today - day {
                         0 => "Today".to_string(),
                         1 => "Yesterday".to_string(),
-                        _ if LocalDays::label(day, "%Y") == year => LocalDays::label(day, "%A %-d %B"),
-                        _ => LocalDays::label(day, "%A %-d %B %Y"),
+                        _ if LocalDays::label(day, "%Y") == year => LocalDays::label(day, crate::i18n::t("%A %-d %B")),
+                        _ => LocalDays::label(day, crate::i18n::t("%A %-d %B %Y")),
                     };
                     ui.label(role::LABEL.text(name));
                     ui.add_space(space::S8);
@@ -276,7 +277,7 @@ fn feed_row(ui: &mut Ui, f: &FeedItem) {
 fn journal(ui: &mut Ui, st: &mut LogbookUi, index: &Arc<RwLock<JournalIndex>>) {
     let idx = index.read();
     if idx.is_empty() {
-        widgets::empty(ui, icon::BOOK_OPEN, "No journals read yet", "Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder).");
+        widgets::empty(ui, icon::BOOK_OPEN, crate::i18n::t("No journals read yet"), crate::i18n::t("Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder)."));
         return;
     }
     if st.open_newest {
@@ -287,10 +288,10 @@ fn journal(ui: &mut Ui, st: &mut LogbookUi, index: &Arc<RwLock<JournalIndex>>) {
     // The picker 200 and the field 300 wide (as the other tabs' search): in a 1000-point window the row still has room
     // for the closed results line's icon and count, so that line gives its row back.
     widgets::filter_card(ui, |f| {
-        f.field("Event", "Only events of one kind, by the journal's own name; beside each, how many your journals hold", |ui| {
+        f.field(crate::i18n::t("Event"), crate::i18n::t("Only events of one kind, by the journal's own name; beside each, how many your journals hold"), |ui| {
             let current = st.event.map(|id| idx.name(id).to_string()).unwrap_or_else(|| "All events".into());
             egui::ComboBox::from_id_salt("evfilter").width(200.0).selected_text(current).show_ui(ui, |ui| {
-                if ui.selectable_label(st.event.is_none(), format!("All events ({})", group_digits(idx.len() as i64))).clicked() {
+                if ui.selectable_label(st.event.is_none(), tr!("All events ({})", group_digits(idx.len() as i64))).clicked() {
                     st.event = None;
                     st.selected = None;
                 }
@@ -303,8 +304,8 @@ fn journal(ui: &mut Ui, st: &mut LogbookUi, index: &Arc<RwLock<JournalIndex>>) {
             });
         });
         f.field(
-            "Search every line",
-            "Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment.",
+            crate::i18n::t("Search every line"),
+            crate::i18n::t("Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment."),
             |ui| {
                 let resp = widgets::search_field(ui, &mut st.search, "A system, a station, a commander…", 300.0);
                 go |= resp.lost_focus() && ui.input(|i| i.key_pressed(egui::Key::Enter));
@@ -440,7 +441,7 @@ fn events_table(ui: &mut Ui, st: &mut LogbookUi, idx: &JournalIndex, rows: &[usi
 fn event_detail(ui: &mut Ui, st: &mut LogbookUi, idx: &JournalIndex, open: Option<usize>) {
     let Some(i) = open else {
         widgets::card(ui, "", |ui| {
-            widgets::empty(ui, icon::BRACKETS_CURLY, "No event open", "Click an event for all it says: every field the game wrote, as JSON.");
+            widgets::empty(ui, icon::BRACKETS_CURLY, crate::i18n::t("No event open"), crate::i18n::t("Click an event for all it says: every field the game wrote, as JSON."));
         });
         return;
     };
@@ -461,8 +462,8 @@ fn event_detail(ui: &mut Ui, st: &mut LogbookUi, idx: &JournalIndex, open: Optio
         name,
         "",
         |ui| {
-            close = widgets::icon_button(ui, icon::X, "Close").clicked();
-            if widgets::button(ui, "Copy JSON").clicked() {
+            close = widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked();
+            if widgets::button(ui, crate::i18n::t("Copy JSON")).clicked() {
                 ui.ctx().copy_text(text.to_owned());
                 widgets::toast(ui.ctx(), format!("Copied the {name} event's JSON"));
             }
@@ -526,7 +527,7 @@ fn full_text_search(index: &Arc<RwLock<JournalIndex>>, needle: &str) -> Vec<usiz
 fn travel(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let h = &gs.history;
     let Some(first) = h.jumps.first() else {
-        widgets::empty(ui, icon::NAVIGATION_ARROW, "No jumps yet", "Each jump shows here as you make it, and those in your journals once Elite Nexus has read them.");
+        widgets::empty(ui, icon::NAVIGATION_ARROW, crate::i18n::t("No jumps yet"), crate::i18n::t("Each jump shows here as you make it, and those in your journals once Elite Nexus has read them."));
         return;
     };
     // Your travel in all: the whole of your journals, whatever the filter, so it sits above it.
@@ -612,7 +613,7 @@ fn travel(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
 fn docking(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let docks = &gs.history.docks;
     let Some(first) = docks.first() else {
-        widgets::empty(ui, icon::ANCHOR, "No docks yet", "Each time you dock shows here, and those in your journals once Elite Nexus has read them.");
+        widgets::empty(ui, icon::ANCHOR, crate::i18n::t("No docks yet"), crate::i18n::t("Each time you dock shows here, and those in your journals once Elite Nexus has read them."));
         return;
     };
     find(ui, &mut st.filter, "Find a station or system", "", "A station or a system");
@@ -692,7 +693,7 @@ fn station_kind(kind: Option<StationKind>, raw: &str) -> String {
 fn ledger(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let ledger = &gs.history.ledger;
     let Some(first) = ledger.first() else {
-        widgets::empty(ui, icon::COINS, "Nothing in or out yet", "Credits you earn and spend show here, and those in your journals once Elite Nexus has read them.");
+        widgets::empty(ui, icon::COINS, crate::i18n::t("Nothing in or out yet"), crate::i18n::t("Credits you earn and spend show here, and those in your journals once Elite Nexus has read them."));
         return;
     };
     find(ui, &mut st.filter, "Find an entry", "Matches what an entry was for and its category (Trade, Repairs, Missions…)", "What it was for, or its category");

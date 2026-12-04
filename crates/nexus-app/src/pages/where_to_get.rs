@@ -15,6 +15,7 @@ use nexus_galaxy::{CommodityHit, CommodityQuery, GalaxyDb, HotspotHit, HotspotQu
 use nexus_model::GameState;
 use nexus_spansh::{Coords, Reference, SearchRequest, SortDir, Spansh, filter, sort};
 use serde_json::json;
+use nexus_i18n_macros::tr;
 
 /// How far around you Spansh is asked for planets rich in a raw material, ly.
 const PLANETS_LY: f64 = 100.0;
@@ -307,17 +308,17 @@ impl WhereToGet {
             ui.spacing_mut().item_spacing.x = space::S16;
             match wanted {
                 Wanted::Material(m) if m.tradeable => {
-                    if widgets::link(ui, &format!("All {} traders", m.kind.label().to_lowercase())).on_hover_text("The Market page's list of them").clicked() {
+                    if widgets::link(ui, &tr!("All {} traders", m.kind.label().to_lowercase())).on_hover_text("The Market page's list of them").clicked() {
                         goto = Some(Goto::Trader(m.kind));
                     }
                 }
                 Wanted::Commodity(c) => {
-                    if widgets::link(ui, "Where to buy it").on_hover_text("Every market that sells it, on the Market page").clicked() {
+                    if widgets::link(ui, crate::i18n::t("Where to buy it")).on_hover_text("Every market that sells it, on the Market page").clicked() {
                         goto = Some(Goto::Commodity(c.name.clone()));
                     }
                     let rings = local.is_some_and(|l| !l.hotspots.is_empty());
                     if let Some(s) = crate::pages::market::hotspot_signal(&c.name).filter(|_| rings)
-                        && widgets::link(ui, "Mining hotspots").on_hover_text("Every ring with hotspots for it, on the Market page").clicked()
+                        && widgets::link(ui, crate::i18n::t("Mining hotspots")).on_hover_text("Every ring with hotspots for it, on the Market page").clicked()
                     {
                         goto = Some(Goto::Hotspots(s.to_string()));
                     }
@@ -330,7 +331,7 @@ impl WhereToGet {
                 if m.tradeable {
                     widgets::footnote(
                         ui,
-                        &format!(
+                        &tr!(
                             "{} The nearest Elite Nexus's market database knows (from the live feed, your journal and the Spansh import): a trader it hasn't heard of isn't here.",
                             trade_words(m)
                         ),
@@ -339,14 +340,14 @@ impl WhereToGet {
                 if m.kind == MaterialKind::Raw {
                     widgets::footnote(
                         ui,
-                        "From Spansh, among the planets commanders scanned and shared. The share is the planet's own mix, as its scan shows it: what you find on the ground varies from spot to spot.",
+                        crate::i18n::t("From Spansh, among the planets commanders scanned and shared. The share is the planet's own mix, as its scan shows it: what you find on the ground varies from spot to spot."),
                     );
                 }
-                widgets::footnote(ui, &format!("{} Elite Nexus has no list of where each material drops.", other_sources(m)));
+                widgets::footnote(ui, &tr!("{} Elite Nexus has no list of where each material drops.", other_sources(m)));
             }
             Wanted::Commodity(_) => widgets::footnote(
                 ui,
-                &format!(
+                &tr!(
                     "The nearest Elite Nexus's market database knows: markets as someone last reported them, and rings someone scanned. A market or ring nobody reported isn't here. A fleet carrier ({}) says who may dock, as last reported.",
                     icon::ANCHOR
                 ),
@@ -390,11 +391,11 @@ fn head(ui: &mut Ui, wanted: &Wanted) -> bool {
     };
     ui.horizontal(|ui| {
         ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-            let close = widgets::icon_button(ui, icon::X, "Close").clicked();
+            let close = widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked();
             ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
                 ui.vertical(|ui| {
                     ui.spacing_mut().item_spacing.y = 2.0;
-                    ui.add(egui::Label::new(role::BODY.semibold().text(format!("Where to get {}", wanted.name()))).wrap());
+                    ui.add(egui::Label::new(role::BODY.semibold().text(tr!("Where to get {}", wanted.name()))).wrap());
                     if !what.is_empty() {
                         widgets::facts_line(ui, None, &what, None, |_| {});
                     }
@@ -635,7 +636,7 @@ fn narrow_table(ui: &mut Ui, id: &str, rows: &[Place], now: i64) {
                         ui.allocate_ui_with_layout(Vec2::new(ui.available_width(), role::BODY.line + 2.0 + role::SECONDARY.line), Layout::top_down(Align::Max), |ui| {
                             ui.spacing_mut().item_spacing.y = 2.0;
                             match p.distance {
-                                Some(d) => ui.label(role::BODY.tabular().text(format!("{} ly", nexus_data::names::group_digits(d.round() as i64)))),
+                                Some(d) => ui.label(role::BODY.tabular().text(tr!("{} ly", nexus_data::names::group_digits(d.round() as i64)))),
                                 None => ui.label(role::BODY.with_color(pal::DIM).text("—")),
                             };
                             match p.seen {

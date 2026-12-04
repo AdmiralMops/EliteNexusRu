@@ -14,6 +14,7 @@ use egui::Ui;
 use egui_phosphor::regular as icon;
 use nexus_journal::paths::JournalFolderCheck;
 use std::path::PathBuf;
+use nexus_i18n_macros::tr;
 
 /// The owner's GitHub Sponsors page (the README and the website link it too).
 const SPONSOR_URL: &str = "https://github.com/sponsors/uruskan";
@@ -166,9 +167,9 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let mut changed = false;
     let mut test = false;
     let mut refresh = false;
-    widgets::settings_card(ui, "Voice and alerts", |_| {}, |g| {
-        changed |= g.switch(&mut s.tts_enabled, "Speak alerts", "Text-to-speech for jumps, scans, missions and price alerts.");
-        g.row("Speak from priority", "", |ui| {
+    widgets::settings_card(ui, crate::i18n::t("Voice and alerts"), |_| {}, |g| {
+        changed |= g.switch(&mut s.tts_enabled, crate::i18n::t("Speak alerts"), crate::i18n::t("Text-to-speech for jumps, scans, missions and price alerts."));
+        g.row(crate::i18n::t("Speak from priority"), "", |ui| {
             const LEVELS: [&str; 4] = ["Low", "Normal", "High", "Critical"];
             widgets::select(ui, "ttsprio", LEVELS[s.tts_min_priority.min(3) as usize], 120.0, |ui| {
                 for (i, n) in LEVELS.iter().enumerate() {
@@ -177,7 +178,7 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             });
         });
         if cfg!(windows) {
-            g.row("Speech engine", "SAPI also has the voices other programs install for it.", |ui| {
+            g.row(crate::i18n::t("Speech engine"), crate::i18n::t("SAPI also has the voices other programs install for it."), |ui| {
                 widgets::select(ui, "ttsengine", s.tts_engine.label(), 150.0, |ui| {
                     for e in EngineKind::ALL {
                         if ui.selectable_value(&mut s.tts_engine, e, e.label()).changed() {
@@ -190,11 +191,11 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             });
             // Under its label, the card's width: a SAPI voice's name is long ("Microsoft Zira Desktop - English
             // (United States)").
-            g.stacked("Voice", "", |ui| {
+            g.stacked(crate::i18n::t("Voice"), "", |ui| {
                 let name = voice_name(&s.tts_voice, &cx.voices);
                 let w = ui.available_width();
                 let open = widgets::select(ui, "ttsvoice", &name, w, |ui| {
-                    changed |= ui.selectable_value(&mut s.tts_voice, String::new(), "Default").changed();
+                    changed |= ui.selectable_value(&mut s.tts_voice, String::new(), crate::i18n::t("Default")).changed();
                     for v in &cx.voices {
                         changed |= ui.selectable_value(&mut s.tts_voice, v.id.clone(), &v.name).changed();
                     }
@@ -208,21 +209,21 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 ui.data_mut(|d| d.insert_temp(was, open.is_some()));
             });
         }
-        g.row("Speech rate", "", |ui| {
+        g.row(crate::i18n::t("Speech rate"), "", |ui| {
             let mut v = f64::from(s.tts_rate);
             if widgets::number_field(ui, &mut v, 0.5..=2.0, Steps::By(0.1), 2, "×").changed() {
                 s.tts_rate = v as f32;
                 changed = true;
             }
         });
-        g.row("Volume", "", |ui| {
+        g.row(crate::i18n::t("Volume"), "", |ui| {
             let mut pct = (s.tts_volume * 100.0).round() as u32;
             if widgets::whole_field(ui, &mut pct, 0..=100, Steps::By(5.0), " %").changed() {
                 s.tts_volume = pct as f32 / 100.0;
                 changed = true;
             }
         });
-        g.row("Banners stay for", "", |ui| {
+        g.row(crate::i18n::t("Banners stay for"), "", |ui| {
             let mut secs = s.toast_seconds.round() as u32;
             if widgets::whole_field(ui, &mut secs, 2..=30, Steps::By(1.0), " s").changed() {
                 s.toast_seconds = secs as f32;
@@ -231,7 +232,7 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
         });
         g.content(|ui| {
             ui.spacing_mut().item_spacing.y = space::S12;
-            if widgets::button(ui, &format!("{} Test voice", icon::SPEAKER_HIGH)).clicked() {
+            if widgets::button(ui, &tr!("{} Test voice", icon::SPEAKER_HIGH)).clicked() {
                 test = true;
             }
             if let Some((tone, text)) = voice_line(&cx.voice) {
@@ -252,16 +253,16 @@ fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
 fn exploration(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let s = &mut *cx.settings;
     let mut changed = false;
-    widgets::settings_card(ui, "Exploration", |_| {}, |g| {
-        g.row("High-value body", "Bodies worth at least this much are highlighted and announced.", |ui| {
+    widgets::settings_card(ui, crate::i18n::t("Exploration"), |_| {}, |g| {
+        g.row(crate::i18n::t("High-value body"), crate::i18n::t("Bodies worth at least this much are highlighted and announced."), |ui| {
             let mut hv = s.high_value_threshold as f64 / 1e6;
             if widgets::number_field(ui, &mut hv, 0.1..=10.0, Steps::By(0.5), 1, " M Cr").changed() {
                 s.high_value_threshold = (hv * 1e6).round() as i64;
                 changed = true;
             }
         });
-        changed |= g.switch(&mut s.auto_page, "Follow my flight", "Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages.");
-        g.row("Planet view below", "Closer than this to a planet with biology left to analyse, Exobiology opens instead of Exploration, until you climb a tenth higher.", |ui| {
+        changed |= g.switch(&mut s.auto_page, crate::i18n::t("Follow my flight"), crate::i18n::t("Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages."));
+        g.row(crate::i18n::t("Planet view below"), crate::i18n::t("Closer than this to a planet with biology left to analyse, Exobiology opens instead of Exploration, until you climb a tenth higher."), |ui| {
             let mut km = s.auto_page_altitude_km.round() as u32;
             if widgets::whole_field(ui, &mut km, 10..=500, Steps::By(10.0), " km").changed() {
                 s.auto_page_altitude_km = km as f32;
@@ -311,7 +312,7 @@ fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     widgets::settings_card(ui, crate::i18n::t("Display"), |_| {}, |g| {
         // Fixed steps, not a slider: zooming while dragging rescales the slider under the pointer, which runs the value
         // off to either end.
-        g.stacked("Text and controls size", "Ctrl + and Ctrl − also change the size; Ctrl 0 goes back to 100 %.", |ui| {
+        g.stacked(crate::i18n::t("Text and controls size"), crate::i18n::t("Ctrl + and Ctrl − also change the size; Ctrl 0 goes back to 100 %."), |ui| {
             let mut scale = s.ui_scale;
             if widgets::segmented(ui, &mut scale, &UI_SCALES) {
                 s.ui_scale = scale;
@@ -323,7 +324,7 @@ fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             "Compact: one bar holds the title and the page's tabs, tighter with the rest of the tabs under More in a window narrower than {} pt or lower than {} pt. Roomy: a large title with its line under it, and every tab under that on as many rows as it needs.",
             H::COMPACT_BELOW_WIDTH, H::COMPACT_BELOW_HEIGHT
         );
-        g.stacked("Header and tabs", &detail, |ui| {
+        g.stacked(crate::i18n::t("Header and tabs"), &detail, |ui| {
             changed |= widgets::segmented(ui, &mut s.header, &[(H::Compact, "Compact"), (H::Roomy, "Roomy")]);
         });
         use crate::settings::SidebarSize as Sb;
@@ -331,16 +332,16 @@ fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             "The arrow on the sidebar's edge switches between page names and icons only, and the choice stays. Automatic, icons only in a window narrower than {} pt, comes back only here.",
             Sb::ICONS_BELOW_WIDTH
         );
-        g.stacked("Sidebar", &detail, |ui| {
+        g.stacked(crate::i18n::t("Sidebar"), &detail, |ui| {
             changed |= widgets::segmented(ui, &mut s.sidebar, &[(Sb::Automatic, "Automatic"), (Sb::Full, "Page names"), (Sb::Icons, "Icons only")]);
         });
         let tip = "The line under a page's filters starts closed, both what the view shows and the facts about its results (only the first 100 listed, how many a search found), leaving an info icon beside the result count: hover it to read the line, click it to bring that one back. With the Roomy header, the line under a page's title that only says what the page is goes into the title's tooltip. Warnings, banners and lines that say what to do now still show.";
-        if g.row("Hide explanations", "The lines under a page's filters start closed; the info icon beside the results still has them.", |ui| widgets::switch(ui, &mut hide).on_hover_text(tip).changed()) {
+        if g.row(crate::i18n::t("Hide explanations"), crate::i18n::t("The lines under a page's filters start closed; the info icon beside the results still has them."), |ui| widgets::switch(ui, &mut hide).on_hover_text(tip).changed()) {
             crate::texts::update(&ctx, |t| t.hide_explanations = hide);
         }
-        g.row("Closed texts", "Explanations and blue banners you closed with their X stay closed, also after a restart.", |ui| {
+        g.row(crate::i18n::t("Closed texts"), crate::i18n::t("Explanations and blue banners you closed with their X stay closed, also after a restart."), |ui| {
             let tip = if any_closed { "Every explanation and banner you closed shows again (with Hide explanations on, explanations come back as their info icon)." } else { "Nothing is closed." };
-            let r = ui.add_enabled_ui(any_closed, |ui| widgets::button(ui, "Show closed texts again")).inner.on_hover_text(tip).on_disabled_hover_text(tip);
+            let r = ui.add_enabled_ui(any_closed, |ui| widgets::button(ui, crate::i18n::t("Show closed texts again"))).inner.on_hover_text(tip).on_disabled_hover_text(tip);
             if r.clicked() {
                 crate::texts::update(&ctx, crate::texts::TextPrefs::forget_all);
             }
@@ -360,7 +361,7 @@ fn journal(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     };
     widgets::settings_card(
         ui,
-        "Journal",
+        crate::i18n::t("Journal"),
         |ui| {
             widgets::title_state(ui, dot, &phase);
         },
@@ -393,7 +394,7 @@ fn journal(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             if let Some(file) = &st.current_file {
                 path_row(g, "Following", file);
             }
-            g.stacked("Custom journal folder", "Empty: Elite Nexus finds the folder by itself.", |ui| journal_setup(ui, cx));
+            g.stacked(crate::i18n::t("Custom journal folder"), crate::i18n::t("Empty: Elite Nexus finds the folder by itself."), |ui| journal_setup(ui, cx));
             if !st.errors.is_empty() {
                 g.content(|ui| {
                     ui.spacing_mut().item_spacing.y = space::S8;
@@ -422,8 +423,8 @@ fn agents(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let state = agents_state(&cx.agents);
     let ai = &mut cx.settings.ai;
     let mut changed = false;
-    widgets::settings_card(ui, "AI agents", |_| {}, |g| {
-        changed |= g.switch(&mut ai.agents, "Let AI agents read Elite Nexus", "Claude Code, Claude Desktop and other MCP clients on this computer can use the tools Ask uses, to read only.");
+    widgets::settings_card(ui, crate::i18n::t("AI agents"), |_| {}, |g| {
+        changed |= g.switch(&mut ai.agents, crate::i18n::t("Let AI agents read Elite Nexus"), crate::i18n::t("Claude Code, Claude Desktop and other MCP clients on this computer can use the tools Ask uses, to read only."));
         if ai.agents {
             g.content(|ui| {
                 ui.spacing_mut().item_spacing.y = 2.0;
@@ -436,8 +437,8 @@ fn agents(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 });
             });
         }
-        g.row("Claude Code", "Run this once in a terminal.", |ui| copy_button(ui, "mcp-claude-code", "Copy command", &claude_code_command(&exe)));
-        g.row("Claude Desktop", "Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop.", |ui| copy_button(ui, "mcp-claude-desktop", "Copy entry", &claude_desktop_entry(&exe)));
+        g.row(crate::i18n::t("Claude Code"), crate::i18n::t("Run this once in a terminal."), |ui| copy_button(ui, "mcp-claude-code", "Copy command", &claude_code_command(&exe)));
+        g.row(crate::i18n::t("Claude Desktop"), crate::i18n::t("Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop."), |ui| copy_button(ui, "mcp-claude-desktop", "Copy entry", &claude_desktop_entry(&exe)));
         g.content(|ui| {
             footnote(
                 ui,
@@ -502,45 +503,45 @@ fn overlay(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let running = cx.overlay_see_through;
     let o = &mut cx.settings.overlay;
     let mut changed = false;
-    widgets::settings_card(ui, "Overlay", |_| {}, |g| {
-        changed |= g.switch(&mut o.enabled, "Show the overlay", "A small black island at the top of the game's screen: it says what's going on in a word or two, opens up for the moments that need you and fades away when nothing does.");
-        changed |= g.switch(&mut o.locked, "Locked", "Clicks go through to the game, which keeps the focus. Unlock it to drag it elsewhere; a click on it then opens its page here.");
-        g.stacked("Where", "", |ui| {
+    widgets::settings_card(ui, crate::i18n::t("Overlay"), |_| {}, |g| {
+        changed |= g.switch(&mut o.enabled, crate::i18n::t("Show the overlay"), crate::i18n::t("A small black island at the top of the game's screen: it says what's going on in a word or two, opens up for the moments that need you and fades away when nothing does."));
+        changed |= g.switch(&mut o.locked, crate::i18n::t("Locked"), crate::i18n::t("Clicks go through to the game, which keeps the focus. Unlock it to drag it elsewhere; a click on it then opens its page here."));
+        g.stacked(crate::i18n::t("Where"), "", |ui| {
             let mut anchor = o.anchor;
             if widgets::segmented(ui, &mut anchor, &[(Anchor::Left, "Top left"), (Anchor::Centre, "Top centre"), (Anchor::Right, "Top right")]) {
                 o.anchor = anchor;
                 o.position = None;
                 changed = true;
             }
-            if o.position.is_some() && widgets::button(ui, "Back to the top of the game's screen").on_hover_text("Where you dragged it is forgotten").clicked() {
+            if o.position.is_some() && widgets::button(ui, crate::i18n::t("Back to the top of the game's screen")).on_hover_text("Where you dragged it is forgotten").clicked() {
                 o.position = None;
                 changed = true;
             }
         });
-        g.stacked("Size", "", |ui| {
+        g.stacked(crate::i18n::t("Size"), "", |ui| {
             let mut scale = o.scale;
             if widgets::segmented(ui, &mut scale, &crate::overlay::window::SCALES) {
                 o.scale = scale;
                 changed = true;
             }
         });
-        changed |= g.switch(&mut o.keep_minimal, "Keep it when idle", "A small empty island stays at the top instead of fading away when there's nothing to say.");
-        changed |= g.switch(&mut o.always_visible, "Visible over every window", "Off, it shows only while Elite Dangerous or Elite Nexus is the window in front. Wayland and macOS don't say which window that is, so there it always shows.");
+        changed |= g.switch(&mut o.keep_minimal, crate::i18n::t("Keep it when idle"), crate::i18n::t("A small empty island stays at the top instead of fading away when there's nothing to say."));
+        changed |= g.switch(&mut o.always_visible, crate::i18n::t("Visible over every window"), crate::i18n::t("Off, it shows only while Elite Dangerous or Elite Nexus is the window in front. Wayland and macOS don't say which window that is, so there it always shows."));
         let opaque = if cfg!(windows) {
             "Off, the island is a small opaque window in its rounded shape that switches size instead of changing shape smoothly."
         } else {
             "Off, the island is a small opaque black window with square corners that switches size instead of changing shape smoothly."
         };
-        changed |= g.switch(&mut o.see_through, "See-through", &format!("Only the island is drawn, and the game shows all around it. {opaque} Applies after a restart."));
+        changed |= g.switch(&mut o.see_through, crate::i18n::t("See-through"), &tr!("Only the island is drawn, and the game shows all around it. {opaque} Applies after a restart."));
         // Found at start: some computers can't draw a see-through window at all.
         if let Some(why) = crate::overlay::window::NoSeeThrough::found().filter(|_| o.see_through) {
             note(g, Tone::Warn, why.words());
         } else if o.see_through != running {
-            note(g, Tone::Warn, "Restart Elite Nexus for this to take effect.");
+            note(g, Tone::Warn, crate::i18n::t("Restart Elite Nexus for this to take effect."));
         }
-        changed |= g.switch(&mut o.vr, "VR mode", "An opaque panel of fixed size that never hides, with larger text, to mirror into a headset (the user guide says how).");
-        changed |= g.switch(&mut o.xsoverlay, "Alerts in XSOverlay", "Important alerts also appear as XSOverlay notifications in your headset. They're sent only to XSOverlay on this computer (port 42069).");
-        g.content(|ui| footnote(ui, "The game hides every overlay in exclusive fullscreen: set Options › Graphics › Display to Borderless or Windowed."));
+        changed |= g.switch(&mut o.vr, crate::i18n::t("VR mode"), crate::i18n::t("An opaque panel of fixed size that never hides, with larger text, to mirror into a headset (the user guide says how)."));
+        changed |= g.switch(&mut o.xsoverlay, crate::i18n::t("Alerts in XSOverlay"), crate::i18n::t("Important alerts also appear as XSOverlay notifications in your headset. They're sent only to XSOverlay on this computer (port 42069)."));
+        g.content(|ui| footnote(ui, crate::i18n::t("The game hides every overlay in exclusive fullscreen: set Options › Graphics › Display to Borderless or Windowed.")));
     });
     cx.changed |= changed;
 }
@@ -551,27 +552,27 @@ fn about(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let data_dir = cx.data_dir;
     widgets::settings_card(
         ui,
-        "About",
+        crate::i18n::t("About"),
         |_| {},
 
         |g| {
-            g.value("Version", format!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+            g.value(crate::i18n::t("Version"), tr!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
             changed |= cx.update.about_rows(g, &mut cx.settings.updates, cx.live);
-            g.row("Support Elite Nexus", "It's free, with no ads. If it helps you, GitHub Sponsors keeps it going.", |ui| {
-                if widgets::link(ui, &format!("{} Sponsor {}", icon::HEART, icon::ARROW_SQUARE_OUT)).on_hover_text(SPONSOR_URL).clicked() {
+            g.row(crate::i18n::t("Support Elite Nexus"), crate::i18n::t("It's free, with no ads. If it helps you, GitHub Sponsors keeps it going."), |ui| {
+                if widgets::link(ui, &tr!("{} Sponsor {}", icon::HEART, icon::ARROW_SQUARE_OUT)).on_hover_text(SPONSOR_URL).clicked() {
                     ui.ctx().open_url(egui::OpenUrl::new_tab(SPONSOR_URL));
                 }
             });
             let d = data_dir.display().to_string();
-            g.row("Data folder", &format!("Settings, the market database, nexus.log and, after a crash, crash.log: {d}"), |ui| {
-                if widgets::button(ui, "Open").clicked() {
+            g.row(crate::i18n::t("Data folder"), &tr!("Settings, the market database, nexus.log and, after a crash, crash.log: {d}"), |ui| {
+                if widgets::button(ui, crate::i18n::t("Open")).clicked() {
                     folders::reveal(data_dir);
                 }
             });
             #[cfg(target_os = "linux")]
             app_menu(g);
             g.content(|ui| {
-                footnote(ui, "Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool.");
+                footnote(ui, crate::i18n::t("Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool."));
             });
         },
     );
@@ -628,10 +629,10 @@ pub fn journal_problem(ui: &mut Ui, cx: &mut SettingsCtx<'_>, title: &str, hint:
             let tone = if matches!(cx.status.phase, Phase::Error(_)) { Tone::Danger } else { Tone::Warn };
             widgets::banner(ui, tone, title, hint);
             ui.add_space(space::S16);
-            widgets::settings_card(ui, "Journal folder", |_| {}, |g| {
+            widgets::settings_card(ui, crate::i18n::t("Journal folder"), |_| {}, |g| {
                 let folder = cx.status.journal_dir.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "None found".into());
                 path_row(g, "Reading", &folder);
-                g.stacked("Custom journal folder", "Empty: Elite Nexus finds the folder by itself.", |ui| journal_setup(ui, cx));
+                g.stacked(crate::i18n::t("Custom journal folder"), crate::i18n::t("Empty: Elite Nexus finds the folder by itself."), |ui| journal_setup(ui, cx));
             });
         });
     });
@@ -657,7 +658,7 @@ fn journal_folder(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let st = &mut *cx.ui;
     let current = cx.settings.journal_dir.clone();
     let entered = st.journal.line(ui, "journal", &current, "Found automatically", "Elite Dangerous's journal folder");
-    if widgets::button(ui, &format!("{} Reload journals", icon::ARROW_CLOCKWISE)).on_hover_text("Reads every journal again, from the folder set here").clicked() {
+    if widgets::button(ui, &tr!("{} Reload journals", icon::ARROW_CLOCKWISE)).on_hover_text("Reads every journal again, from the folder set here").clicked() {
         cx.restart_core = true;
         st.journal_msg = None;
     }
@@ -724,14 +725,14 @@ fn game_folder(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let (dot, state) = if in_use.is_some() { (pal::GOOD, "Found") } else { (pal::WARN, "Not found") };
     widgets::settings_card(
         ui,
-        "Game",
+        crate::i18n::t("Game"),
         |ui| {
             widgets::title_state(ui, dot, state);
         },
         |g| {
             path_row(g, "Game folder", in_use.as_deref().unwrap_or("Not found"));
             let current = cx.settings.game_dir.clone();
-            g.stacked("Custom game folder", "HUD & cockpit and the game's built-in control presets (Bindings) need it.", |ui| {
+            g.stacked(crate::i18n::t("Custom game folder"), crate::i18n::t("HUD & cockpit and the game's built-in control presets (Bindings) need it."), |ui| {
                 entered = st.game.line(ui, "game", &current, "Found automatically", "Elite Dangerous's folder");
                 if let Some((tone, msg)) = &st.game_msg {
                     say(ui, *tone, msg);
@@ -767,21 +768,21 @@ fn screenshots(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let p = &mut cx.settings.screenshots;
     let last = &cx.last_screenshot;
     let mut changed = false;
-    widgets::settings_card(ui, "Screenshots", |_| {}, |g| {
+    widgets::settings_card(ui, crate::i18n::t("Screenshots"), |_| {}, |g| {
         changed |= g.switch(
             &mut p.convert,
-            "Save screenshots as PNG",
-            "The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.",
+            crate::i18n::t("Save screenshots as PNG"),
+            crate::i18n::t("The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time."),
         );
         if p.convert {
             let bin = if cfg!(windows) { "the Recycle Bin" } else { "the Trash" };
-            changed |= g.switch(&mut p.delete_bmp, "Delete the BMP afterwards", &format!("Once its PNG is saved. It's deleted for good, not moved to {bin}."));
+            changed |= g.switch(&mut p.delete_bmp, crate::i18n::t("Delete the BMP afterwards"), &tr!("Once its PNG is saved. It's deleted for good, not moved to {bin}."));
         }
         match &game_dir {
             Some(dir) => {
                 let d = dir.display().to_string();
-                g.row("Game's screenshots", &d, |ui| {
-                    if widgets::button(ui, "Open").clicked() {
+                g.row(crate::i18n::t("Game's screenshots"), &d, |ui| {
+                    if widgets::button(ui, crate::i18n::t("Open")).clicked() {
                         st.shots_msg = if dir.is_dir() {
                             folders::reveal(dir);
                             None
@@ -792,7 +793,7 @@ fn screenshots(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 });
             }
             None => {
-                g.row("Game's screenshots", "The journal folder in use isn't inside a Windows user folder, so the game's Pictures folder can't be told from it.", |ui| {
+                g.row(crate::i18n::t("Game's screenshots"), crate::i18n::t("The journal folder in use isn't inside a Windows user folder, so the game's Pictures folder can't be told from it."), |ui| {
                     widgets::status_dot(ui, pal::WARN, "Not known");
                 });
             }
@@ -801,7 +802,7 @@ fn screenshots(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             note(g, Tone::Info, msg);
         }
         if p.convert {
-            g.stacked("Save the PNGs in", "Empty: next to the game's BMPs.", |ui| {
+            g.stacked(crate::i18n::t("Save the PNGs in"), crate::i18n::t("Empty: next to the game's BMPs."), |ui| {
                 if let Some(dir) = st.shots_folder.line(ui, "screenshots", &p.folder, "Next to the game's BMPs", "Folder for the PNG screenshots") {
                     p.folder = dir;
                     changed = true;
@@ -815,13 +816,13 @@ fn screenshots(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 say(ui, tone, &text);
                 if let Some(crate::screenshots::Outcome::Saved(png, _)) = last
                     && let Some(dir) = png.parent()
-                    && widgets::button(ui, "Show the PNG's folder").clicked()
+                    && widgets::button(ui, crate::i18n::t("Show the PNG's folder")).clicked()
                 {
                     folders::reveal(dir);
                 }
             });
         }
-        g.content(|ui| footnote(ui, "Only screenshots taken while Elite Nexus is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png."));
+        g.content(|ui| footnote(ui, crate::i18n::t("Only screenshots taken while Elite Nexus is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png.")));
     });
     cx.changed |= changed;
 }
@@ -847,14 +848,14 @@ fn app_menu(g: &mut widgets::Group) {
         State::Elsewhere(p) => (format!("Your app menu starts {p}, not this copy."), Some("Point it here")),
     };
     // Some(true): add or update; Some(false): remove.
-    let clicked = g.row("App menu", &detail, |ui| {
+    let clicked = g.row(crate::i18n::t("App menu"), &detail, |ui| {
         let mut act = None;
         if let Some(label) = action
             && widgets::button(ui, label).clicked()
         {
             act = Some(true);
         }
-        if state != State::Missing && widgets::button(ui, "Remove").clicked() {
+        if state != State::Missing && widgets::button(ui, crate::i18n::t("Remove")).clicked() {
             act = Some(false);
         }
         act

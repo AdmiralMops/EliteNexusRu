@@ -10,6 +10,7 @@ use egui::emath::TSTransform;
 use egui::{Align2, Color32, CornerRadius, LayerId, Painter, Pos2, Rect, Sense, Stroke, Ui, Vec2, ViewportCommand};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
+use nexus_i18n_macros::tr;
 
 /// The see-through canvas, in the island's points: the island and its shadow fit with room to spare, so the window
 /// never resizes while the island changes shape. With see-through off, the island's own window sits where the island
@@ -667,7 +668,7 @@ pub fn stage(ui: &mut Ui, name: &str, views: &(IslandView, IslandView), look: &L
     let area = ui.max_rect();
     let p = ui.painter().clone();
     p.rect_filled(area, CornerRadius::ZERO, Color32::from_rgb(4, 6, 12));
-    p.text(area.left_top() + Vec2::new(24.0, 18.0), Align2::LEFT_TOP, format!("Overlay · {name}"), display(type_size::HEADLINE), pal::TEXT);
+    p.text(area.left_top() + Vec2::new(24.0, 18.0), Align2::LEFT_TOP, tr!("Overlay · {name}"), display(type_size::HEADLINE), pal::TEXT);
     let lay = Lay { p: p.clone(), k, min: look.min_text() };
     let caption = |at: Pos2, text: &str| p.text(at, Align2::LEFT_TOP, text, display(type_size::CAPTION), pal::DIM);
     let game = Color32::from_rgb(52, 58, 72);
@@ -679,7 +680,7 @@ pub fn stage(ui: &mut Ui, name: &str, views: &(IslandView, IslandView), look: &L
         let band = Vec2::new(CANVAS.x, o.h + 2.0 * TOP + 12.0) * k;
         // Over the game: the see-through window, the island with its shadow.
         let canvas = Rect::from_min_size(Pos2::new(area.left() + 24.0, y + 20.0), CANVAS * k);
-        caption(Pos2::new(canvas.left(), y), &format!("See-through, {what}"));
+        caption(Pos2::new(canvas.left(), y), &tr!("See-through, {what}"));
         p.rect_filled(Rect::from_min_size(canvas.min, band), CornerRadius::same(6), game);
         let rect = island_rect(canvas, o, Anchor::Centre, k);
         if view.size != Size::Gone {
@@ -693,7 +694,7 @@ pub fn stage(ui: &mut Ui, name: &str, views: &(IslandView, IslandView), look: &L
         // See-through off: the island's own window, cut to its shape (Windows), its rectangle dashed.
         let cut_look = Look { see_through: false, vr: false, ..*look };
         let frame = canvas.translate(Vec2::new(column, 0.0));
-        caption(Pos2::new(frame.left(), y), &format!("See-through off: its own window, {what}"));
+        caption(Pos2::new(frame.left(), y), &tr!("See-through off: its own window, {what}"));
         p.rect_filled(Rect::from_min_size(frame.min, band), CornerRadius::same(6), game);
         let size = shown(view, &cut_look);
         if size != Size::Gone {
@@ -710,7 +711,7 @@ pub fn stage(ui: &mut Ui, name: &str, views: &(IslandView, IslandView), look: &L
     }
     // VR: an opaque panel of fixed size that never hides, showing the moment open.
     let vr = Rect::from_min_size(Pos2::new(area.left() + 24.0 + 2.0 * column, area.top() + 76.0), VR_CANVAS * k);
-    caption(vr.left_top() - Vec2::new(0.0, 20.0), "VR mode: a panel of fixed size");
+    caption(vr.left_top() - Vec2::new(0.0, 20.0), crate::i18n::t("VR mode: a panel of fixed size"));
     p.rect_filled(vr, CornerRadius::ZERO, pal::ISLAND);
     let vr_lay = Lay { p: p.clone(), k, min: 14.0 };
     vr_panel(&vr_lay, expanded, expanded.size, vr);

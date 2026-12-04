@@ -16,6 +16,7 @@ use nexus_model::carrier::{timing, Carrier, CarrierKind, JumpTimer};
 use nexus_model::location::distance;
 use nexus_model::GameState;
 use std::time::Duration;
+use nexus_i18n_macros::tr;
 
 /// Where the timings come from, for the timer's tooltip.
 const TIMING_SOURCES: &str = "The departure time comes from the game's journal (CarrierJumpRequest) and already includes any wait for busy servers.\n\nThe 5-minute cooldown after a jump is from Frontier's patch notes when carriers launched (update 1.43, June 2020). The journal doesn't record it, and no later change was found.\n\nThe pre-flight lockdown (3 min 20 s before departure) and the cancel cutoff (10 minutes before) come from the community wiki, not Frontier, so take them as a guide.";
@@ -114,7 +115,7 @@ pub fn jump_timer(ui: &mut Ui, kind: CarrierKind, c: &Carrier) {
         JumpTimer::Countdown { to, body, departs } => {
             let lockdown = left.is_some_and(|l| l <= timing::LOCKDOWN_SECS);
             if lockdown {
-                widgets::badge(ui, "Lockdown", pal::BAD);
+                widgets::badge(ui, crate::i18n::t("Lockdown"), pal::BAD);
             } else {
                 widgets::badge_dot(ui, "Jump countdown", pal::WARN);
             }
@@ -219,12 +220,12 @@ fn scrapped(ui: &mut Ui, c: &Carrier, alone: bool) {
         widgets::empty(
             ui,
             icon::ANCHOR,
-            "Fleet carrier decommissioned",
-            &format!("{text} If your squadron has a carrier, it shows here once the game writes its data: open its carrier management screen."),
+            crate::i18n::t("Fleet carrier decommissioned"),
+            &tr!("{text} If your squadron has a carrier, it shows here once the game writes its data: open its carrier management screen."),
         );
     } else {
         // News: closable for good, for this carrier (another one's decommissioning would be news again).
-        widgets::info_banner(ui, &format!("carrier.decommissioned.{}", c.callsign), "Fleet carrier decommissioned.", &text, GAP);
+        widgets::info_banner(ui, &format!("carrier.decommissioned.{}", c.callsign), crate::i18n::t("Fleet carrier decommissioned."), &text, GAP);
     }
 }
 
@@ -252,8 +253,8 @@ pub fn show(ui: &mut Ui, gs: &GameState, choice: &mut CarrierKind) -> (bool, Opt
             widgets::empty(
                 ui,
                 icon::ANCHOR,
-                "No fleet carrier",
-                "Carrier data appears when the game writes CarrierStats: open the carrier management screen. That goes for your squadron's carrier too.",
+                crate::i18n::t("No fleet carrier"),
+                crate::i18n::t("Carrier data appears when the game writes CarrierStats: open the carrier management screen. That goes for your squadron's carrier too."),
             );
         }
         return (false, None);
@@ -272,7 +273,7 @@ fn carrier_view(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, now
     widgets::cards(ui, 2, 400.0, |col| {
         col.add(|ui| carrier_card(ui, gs, kind, c, &mut action));
         col.add(|ui| {
-            widgets::card(ui, "Jump", |ui| {
+            widgets::card(ui, crate::i18n::t("Jump"), |ui| {
                 jump_timer(ui, kind, c);
                 widgets::block_gap(ui);
                 if widgets::card_footer(ui, "Spansh plans the route, on Navigation.", "Plan jumps") {
@@ -286,8 +287,8 @@ fn carrier_view(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, now
         widgets::empty(
             ui,
             icon::GAUGE,
-            "No carrier management data yet",
-            "Tritium, finances, capacity and services come from CarrierStats, which the game writes when you open the carrier management screen.",
+            crate::i18n::t("No carrier management data yet"),
+            crate::i18n::t("Tritium, finances, capacity and services come from CarrierStats, which the game writes when you open the carrier management screen."),
         );
         return action;
     }
@@ -355,10 +356,10 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, act
                         widgets::badge(ui, d, pal::TEXT).on_hover_text("Who may dock, as set in carrier management");
                     }
                     if c.allow_notorious {
-                        widgets::badge(ui, "Notorious allowed", pal::WARN).on_hover_text("Commanders with a notorious reputation may dock");
+                        widgets::badge(ui, crate::i18n::t("Notorious allowed"), pal::WARN).on_hover_text("Commanders with a notorious reputation may dock");
                     }
                     if decommissioning {
-                        widgets::badge(ui, "Decommissioning", pal::BAD);
+                        widgets::badge(ui, crate::i18n::t("Decommissioning"), pal::BAD);
                     }
                 });
             }
@@ -398,14 +399,14 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, act
                 if let Some(sys) = &c.system {
                     let here = c.system_address.map_or(sys.eq_ignore_ascii_case(&gs.location.system), |a| a == gs.location.system_address);
                     if !here
-                        && widgets::primary_button(ui, &format!("{} Route my ship here", icon::NAVIGATION_ARROW))
-                            .on_hover_text(format!("Navigation plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", gs.location.system))
+                        && widgets::primary_button(ui, &tr!("{} Route my ship here", icon::NAVIGATION_ARROW))
+                            .on_hover_text(tr!("Navigation plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.", gs.location.system))
                             .clicked()
                     {
                         *action = Some(CarrierAction::RouteShipTo(sys.clone()));
                     }
                 }
-                if widgets::button(ui, &format!("{} Nearest carrier administration", icon::BUILDINGS))
+                if widgets::button(ui, &tr!("{} Nearest carrier administration", icon::BUILDINGS))
                     .on_hover_text("Navigation › Fleet carrier lists the stations with Fleet Carrier Administration nearest the carrier or you, with a route there.")
                     .clicked()
                 {
@@ -463,7 +464,7 @@ fn docking_words(access: &str) -> String {
 /// doesn't say.
 fn finance_card(ui: &mut Ui, c: &Carrier) {
     let f = &c.finance;
-    widgets::card(ui, "Finance", |ui| {
+    widgets::card(ui, crate::i18n::t("Finance"), |ui| {
         let balance = widgets::short_credits(f.carrier_balance);
         let available = widgets::short_credits(f.available_balance);
         let reserved = widgets::short_credits(f.reserve_balance);
@@ -488,7 +489,7 @@ fn finance_card(ui: &mut Ui, c: &Carrier) {
             widgets::facts(ui, rates.iter().map(|(name, rate)| (*name, RichText::new(rate))));
         }
         widgets::block_gap(ui);
-        widgets::card_bottom(ui, |ui| widgets::footnote(ui, "The journal doesn't record the carrier's upkeep: carrier management's finance screen shows it."));
+        widgets::card_bottom(ui, |ui| widgets::footnote(ui, crate::i18n::t("The journal doesn't record the carrier's upkeep: carrier management's finance screen shows it.")));
     });
 }
 
@@ -606,10 +607,10 @@ fn orders_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier) {
         widgets::block_gap(ui);
         widgets::card_bottom(ui, |ui| {
             if squadron {
-                widgets::footnote(ui, "Only orders you set are in your journal; other members' aren't.");
+                widgets::footnote(ui, crate::i18n::t("Only orders you set are in your journal; other members' aren't."));
             }
             if n > 0 {
-                widgets::footnote(ui, "Orders as you set them. The journal doesn't record what other commanders buy or sell, so what's already filled doesn't show here.");
+                widgets::footnote(ui, crate::i18n::t("Orders as you set them. The journal doesn't record what other commanders buy or sell, so what's already filled doesn't show here."));
             }
         });
     });
@@ -689,7 +690,7 @@ fn history_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
                         let label = match today - day {
                             0 => "Today".to_string(),
                             1 => "Yesterday".to_string(),
-                            _ => LocalDays::label(day, "%A %-d %B"),
+                            _ => LocalDays::label(day, crate::i18n::t("%A %-d %B")),
                         };
                         ui.label(role::LABEL.text(label));
                         ui.add_space(space::S8);
@@ -704,7 +705,7 @@ fn history_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
         }
         if squadron {
             widgets::block_gap(ui);
-            widgets::footnote(ui, "Jumps seen in your journal: ones you scheduled or rode along, and moves the game reported.");
+            widgets::footnote(ui, crate::i18n::t("Jumps seen in your journal: ones you scheduled or rode along, and moves the game reported."));
         }
     });
 }

@@ -31,7 +31,7 @@ def collect(all_literals=False):
     for path in common.rust_files():
         source = common.without_tests(open(path, encoding="utf-8", errors="replace").read())
         rel = os.path.relpath(path, common.ROOT).replace("\\", "/")
-        for text, offset, line in common.literals(source):
+        for text, offset, _end, line in common.literals(source):
             if not common.prose(text):
                 continue
             call = common.text_call(source, offset)

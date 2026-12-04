@@ -6,6 +6,7 @@ use crate::theme::{corner, pal, role, space, Role, Weight};
 use crate::widgets;
 use egui::{Align, Color32, Layout, Rect, Sense, Stroke, Ui, Vec2};
 use egui_phosphor::regular as icon;
+use nexus_i18n_macros::tr;
 
 /// The kit's sections, one screenful each at 1600×1000, so one screenshot shows a whole section.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
@@ -171,10 +172,10 @@ fn hex(c: Color32) -> String {
 // Foundations: colour; type, space and shape.
 
 fn colour(ui: &mut Ui) {
-    heading(ui, "Colour", "theme::pal. A colour always means something; surfaces are neutral charcoal and only floating things get a shadow.");
+    heading(ui, crate::i18n::t("Colour"), crate::i18n::t("theme::pal. A colour always means something; surfaces are neutral charcoal and only floating things get a shadow."));
     widgets::cards(ui, 2, 460.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "Surfaces", |ui| {
+            widgets::card(ui, crate::i18n::t("Surfaces"), |ui| {
                 swatches(
                     ui,
                     &[
@@ -190,7 +191,7 @@ fn colour(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Text and accent", |ui| {
+            widgets::card(ui, crate::i18n::t("Text and accent"), |ui| {
                 swatches(
                     ui,
                     &[
@@ -207,7 +208,7 @@ fn colour(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Meaning", |ui| {
+            widgets::card(ui, crate::i18n::t("Meaning"), |ui| {
                 swatches(
                     ui,
                     &[
@@ -225,18 +226,18 @@ fn colour(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Data colours (charts only)", |ui| {
-                label(ui, "Series, in this order (pal::data::SERIES)");
+            widgets::card(ui, crate::i18n::t("Data colours (charts only)"), |ui| {
+                label(ui, crate::i18n::t("Series, in this order (pal::data::SERIES)"));
                 ui.horizontal_wrapped(|ui| {
                     for (i, c) in pal::data::SERIES.iter().enumerate() {
                         chip_swatch(ui, *c, &format!("{} {}", i + 1, hex(*c)));
                     }
                 });
                 ui.add_space(space::S12);
-                label(ui, "Amount, none to most (pal::data::HEAT)");
+                label(ui, crate::i18n::t("Amount, none to most (pal::data::HEAT)"));
                 heat_strip(ui);
                 ui.add_space(space::S12);
-                label(ui, "In and out either side of the baseline (IN, OUT, BASELINE)");
+                label(ui, crate::i18n::t("In and out either side of the baseline (IN, OUT, BASELINE)"));
                 in_out(ui);
             });
         });
@@ -244,12 +245,12 @@ fn colour(ui: &mut Ui) {
 }
 
 fn type_roles(ui: &mut Ui) {
-    heading(ui, "Type", "theme::role: Inter in its static weights; Hack for identifiers and times. Nothing is smaller than 12 pt; letter spacing only from 20 pt up.");
+    heading(ui, crate::i18n::t("Type"), crate::i18n::t("theme::role: Inter in its static weights; Hack for identifiers and times. Nothing is smaller than 12 pt; letter spacing only from 20 pt up."));
     widgets::split(ui, 0.62, 380.0, roles, tabular_figures);
 }
 
 fn roles(ui: &mut Ui) {
-    widgets::card(ui, "Roles", |ui| {
+    widgets::card(ui, crate::i18n::t("Roles"), |ui| {
         let roles: [(&str, Role, &str); 11] = [
             ("FIGURE", role::FIGURE, "27.63 B Cr"),
             ("PAGE_TITLE", role::PAGE_TITLE, "Dashboard"),
@@ -272,7 +273,7 @@ fn roles(ui: &mut Ui) {
             }
         });
         ui.add_space(space::S16);
-        label(ui, "A value and its unit: the number reads first, the unit smaller and DIM (Role::format in a LayoutJob)");
+        label(ui, crate::i18n::t("A value and its unit: the number reads first, the unit smaller and DIM (Role::format in a LayoutJob)"));
         let mut job = egui::text::LayoutJob::default();
         job.append("27.63 B", 0.0, role::FIGURE.format());
         job.append("Cr", space::S8, role::HEADING.with_color(pal::DIM).format());
@@ -281,8 +282,8 @@ fn roles(ui: &mut Ui) {
 }
 
 fn tabular_figures(ui: &mut Ui) {
-    widgets::card(ui, "Tabular figures", |ui| {
-        ui.add(egui::Label::new(role::SECONDARY.paragraph("Columns of numbers line up with tabular digits (role.tabular()); a big figure on its own keeps Inter's own.")).wrap());
+    widgets::card(ui, crate::i18n::t("Tabular figures"), |ui| {
+        ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Columns of numbers line up with tabular digits (role.tabular()); a big figure on its own keeps Inter's own."))).wrap());
         ui.add_space(space::S8);
         // Tops lined up (a `horizontal` row would centre each column on the row as it grows).
         ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
@@ -301,11 +302,11 @@ fn tabular_figures(ui: &mut Ui) {
 }
 
 fn space_and_shape(ui: &mut Ui) {
-    heading(ui, "Space and shape", "Spacing on a 4-pt base, and corners that nest: the smaller a thing, the smaller its corner.");
+    heading(ui, crate::i18n::t("Space and shape"), crate::i18n::t("Spacing on a 4-pt base, and corners that nest: the smaller a thing, the smaller its corner."));
     widgets::cards(ui, 2, 300.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "Space", |ui| {
-                ui.add(egui::Label::new(role::SECONDARY.paragraph("theme::space, on a 4-pt base. Cards pad CARD_PAD and sit CARD_GAP apart.")).wrap());
+            widgets::card(ui, crate::i18n::t("Space"), |ui| {
+                ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("theme::space, on a 4-pt base. Cards pad CARD_PAD and sit CARD_GAP apart."))).wrap());
                 ui.add_space(space::S8);
                 let steps = [
                     ("S4", space::S4),
@@ -331,8 +332,8 @@ fn space_and_shape(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Corners", |ui| {
-                ui.add(egui::Label::new(role::SECONDARY.paragraph("theme::corner: smaller things get smaller corners, so nested shapes stay concentric.")).wrap());
+            widgets::card(ui, crate::i18n::t("Corners"), |ui| {
+                ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("theme::corner: smaller things get smaller corners, so nested shapes stay concentric."))).wrap());
                 ui.add_space(space::S8);
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing = Vec2::new(space::S16, space::S12);
@@ -435,20 +436,20 @@ fn in_out(ui: &mut Ui) {
 // Components: buttons and fields; choosing.
 
 fn components(ui: &mut Ui, st: &mut KitUi) {
-    heading(ui, "Buttons", "One orange action per view. Everything else is secondary or ghost; a destructive action says so in red.");
+    heading(ui, crate::i18n::t("Buttons"), crate::i18n::t("One orange action per view. Everything else is secondary or ghost; a destructive action says so in red."));
     widgets::card(ui, "", |ui| {
-        label(ui, "Kinds");
+        label(ui, crate::i18n::t("Kinds"));
         ui.add_space(space::S4);
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = space::S12;
-            widgets::primary_button(ui, "Plot route");
-            widgets::button(ui, &format!("{} Copy build", icon::COPY));
+            widgets::primary_button(ui, crate::i18n::t("Plot route"));
+            widgets::button(ui, &tr!("{} Copy build", icon::COPY));
             widgets::ghost_button(ui, "Cancel");
             widgets::destructive_button(ui, "Delete the route");
-            widgets::icon_button(ui, icon::COPY, "Copy Orrere");
+            widgets::icon_button(ui, icon::COPY, crate::i18n::t("Copy Orrere"));
         });
         ui.add_space(space::S16);
-        label(ui, "States");
+        label(ui, crate::i18n::t("States"));
         ui.add_space(space::S4);
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = space::S24;
@@ -470,22 +471,22 @@ fn components(ui: &mut Ui, st: &mut KitUi) {
         });
     });
 
-    heading(ui, "Fields", "Labels sit above, help and errors below. A search is one box with its results grouped under it, never a picker in front of it.");
+    heading(ui, crate::i18n::t("Fields"), crate::i18n::t("Labels sit above, help and errors below. A search is one box with its results grouped under it, never a picker in front of it."));
     widgets::cards(ui, 2, 420.0, |c| {
         c.add(|ui| {
             widgets::card(ui, "", |ui| {
-                field(ui, "To", &mut st.to, "A system name. Suggestions come from systems you and EDDN have seen.", None);
+                field(ui, crate::i18n::t("To"), &mut st.to, crate::i18n::t("A system name. Suggestions come from systems you and EDDN have seen."), None);
                 ui.add_space(space::S12);
-                field(ui, "To", &mut st.typo, "", Some("No system by that name. Check the spelling or pick one from the list."));
+                field(ui, crate::i18n::t("To"), &mut st.typo, "", Some("No system by that name. Check the spelling or pick one from the list."));
             });
         });
         c.add(|ui| {
             widgets::card(ui, "", |ui| {
-                label(ui, "Find commodity");
+                label(ui, crate::i18n::t("Find commodity"));
                 ui.add_space(space::S4);
                 widgets::search_field(ui, &mut st.search, "Commodity", ui.available_width().min(360.0));
                 ui.add_space(space::S16);
-                label(ui, "A form's row (Navigation's planners): fields 36 high, numbers you can type, drag or step");
+                label(ui, crate::i18n::t("A form's row (Navigation's planners): fields 36 high, numbers you can type, drag or step"));
                 ui.add_space(space::S8);
                 form_row(ui, st);
             });
@@ -523,19 +524,19 @@ fn form_row(ui: &mut Ui, st: &mut KitUi) {
 }
 
 fn choosing(ui: &mut Ui, st: &mut KitUi) {
-    heading(ui, "Choosing", "Segments for a few exclusive options, tabs for sections of a page, switches for settings that act at once, checkboxes and chips for options inside a form.");
+    heading(ui, crate::i18n::t("Choosing"), crate::i18n::t("Segments for a few exclusive options, tabs for sections of a page, switches for settings that act at once, checkboxes and chips for options inside a form."));
     widgets::cards(ui, 2, 420.0, |c| {
         c.add(|ui| {
             widgets::card(ui, "", |ui| {
-                label(ui, "Segmented control");
+                label(ui, crate::i18n::t("Segmented control"));
                 widgets::segmented(ui, &mut st.period, &[(7, "7 days"), (30, "30 days"), (90, "90 days"), (0, "All time")]);
                 ui.add_space(space::S16);
-                label(ui, "Tabs: a page's own tabs under the Roomy header, and tabs lower in a page; they wrap when they don't fit");
+                label(ui, crate::i18n::t("Tabs: a page's own tabs under the Roomy header, and tabs lower in a page; they wrap when they don't fit"));
                 if let Some(t) = widgets::tabs(ui, st.stats_tab, &[(0, "Career"), (1, "Activity"), (2, "Ships"), (3, "All statistics")]) {
                     st.stats_tab = t;
                 }
                 ui.add_space(space::S16);
-                label(ui, "Tabs, compact (a small window): one row, the rest under More; the selected one always shows");
+                label(ui, crate::i18n::t("Tabs, compact (a small window): one row, the rest under More; the selected one always shows"));
                 let compact = [(0, "Career"), (1, "Activity"), (2, "Ships"), (3, "All statistics"), (4, "Combat"), (5, "Trade"), (6, "Exploration")];
                 ui.scope(|ui| {
                     ui.set_max_width(ui.available_width().min(380.0));
@@ -544,7 +545,7 @@ fn choosing(ui: &mut Ui, st: &mut KitUi) {
                     }
                 });
                 ui.add_space(space::S16);
-                label(ui, "A page's own tabs in its header bar (Compact, the default): pills on the sidebar's material, the current one marked as the sidebar marks its page");
+                label(ui, crate::i18n::t("A page's own tabs in its header bar (Compact, the default): pills on the sidebar's material, the current one marked as the sidebar marks its page"));
                 let tabs = widgets::BarTabs { labels: vec!["Blueprint planner", "Materials", "Engineers", "Suits & weapons", "Synthesis"], selected: st.bar_tab };
                 let (rect, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), widgets::BAR_TAB_H + 2.0 * space::S8), Sense::hover());
                 ui.painter().rect_filled(rect, corner::SIDEBAR, pal::SIDEBAR);
@@ -555,19 +556,19 @@ fn choosing(ui: &mut Ui, st: &mut KitUi) {
                     st.bar_tab = i;
                 }
                 ui.add_space(space::S16);
-                label(ui, "Stepper: the one number field, here stepping a count by 1 (number_field, whole_field)");
+                label(ui, crate::i18n::t("Stepper: the one number field, here stepping a count by 1 (number_field, whole_field)"));
                 widgets::stepper(ui, &mut st.steps, 1..=5);
             });
         });
         c.add(|ui| {
             widgets::card(ui, "", |ui| {
                 widgets::group(ui, |g| {
-                    g.switch(&mut st.overlay, "Overlay", "A small island at the top of the game's screen that says what's going on.");
-                    g.switch(&mut st.upload, "Upload to EDDN", "Sends market, outfitting and exploration events as they happen. Never your history. Off until you switch it on.");
+                    g.switch(&mut st.overlay, crate::i18n::t("Overlay"), crate::i18n::t("A small island at the top of the game's screen that says what's going on."));
+                    g.switch(&mut st.upload, crate::i18n::t("Upload to EDDN"), crate::i18n::t("Sends market, outfitting and exploration events as they happen. Never your history. Off until you switch it on."));
                 });
                 ui.add_space(space::S12);
                 ui.horizontal_wrapped(|ui| {
-                    ui.checkbox(&mut st.mapped, "Include mapped, never sampled");
+                    ui.checkbox(&mut st.mapped, crate::i18n::t("Include mapped, never sampled"));
                     widgets::chip_toggle(ui, &mut st.carriers, "Fleet carriers");
                 });
                 ui.add_space(space::S12);
@@ -579,7 +580,7 @@ fn choosing(ui: &mut Ui, st: &mut KitUi) {
                     st.planner = v;
                 }
                 ui.add_space(space::S12);
-                label(ui, "Colour choices");
+                label(ui, crate::i18n::t("Colour choices"));
                 let names = ["Standard", "Ocean", "Teal", "Rose"];
                 let tiles: Vec<widgets::ColourChoice> = names.iter().zip(pal::data::SERIES).enumerate().map(|(i, (n, c))| widgets::ColourChoice { colour: c, title: n, tip: "A theme: its colour and its name", picked: i == st.theme }).collect();
                 for (i, r) in widgets::colour_choices(ui, &tiles, 140.0).into_iter().enumerate() {
@@ -588,16 +589,16 @@ fn choosing(ui: &mut Ui, st: &mut KitUi) {
                     }
                 }
                 ui.add_space(space::S12);
-                label(ui, "Monospaced well");
+                label(ui, crate::i18n::t("Monospaced well"));
                 widgets::mono_well(ui, |ui| {
-                    ui.label("<MatrixRed> 1, 0, 0 </MatrixRed>");
+                    ui.label(crate::i18n::t("<MatrixRed> 1, 0, 0 </MatrixRed>"));
                 });
             });
         });
         c.add(|ui| {
-            widgets::settings_card(ui, "A settings card", |ui| widgets::title_state(ui, pal::GOOD, "Live"), |g| {
-                g.switch(&mut st.upload, "Upload to EDDN", "Rows straight on the card: title, one line saying what it does, the control at the right.");
-                g.stacked("API key", "A control too wide for the row's right goes under its title, across the card: here a masked field.", |ui| {
+            widgets::settings_card(ui, crate::i18n::t("A settings card"), |ui| widgets::title_state(ui, pal::GOOD, "Live"), |g| {
+                g.switch(&mut st.upload, crate::i18n::t("Upload to EDDN"), crate::i18n::t("Rows straight on the card: title, one line saying what it does, the control at the right."));
+                g.stacked(crate::i18n::t("API key"), crate::i18n::t("A control too wide for the row's right goes under its title, across the card: here a masked field."), |ui| {
                     widgets::text_edit_field(ui, egui::TextEdit::singleline(&mut st.typo).password(true), "Paste the key", ui.available_width());
                 });
             });
@@ -640,11 +641,11 @@ const SPENT: [f64; 14] = [10.0, 12.0, 9.0, 30.0, 14.0, 12.0, 40.0, 18.0, 20.0, 2
 const BALANCE: [f64; 14] = [25.5, 25.6, 25.6, 25.9, 26.0, 26.1, 26.1, 26.4, 26.6, 26.9, 27.0, 27.2, 27.4, 27.63];
 
 fn data(ui: &mut Ui) {
-    heading(ui, "Showing data", "Meters stay neutral until they need you. Names you might paste into the game carry a visible copy button.");
+    heading(ui, crate::i18n::t("Showing data"), crate::i18n::t("Meters stay neutral until they need you. Names you might paste into the game carry a visible copy button."));
     // Four across, or two and two: never three and one left over. The trends sit level at the row's bottom, whatever
     // lines a tile has above them; Time in the game has a change and a detail line.
     widgets::cards(ui, 4, 300.0, |c| {
-        c.add(|ui| widgets::StatTile::new("Earned", "1.24 B Cr").note("Sold, cashed in or handed in").trend(&EARNED).trend_at_bottom().show(ui));
+        c.add(|ui| widgets::StatTile::new("Earned", "1.24 B Cr").note(crate::i18n::t("Sold, cashed in or handed in")).trend(&EARNED).trend_at_bottom().show(ui));
         c.add(|ui| widgets::StatTile::new("Time in the game", "38h 20m").change("+132% on the 30 days before", true).detail("21 sessions over 26 days").trend(&PLAYED).trend_at_bottom().show(ui));
         c.add(|ui| widgets::StatTile::new("Spent", "386 M Cr").change("+18% on the 30 days before", false).trend(&SPENT).trend_at_bottom().show(ui));
         c.add(|ui| widgets::StatTile::new("Balance", "27.63 B Cr").change("+2.1 B Cr in the last 30 days", true).trend(&BALANCE).trend_at_bottom().show(ui));
@@ -652,7 +653,7 @@ fn data(ui: &mut Ui) {
     widgets::page_gap(ui);
     widgets::cards(ui, 3, 340.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "Meters", |ui| {
+            widgets::card(ui, crate::i18n::t("Meters"), |ui| {
                 for (name, value, frac, color, note) in [
                     ("Fuel", "15.6 / 16 t", 0.975, widgets::neutral(), "Neutral while all is well."),
                     ("Fuel", "3.1 / 16 t", 0.194, pal::WARN, "Low: scoop at the next K, G, B, F, O, A or M star."),
@@ -673,12 +674,12 @@ fn data(ui: &mut Ui) {
                     ui.label(role::LABEL.text(note));
                     ui.add_space(space::S8);
                 }
-                label(ui, "With its amount beside it");
+                label(ui, crate::i18n::t("With its amount beside it"));
                 widgets::bar(ui, 0.62, widgets::neutral(), 12.0, Some("430 / 692 t"));
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Figures and badges", |ui| {
+            widgets::card(ui, crate::i18n::t("Figures and badges"), |ui| {
                 ui.horizontal_wrapped(|ui| {
                     ui.spacing_mut().item_spacing.x = space::S24;
                     widgets::stat(ui, "Max jump", "19.6 ly", pal::TEXT);
@@ -686,13 +687,13 @@ fn data(ui: &mut Ui) {
                     widgets::stat(ui, "Rebuy", "1.8 M Cr", pal::TEXT);
                 });
                 ui.add_space(space::S16);
-                label(ui, "Badges");
+                label(ui, crate::i18n::t("Badges"));
                 ui.horizontal_wrapped(|ui| {
-                    widgets::badge(ui, "Open", pal::GOOD);
-                    widgets::badge(ui, "Squadron", pal::GOLD);
-                    widgets::badge(ui, "Wanted", pal::BAD);
-                    widgets::badge(ui, "Docking unknown", pal::TEXT);
-                    widgets::badge(ui, "First logged ×5", pal::ACCENT);
+                    widgets::badge(ui, crate::i18n::t("Open"), pal::GOOD);
+                    widgets::badge(ui, crate::i18n::t("Squadron"), pal::GOLD);
+                    widgets::badge(ui, crate::i18n::t("Wanted"), pal::BAD);
+                    widgets::badge(ui, crate::i18n::t("Docking unknown"), pal::TEXT);
+                    widgets::badge(ui, crate::i18n::t("First logged ×5"), pal::ACCENT);
                     widgets::badge_dot(ui, "Live", pal::GOOD);
                     widgets::badge_dot(ui, "Offline", pal::GRAY);
                     widgets::badge_mono(ui, "KFK-L3V");
@@ -700,7 +701,7 @@ fn data(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Names, freshness, rows", |ui| {
+            widgets::card(ui, crate::i18n::t("Names, freshness, rows"), |ui| {
                 widgets::system_name(ui, "Col 285 Sector KS-T d3-41", role::PANEL_TITLE);
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = space::S4;
@@ -732,10 +733,10 @@ fn data(ui: &mut Ui) {
                     ],
                 );
                 ui.add_space(space::S12);
-                label(ui, "In a grid (widgets::kv): no hairlines, values left");
+                label(ui, crate::i18n::t("In a grid (widgets::kv): no hairlines, values left"));
                 egui::Grid::new("kit-kv").num_columns(2).spacing([space::S16, space::S8]).max_col_width(ui.available_width()).show(ui, |ui| {
-                    widgets::kv(ui, "Species analysed", "42");
-                    widgets::kv(ui, "Exobiologist rank", "Genome Mapper");
+                    widgets::kv(ui, crate::i18n::t("Species analysed"), "42");
+                    widgets::kv(ui, crate::i18n::t("Exobiologist rank"), crate::i18n::t("Genome Mapper"));
                 });
             });
         });
@@ -746,19 +747,19 @@ fn data(ui: &mut Ui) {
 // Tables and lists.
 
 fn tables(ui: &mut Ui) {
-    heading(ui, "Tables and lists", "Hairlines between rows instead of stripes; headings 12 pt DIM with the sort arrow; numbers right-aligned with tabular figures; a name over its system in a two-line cell.");
+    heading(ui, crate::i18n::t("Tables and lists"), crate::i18n::t("Hairlines between rows instead of stripes; headings 12 pt DIM with the sort arrow; numbers right-aligned with tabular figures; a name over its system in a two-line cell."));
     widgets::panel(ui, "Table", "Rows at rest, hovered and selected; the amount sorted, biggest first", |_| {}, table);
     widgets::page_gap(ui);
     widgets::cards(ui, 3, 340.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "A long list in a card", |ui| {
-                label(ui, "24 systems: 200 pt at most, it scrolls inside");
+            widgets::card(ui, crate::i18n::t("A long list in a card"), |ui| {
+                label(ui, crate::i18n::t("24 systems: 200 pt at most, it scrolls inside"));
                 widgets::capped_list(ui, "kit-long", 200.0, |ui| list_rows(ui, &SYSTEMS));
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "A short one", |ui| {
-                label(ui, "3 systems: only the room it needs");
+            widgets::card(ui, crate::i18n::t("A short one"), |ui| {
+                label(ui, crate::i18n::t("3 systems: only the room it needs"));
                 widgets::capped_list(ui, "kit-short", 200.0, |ui| list_rows(ui, &SYSTEMS[..3]));
             });
         });
@@ -914,49 +915,49 @@ fn table(ui: &mut Ui) {
 // Telling you things: notes, empty and loading states.
 
 fn messages(ui: &mut Ui) {
-    heading(ui, "Telling you things", "Say what happened, what it means and what to do; name where data comes from and what it can't show.");
+    heading(ui, crate::i18n::t("Telling you things"), crate::i18n::t("Say what happened, what it means and what to do; name where data comes from and what it can't show."));
     // Held open, so screenshots compare; on a page its X closes it for good.
     widgets::info_banner_as(ui, "kit.banner", "Nothing leaves this PC unless you ask.", "Uploads to EDDN, EDSM and Inara are off until you switch each one on in Accounts & sync, and they only ever send what happens from then on.", widgets::GAP, false);
     widgets::progress_banner_as(ui, "kit.progress", "Preparing the price index.", "Price searches take longer until it's ready, a few minutes after the first start with a new database.", false);
     ui.add_space(space::S8);
-    label(ui, "The same, closed while the work runs");
+    label(ui, crate::i18n::t("The same, closed while the work runs"));
     ui.add_space(space::S4);
     widgets::progress_banner_as(ui, "kit.progress-closed", "Preparing the price index.", "Price searches take longer until it's ready, a few minutes after the first start with a new database.", true);
     widgets::page_gap(ui);
-    widgets::banner_with(ui, widgets::Tone::Warn, "EDDN isn't connected.", "Prices stop updating until it reconnects; what you see is from 18 h ago.", |ui| {
-        widgets::button(ui, "Reconnect");
+    widgets::banner_with(ui, widgets::Tone::Warn, crate::i18n::t("EDDN isn't connected."), crate::i18n::t("Prices stop updating until it reconnects; what you see is from 18 h ago."), |ui| {
+        widgets::button(ui, crate::i18n::t("Reconnect"));
     });
     widgets::page_gap(ui);
-    widgets::banner(ui, widgets::Tone::Danger, "Hull at 18%.", "One more hard landing could destroy the ship; your rebuy is 1.8 M Cr. Repair before you jump.");
+    widgets::banner(ui, widgets::Tone::Danger, crate::i18n::t("Hull at 18%."), crate::i18n::t("One more hard landing could destroy the ship; your rebuy is 1.8 M Cr. Repair before you jump."));
     widgets::page_gap(ui);
     widgets::cards(ui, 3, 340.0, |c| {
         c.add(|ui| {
             widgets::card(ui, "", |ui| {
-                widgets::empty_with(ui, icon::NAVIGATION_ARROW, "No route plotted", "Plot one above, or in the game's galaxy map: either shows here.", Some("Plot a route"));
+                widgets::empty_with(ui, icon::NAVIGATION_ARROW, crate::i18n::t("No route plotted"), crate::i18n::t("Plot one above, or in the game's galaxy map: either shows here."), Some("Plot a route"));
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Loading", |ui| {
+            widgets::card(ui, crate::i18n::t("Loading"), |ui| {
                 // Held still a third of the way, so screenshots compare; `loading` slides it.
                 widgets::loading_at(ui, 0.35, "Asking Spansh for planets…", "Results so far stay put", |ui| list_rows(ui, &SYSTEMS[..4]));
                 ui.add_space(space::S16);
-                label(ui, "Done: the results as they are");
+                label(ui, crate::i18n::t("Done: the results as they are"));
                 widgets::loading(ui, false, "Asking Spansh for planets…", "", |ui| list_rows(ui, &SYSTEMS[..2]));
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Toast, tooltip, source note", |ui| {
+            widgets::card(ui, crate::i18n::t("Toast, tooltip, source note"), |ui| {
                 widgets::toast_pill(ui, "Copied Orrere");
                 ui.add_space(space::S16);
-                label(ui, "A tooltip as egui draws one today: the canvas's is 12 pt on CARD_HI, 240 wide");
+                label(ui, crate::i18n::t("A tooltip as egui draws one today: the canvas's is 12 pt on CARD_HI, 240 wide"));
                 egui::Frame::popup(ui.style()).show(ui, |ui| {
                     ui.set_max_width(ui.spacing().tooltip_width.min(ui.available_width()));
-                    ui.label("Bars use a log scale: 10× is halfway, 100× is full.");
+                    ui.label(crate::i18n::t("Bars use a log scale: 10× is halfway, 100× is full."));
                 });
                 ui.add_space(space::S16);
-                widgets::footnote(ui, "Checked on Spansh against everything commanders have shared. No record isn't proof: someone who doesn't share data may have been there first.");
+                widgets::footnote(ui, crate::i18n::t("Checked on Spansh against everything commanders have shared. No record isn't proof: someone who doesn't share data may have been there first."));
                 ui.add_space(space::S16);
-                label(ui, "An explanation, at the end of the card it explains: closed until clicked, remembered (explain)");
+                label(ui, crate::i18n::t("An explanation, at the end of the card it explains: closed until clicked, remembered (explain)"));
                 widgets::explain(
                     ui,
                     "kit-explain",
@@ -981,7 +982,7 @@ fn messages(ui: &mut Ui) {
 // Charts: charts.rs's own kit.
 
 fn charts(ui: &mut Ui) {
-    heading(ui, "Charts", "Every chart form in charts.rs with sample data: hover one, or Tab to it and use the arrow keys.");
+    heading(ui, crate::i18n::t("Charts"), crate::i18n::t("Every chart form in charts.rs with sample data: hover one, or Tab to it and use the arrow keys."));
     crate::charts::kit(ui);
 }
 
@@ -994,24 +995,24 @@ fn clicked(ui: &Ui, what: &str) {
 }
 
 fn patterns(ui: &mut Ui) {
-    heading(ui, "Patterns", "The blocks pages are built from: a hero figure, figure rows and facts; what closes a card sits at its bottom, level with the cards beside it; a callout explains, a link goes somewhere; the feed says what happened.");
+    heading(ui, crate::i18n::t("Patterns"), crate::i18n::t("The blocks pages are built from: a hero figure, figure rows and facts; what closes a card sits at its bottom, level with the cards beside it; a callout explains, a link goes somewhere; the feed says what happened."));
     widgets::cards(ui, 3, 320.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "Hero figure and footer", |ui| {
+            widgets::card(ui, crate::i18n::t("Hero figure and footer"), |ui| {
                 ui.label(role::HEADING.text("CMDR Jameson"));
                 ui.add_space(space::S8);
                 widgets::hero(ui, "27.63 B Cr", "27,625,680,057 Cr", Some(widgets::Change { amount: "\u{2212}115 Cr", good: false, period: "this session" }));
                 ui.add_space(space::S12);
                 widgets::hero(ui, "4.80 B Cr", "", Some(widgets::Change { amount: "+64.3 M Cr", good: true, period: "in 30 days" }));
                 ui.add_space(space::S8);
-                label(ui, "One hero figure a view at most; the change says over when");
+                label(ui, crate::i18n::t("One hero figure a view at most; the change says over when"));
                 if widgets::card_footer(ui, "5 engineers unlocked", "Engineering") {
                     clicked(ui, "Engineering");
                 }
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Figure rows", |ui| {
+            widgets::card(ui, crate::i18n::t("Figure rows"), |ui| {
                 widgets::figure_row(
                     ui,
                     &[
@@ -1021,7 +1022,7 @@ fn patterns(ui: &mut Ui) {
                     ],
                 );
                 ui.add_space(space::S16);
-                label(ui, "A change in the colour that says which way it went");
+                label(ui, crate::i18n::t("A change in the colour that says which way it went"));
                 ui.add_space(space::S4);
                 widgets::figure_row(ui, &[widgets::Figure::new("+64.3 M Cr", "Income").color(pal::GOOD), widgets::Figure::new("\u{2212}1.2 M Cr", "Spent").color(pal::BAD_TEXT), widgets::Figure::new("0", "Missions").zero(true)]);
                 if widgets::card_footer(ui, "Loadout seen 4 Nov 2026", "Fleet") {
@@ -1030,7 +1031,7 @@ fn patterns(ui: &mut Ui) {
             });
         });
         c.add(|ui| {
-            widgets::card(ui, "Facts, meters, chips at the bottom", |ui| {
+            widgets::card(ui, crate::i18n::t("Facts, meters, chips at the bottom"), |ui| {
                 widgets::facts(
                     ui,
                     [
@@ -1049,9 +1050,9 @@ fn patterns(ui: &mut Ui) {
                 widgets::block_gap(ui);
                 widgets::card_bottom(ui, |ui| {
                     ui.horizontal_wrapped(|ui| {
-                        widgets::badge(ui, "Fleet carrier", pal::TEXT);
-                        widgets::badge(ui, "Market", pal::TEXT);
-                        widgets::badge(ui, "Pads L8 · M4 · S4", pal::TEXT);
+                        widgets::badge(ui, crate::i18n::t("Fleet carrier"), pal::TEXT);
+                        widgets::badge(ui, crate::i18n::t("Market"), pal::TEXT);
+                        widgets::badge(ui, crate::i18n::t("Pads L8 · M4 · S4"), pal::TEXT);
                     });
                 });
             });
@@ -1060,7 +1061,7 @@ fn patterns(ui: &mut Ui) {
     widgets::page_gap(ui);
     widgets::cards(ui, 2, 460.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "Callouts, links, icon tiles", |ui| {
+            widgets::card(ui, crate::i18n::t("Callouts, links, icon tiles"), |ui| {
                 let detail = "Every body here was discovered long ago, so scanning pays very little. Explorers earn in unpopulated space.";
                 if widgets::callout(ui, widgets::Tone::Info, "Orrere is populated.", detail, "Find valuable bodies") {
                     clicked(ui, "Find valuable bodies");
@@ -1073,15 +1074,15 @@ fn patterns(ui: &mut Ui) {
                     widgets::icon_tile(ui, icon::STOREFRONT, 28.0, pal::TEXT);
                     widgets::icon_tile(ui, icon::PATH, 30.0, pal::TEXT);
                     widgets::icon_tile(ui, icon::ANCHOR, 36.0, pal::ACCENT);
-                    label(ui, "Icon tiles: 28 in a table, 30 in a feed, 36 beside two lines");
+                    label(ui, crate::i18n::t("Icon tiles: 28 in a table, 30 in a feed, 36 beside two lines"));
                 });
                 ui.add_space(space::S12);
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = space::S12;
-                    if widgets::link(ui, "Open the logbook").clicked() {
+                    if widgets::link(ui, crate::i18n::t("Open the logbook")).clicked() {
                         clicked(ui, "the logbook");
                     }
-                    label(ui, "A link goes to another page or tab; an action is a button");
+                    label(ui, crate::i18n::t("A link goes to another page or tab; an action is a button"));
                 });
             });
         });
@@ -1090,7 +1091,7 @@ fn patterns(ui: &mut Ui) {
                 ui,
                 "Activity",
                 |ui| {
-                    if widgets::link(ui, "Open the logbook").clicked() {
+                    if widgets::link(ui, crate::i18n::t("Open the logbook")).clicked() {
                         clicked(ui, "the logbook");
                     }
                 },
@@ -1104,7 +1105,7 @@ fn patterns(ui: &mut Ui) {
         });
     });
     widgets::page_gap(ui);
-    label(ui, "A stat strip heads a list with a few figures in one slim row; its note goes behind an info icon when the row is full");
+    label(ui, crate::i18n::t("A stat strip heads a list with a few figures in one slim row; its note goes behind an info icon when the row is full"));
     ui.add_space(space::S8);
     let strip = [
         widgets::Figure::new("51,294 Cr", "Galactic average"),
@@ -1113,11 +1114,11 @@ fn patterns(ui: &mut Ui) {
         widgets::Figure::new("265 · 329", "Markets selling · buying"),
     ];
     widgets::StatStrip::new("Tritium", &strip)
-        .chip("Chemicals", "")
-        .note("Whole database: cheapest anywhere 2,565 Cr · best price anywhere 128,606 Cr · newest price 2 min ago.")
+        .chip(crate::i18n::t("Chemicals"), "")
+        .note(crate::i18n::t("Whole database: cheapest anywhere 2,565 Cr · best price anywhere 128,606 Cr · newest price 2 min ago."))
         .show(ui);
     widgets::page_gap(ui);
-    widgets::card(ui, "Summary beside a table", |ui| {
+    widgets::card(ui, crate::i18n::t("Summary beside a table"), |ui| {
         widgets::beside(
             ui,
             |ui| {
@@ -1127,7 +1128,7 @@ fn patterns(ui: &mut Ui) {
                 ui.add_space(space::S12);
                 widgets::bar(ui, 0.834, widgets::neutral(), 6.0, None);
                 ui.add_space(space::S12);
-                label(ui, "From 980 pt of card the table sits beside the summary; below, under it");
+                label(ui, crate::i18n::t("From 980 pt of card the table sits beside the summary; below, under it"));
             },
             |ui| {
                 widgets::table(ui, "kit-beside", |t| {
@@ -1162,12 +1163,12 @@ fn patterns(ui: &mut Ui) {
 }
 
 fn filters(ui: &mut Ui, st: &mut KitUi) {
-    heading(ui, "Filters and results", "A view's filters in one card above what they scope, each under its label; a line saying what the view shows; names over their systems.");
+    heading(ui, crate::i18n::t("Filters and results"), crate::i18n::t("A view's filters in one card above what they scope, each under its label; a line saying what the view shows; names over their systems."));
     widgets::filter_card(ui, |f| {
-        f.field("Commodity", "", |ui| widgets::search_field(ui, &mut st.commodity, "Find a commodity", 220.0));
-        f.field("Landing pad", "The smallest pad your ship fits", |ui| widgets::segmented(ui, &mut st.pad, &[(0, "Small"), (1, "Medium"), (2, "Large")]));
-        f.field("Prices no older than", "", |ui| widgets::segmented(ui, &mut st.age, &[(0, "1 day"), (1, "1 week"), (2, "Any age")]));
-        f.field("Within", "Searches the local database: the whole galaxy if you like", |ui| widgets::whole_field(ui, &mut st.radius, 10..=1000, widgets::Steps::By(10.0), " ly"));
+        f.field(crate::i18n::t("Commodity"), "", |ui| widgets::search_field(ui, &mut st.commodity, "Find a commodity", 220.0));
+        f.field(crate::i18n::t("Landing pad"), crate::i18n::t("The smallest pad your ship fits"), |ui| widgets::segmented(ui, &mut st.pad, &[(0, "Small"), (1, "Medium"), (2, "Large")]));
+        f.field(crate::i18n::t("Prices no older than"), "", |ui| widgets::segmented(ui, &mut st.age, &[(0, "1 day"), (1, "1 week"), (2, "Any age")]));
+        f.field(crate::i18n::t("Within"), crate::i18n::t("Searches the local database: the whole galaxy if you like"), |ui| widgets::whole_field(ui, &mut st.radius, 10..=1000, widgets::Steps::By(10.0), " ly"));
         f.action(|ui| {
             if widgets::search_action(ui, "Search", None) {
                 widgets::toast(ui.ctx(), "Would search");
@@ -1180,7 +1181,7 @@ fn filters(ui: &mut Ui, st: &mut KitUi) {
     const FACT: &str = "The first 100 are listed.";
     widgets::results_note_as(ui, "kit.note", NOTE, FACT, &count, false);
     ui.add_space(space::S8);
-    label(ui, "Closed with no room in a card right above: the icon and the count, their tooltip the note and the fact; a line that says what to do keeps its row; a closed note with no count");
+    label(ui, crate::i18n::t("Closed with no room in a card right above: the icon and the count, their tooltip the note and the fact; a line that says what to do keeps its row; a closed note with no count"));
     ui.add_space(space::S4);
     widgets::results_note_as(ui, "kit.note-closed", NOTE, FACT, &count, true);
     ui.add_space(space::S8);
@@ -1189,21 +1190,21 @@ fn filters(ui: &mut Ui, st: &mut KitUi) {
     widgets::results_note_as(ui, "kit.note-alone", "Pick a commodity and a range, then Search.", "", "", true);
     ui.add_space(space::S8);
     ui.horizontal(|ui| {
-        label(ui, "The closed note's icon on its own, for a compact row");
+        label(ui, crate::i18n::t("The closed note's icon on its own, for a compact row"));
         widgets::note_icon(ui, "kit.note-icon", NOTE);
     });
     ui.add_space(space::S12);
-    label(ui, "Closed right under a filter card, a fact and all: the icon and the count move to the right end of its last row, and the row goes");
+    label(ui, crate::i18n::t("Closed right under a filter card, a fact and all: the icon and the count move to the right end of its last row, and the row goes"));
     ui.add_space(space::S4);
     widgets::filter_card(ui, |f| {
-        f.field("Commodity", "", |ui| widgets::search_field(ui, &mut st.commodity, "Find a commodity", 220.0));
+        f.field(crate::i18n::t("Commodity"), "", |ui| widgets::search_field(ui, &mut st.commodity, "Find a commodity", 220.0));
     });
     widgets::page_gap(ui);
     widgets::results_note_as(ui, "kit.note-card", NOTE, FACT, &count, true);
     widgets::page_gap(ui);
     widgets::panel(ui, "Name cells, ratio bars, states", "Each name over its system with a copy button; a factor with a bar to compare; a state as a dot and a word", |_| {}, name_table);
     ui.add_space(space::S16);
-    label(ui, "A control under its label, outside a filter card");
+    label(ui, crate::i18n::t("A control under its label, outside a filter card"));
     ui.add_space(space::S4);
     widgets::labelled(ui, "Jump range", |ui| widgets::whole_field(ui, &mut st.jump, 10..=100, widgets::Steps::By(1.0), " ly"));
 }

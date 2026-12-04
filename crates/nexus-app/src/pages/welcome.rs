@@ -8,6 +8,8 @@ use crate::widgets::{self, Figure, Tone, group};
 use egui::{Align, Align2, Layout, Sense, Ui, Vec2};
 use egui_phosphor::regular as icon;
 use nexus_model::GameState;
+use crate::i18n::t;
+use nexus_i18n_macros::tr;
 
 pub enum WelcomeResult {
     Open,
@@ -64,26 +66,26 @@ pub fn show(ctx: &egui::Context, settings: &mut Settings, gs: Option<&GameState>
                     });
                 }
             }
-            None => widgets::banner(ui, Tone::Info, "No commander found in the journal folder yet.", "Start the game and Elite Nexus picks everything up live."),
+            None => widgets::banner(ui, Tone::Info, t("No commander found in the journal folder yet."), t("Start the game and Elite Nexus picks everything up live.")),
         }
         ui.add_space(space::S24);
         ui.label(role::LABEL.text("A few choices to start with"));
         ui.add_space(space::S8);
         group(ui, |g| {
-            g.switch(&mut settings.tts_enabled, "Speak important alerts", "High-value bodies, sample spacing, fuel, interdictions…");
-            g.switch(&mut settings.accounts.eddn_listen, "Receive the live market feed", "Fresh prices from every commander, in real time.");
-            g.switch(&mut settings.accounts.eddn_upload, "Share my station and exploration data", "Like EDMC and EDDiscovery: game data only, no credits, cargo or personal info.");
-            g.switch(&mut settings.auto_copy_next_system, "Copy the next system after each jump", "Paste it straight into the galaxy map.");
+            g.switch(&mut settings.tts_enabled, t("Speak important alerts"), t("High-value bodies, sample spacing, fuel, interdictions…"));
+            g.switch(&mut settings.accounts.eddn_listen, t("Receive the live market feed"), t("Fresh prices from every commander, in real time."));
+            g.switch(&mut settings.accounts.eddn_upload, t("Share my station and exploration data"), t("Like EDMC and EDDiscovery: game data only, no credits, cargo or personal info."));
+            g.switch(&mut settings.auto_copy_next_system, t("Copy the next system after each jump"), t("Paste it straight into the galaxy map."));
         });
         ui.add_space(space::S8);
-        widgets::footnote(ui, "You can change any of this later in Settings and Accounts & sync.");
+        widgets::footnote(ui, t("You can change any of this later in Settings and Accounts & sync."));
         ui.add_space(space::S24);
         ui.horizontal(|ui| {
-            if widgets::button(ui, &format!("{} Connect EDSM or Inara", icon::PLUGS_CONNECTED)).clicked() {
+            if widgets::button(ui, &tr!("{} Connect EDSM or Inara", icon::PLUGS_CONNECTED)).clicked() {
                 result = WelcomeResult::GoToAccounts;
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if widgets::primary_button(ui, "Let's fly").clicked() {
+                if widgets::primary_button(ui, t("Let's fly")).clicked() {
                     result = WelcomeResult::Done;
                 }
             });

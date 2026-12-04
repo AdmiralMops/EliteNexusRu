@@ -20,6 +20,7 @@ use nexus_model::inventory::MaterialCategory;
 use nexus_model::location::{Location, StationInfo};
 use nexus_model::session::Session;
 use nexus_model::{FeedItem, GameState};
+use nexus_i18n_macros::tr;
 
 /// Where a link on the Dashboard goes; the app opens it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -116,8 +117,8 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
 
 fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
     let Some(s) = gs.fleet.current() else {
-        widgets::card(ui, "Ship", |ui| {
-            ui.add(egui::Label::new(role::SECONDARY.paragraph("No ship seen yet: it shows once the game writes your loadout, which it does at every login.")).wrap());
+        widgets::card(ui, crate::i18n::t("Ship"), |ui| {
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("No ship seen yet: it shows once the game writes your loadout, which it does at every login."))).wrap());
         });
         return;
     };
@@ -199,13 +200,13 @@ fn location(ui: &mut Ui, gs: &GameState, now: Timestamp) {
         "Location",
         |ui| {
             if let Some((glyph, word)) = state_chip(l) {
-                widgets::badge(ui, &format!("{glyph} {word}"), pal::ACCENT);
+                widgets::badge(ui, &tr!("{glyph} {word}"), pal::ACCENT);
             }
         },
         |ui| {
             if l.system.is_empty() {
                 ui.label(role::HEADING.text("Not known yet"));
-                ui.add(egui::Label::new(role::SECONDARY.paragraph("It shows once the game writes where you are: start the game, or check the journal folder in Settings.")).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("It shows once the game writes where you are: start the game, or check the journal folder in Settings."))).wrap());
                 return;
             }
             ui.horizontal(|ui| {
@@ -229,11 +230,11 @@ fn location(ui: &mut Ui, gs: &GameState, now: Timestamp) {
             if let Some(t) = &l.fsd_target {
                 let left = t.remaining_jumps.map(|j| if j == 1 { " · 1 jump left".to_string() } else { format!(" · {j} jumps left") }).unwrap_or_default();
                 let class = if t.star_class.is_empty() { String::new() } else { format!(" ({})", t.star_class) };
-                ui.add(egui::Label::new(role::SECONDARY.text(format!("{} Target: {}{class}{left}", icon::CROSSHAIR, t.name))).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Target: {}{class}{left}", icon::CROSSHAIR, t.name))).wrap());
             }
             if let Some(dest) = route.last() {
                 let jumps = if route.len() == 1 { "1 jump".to_string() } else { format!("{} jumps", route.len()) };
-                ui.add(egui::Label::new(role::SECONDARY.text(format!("{} Route: {jumps} to {}", icon::PATH, dest.star_system))).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Route: {jumps} to {}", icon::PATH, dest.star_system))).wrap());
             }
             if let Some(st) = l.station.as_ref().filter(|_| l.docked) {
                 widgets::block_gap(ui);
@@ -298,7 +299,7 @@ fn system(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             match scan {
                 Some(sys) => scanned(ui, sys),
                 None => {
-                    ui.add(egui::Label::new(role::SECONDARY.paragraph("No scan data for this system yet: it fills in as you scan.")).wrap());
+                    ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("No scan data for this system yet: it fills in as you scan."))).wrap());
                 }
             }
             if l.info.population > 0 && !l.system.is_empty() {
@@ -339,7 +340,7 @@ fn scanned(ui: &mut Ui, sys: &SystemScan) {
     );
     let bio = sys.bio_signal_total();
     if bio > 0 {
-        ui.label(role::SECONDARY.text(format!("{} {bio} biological signals", icon::PLANT)));
+        ui.label(role::SECONDARY.text(tr!("{} {bio} biological signals", icon::PLANT)));
     }
     let mut best: Vec<_> = sys.bodies.values().filter(|b| b.has_scan).collect();
     best.sort_by_key(|b| std::cmp::Reverse(b.value.mapped));
@@ -367,7 +368,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
     widgets::card_with(
         ui,
         "Holdings",
-        |ui| fleet = widgets::link(ui, "Fleet").clicked(),
+        |ui| fleet = widgets::link(ui, crate::i18n::t("Fleet")).clicked(),
         |ui| {
             let ships = gs.fleet.ships.len();
             let locker = gs.inventory.ship_locker.total();
@@ -459,7 +460,7 @@ fn carrier(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
     ui.add_space(space::S4);
     if squadron {
         // A squadron carrier's tank isn't a personal one's 1,000 t.
-        widgets::kv_line(ui, "Tritium in the tank", VALUE.text(format!("{} t", group_digits(c.fuel))));
+        widgets::kv_line(ui, "Tritium in the tank", VALUE.text(tr!("{} t", group_digits(c.fuel))));
     } else {
         widgets::meter(ui, "Tritium in the tank", &format!("{} / {} t", group_digits(c.fuel), group_digits(PERSONAL_TANK_T as i64)), c.fuel as f32 / PERSONAL_TANK_T, None);
     }
@@ -480,7 +481,7 @@ fn activity(ui: &mut Ui, gs: &GameState, now: Timestamp) -> bool {
     widgets::card_with(
         ui,
         "Activity",
-        |ui| open = widgets::link(ui, "Open the logbook").clicked(),
+        |ui| open = widgets::link(ui, crate::i18n::t("Open the logbook")).clicked(),
         |ui| {
             if gs.feed.is_empty() {
                 ui.label(role::SECONDARY.text("Nothing yet. Events appear here as you play."));
@@ -495,7 +496,7 @@ fn activity(ui: &mut Ui, gs: &GameState, now: Timestamp) -> bool {
                 let day = days.day(f.ts);
                 if last != Some(day) && day != today {
                     ui.add_space(space::S12);
-                    ui.label(role::LABEL.text(if day == today - 1 { "Yesterday".to_string() } else { LocalDays::label(day, "%A %-d %B") }));
+                    ui.label(role::LABEL.text(if day == today - 1 { "Yesterday".to_string() } else { LocalDays::label(day, crate::i18n::t("%A %-d %B")) }));
                     ui.add_space(space::S8);
                 }
                 last = Some(day);
@@ -743,7 +744,7 @@ fn station_chips(ui: &mut Ui, st: &StationInfo) {
             }
         }
         if let Some(p) = &st.pads {
-            widgets::badge(ui, &format!("Pads L{} · M{} · S{}", p.large, p.medium, p.small), pal::TEXT);
+            widgets::badge(ui, &tr!("Pads L{} · M{} · S{}", p.large, p.medium, p.small), pal::TEXT);
         }
     });
 }

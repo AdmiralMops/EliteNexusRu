@@ -14,6 +14,7 @@ use nexus_hud::install::GameInstall;
 use nexus_hud::{Adjust, HudMatrix, OverrideFile, palette, presets};
 use std::cell::Cell;
 use std::path::PathBuf;
+use nexus_i18n_macros::tr;
 
 #[derive(Clone, Copy, PartialEq)]
 enum Mode {
@@ -303,11 +304,11 @@ fn colours(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: boo
     if let Some(g) = st.edhm() {
         let detail = "It colours the HUD with its own shaders and needs this setting left at the standard orange: use EDHM's own colour settings instead, and expect EDHM-UI to reset what you apply here.";
         let folder = g.folder.display().to_string();
-        ui.scope(|ui| widgets::banner(ui, Tone::Warn, &format!("EDHM is installed ({} game folder).", g.store), detail)).response.on_hover_text(folder);
+        ui.scope(|ui| widgets::banner(ui, Tone::Warn, &tr!("EDHM is installed ({} game folder).", g.store), detail)).response.on_hover_text(folder);
         widgets::page_gap(ui);
     }
     if playing {
-        widgets::state_banner(ui, "hud.game-running", "The game is running:", "it reads these colours only when it starts, so they appear after you quit to the desktop and start it again.");
+        widgets::state_banner(ui, "hud.game-running", crate::i18n::t("The game is running:"), crate::i18n::t("it reads these colours only when it starts, so they appear after you quit to the desktop and start it again."));
         widgets::page_gap(ui);
     }
     let edit = st.edit();
@@ -362,7 +363,7 @@ fn preview_card(ui: &mut Ui, edit: &HudMatrix, protect: Option<&Protect>, view: 
                 widgets::callout(ui, Tone::Warn, w, "", "");
             }
             ui.add_space(space::S8);
-            footnote(ui, "An impression, not a screenshot: the game draws its HUD with glow and transparency, and Odyssey renders some colours (reds especially) a little differently.");
+            footnote(ui, crate::i18n::t("An impression, not a screenshot: the game draws its HUD with glow and transparency, and Odyssey renders some colours (reds especially) a little differently."));
         },
     );
 }
@@ -374,7 +375,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
         ui,
         "In the game",
         |ui| {
-            if widgets::icon_button(ui, icon::ARROW_CLOCKWISE, "Read the file again").clicked() {
+            if widgets::icon_button(ui, icon::ARROW_CLOCKWISE, crate::i18n::t("Read the file again")).clicked() {
                 reload.set(true);
             }
         },
@@ -385,7 +386,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
         st.status = None;
     }
     widgets::page_gap(ui);
-    card(ui, "Start from", |ui| {
+    card(ui, crate::i18n::t("Start from"), |ui| {
         let mut tiles: Vec<widgets::ColourChoice> = presets::ALL
             .iter()
             .map(|p| widgets::ColourChoice { colour: colour(&p.matrix, palette::ORANGE.rgb), title: p.name, tip: p.note, picked: st.base.approx_eq(&p.matrix) && st.adjust == Adjust::default() })
@@ -411,7 +412,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
                         st.start_from(t.matrix);
                     }
                     r.context_menu(|ui| {
-                        if ui.button(format!("{} Delete \"{}\"", icon::TRASH, t.name)).clicked() {
+                        if ui.button(tr!("{} Delete \"{}\"", icon::TRASH, t.name)).clicked() {
                             remove = Some(k);
                             ui.close();
                         }
@@ -451,7 +452,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
         },
     );
     widgets::page_gap(ui);
-    card(ui, "Share and keep", |ui| {
+    card(ui, crate::i18n::t("Share and keep"), |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::S8;
             let save_w = 120.0;
@@ -469,7 +470,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
         });
         ui.add_space(space::S12);
         ui.horizontal_wrapped(|ui| {
-            if widgets::button(ui, &format!("{} Copy as XML", icon::COPY)).on_hover_text("The three <Matrix…> lines commanders share on forums").clicked() {
+            if widgets::button(ui, &tr!("{} Copy as XML", icon::COPY)).on_hover_text("The three <Matrix…> lines commanders share on forums").clicked() {
                 ui.ctx().copy_text(edit.to_snippet());
                 st.status = Some((true, "Copied the three matrix lines to the clipboard.".into()));
             }
@@ -490,14 +491,14 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S12;
                 let parsed = HudMatrix::from_snippet(&st.paste);
-                if ui.add_enabled_ui(parsed.is_some(), |ui| widgets::button(ui, "Use it")).inner.clicked()
+                if ui.add_enabled_ui(parsed.is_some(), |ui| widgets::button(ui, crate::i18n::t("Use it"))).inner.clicked()
                     && let Some(m) = parsed {
                         st.start_from(m);
                         st.mode = Mode::Matrix;
                         st.paste.clear();
                     }
                 if !st.paste.trim().is_empty() && parsed.is_none() {
-                    ui.label(role::SECONDARY.with_color(pal::WARN).text(format!("{}  No <MatrixRed>-style lines with three numbers found.", icon::WARNING)));
+                    ui.label(role::SECONDARY.with_color(pal::WARN).text(tr!("{}  No <MatrixRed>-style lines with three numbers found.", icon::WARNING)));
                 }
             });
         }
@@ -535,15 +536,15 @@ fn in_the_game(ui: &mut Ui, st: &mut HudUi, themes: &[HudTheme], playing: bool, 
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing.x = space::S8;
             if unsaved {
-                if widgets::primary_button(ui, &format!("{} Apply to Elite Dangerous", icon::CHECK)).clicked() {
+                if widgets::primary_button(ui, &tr!("{} Apply to Elite Dangerous", icon::CHECK)).clicked() {
                     st.apply();
                 }
-                if widgets::button(ui, "Undo changes").clicked() {
+                if widgets::button(ui, crate::i18n::t("Undo changes")).clicked() {
                     st.start_from(st.current.clone().ok().flatten().unwrap_or(HudMatrix::IDENTITY));
                     st.status = None;
                 }
                 if st.status.is_none() {
-                    widgets::badge(ui, "Not applied yet", pal::WARN);
+                    widgets::badge(ui, crate::i18n::t("Not applied yet"), pal::WARN);
                 }
             } else {
                 ui.label(role::SECONDARY.text("Pick a theme or adjust the colours, then apply them here."));
@@ -555,12 +556,12 @@ fn in_the_game(ui: &mut Ui, st: &mut HudUi, themes: &[HudTheme], playing: bool, 
         outcome(ui, *ok, msg);
     }
     if !playing {
-        footnote(ui, "The game reads these colours when it starts.");
+        footnote(ui, crate::i18n::t("The game reads these colours when it starts."));
     }
     if let Some(Ok(f)) = &st.file
         && f.backup_path().exists() {
             let b = f.backup_path().display().to_string();
-            ui.scope(|ui| footnote(ui, "Your file as it was before Elite Nexus first changed it is kept next to it.")).response.on_hover_text(b);
+            ui.scope(|ui| footnote(ui, crate::i18n::t("Your file as it was before Elite Nexus first changed it is kept next to it."))).response.on_hover_text(b);
         }
     widgets::divider(ui);
     protect_controls(ui, st);
@@ -600,11 +601,11 @@ fn simple(ui: &mut Ui, st: &mut HudUi) {
         }
     });
     ui.add_space(space::S12);
-    footnote(ui, "Brightness below 100 % dims the whole HUD.");
+    footnote(ui, crate::i18n::t("Brightness below 100 % dims the whole HUD."));
     if st.protection().is_some() {
-        footnote(ui, "Turning the colour moves the HUD's orange round the wheel; hostile red, friendly green and shield blue keep their colours while \"Keep hostile red…\" is on.");
+        footnote(ui, crate::i18n::t("Turning the colour moves the HUD's orange round the wheel; hostile red, friendly green and shield blue keep their colours while \"Keep hostile red…\" is on."));
     } else {
-        footnote(ui, "Turning the colour moves every HUD colour round the wheel together, so hostile red and shield blue change too: check them in the preview.");
+        footnote(ui, crate::i18n::t("Turning the colour moves every HUD colour round the wheel together, so hostile red and shield blue change too: check them in the preview."));
     }
 }
 
@@ -614,7 +615,7 @@ fn protect_controls(ui: &mut Ui, st: &mut HudUi) {
     const TITLE: &str = "Keep hostile red, friendly green and shield blue";
     let open_cockpit = match &st.hook {
         Some(Status::Installed { .. }) => {
-            group(ui, |g| g.switch(&mut st.protect.on, TITLE, "Your theme then colours only the HUD's orange."));
+            group(ui, |g| g.switch(&mut st.protect.on, TITLE, crate::i18n::t("Your theme then colours only the HUD's orange.")));
             false
         }
         Some(Status::None) => why_not(ui, Tone::Info, TITLE, "Needs Elite Nexus's graphics hook, which the Cockpit lights tab installs. Its dimmer can be switched off there if you only want this.", true),
@@ -652,9 +653,9 @@ fn protect_controls(ui: &mut Ui, st: &mut HudUi) {
             busy |= share(g, "Most blue", "As a share of red. Bluer colours, such as pinks, keep theirs.", &mut p.max_br);
             busy |= share(g, "Least green", "As a share of red. Redder colours, such as hostile red, keep theirs.", &mut p.min_gr);
         });
-        footnote(ui, "Frontier documents none of this: adjust if hostile contacts still change colour or parts of the HUD stay orange.");
+        footnote(ui, crate::i18n::t("Frontier documents none of this: adjust if hostile contacts still change colour or parts of the HUD stay orange."));
         let defaults = Protect { on: st.protect.on, ..Protect::default() };
-        if st.protect != defaults && widgets::button(ui, "Back to the defaults").clicked() {
+        if st.protect != defaults && widgets::button(ui, crate::i18n::t("Back to the defaults")).clicked() {
             st.protect = defaults;
         }
     }
@@ -751,7 +752,7 @@ fn hue_strip(ui: &mut Ui, st: &mut HudUi) {
 
 /// The nine numbers, for exact themes, on a well of monospaced text.
 fn matrix_grid(ui: &mut Ui, st: &mut HudUi) {
-    ui.add(egui::Label::new(role::SECONDARY.paragraph("Each row says where one colour of the standard HUD goes: how much of it is shown as red, green and blue.")).wrap());
+    ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Each row says where one colour of the standard HUD goes: how much of it is shown as red, green and blue."))).wrap());
     ui.add_space(space::S8);
     let mut m = st.edit();
     let mut touched = false;
@@ -759,11 +760,11 @@ fn matrix_grid(ui: &mut Ui, st: &mut HudUi) {
         egui::Grid::new("hud-matrix").num_columns(4).spacing([space::S16, space::S8]).show(ui, |ui| {
             ui.label("");
             for h in ["Red", "Green", "Blue"] {
-                ui.label(role::MONO.with_color(pal::DIM).text(format!("→ {h}")));
+                ui.label(role::MONO.with_color(pal::DIM).text(tr!("→ {h}")));
             }
             ui.end_row();
             for (i, name) in ["Red", "Green", "Blue"].iter().enumerate() {
-                ui.label(role::MONO.with_color(pal::DIM).text(format!("{name} {}", HudMatrix::ROW_NAMES[i]))).on_hover_text(format!("<{}> in the file", HudMatrix::ROW_NAMES[i]));
+                ui.label(role::MONO.with_color(pal::DIM).text(tr!("{name} {}", HudMatrix::ROW_NAMES[i]))).on_hover_text(tr!("<{}> in the file", HudMatrix::ROW_NAMES[i]));
                 for v in m.row_mut(i).iter_mut() {
                     touched |= ui.add(egui::DragValue::new(v).range(-2.0..=2.0).speed(0.005).fixed_decimals(2)).changed();
                 }
@@ -778,7 +779,7 @@ fn matrix_grid(ui: &mut Ui, st: &mut HudUi) {
 
 /// What the matrix can't do, and the tool that can.
 fn limits_card(ui: &mut Ui) {
-    card(ui, "What this setting changes, and what it can't", |ui| {
+    card(ui, crate::i18n::t("What this setting changes, and what it can't"), |ui| {
         points(
             ui,
             role::BODY,
@@ -790,7 +791,7 @@ fn limits_card(ui: &mut Ui) {
                 "The game reads it only at launch; there is no way to reload it while playing.",
             ],
         );
-        subhead(ui, "Elsewhere on this page");
+        subhead(ui, crate::i18n::t("Elsewhere on this page"));
         points(
             ui,
             role::SECONDARY,
@@ -904,7 +905,7 @@ fn paint_hud(p: &egui::Painter, r: Rect, m: &HudMatrix, protect: Option<&Protect
         let (fill, text) = if i == 0 { (o(0.9), Color32::from_rgb(10, 8, 6)) } else { (Color32::TRANSPARENT, o(0.85)) };
         p.rect_filled(row, CornerRadius::same(1), fill);
         p.text(row.left_center() + vec2(1.0 * u, 0.0), Align2::LEFT_CENTER, *name, font(2.5 * u), text);
-        p.text(row.right_center() - vec2(1.0 * u, 0.0), Align2::RIGHT_CENTER, format!("{ly} ly"), font(2.5 * u), text);
+        p.text(row.right_center() - vec2(1.0 * u, 0.0), Align2::RIGHT_CENTER, tr!("{ly} ly"), font(2.5 * u), text);
     }
 
     // Scanner.

@@ -20,6 +20,7 @@ use nexus_model::location::{surface_bearing, surface_distance};
 use nexus_model::mining::{MiningSession, SPOT_RADIUS_M, SiteKey, Spot, SurfaceSite, add_point};
 use nexus_model::GameState;
 use serde::{Deserialize, Serialize};
+use nexus_i18n_macros::tr;
 
 /// What the Mining page keeps between runs (settings.json).
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
@@ -271,8 +272,8 @@ fn sessions_and_sites(ui: &mut Ui, gs: &GameState, prefs: &mut MiningPrefs) -> (
             widgets::empty(
                 ui,
                 icon::DIAMONDS_FOUR,
-                "Not mining right now",
-                "Fire a prospector limpet, or refine with the Rhino on a planet, and a live session starts: tonnes/hour, prospect quality, motherlodes.",
+                crate::i18n::t("Not mining right now"),
+                crate::i18n::t("Fire a prospector limpet, or refine with the Rhino on a planet, and a live session starts: tonnes/hour, prospect quality, motherlodes."),
             );
         }),
     }
@@ -386,7 +387,7 @@ fn materials(ui: &mut Ui, s: &MiningSession) {
                 });
                 row.col(|ui| {
                     match tonnes {
-                        Some(t) => num(ui, VALUE.text(format!("{t} t"))),
+                        Some(t) => num(ui, VALUE.text(tr!("{t} t"))),
                         None => num(ui, NUM.with_color(pal::DIM).text("0 t")),
                     };
                 });
@@ -473,12 +474,12 @@ fn history_table(ui: &mut Ui, gs: &GameState, list: &[&MiningSession]) {
                     row.col(|ui| {
                         let total = s.total_refined();
                         let top = if total == 0 { NUM.with_color(pal::DIM) } else { VALUE };
-                        stacked(ui, top.text(format!("{total} t")), Some(UNDER.text(format!("{:.1} t per hour", s.tons_per_hour()))), true);
+                        stacked(ui, top.text(tr!("{total} t")), Some(UNDER.text(tr!("{:.1} t per hour", s.tons_per_hour()))), true);
                     });
                     row.col(|ui| {
                         let (h, m, l) = s.content_counts();
                         let top = if s.prospected == 0 { NUM.with_color(pal::DIM) } else { NUM };
-                        let under = (s.prospected > 0).then(|| UNDER.text(format!("{h} / {m} / {l}")));
+                        let under = (s.prospected > 0).then(|| UNDER.text(tr!("{h} / {m} / {l}")));
                         stacked(ui, top.text(s.prospected.to_string()), under, true).on_hover_text("Asteroids prospected, and of those how many were of high, medium and low material content");
                     });
                     row.col(|ui| {
@@ -540,9 +541,9 @@ fn sites(ui: &mut Ui, gs: &GameState, prefs: &mut MiningPrefs, action: &mut Opti
     let filter = Some(prefs.commodity.as_str()).filter(|c| commodities.contains(c)).map(str::to_string);
     if commodities.len() > 1 {
         widgets::filter_card(ui, |f| {
-            f.field("Gave", "Only the locations that gave this commodity", |ui| {
+            f.field(crate::i18n::t("Gave"), crate::i18n::t("Only the locations that gave this commodity"), |ui| {
                 widgets::select(ui, "mining-sites-commodity", filter.as_deref().unwrap_or("All"), 220.0, |ui| {
-                    if ui.selectable_label(filter.is_none(), "All").clicked() {
+                    if ui.selectable_label(filter.is_none(), crate::i18n::t("All")).clicked() {
                         prefs.commodity.clear();
                         changed = true;
                     }
@@ -633,7 +634,7 @@ fn sites_table(ui: &mut Ui, gs: &GameState, list: &[&SurfaceSite], prefs: &mut M
                     });
                     row.col(|ui| {
                         if let Some((total, worked)) = worked_of(gs, site) {
-                            num(ui, NUM.text(format!("{worked} of {total}"))).on_hover_text(format!(
+                            num(ui, NUM.text(tr!("{worked} of {total}"))).on_hover_text(format!(
                                 "{}. From your FSS or DSS scan of the body. \"At least\" when the game didn't name a location you worked here: it may be one of those it named.",
                                 locations_line(gs, site).unwrap_or_default()
                             ));
@@ -644,7 +645,7 @@ fn sites_table(ui: &mut Ui, gs: &GameState, list: &[&SurfaceSite], prefs: &mut M
                         stacked(ui, NUM.text(widgets::ago(site.last)), Some(UNDER.text(visits)), true);
                     });
                     row.col(|ui| {
-                        if widgets::icon_button(ui, icon::PATH, "Plot a route there").clicked() {
+                        if widgets::icon_button(ui, icon::PATH, crate::i18n::t("Plot a route there")).clicked() {
                             *action = Some(MapAction::PlotTo(site.system.clone()));
                         }
                     });
@@ -849,7 +850,7 @@ pub fn surface_radar(ui: &mut Ui, v: &RadarView, prefs: &mut MiningPrefs) -> boo
         ui.set_width(MAP.min(ui.available_width()));
         minimap(ui, v, scale, MAP);
         ui.add_space(space::S12 - ui.spacing().item_spacing.y);
-        ui.add(egui::Label::new(role::SECONDARY.paragraph("North up · a ring is the ground the Rhino refined on")).wrap());
+        ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("North up · a ring is the ground the Rhino refined on"))).wrap());
     };
     let avail = ui.available_width();
     if avail >= RADAR + MAP + GUIDE + 2.0 * gap {
@@ -1013,7 +1014,7 @@ fn rig_guide(ui: &mut Ui, heading: bool) {
         ui.label(role::CARD_TITLE.text("Placing rigs"));
     }
     let spacing = distance_text(RIG_SPACING_M);
-    ui.add(egui::Label::new(role::BODY.paragraph(format!("Rigs need about {spacing} between them, and commanders report up to {MAX_RIGS} working at once. A round deposit takes:"))).wrap());
+    ui.add(egui::Label::new(role::BODY.paragraph(tr!("Rigs need about {spacing} between them, and commanders report up to {MAX_RIGS} working at once. A round deposit takes:"))).wrap());
     ui.add_space(space::S12 - ui.spacing().item_spacing.y);
     let rigs: Vec<String> = (2..=MAX_RIGS).map(|n| format!("{n} rigs")).collect();
     let across: Vec<String> = (2..=MAX_RIGS).map(|n| format!("{} across", distance_text(patch_width(n, RIG_SPACING_M).round()))).collect();
@@ -1022,11 +1023,11 @@ fn rig_guide(ui: &mut Ui, heading: bool) {
     widgets::block_gap(ui);
     footnote(
         ui,
-        &format!("For six, one in the middle and five on a ring {spacing} out, evenly spaced. Deposits aren't round, so take the widths as a guide; a deposit's note keeps what really fitted."),
+        &tr!("For six, one in the middle and five on a ring {spacing} out, evenly spaced. Deposits aren't round, so take the widths as a guide; a deposit's note keeps what really fitted."),
     );
     footnote(
         ui,
-        &format!(
+        &tr!(
             "Frontier hasn't published the spacing: about {spacing} is what commanders reported in September 2026 (their estimates ran from 75 to 100 m), \
              and they report that the game refuses a rig closer than that. Deposits run from a few metres to 300 m across (the game's codex, as commanders quote it), \
              and a rig extracts up to 12 chunks."
@@ -1148,7 +1149,7 @@ fn radar(ui: &mut Ui, v: &RadarView, max_side: f32) {
     let header = p.text(
         rect.left_top() + Vec2::new(6.0, 4.0),
         Align2::LEFT_TOP,
-        format!("{} · rings every {}", distance_text(scale.reach_m), distance_text(step)),
+        tr!("{} · rings every {}", distance_text(scale.reach_m), distance_text(step)),
         role::LABEL.tabular().font(),
         pal::DIM,
     );

@@ -19,6 +19,7 @@ use nexus_data::ground_odds::{self, Share};
 use nexus_data::grounds::{Class, Ground, Volcanism};
 use nexus_data::names::group_digits;
 use nexus_model::GameState;
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Mode {
@@ -190,9 +191,9 @@ fn option_text(label: &str, worked: usize) -> String {
 
 /// The filters both searches share: the ground, the material and how many locations.
 fn ground_fields(f: &mut widgets::Filters, st: &mut WhereUi, own: &[sf::GroundYield]) {
-    f.field("Class", "The body's class, as the game reports it. Your grounds shows what your own runs gave on each class and volcanism.", |ui| {
+    f.field(crate::i18n::t("Class"), crate::i18n::t("The body's class, as the game reports it. Your grounds shows what your own runs gave on each class and volcanism."), |ui| {
         widgets::select(ui, "where-class", st.class.map_or("Any class", Class::label), 200.0, |ui| {
-            ui.selectable_value(&mut st.class, None, "Any class");
+            ui.selectable_value(&mut st.class, None, crate::i18n::t("Any class"));
             for c in Class::ALL {
                 let worked = own.iter().filter(|y| y.ground.is_some_and(|g| g.class == c)).map(|y| y.locations).sum();
                 ui.selectable_value(&mut st.class, Some(c), option_text(c.label(), worked));
@@ -200,11 +201,11 @@ fn ground_fields(f: &mut widgets::Filters, st: &mut WhereUi, own: &[sf::GroundYi
         });
     });
     f.field(
-        "Volcanism",
-        "What the body's volcanism erupts, as the game reports it, minor or major alike. Silicate magma isn't offered: no body Spansh knows has it.",
+        crate::i18n::t("Volcanism"),
+        crate::i18n::t("What the body's volcanism erupts, as the game reports it, minor or major alike. Silicate magma isn't offered: no body Spansh knows has it."),
         |ui| {
             widgets::select(ui, "where-volcanism", st.volcanism.map_or("Any volcanism", |v| v.label()), 230.0, |ui| {
-                ui.selectable_value(&mut st.volcanism, None, "Any volcanism");
+                ui.selectable_value(&mut st.volcanism, None, crate::i18n::t("Any volcanism"));
                 for v in sf::searchable_volcanism() {
                     let worked = own.iter().filter(|y| y.ground.is_some_and(|g| g.volcanism == v)).map(|y| y.locations).sum();
                     ui.selectable_value(&mut st.volcanism, Some(v), option_text(v.label(), worked));
@@ -213,24 +214,24 @@ fn ground_fields(f: &mut widgets::Filters, st: &mut WhereUi, own: &[sf::GroundYi
         },
     );
     f.field(
-        "Material",
-        "A material the Rhino mines. The grounds where it turned up show below, each body gets its odds of it, and with no class picked only the classes where it turned up are searched.",
+        crate::i18n::t("Material"),
+        crate::i18n::t("A material the Rhino mines. The grounds where it turned up show below, each body gets its odds of it, and with no class picked only the classes where it turned up are searched."),
         |ui| {
             widgets::select(ui, "where-material", st.material.unwrap_or("Any material"), 200.0, |ui| {
-                ui.selectable_value(&mut st.material, None, "Any material");
+                ui.selectable_value(&mut st.material, None, crate::i18n::t("Any material"));
                 for m in ground_odds::materials() {
                     ui.selectable_value(&mut st.material, Some(m), m);
                 }
             });
         },
     );
-    f.field("Mining locations", "", |ui| {
+    f.field(crate::i18n::t("Mining locations"), "", |ui| {
         widgets::segmented(ui, &mut st.min_locations, &[(1, "1+"), (5, "5+"), (10, "10+"), (20, "20+")]);
     });
 }
 
 fn arrival_field(f: &mut widgets::Filters, st: &mut WhereUi) {
-    f.field("From the star", "", |ui| {
+    f.field(crate::i18n::t("From the star"), "", |ui| {
         widgets::segmented(ui, &mut st.max_ls, &[(0, "Any"), (25_000, "≤ 25,000 ls"), (5_000, "≤ 5,000 ls"), (1_000, "≤ 1,000 ls")]);
     });
 }
@@ -255,7 +256,7 @@ fn and_list(items: &[String]) -> String {
 /// locations read there, a click searching that ground; then the grounds where none listed it.
 fn material_grounds(f: &mut widgets::Filters, st: &mut WhereUi) {
     let Some(m) = st.material else { return };
-    f.field(&format!("{m} turned up on"), "", |ui| {
+    f.field(&tr!("{m} turned up on"), "", |ui| {
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::splat(6.0);
             for (g, s) in ground_odds::grounds_for(m) {
@@ -271,7 +272,7 @@ fn material_grounds(f: &mut widgets::Filters, st: &mut WhereUi) {
         if !none.is_empty() {
             let read: u32 = none.iter().map(|g| g.locations).sum();
             let names: Vec<String> = none.iter().map(|g| g.label().to_lowercase()).collect();
-            footnote(ui, &format!("None of the {} locations read on {} listed it.", group_digits(i64::from(read)), and_list(&names)));
+            footnote(ui, &tr!("None of the {} locations read on {} listed it.", group_digits(i64::from(read)), and_list(&names)));
         }
     });
 }
@@ -330,16 +331,16 @@ fn near_you(ui: &mut Ui, gs: &GameState, st: &mut WhereUi, spansh: &nexus_spansh
     let sorts = st.near.last.as_ref().is_some_and(|r| r.as_ref().is_ok_and(|f| !f.list.is_empty()));
     let mut go = false;
     widgets::filter_card(ui, |f| {
-        f.field("Search", "", |ui| {
+        f.field(crate::i18n::t("Search"), "", |ui| {
             widgets::segmented(ui, &mut st.mode, &[(Mode::Near, "Near you"), (Mode::Route, "Along a route")]);
         });
         ground_fields(f, st, own);
-        f.field("Within", "", |ui| {
+        f.field(crate::i18n::t("Within"), "", |ui| {
             widgets::segmented(ui, &mut st.radius, &[(25, "25 ly"), (50, "50 ly"), (100, "100 ly"), (250, "250 ly"), (500, "500 ly"), (1000, "1,000 ly")]);
         });
         arrival_field(f, st);
         if sorts {
-            f.field("Sort", "", |ui| match searched_material {
+            f.field(crate::i18n::t("Sort"), "", |ui| match searched_material {
                 Some(_) => widgets::segmented(ui, &mut st.order, &[(Order::Nearest, "Nearest"), (Order::MostLocations, "Most locations"), (Order::BestOdds, "Best odds")]),
                 None => widgets::segmented(ui, &mut st.order, &[(Order::Nearest, "Nearest"), (Order::MostLocations, "Most locations")]),
             });
@@ -367,7 +368,7 @@ fn near_you(ui: &mut Ui, gs: &GameState, st: &mut WhereUi, spansh: &nexus_spansh
     }
     widgets::page_gap(ui);
     if origin.is_none() {
-        widgets::banner(ui, Tone::Info, "Your position isn't known yet.", "Jump or relog and Elite Nexus reads it from the journal.");
+        widgets::banner(ui, Tone::Info, crate::i18n::t("Your position isn't known yet."), crate::i18n::t("Jump or relog and Elite Nexus reads it from the journal."));
         return;
     }
     let busy = st.near.busy();
@@ -376,7 +377,7 @@ fn near_you(ui: &mut Ui, gs: &GameState, st: &mut WhereUi, spansh: &nexus_spansh
     match &near.last {
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
         None => widgets::results_note(ui, "mining.where-start", NEAR_INTRO, "", ""),
-        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, "The search failed.", e)),
+        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, crate::i18n::t("The search failed."), e)),
         Some(Ok(found)) => {
             let Some(q) = near_query.as_ref() else { return };
             let took = near.took;
@@ -392,7 +393,7 @@ fn near_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, order: Or
     widgets::page_gap(ui);
     if found.list.is_empty() {
         widgets::card(ui, "", |ui| {
-            widgets::empty(ui, icon::PLANET, &format!("Nothing within {:.0} ly", q.radius_ly), "No landable body there has as many mining locations on record. Search further, or ask for fewer locations or any class, volcanism or material.");
+            widgets::empty(ui, icon::PLANET, &tr!("Nothing within {:.0} ly", q.radius_ly), crate::i18n::t("No landable body there has as many mining locations on record. Search further, or ask for fewer locations or any class, volcanism or material."));
         });
         return;
     }
@@ -414,7 +415,7 @@ fn near_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, order: Or
         "Bodies",
         &note,
         |ui| {
-            tour = widgets::button(ui, &format!("{} Tour {systems} systems", icon::PATH))
+            tour = widgets::button(ui, &tr!("{} Tour {systems} systems", icon::PATH))
                 .on_hover_text("A route through the first systems in this list, each leg to the nearest one left, on the Navigation page")
                 .clicked();
         },
@@ -422,13 +423,13 @@ fn near_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, order: Or
             bodies_table(ui, gs, &list[..list.len().min(*shown)], q.material, action);
             if list.len() > *shown {
                 widgets::block_gap(ui);
-                if widgets::button(ui, &format!("Show {} more", (list.len() - *shown).min(ROWS))).clicked() {
+                if widgets::button(ui, &tr!("Show {} more", (list.len() - *shown).min(ROWS))).clicked() {
                     *shown += ROWS;
                 }
             }
             widgets::block_gap(ui);
             data_notes(ui);
-            footnote(ui, "Body data © Spansh (spansh.co.uk)");
+            footnote(ui, crate::i18n::t("Body data © Spansh (spansh.co.uk)"));
         },
     );
     if tour {
@@ -520,7 +521,7 @@ fn ground_cell(ui: &mut Ui, g: Option<Ground>, locations: u32) {
         None => stacked(ui, role::BODY.with_color(pal::DIM).text("?"), None, false),
     };
     if let Some(line) = odds_line(g, locations, None) {
-        cell.on_hover_text(format!("Its surveyed locations listed most: {line}"));
+        cell.on_hover_text(tr!("Its surveyed locations listed most: {line}"));
     }
 }
 
@@ -530,13 +531,13 @@ fn odds_cell(ui: &mut Ui, c: &Candidate, material: &str) {
     match c.odds(material) {
         Some(s) if s.listed > 0 => {
             let likely = likely_text(s.expected(c.locations));
-            stacked(ui, VALUE.text(format!("{:.0}%", s.pct())), Some(UNDER.text(format!("{likely} of {}", c.locations))), true).on_hover_text(format!(
+            stacked(ui, VALUE.text(format!("{:.0}%", s.pct())), Some(UNDER.text(tr!("{likely} of {}", c.locations))), true).on_hover_text(tr!(
                 "{} of the {} locations read on its ground listed {material}; of this body's {}, {likely} would if they're like those",
                 s.listed, s.of, c.locations
             ));
         }
         Some(s) => {
-            stacked(ui, NUM.with_color(pal::DIM).text("0%"), None, true).on_hover_text(format!("None of the {} locations read on its ground listed {material}", s.of));
+            stacked(ui, NUM.with_color(pal::DIM).text("0%"), None, true).on_hover_text(tr!("None of the {} locations read on its ground listed {material}", s.of));
         }
         None => {
             stacked(ui, NUM.with_color(pal::DIM).text("?"), None, true).on_hover_text("The survey read no locations on its ground");
@@ -609,11 +610,11 @@ fn bodies_table(ui: &mut Ui, gs: &GameState, list: &[&Candidate], material: Opti
                     }
                     row.col(|ui| {
                         let ls = c.distance_ls.map_or_else(|| "? ls".to_string(), |d| format!("{} ls", group_digits(d.round() as i64)));
-                        stacked(ui, NUM.text(format!("{:.0} ly", c.distance_ly)), Some(UNDER.text(ls)), true);
+                        stacked(ui, NUM.text(tr!("{:.0} ly", c.distance_ly)), Some(UNDER.text(ls)), true);
                     });
                     row.col(|ui| {
                         match c.gravity_g {
-                            Some(g) => num(ui, NUM.text(format!("{g:.2} g"))),
+                            Some(g) => num(ui, NUM.text(tr!("{g:.2} g"))),
                             None => num(ui, NUM.with_color(pal::DIM).text("?")),
                         };
                     });
@@ -622,7 +623,7 @@ fn bodies_table(ui: &mut Ui, gs: &GameState, list: &[&Candidate], material: Opti
                         num(ui, UNDER.text(when)).on_hover_text("When a commander's scan last reported this body's signals to Spansh");
                     });
                     row.col(|ui| {
-                        if widgets::icon_button(ui, icon::PATH, "Plot a route there").clicked() {
+                        if widgets::icon_button(ui, icon::PATH, crate::i18n::t("Plot a route there")).clicked() {
                             *action = Some(Action::PlotTo(c.system.clone()));
                         }
                     });
@@ -650,18 +651,18 @@ fn along_route(
     let ready = !from.is_empty() && to.as_deref().is_some_and(|t| !t.eq_ignore_ascii_case(&from));
     let mut go = false;
     widgets::filter_card(ui, |f| {
-        f.field("Search", "", |ui| {
+        f.field(crate::i18n::t("Search"), "", |ui| {
             widgets::segmented(ui, &mut st.mode, &[(Mode::Near, "Near you"), (Mode::Route, "Along a route")]);
         });
-        f.field("To", "", |ui| {
+        f.field(crate::i18n::t("To"), "", |ui| {
             let hint = route_end.map_or_else(|| "Destination system".to_string(), |e| format!("{e} (your route's end)"));
             widgets::text_field(ui, &mut st.to, &hint, 240.0);
         });
         ground_fields(f, st, own);
-        f.field("Off the line", "Up to 1,000 ly, as Spansh's own planners.", |ui| {
+        f.field(crate::i18n::t("Off the line"), crate::i18n::t("Up to 1,000 ly, as Spansh's own planners."), |ui| {
             widgets::whole_field(ui, &mut st.corridor, limits::RADIUS_LY, Steps::Through(&CORRIDOR_STEPS), " ly");
         });
-        f.field("Stops", "Up to 2,000, as Spansh's own planners.", |ui| {
+        f.field(crate::i18n::t("Stops"), crate::i18n::t("Up to 2,000, as Spansh's own planners."), |ui| {
             widgets::whole_field(ui, &mut st.stops, limits::SYSTEMS, Steps::Through(&STOPS_STEPS), "");
         });
         arrival_field(f, st);
@@ -695,10 +696,10 @@ fn along_route(
             widgets::results_note(ui, "mining.route-start", ROUTE_INTRO, "", "");
             if to.is_none() {
                 ui.add_space(space::S8);
-                footnote(ui, "Type a destination, or plot a route in the game's galaxy map or on the Navigation page: its end is used.");
+                footnote(ui, crate::i18n::t("Type a destination, or plot a route in the game's galaxy map or on the Navigation page: its end is used."));
             }
         }
-        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, "The search failed.", e)),
+        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, crate::i18n::t("The search failed."), e)),
         Some(Ok(found)) => {
             let Some((q, stops_asked)) = &st.route_query else { return };
             let took = st.route.took;
@@ -717,8 +718,8 @@ fn route_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, stops_as
             widgets::empty(
                 ui,
                 icon::PATH,
-                "No stops on this route",
-                &format!("Spansh lists no landable body with mining locations within {:.0} ly of the line from {from} to {to}. Widen the search, or ask for fewer locations or any class, volcanism or material.", q.radius_ly),
+                crate::i18n::t("No stops on this route"),
+                &tr!("Spansh lists no landable body with mining locations within {:.0} ly of the line from {from} to {to}. Widen the search, or ask for fewer locations or any class, volcanism or material.", q.radius_ly),
             );
         });
         return;
@@ -746,7 +747,7 @@ fn route_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, stops_as
         "Stops",
         ROUTE_INTRO,
         |ui| {
-            follow = widgets::button(ui, &format!("{} Follow this route", icon::NAVIGATION_ARROW))
+            follow = widgets::button(ui, &tr!("{} Follow this route", icon::NAVIGATION_ARROW))
                 .on_hover_text("The stops in order, then your destination, on the Navigation page; the next system goes to the clipboard after every jump")
                 .clicked();
         },
@@ -755,11 +756,11 @@ fn route_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, stops_as
             widgets::block_gap(ui);
             footnote(
                 ui,
-                "Spansh measures how far a body is from the straight line between your system and the destination; a plotted route stays close to it. \
-                 It reads at most 2,000 bodies nearest the line (four pages), which keeps the load on Spansh's server light.",
+                crate::i18n::t("Spansh measures how far a body is from the straight line between your system and the destination; a plotted route stays close to it. \
+                 It reads at most 2,000 bodies nearest the line (four pages), which keeps the load on Spansh's server light."),
             );
             data_notes(ui);
-            footnote(ui, "Body data © Spansh (spansh.co.uk)");
+            footnote(ui, crate::i18n::t("Body data © Spansh (spansh.co.uk)"));
         },
     );
     if follow {
@@ -844,16 +845,16 @@ fn stops_table(ui: &mut Ui, gs: &GameState, stops: &[RouteStop], material: Optio
                             ui.spacing_mut().item_spacing.x = space::S4;
                             ui.add(egui::Label::new(NAME.text(&s.system)).truncate());
                             widgets::copy_icon(ui, &s.system);
-                            if widgets::icon_button(ui, icon::PATH, "Plot a route there").clicked() {
+                            if widgets::icon_button(ui, icon::PATH, crate::i18n::t("Plot a route there")).clicked() {
                                 *action = Some(Action::PlotTo(s.system.clone()));
                             }
                         });
                     });
                     row.col(|ui| {
-                        num(ui, NUM.text(format!("{} ly", group_digits(s.along_ly.round() as i64))));
+                        num(ui, NUM.text(tr!("{} ly", group_digits(s.along_ly.round() as i64))));
                     });
                     row.col(|ui| {
-                        num(ui, NUM.text(format!("{:.0} ly", s.off_line_ly)));
+                        num(ui, NUM.text(tr!("{:.0} ly", s.off_line_ly)));
                     });
                     row.col(|ui| {
                         ui.add_space(TAGS_LEAD);
@@ -866,7 +867,7 @@ fn stops_table(ui: &mut Ui, gs: &GameState, stops: &[RouteStop], material: Optio
                                 widgets::badge_wrap(ui, b.iter().map(|(t, c)| (t.as_str(), *c)));
                             }
                             if more > 0 {
-                                ui.label(role::SECONDARY.text(format!("and {more} more")));
+                                ui.label(role::SECONDARY.text(tr!("and {more} more")));
                             }
                         });
                     });
@@ -881,7 +882,7 @@ fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
     let list = sf::this_system(gs);
     widgets::panel(ui, "In this system", "The landable planets your own scans described, most mining locations first.", |_| {}, |ui| {
         if list.is_empty() {
-            footnote(ui, "Scan this system with the FSS: its landable planets show here with their ground and mining locations.");
+            footnote(ui, crate::i18n::t("Scan this system with the FSS: its landable planets show here with their ground and mining locations."));
             widgets::block_gap(ui);
             data_notes(ui);
             return;
@@ -919,7 +920,7 @@ fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
                             }
                             let r = cell.show(ui);
                             if b.worked > 0 {
-                                r.on_hover_text(format!("You've worked {} mining location{} here", b.worked, if b.worked == 1 { "" } else { "s" }));
+                                r.on_hover_text(tr!("You've worked {} mining location{} here", b.worked, if b.worked == 1 { "" } else { "s" }));
                             }
                         });
                         row.col(|ui| ground_cell(ui, b.ground, b.locations));
@@ -933,7 +934,7 @@ fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
                         });
                         row.col(|ui| {
                             let ls = format!("{} ls", group_digits(b.distance_ls.round() as i64));
-                            stacked(ui, NUM.text(ls), b.gravity_g.map(|g| UNDER.text(format!("{g:.2} g"))), true);
+                            stacked(ui, NUM.text(ls), b.gravity_g.map(|g| UNDER.text(tr!("{g:.2} g"))), true);
                         });
                         row.col(|ui| {
                             ui.add_space(TAGS_LEAD);
@@ -945,7 +946,7 @@ fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
         widgets::block_gap(ui);
         footnote(
             ui,
-            "From your own scans; the odds come from the survey (Where these figures come from, below). To mine one, target the body and pick a Planetary Mining Location in the navigation panel.",
+            crate::i18n::t("From your own scans; the odds come from the survey (Where these figures come from, below). To mine one, target the body and pick a Planetary Mining Location in the navigation panel."),
         );
         data_notes(ui);
     });
@@ -955,7 +956,7 @@ fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
 fn your_grounds(ui: &mut Ui, own: &[sf::GroundYield]) {
     widgets::panel(ui, "Your grounds", "What your own Rhino runs gave on each ground.", |_| {}, |ui| {
         if own.is_empty() {
-            footnote(ui, "Refine with the Rhino and the grounds you mined show here, with what came out on each.");
+            footnote(ui, crate::i18n::t("Refine with the Rhino and the grounds you mined show here, with what came out on each."));
             return;
         }
         let ctx = ui.ctx().clone();
@@ -993,7 +994,7 @@ fn your_grounds(ui: &mut Ui, own: &[sf::GroundYield]) {
                             stacked(ui, VALUE.text(y.locations.to_string()), Some(UNDER.text(bodies)), true);
                         });
                         row.col(|ui| {
-                            num(ui, NUM.text(format!("{} t", group_digits(i64::from(y.total())))));
+                            num(ui, NUM.text(tr!("{} t", group_digits(i64::from(y.total())))));
                         });
                         row.col(|ui| {
                             ui.add_space(TAGS_LEAD);
@@ -1005,7 +1006,7 @@ fn your_grounds(ui: &mut Ui, own: &[sf::GroundYield]) {
         widgets::block_gap(ui);
         footnote(
             ui,
-            "From your Surface mining sites, by the ground of each body as your scan of it says. Tonnes are what the refinery made, by-products included, and \"2 of 3\" is how many of the locations gave it. Which deposits you drove to decided that, so a few runs say little about a ground.",
+            crate::i18n::t("From your Surface mining sites, by the ground of each body as your scan of it says. Tonnes are what the refinery made, by-products included, and \"2 of 3\" is how many of the locations gave it. Which deposits you drove to decided that, so a few runs say little about a ground."),
         );
     });
 }
