@@ -1,0 +1,38 @@
+{
+  "slug": "exploration",
+  "title": "Elite Dangerous Exploration, Road to Riches & Route Planning | Elite Nexus",
+  "description": "See scan and mapping values, plan valuable-body tours, follow neutron, exact and fleet-carrier routes, map your travels and track unsold exploration data in Elite Nexus.",
+  "kicker": "Exploration & navigation",
+  "heading": "Know what’s worth the detour.",
+  "lead": "See the value in the system around you, choose the next worlds to scan and follow the journey without losing track of your discoveries. Exploration, travel planning and your galaxy map work together.",
+  "hero_image": "exploration.png",
+  "hero_alt": "Elite Nexus Find valuable bodies with a Road to Riches tour of terraformable water worlds and each body’s value if mapped.",
+  "hero_caption": "Find valuable bodies plans a tour of the worlds worth scanning, and widens the search when Spansh skips the populated systems nearby.",
+  "toc": [
+    {
+      "id": "scan-values",
+      "label": "Scan values"
+    },
+    {
+      "id": "valuable-bodies",
+      "label": "Valuable-body tours"
+    },
+    {
+      "id": "navigation",
+      "label": "Navigation & routes"
+    },
+    {
+      "id": "galaxy-map",
+      "label": "Galaxy map"
+    },
+    {
+      "id": "unsold-data",
+      "label": "Unsold data & history"
+    }
+  ],
+  "next": {
+    "href": "exobiology.html",
+    "label": "Next: Exobiology",
+    "description": "A live sampling radar, species predictions before you land, and two ways to find the next planet."
+  }
+}

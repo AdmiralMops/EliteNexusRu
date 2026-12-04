@@ -1,0 +1,2369 @@
+//! The main window: the sidebar, the page header with its toolbar, page routing, banners, voice.
+
+use crate::core::{Core, Phase};
+use crate::pages::{self, Page};
+use crate::settings::Settings;
+use crate::theme::{corner, display, pal, role, size, space, Role, Weight};
+use crate::tts::Speaker;
+use crate::widgets;
+use egui::text::LayoutJob;
+use egui::{Align, Align2, Color32, CornerRadius, Frame, Layout, Margin, Rect, RichText, Sense, Stroke, Ui, Vec2};
+use egui_phosphor::regular as icon;
+use nexus_model::{Alert, Priority};
+use std::collections::VecDeque;
+use std::path::PathBuf;
+use std::time::{Duration, Instant};
+
+struct Toast {
+    alert: Alert,
+    born: Instant,
+}
+
+/// `--screenshot <file>`: render once the journals are loaded, save a PNG, exit (for docs/tests).
+/// Command-line overrides (testing / special setups).
+#[derive(Default)]
+pub struct Overrides {
+    pub journal_dir: Option<PathBuf>,
+    /// Never speak (tests).
+    pub mute: bool,
+    /// Sub-tab to open on the start page (screenshots), e.g. `sell` for Market.
+    pub tab: Option<String>,
+    /// `--demo` (screenshot runs only): sample content for pages that need an account, e.g. Ask.
+    pub demo: bool,
+    /// `--overlay <moment>`: the overlay with sample content (see `overlay::DEMOS`), and in the main window the moment
+    /// compact and expanded, for screenshots.
+    pub overlay_demo: Option<String>,
+    /// The window renderer was set up for a see-through overlay (Settings › Overlay, read at start).
+    pub overlay_see_through: bool,
+    /// `--updated <version>`: an update's Restart now started this run, from that version.
+    pub updated_from: Option<String>,
+    /// `--gpu-reset`: the last run lost its graphics device and started this one (gpu.rs).
+    pub gpu_reset: bool,
+}
+
+pub struct ScreenshotJob {
+    pub path: PathBuf,
+    pub frames: u32,
+    pub requested: bool,
+    pub delay: Duration,
+    pub started: Instant,
+}
+
+impl ScreenshotJob {
+    pub fn new(path: PathBuf, delay: Duration) -> Self {
+        ScreenshotJob { path, frames: 0, requested: false, delay, started: Instant::now() }
+    }
+}
+
+fn save_png(path: &std::path::Path, img: &egui::ColorImage) {
+    let bytes: Vec<u8> = img.pixels.iter().flat_map(|c| c.to_srgba_unmultiplied()).collect();
+    match image::RgbaImage::from_raw(img.size[0] as u32, img.size[1] as u32, bytes) {
+        Some(buf) => match buf.save(path) {
+            Ok(()) => tracing::info!(path = %path.display(), "screenshot saved"),
+            Err(e) => tracing::error!(path = %path.display(), "screenshot save failed: {e}"),
+        },
+        None => tracing::error!("screenshot buffer size mismatch"),
+    }
+}
+
+pub struct NexusApp {
+    core: Core,
+    settings: Settings,
+    /// What the commander should know from the start (settings file, last run, …), above every page until closed.
+    notices: Vec<crate::notices::Notice>,
+    /// settings.json couldn't be read (or copied aside), so it isn't saved over this run.
+    settings_read_only: bool,
+    /// A click in the header bar's capsule, done once the page has drawn.
+    cap_action: Option<CapAction>,
+    /// `--tab sidebar-full` / `sidebar-icons` (`-hover`: the edge's arrow drawn hovered): the sidebar for a screenshot,
+    /// never saved.
+    sidebar_shot: Option<(crate::settings::SidebarSize, bool)>,
+    /// `--tab header-roomy`: the Roomy header for a screenshot, never saved.
+    header_shot: Option<crate::settings::HeaderSize>,
+    data_dir: PathBuf,
+    page: Page,
+    toasts: Vec<Toast>,
+    /// Every alert of this run, behind the bell in the toolbar.
+    alert_history: crate::alert_history::AlertHistory,
+    speaker: Speaker,
+    applied_scale: f32,
+    settings_dirty: Option<Instant>,
+    explo: pages::exploration::ExplorationUi,
+    exo: pages::exobio::ExobioUi,
+    mining_ui: pages::mining::MiningUi,
+    fleet: pages::fleet::FleetUi,
+    eng: pages::engineering::EngineeringUi,
+    missions: pages::missions::MissionsUi,
+    combat: pages::combat::CombatUi,
+    log: pages::logbook::LogbookUi,
+    map: pages::galaxy_map::MapUi,
+    binds: pages::bindings::BindsUi,
+    hud: pages::hud::HudUi,
+    settings_ui: pages::settings::SettingsUi,
+    nav: pages::navigation::NavUi,
+    /// Shared async runtime for network services (Spansh, EDDN, uploads).
+    rt: tokio::runtime::Runtime,
+    spansh: nexus_spansh::Spansh,
+    accounts: pages::accounts::AccountsUi,
+    /// EDDN / EDSM / Inara / EDAstro uploads (all off until enabled in Accounts).
+    sync: crate::sync::SyncService,
+    /// The game's screenshots saved again as PNG (off until enabled in Settings).
+    shots: crate::screenshots::ScreenshotService,
+    /// Local galaxy/market database + live EDDN feed.
+    market: crate::market::MarketService,
+    market_ui: pages::market::MarketUi,
+    colo: pages::colonisation::ColonisationUi,
+    /// The "Ask" assistant and its page state.
+    assistant: crate::assistant::AssistantService,
+    ask_ui: pages::ask::AskUi,
+    /// Routes the assistant planned, moved to the Navigation page each frame.
+    ai_routes: std::sync::Arc<parking_lot::Mutex<Option<pages::navigation::PlannedRoute>>>,
+    /// AI agents on this computer, over MCP (Settings › AI agents; off by default), and their own Spansh client: one
+    /// request at a time, so they never hold up the app's own searches.
+    mcp: crate::mcp::McpService,
+    agents_spansh: nexus_spansh::Spansh,
+    // Command-line overrides: applied at runtime, never written to settings.json.
+    overrides: Overrides,
+    shot: Option<ScreenshotJob>,
+    /// The commander (FID) and their number of jumps at the last look: one more is a jump, which puts the next system
+    /// on the clipboard (`jumped`). None until the first look after the journals are read.
+    last_jump_count: Option<(String, usize)>,
+    /// What the commander was doing at the last Status.json update or journal event (Settings › Follow my flight).
+    flight: crate::follow::Follower,
+    /// Whether the game's process runs on this computer, for a game that ends without a `Shutdown` (a crash).
+    game_process: crate::game_process::GameProcess,
+    /// The game's process has been seen on this computer since the journals were read: when it goes, so has the game.
+    game_seen_here: bool,
+    /// The journal folder in use is the one Elite Nexus found by itself, this computer's own (not one set in Settings or
+    /// on the command line): on Windows, the game's process missing then means the game isn't running.
+    own_journals: bool,
+    clipboard: Option<arboard::Clipboard>,
+    /// The overlay: the island at the top of the game's screen, in a window of its own.
+    overlay: crate::overlay::window::Overlay,
+    /// Alerts to XSOverlay (Settings › Overlay; off by default).
+    xsoverlay: crate::overlay::xsoverlay::XsOverlay,
+    /// Looking for a cockpit-light dimmer from 0.3.0 in the game folders (a notice if there is one).
+    dimmer_check: Option<crate::jobs::Job<bool>>,
+    /// When this frame's work began, and when a slow frame was last logged.
+    frame_started: Option<Instant>,
+    slow_frame_logged: Option<Instant>,
+    /// The main window as last seen restorable (not minimised): saved in place of a state too small to restore.
+    window_seen: Option<crate::window_state::Saved>,
+    /// The commander and their model's `mining.spots_rev` and `drops_rev` when the Rhino's deposits and hover drops
+    /// were last copied into the settings.
+    deposits_rev: (String, u64, u64),
+    /// The support card shown at start (`support::at_start`) until it's closed.
+    support: Option<crate::support::Card>,
+    /// The UI kit's sample controls (`--page Kit`).
+    kit: pages::kit::KitUi,
+    /// The EDDN feed's messages a minute, taken every `EDDN_SAMPLE` for the toolbar's trend line, oldest first, and
+    /// when the last was taken.
+    eddn_trend: VecDeque<f64>,
+    eddn_sampled: Option<Instant>,
+    /// Newer versions: the checks, the banner, the download (update.rs).
+    update: crate::update::Updater,
+    /// The changes to the closed texts seen so far (`texts::changed`).
+    texts_seen: u64,
+}
+
+/// How often the toolbar's EDDN trend line takes the feed's rate, and how many it keeps: the last ten minutes.
+const EDDN_SAMPLE: Duration = Duration::from_secs(30);
+const EDDN_SAMPLES: usize = 20;
+
+impl NexusApp {
+    pub fn new(cc: &eframe::CreationContext<'_>, data_dir: PathBuf, start_page: Option<Page>, shot: Option<ScreenshotJob>, ov: Overrides) -> Self {
+        crate::theme::install(&cc.egui_ctx);
+        crate::gpu::watch(cc.wgpu_render_state.as_ref());
+        let (mut settings, settings_problem) = Settings::load(&data_dir);
+        crate::texts::install(&cc.egui_ctx, settings.texts.clone());
+        let settings_read_only = settings_problem.as_ref().is_some_and(|p| !p.can_save);
+        let mut notices = Vec::new();
+        if let Some(p) = settings_problem {
+            // While nothing is saved it stays: changes made then would otherwise be lost without a word.
+            notices.push(crate::notices::Notice { title: "Your settings file couldn't be read as it was.", text: p.what, closable: p.can_save, action: Some(crate::notices::Action::DataFolder) });
+        }
+        // Test runs (screenshots) leave the marker and the notices of real runs alone.
+        if shot.is_none() {
+            notices.extend(crate::notices::last_run(&data_dir, ov.gpu_reset));
+            notices.extend(crate::notices::running_from_zip());
+        }
+        nexus_hud::install::set_game_dir(settings.game_dir.as_deref());
+        let page = start_page.or_else(|| cc.storage.and_then(|s| eframe::get_value(s, "page"))).unwrap_or(Page::Dashboard);
+        // Until a frame shows it: the window as it was saved, so a close before then (minimised at once) keeps it.
+        let window_seen = cc.storage.and_then(|s| crate::window_state::Saved::from_storage(s, settings.ui_scale));
+        let rt = tokio::runtime::Builder::new_multi_thread().worker_threads(2).thread_name("nexus-net").enable_all().build().expect("tokio runtime");
+        let mut market = crate::market::MarketService::open(&data_dir, &cc.egui_ctx);
+        market.set_watches(&settings.price_watches);
+        let own_journals = ov.journal_dir.is_none() && settings.journal_dir.is_none();
+        let core = start_core(&cc.egui_ctx, ov.journal_dir.as_ref().or(settings.journal_dir.as_ref()), market.history_sink(), &settings);
+        market.attach(&core);
+        market.set_listen(settings.accounts.eddn_listen, rt.handle());
+        // Test runs (CLI journal folder, screenshots) never upload, and never touch the game's screenshots: replayed
+        // journals must not reach the services or the Pictures folder.
+        let live_run = ov.journal_dir.is_none() && shot.is_none();
+        let sync = if live_run { crate::sync::SyncService::start(&core, &settings.accounts, &data_dir, rt.handle()) } else { crate::sync::SyncService::disabled() };
+        let shots = if live_run { crate::screenshots::ScreenshotService::start(&core, &settings.screenshots, &cc.egui_ctx) } else { crate::screenshots::ScreenshotService::disabled() };
+        let mut market_ui = pages::market::MarketUi::new(settings.market.clone());
+        if let Some(t) = ov.tab.as_deref().and_then(pages::market::Tab::from_name) {
+            market_ui.tab = t;
+            // Trade routes and Mining hotspots search, the Station tab opens this system's markets side by side, `browse`
+            // opens Find commodity's whole list and `pick` picks its first row.
+            market_ui.autorun = shot.is_some() && matches!(t, pages::market::Tab::Routes | pages::market::Tab::Docked | pages::market::Tab::Hotspots);
+            market_ui.browse = shot.is_some() && ov.tab.as_deref().is_some_and(|n| n.eq_ignore_ascii_case("browse"));
+            market_ui.pick_first = shot.is_some() && ov.tab.as_deref().is_some_and(|n| n.eq_ignore_ascii_case("pick"));
+        }
+        let map = pages::galaxy_map::MapUi::new(ov.tab.as_deref() == Some("galaxy"));
+        pages::stats::open_tab(&cc.egui_ctx, ov.tab.as_deref());
+        pages::bgs::open_tab(&cc.egui_ctx, ov.tab.as_deref());
+        // `--tab more`: the page's tabs, compact, with their More menu open.
+        if shot.is_some() && ov.tab.as_deref() == Some("more") {
+            widgets::open_more_menu(&cc.egui_ctx);
+        }
+        let speaker = Speaker::start();
+        speaker.set_rate(settings.tts_rate);
+        speaker.set_volume(settings.tts_volume);
+        speaker.set_voice(&settings.tts_voice);
+        speaker.set_engine(settings.tts_engine);
+        // Screenshot runs never open it: nothing may pop up over the game.
+        let overlay = crate::overlay::window::Overlay::new(ov.overlay_see_through, shot.is_none(), ov.overlay_demo.as_deref().and_then(crate::overlay::demo));
+        if let Some(name) = ov.overlay_demo.as_deref()
+            && crate::overlay::demo(name).is_none()
+        {
+            tracing::warn!("--overlay {name}: no such moment (one of {})", crate::overlay::DEMOS.join(", "));
+        }
+        let agents_spansh = nexus_spansh::Spansh::builder().max_concurrent_requests(1).build().unwrap_or_else(|_| nexus_spansh::Spansh::new());
+        let mut mcp = crate::mcp::McpService::default();
+        // Screenshot runs never answer agents.
+        mcp.apply(settings.ai.agents && shot.is_none(), || agent_tools(&core, market.db.clone(), rt.handle(), &agents_spansh), rt.handle());
+        // `--demo` screenshots fill the alert history, and `--tab bell` opens it, so its design can be checked (not
+        // "alerts": Market has a tab of that name).
+        let demo = ov.demo && shot.is_some();
+        let shot_tab = ov.tab.clone().filter(|_| shot.is_some());
+        let kit = pages::kit::KitUi::new(ov.tab.as_deref());
+        let mut alert_history = crate::alert_history::AlertHistory::default();
+        if demo {
+            // As if Elite Nexus had been running for an hour.
+            alert_history = crate::alert_history::AlertHistory::since(nexus_journal::Timestamp(nexus_journal::Timestamp::now().0 - 3600));
+            for a in demo_alerts() {
+                alert_history.push(&a);
+            }
+            if ov.tab.as_deref() == Some("bell") {
+                alert_history.toggle();
+            }
+        }
+        // Test runs never check for updates; `--tab update` and its siblings show the update's states.
+        let update = crate::update::Updater::new(live_run, &mut settings.updates, ov.updated_from.clone(), &data_dir, rt.handle().clone(), shot_tab.as_deref());
+        let restarted = ov.updated_from.is_some();
+        let sidebar_shot = shot.as_ref().and(ov.tab.as_deref()).and_then(|t| {
+            use crate::settings::SidebarSize as S;
+            let (name, hover) = t.strip_suffix("-hover").map_or((t, false), |n| (n, true));
+            match name {
+                "sidebar-full" => Some((S::Full, hover)),
+                "sidebar-icons" => Some((S::Icons, hover)),
+                _ => None,
+            }
+        });
+        // `--tab header-roomy`: the Roomy header for a screenshot, never saved.
+        let header_shot = shot.as_ref().and(ov.tab.as_deref()).filter(|t| *t == "header-roomy").map(|_| crate::settings::HeaderSize::Roomy);
+        NexusApp {
+            core,
+            settings,
+            notices,
+            settings_read_only,
+            cap_action: None,
+            sidebar_shot,
+            header_shot,
+            data_dir,
+            page,
+            // `--demo` screenshots show one banner so its design can be checked.
+            toasts: if demo {
+                vec![Toast {
+                    alert: Alert::new(nexus_journal::Timestamp::now(), nexus_model::AlertKind::Exploration, Priority::High, "Earth-like world")
+                        .detail("Brestla A 1 · 3.2 M Cr if mapped, first discovery"),
+                    born: Instant::now().checked_sub(Duration::from_secs(1)).unwrap_or_else(Instant::now),
+                }]
+            } else {
+                Vec::new()
+            },
+            alert_history,
+            speaker,
+            applied_scale: 0.0,
+            // The version that ran last (and a waiting update) is saved soon, so a crash doesn't announce an update twice.
+            settings_dirty: live_run.then(Instant::now),
+            explo: pages::exploration::ExplorationUi::new(ov.tab.as_deref(), shot.is_some()),
+            exo: pages::exobio::ExobioUi::new(ov.tab.as_deref(), shot.is_some()),
+            mining_ui: pages::mining::MiningUi::new(ov.tab.as_deref(), shot.is_some()),
+            fleet: pages::fleet::FleetUi::new(ov.tab.as_deref(), shot.is_some()),
+            eng: pages::engineering::EngineeringUi::new(ov.tab.as_deref()),
+            missions: pages::missions::MissionsUi::default(),
+            combat: pages::combat::CombatUi::new(ov.tab.as_deref()),
+            log: pages::logbook::LogbookUi::new(ov.tab.as_deref()),
+            map,
+            binds: Default::default(),
+            hud: pages::hud::HudUi::new(ov.tab.as_deref()),
+            // The `display` screenshot run shows Settings' Display card (Hide explanations, Show closed texts again).
+            settings_ui: pages::settings::SettingsUi::new(shot_tab.as_deref() == Some("display")),
+            nav: pages::navigation::NavUi::new(ov.tab.as_deref()),
+            rt,
+            spansh: nexus_spansh::Spansh::new(),
+            accounts: Default::default(),
+            sync,
+            shots,
+            market,
+            market_ui,
+            colo: Default::default(),
+            assistant: if ov.demo && shot.is_some() { crate::assistant::AssistantService::demo() } else { Default::default() },
+            ask_ui: pages::ask::AskUi::new(ov.demo && shot.is_some(), shot.is_some() && ov.tab.as_deref() == Some("tools")),
+            ai_routes: Default::default(),
+            mcp,
+            agents_spansh,
+            overrides: ov,
+            shot,
+            last_jump_count: None,
+            flight: Default::default(),
+            // Test runs read journals nobody is writing: whether the game runs here says nothing about them.
+            game_process: crate::game_process::GameProcess::start(live_run),
+            game_seen_here: false,
+            own_journals,
+            clipboard: None,
+            overlay,
+            xsoverlay: Default::default(),
+            dimmer_check: Some(crate::jobs::Job::spawn(&cc.egui_ctx, crate::notices::old_dimmer_installed)),
+            frame_started: None,
+            // The first frames load fonts and textures: nothing is logged in the first 10 seconds.
+            slow_frame_logged: Some(Instant::now()),
+            window_seen,
+            deposits_rev: (String::new(), 0, 0),
+            support: crate::support::at_start(live_run, restarted, shot_tab.as_deref()),
+            kit,
+            // `--demo` screenshots show the trend line as after ten minutes; a run starts it afresh.
+            eddn_trend: if demo { [61.0, 66.0, 63.0, 72.0, 69.0, 70.0, 66.0, 78.0, 74.0, 81.0, 77.0, 84.0].into() } else { VecDeque::new() },
+            eddn_sampled: demo.then(Instant::now),
+            update,
+            texts_seen: 0,
+        }
+    }
+
+    /// Takes the EDDN feed's rate for the toolbar's trend line every `EDDN_SAMPLE`; with the feed off, the line goes.
+    fn sample_eddn(&mut self) {
+        let Some((_, per_min)) = self.market.feed_state() else {
+            self.eddn_trend.clear();
+            self.eddn_sampled = None;
+            return;
+        };
+        if self.eddn_sampled.is_some_and(|t| t.elapsed() < EDDN_SAMPLE) {
+            return;
+        }
+        self.eddn_sampled = Some(Instant::now());
+        if self.eddn_trend.len() == EDDN_SAMPLES {
+            self.eddn_trend.pop_front();
+        }
+        self.eddn_trend.push_back(per_min as f64);
+    }
+
+    /// Keeps the deposits the Rhino refined at and the locations of Rhinos dropped from a hover: both come from
+    /// Status.json, so only a live run has them.
+    fn remember_deposits(&mut self) {
+        let model = self.core.model.read();
+        let Some(gs) = model.active() else { return };
+        let rev = (gs.cmdr.fid.clone(), gs.mining.spots_rev, gs.mining.drops_rev);
+        if self.deposits_rev == rev {
+            return;
+        }
+        self.deposits_rev = rev;
+        if pages::mining::remember(gs, &mut self.settings.mining) {
+            self.settings_dirty = Some(Instant::now());
+        }
+    }
+
+    /// After every jump, put the next route system on the clipboard (paste into the galaxy map).
+    fn auto_copy_next(&mut self) {
+        let next = {
+            let model = self.core.model.read();
+            let Some(gs) = model.active() else { return };
+            // Arrivals tick off planned waypoints; a carrier route follows its carrier, wherever the commander is.
+            if let Some(p) = self.nav.planned.as_mut() {
+                let carrier = p.carrier().and_then(|k| gs.carrier_of(k).system.as_deref());
+                p.advance(carrier.unwrap_or(&gs.location.system));
+            }
+            // Counted with the setting off too, so switching it on never acts on an old jump.
+            let jumped = jumped(&mut self.last_jump_count, &gs.cmdr.fid, gs.history.jumps.len());
+            if !(jumped && self.settings.auto_copy_next_system) {
+                return;
+            }
+            match pages::navigation::active_route(gs, self.nav.planned.as_ref()).first() {
+                Some(w) => w.system.clone(),
+                None => return,
+            }
+        };
+        if self.clipboard.is_none() {
+            self.clipboard = arboard::Clipboard::new().ok();
+        }
+        if let Some(cb) = self.clipboard.as_mut() {
+            match cb.set_text(next.clone()) {
+                Ok(()) => {
+                    // The route's Next says "copied" while this is still next.
+                    self.nav.copied = Some(next.clone());
+                    self.notify(Alert::new(nexus_journal::Timestamp::now(), nexus_model::AlertKind::Navigation, Priority::Low, format!("Next: {next}")).detail("Copied to clipboard"));
+                }
+                Err(e) => tracing::warn!("clipboard: {e}"),
+            }
+        }
+    }
+
+    /// Shows an alert as a banner and keeps it in the alert history; a repeat within 20 seconds is left out of both.
+    fn notify(&mut self, a: Alert) {
+        if !self.alert_history.push(&a) {
+            return;
+        }
+        self.toasts.push(Toast { alert: a, born: Instant::now() });
+        if self.toasts.len() > 5 {
+            self.toasts.remove(0);
+        }
+    }
+
+    /// A run that follows the game: not a test run, which reads journals nobody is writing (`--journal-dir`, a replay,
+    /// screenshots).
+    fn live_run(&self) -> bool {
+        self.overrides.journal_dir.is_none() && self.shot.is_none()
+    }
+
+    /// A crash writes no `Shutdown`, so the journal alone would have the game running forever: whether it still runs
+    /// comes from its process on this computer, or from a journal quiet since Elite Nexus started (`game_process::gone`).
+    /// The verdict goes into the model, where pages, the overlay and Ask's tools read it. Never in a test run.
+    fn watch_game(&mut self) {
+        let watch = if self.live_run() {
+            let process = self.game_process.running();
+            self.game_seen_here |= process == Some(true);
+            // Read and let go before the model is locked: the core thread takes the two the other way round.
+            let live_lines = self.core.status.read().live_events > 0;
+            Some(crate::game_process::Watch { process, seen_here: self.game_seen_here, absence_final: cfg!(windows) && self.own_journals, live_lines })
+        } else {
+            None
+        };
+        let now = nexus_journal::Timestamp::now();
+        let gone = {
+            let model = self.core.model.read();
+            let Some(gs) = model.active() else { return };
+            let gone = watch.and_then(|w| crate::game_process::gone(gs, w, now));
+            if gone == gs.game_gone {
+                return;
+            }
+            gone
+        };
+        if let Some(gs) = self.core.model.write().active_mut() {
+            gs.game_gone = gone;
+        }
+    }
+
+    /// Follow my flight: when what the commander is doing changes, open the page that fits (`follow::Follower`). Only
+    /// moves between Navigation, Exploration and Exobiology. The snapshot is kept even with the setting off, so
+    /// switching it on never acts on an old transition, and the history read at start never switches.
+    fn follow_flight(&mut self) {
+        let target = {
+            let model = self.core.model.read();
+            let Some(gs) = model.active() else { return };
+            self.flight.step(gs, f64::from(self.settings.auto_page_altitude_km) * 1000.0, self.settings.high_value_threshold)
+        };
+        let Some(target) = target else { return };
+        let following = matches!(self.page, Page::Navigation | Page::Exploration | Page::Exobiology);
+        if self.settings.auto_page && following && self.page != target && self.shot.is_none() && matches!(self.core.status.read().phase, Phase::Live) {
+            self.page = target;
+            // The page's live view, not a planner or another system left open there.
+            match target {
+                Page::Exploration => {
+                    self.explo.tab = pages::exploration::Tab::Current;
+                    self.explo.system = None;
+                }
+                Page::Exobiology => self.exo.tab = pages::exobio::Tab::ThisSystem,
+                _ => {}
+            }
+        }
+    }
+
+    fn screenshot_tick(&mut self, ctx: &egui::Context) {
+        let Some(job) = self.shot.as_mut() else { return };
+        job.frames += 1;
+        // Once the journals are read, or couldn't be (to check the journal problem screen).
+        let ready = matches!(self.core.status.read().phase, Phase::Live | Phase::Error(_));
+        if ready && !job.requested && job.frames > 40 && job.started.elapsed() >= job.delay {
+            ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(Default::default()));
+            job.requested = true;
+        }
+        let img = ctx.input(|i| {
+            i.events.iter().find_map(|e| match e {
+                egui::Event::Screenshot { image, .. } => Some(image.clone()),
+                _ => None,
+            })
+        });
+        if let Some(img) = img {
+            save_png(&job.path, &img);
+            // The last frame drawn, as the PNG shows it.
+            let window = ctx.content_rect();
+            let meta = serde_json::json!({
+                "page": format!("{:?}", self.page),
+                "tab": self.overrides.tab,
+                "window": [window.width(), window.height()],
+                "zoom": ctx.zoom_factor(),
+                "pixels_per_point": ctx.pixels_per_point(),
+                "compact": widgets::compact(ctx),
+                "header": format!("{:?}", self.header_shot.unwrap_or(self.settings.header)),
+                "sidebar": format!("{:?}", self.sidebar_shot.map_or(self.settings.sidebar, |s| s.0)),
+                "sidebar_wide": self.sidebar_shot.map_or(self.settings.sidebar, |s| s.0).full(window.width()),
+            });
+            crate::layout_dump::write(&job.path, meta);
+            ctx.send_viewport_cmd(egui::ViewportCommand::Close);
+        }
+        ctx.request_repaint();
+    }
+
+    fn drain_alerts(&mut self) {
+        // Journal alerts first, then price alerts from the market watcher.
+        let mut incoming: Vec<Alert> = self.core.alerts.try_iter().collect();
+        incoming.extend(self.market.alerts.try_iter());
+        for a in incoming {
+            let prio = match a.priority {
+                Priority::Low => 0,
+                Priority::Normal => 1,
+                Priority::High => 2,
+                Priority::Critical => 3,
+            };
+            if self.settings.tts_enabled && !self.overrides.mute && prio >= self.settings.tts_min_priority
+                && let Some(s) = &a.speech {
+                    self.speaker.say(s.clone());
+                }
+            self.overlay.alert(&a);
+            if self.settings.overlay.xsoverlay && self.shot.is_none() {
+                self.xsoverlay.send(&a);
+            }
+            self.notify(a);
+        }
+    }
+
+    /// The sidebar as docs/DESIGN.md draws it: the app at the top, the pages in their groups, the commander at the foot.
+    /// `wide` shows labels; narrow windows get an icon rail.
+    fn sidebar(&mut self, ui: &mut Ui, wide: bool) {
+        let panel = ui.max_rect();
+        ui.painter().rect_filled(panel, corner::SIDEBAR, pal::SIDEBAR);
+        let inner = panel.shrink2(Vec2::new(12.0, 18.0));
+        let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(inner).layout(Layout::top_down(Align::Min)));
+        let ui = &mut ui;
+        sidebar_app(ui, wide);
+        // A newer version, under the app's name (on the rail its icon alone); a click brings its banner back (update.rs).
+        self.update.sidebar_line(ui, &self.settings.updates, if wide { Some(SIDEBAR_NAME_X) } else { None });
+        // The status first and let go: the core thread locks the model, then the status.
+        let (phase_live, last_live) = {
+            let status = self.core.status.read();
+            (matches!(status.phase, Phase::Live), status.last_live)
+        };
+        let model = self.core.model.read();
+        let gs = model.active();
+        // The pages fill the room above the commander, closer together in a short window, and scroll only if even
+        // that isn't enough.
+        let room = (ui.available_height() - if gs.is_some() { SIDEBAR_FOOT } else { 0.0 }).max(80.0);
+        let fit = NavFit::new(room, wide);
+        egui::ScrollArea::vertical().id_salt("nav").max_height(room).auto_shrink([false, true]).show(ui, |ui| {
+            ui.spacing_mut().item_spacing.y = 1.0;
+            for (i, (group, items)) in Page::GROUPS.iter().enumerate() {
+                if wide {
+                    // Painted, not a `horizontal` row (rows are at least a button tall).
+                    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), fit.label_top + role::LABEL.line + 6.0), Sense::hover());
+                    ui.painter().text(r.left_top() + Vec2::new(10.0, fit.label_top), Align2::LEFT_TOP, *group, role::LABEL.font(), role::LABEL.color);
+                } else if i > 0 {
+                    let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), fit.group_gap), Sense::hover());
+                    ui.painter().hline(r.x_range().shrink(12.0), r.center().y, Stroke::new(1.0, pal::SEPARATOR));
+                }
+                for p in *items {
+                    if nav_item(ui, *p, self.page == *p, wide, fit.item_h) {
+                        self.page = *p;
+                    }
+                }
+            }
+        });
+        if let Some(gs) = gs {
+            let foot = Rect::from_min_max(egui::pos2(inner.left(), inner.bottom() - SIDEBAR_FOOT), inner.max);
+            if commander_foot(ui, foot, gs, game_live(phase_live, last_live, Some(gs)), wide) {
+                self.page = Page::Dashboard;
+            }
+        }
+    }
+
+    /// The line under Settings' title: it can't promise saving when the settings file couldn't be read.
+    fn settings_about(&self) -> &'static str {
+        if self.settings_read_only { "Changes aren't saved this run, so your settings file stays as it was" } else { page_about(Page::Settings) }
+    }
+
+    /// The page's title's tooltip: what the page is. Settings that can't save says so beside its title instead, and its
+    /// tooltip doesn't contradict it.
+    fn page_tip(&self) -> &'static str {
+        if self.page == Page::Settings && self.settings_read_only { "" } else { page_about(self.page) }
+    }
+
+    /// The toolbar capsule's items, left to right: credits, the EDDN feed, uploads sent this session, their pause, the
+    /// live state. `short` 1 gives the credits in short and leaves out the feed's trend line; 2 also the feed's name,
+    /// the uploads still queued and what the pause is for (their tooltips still say). `widest`: the items as wide as
+    /// they can grow with the current settings, for [`capsule_room`] (see there); `short` is then 0.
+    fn toolbar_items(&self, status: &crate::core::CoreStatus, short: u8, widest: bool) -> Vec<CapItem> {
+        let mut items = Vec::new();
+        let model = self.core.model.read();
+        let gs = model.active();
+        if let Some(gs) = gs {
+            let cr = if widest { widest_count(gs.cmdr.credits, 99_999_999_999) } else { gs.cmdr.credits };
+            let figure = if short > 0 { nexus_data::names::compact_credits(cr) } else { nexus_data::names::group_digits(cr) };
+            items.push(CapItem::new(&[(&figure, CAP_FIGURE), (" Cr", CAP_UNIT)]).tip("Credit balance"));
+        }
+        if let Some((connected, per_min)) = self.market.feed_state() {
+            // `--demo` screenshots: the rate where the sample line ends, not the few seconds the run has been connected.
+            let per_min = if self.overrides.demo && self.shot.is_some() { self.eddn_trend.back().map_or(per_min, |v| *v as u64) } else { per_min };
+            let item = if widest { widest_feed_item() } else { feed_item(connected, per_min, &self.eddn_trend, short) };
+            items.push(item);
+        }
+        if self.sync.any_enabled() {
+            let st = self.sync.status();
+            let all = [&st.eddn, &st.edsm, &st.inara, &st.edastro];
+            let sent: u64 = all.iter().map(|x| x.sent).sum();
+            let queued: usize = all.iter().map(|x| x.queued).sum();
+            let (sent, queued) = if widest { (widest_count(i64::try_from(sent).unwrap_or(i64::MAX), 99_999) as u64, queued.max(999)) } else { (sent, queued) };
+            let trouble = widest || all.iter().any(|x| x.paused.is_some() || (x.last_error.is_some() && x.last_success.is_none()));
+            let sent = nexus_data::names::group_digits(i64::try_from(sent).unwrap_or(i64::MAX));
+            let waiting = format!(" · {queued} queued");
+            let mut parts = vec![("Sent ", CAP_DIM), (sent.as_str(), CAP_FIGURE)];
+            if queued > 0 && short < 2 {
+                parts.push((waiting.as_str(), CAP_DIM));
+            }
+            let mut item = CapItem::new(&parts);
+            let mut tip = "Uploads sent this session (EDDN / EDSM / Inara / EDAstro).".to_string();
+            if trouble {
+                item = item.dot(pal::WARN);
+                tip += " A service is paused or turning uploads down.";
+            }
+            items.push(item.action(CapAction::Accounts).tip(tip + " Click for details."));
+        }
+        // One button pauses or resumes every upload that's on; Accounts & sync has a switch for each.
+        let uploads = self.settings.accounts.uploads();
+        if !uploads.is_empty() {
+            let names: Vec<&str> = uploads.iter().map(|u| u.0).collect();
+            let paused: Vec<&str> = uploads.iter().filter(|u| u.1).map(|u| u.0).collect();
+            let what = if short > 1 {
+                ""
+            } else if let [(one, _)] = uploads.as_slice() {
+                *one
+            } else {
+                "uploads"
+            };
+            let item = if paused.is_empty() {
+                let mut tip = format!("Stop sharing with {}, e.g. to keep where you are to yourself. What happens while paused is dropped, not sent later.", crate::settings::and_list(&names));
+                if names.contains(&"EDDN") {
+                    tip += " Prices go to EDDN only when you undock, so pausing while docked keeps a market you just found to yourself.";
+                }
+                CapItem::new(&[(&format!("{} ", icon::PAUSE), CAP_DIM), (format!("Pause {what}").trim_end(), CAP_TEXT)]).tip(tip)
+            } else {
+                let tip = format!("Paused: {}. What happens meanwhile is dropped, not sent later. Click to share again.", crate::settings::and_list(&paused));
+                CapItem::new(&[(&format!("{} ", icon::PLAY), CAP_DIM.with_color(pal::WARN)), (format!("Resume {what}").trim_end(), CAP_TEXT)]).tip(tip)
+            };
+            items.push(item.action(CapAction::TogglePause));
+        }
+        let (label, col) = match &status.phase {
+            Phase::Live => {
+                if game_live(true, status.last_live, gs) { ("Live", pal::GOOD) } else { ("Offline", pal::GRAY) }
+            }
+            Phase::Loading { .. } | Phase::Starting => ("Loading", pal::WARN),
+            Phase::Error(_) => ("Error", pal::BAD),
+        };
+        let tip = if label == "Live" { "The game is running; the journal is followed live." } else { "Waiting for the game." };
+        items.push(CapItem::new(&[(label, CAP_TEXT)]).dot(col).tip(tip));
+        items
+    }
+
+    /// The page's header bar as docs/DESIGN.md draws it (Page anatomy): one panel in the sidebar's material, its top
+    /// level with the sidebar's, as wide as the cards under it. Row 1: the title, the line with the commander's own
+    /// figures beside it (`line`; one that only says what the page is, `about`, is in the title's tooltip), and at the
+    /// right the toolbar capsule and the round buttons (the overlay, its lock, the alert history). The page's own tabs
+    /// (`tabs`) are pills on row 1 after a hairline when everything fits there at its natural width
+    /// ([`widgets::bar_one_row`]), otherwise on a second row; roomy they wrap there, compact
+    /// ([`widgets::compact`]) the ones that don't fit go under More. The tab clicked goes to the page's
+    /// `widgets::page_tabs` this frame. The bar's height comes from the tabs' labels, known before the page draws, so it
+    /// is right in the frame a page or tab changes.
+    fn page_header(&mut self, ui: &mut Ui, title: &str, line: &str, about: &str, tabs: Option<widgets::BarTabs>) {
+        if self.header() == crate::settings::HeaderSize::Roomy {
+            self.roomy_header(ui, title, line, about, tabs);
+            return;
+        }
+        let status = self.core.status.read().clone();
+        let ctx = ui.ctx().clone();
+        let compact = widgets::compact(&ctx);
+        let (line, tip) = title_line(line, about);
+        let m = BarMetrics::new(compact);
+        let bar_w = (ui.available_width() - widgets::GUTTER).max(0.0);
+        let width = |text: &str, look: Role| ui.painter().layout_job(LayoutJob::single_section(text.to_owned(), look.format())).size().x;
+        let title_w = width(title, role::HEADING);
+        // The figures line counts as `BAR_LINE_ROOM` in the choice of rows, whatever it says now (Exploration's changes
+        // when data is sold), and is drawn in the room it gets, ending in an ellipsis when longer. Whether there is one
+        // depends on the page only, for every page with tabs.
+        let line_room = if line.is_empty() { 0.0 } else { BAR_LINE_GAP + BAR_LINE_ROOM };
+        let line_w = if line.is_empty() { 0.0 } else { BAR_LINE_GAP + width(line, role::SECONDARY).min(BAR_LINE_ROOM) };
+        let tabs_w = tabs.as_ref().map_or(0.0, |t| widgets::bar_tabs_width(ui, &t.labels));
+        let buttons = if self.settings.overlay.enabled { 3.0 } else { 2.0 };
+        let buttons_w = buttons * CAP_H + (buttons - 1.0) * space::S8;
+        // The capsule at its widest for the current settings, not as it is now: the feed connecting and then showing its
+        // rate, or the credits gaining a digit, must not move the page under the bar.
+        let cap_w = capsule_room(ui, self.toolbar_items(&status, 0, true));
+        let tabs_need = if tabs.is_some() { BAR_SEP_BEFORE + 1.0 + BAR_SEP_AFTER + tabs_w } else { 0.0 };
+        let need = bar_need(title_w, line_room, tabs_need, cap_w, buttons_w);
+        // One row or two: remembered per page, so a window dragged across the edge, or a figure that grows by a digit,
+        // doesn't make the bar flap.
+        let key = egui::Id::new(("header-bar-one-row", title));
+        let one_row = match &tabs {
+            None => true,
+            Some(_) => {
+                let was = ctx.data(|d| d.get_temp::<bool>(key));
+                let one = widgets::bar_one_row(need, bar_w, was);
+                ctx.data_mut(|d| d.insert_temp(key, one));
+                one
+            }
+        };
+        let tabs_left = BAR_TABS_LEFT;
+        let row2_w = bar_w - tabs_left - BAR_PAD_R;
+        let lines = match &tabs {
+            Some(t) if !one_row => widgets::bar_tab_lines(ui, &t.labels, row2_w, compact) as f32,
+            _ => 0.0,
+        };
+        let row2_h = if lines > 0.0 { BAR_ROW_GAP + lines * widgets::BAR_TAB_H + (lines - 1.0) * widgets::BAR_TAB_ROW_GAP } else { 0.0 };
+        let (bar, _) = ui.allocate_exact_size(Vec2::new(bar_w, 2.0 * m.pad_y + BAR_ROW_H + row2_h), Sense::hover());
+        ui.painter().rect_filled(bar, corner::SIDEBAR, pal::SIDEBAR);
+        crate::layout_dump::mark(ui, "header", bar);
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new("header-bar-bottom"), bar.bottom()));
+        let row1 = Rect::from_min_size(bar.min + Vec2::new(BAR_PAD_L, m.pad_y), Vec2::new(bar_w - BAR_PAD_L - BAR_PAD_R, BAR_ROW_H));
+        let action;
+        let mut right = ui.new_child(egui::UiBuilder::new().max_rect(row1).layout(Layout::right_to_left(Align::Center)));
+        {
+            let ui = &mut right;
+            ui.spacing_mut().item_spacing.x = space::S8;
+            self.toolbar_buttons(ui);
+            // The capsule as long as the room beside the title lets it be: shorter credits to keep the line beside the
+            // title whole, and shorter still to keep the title whole. On one row everything fits at its natural width.
+            let beside_one = title_w + line_w + if one_row { tabs_need } else { 0.0 };
+            let fits = |items: &[CapItem], beside: f32| capsule_width(ui, items) <= ui.available_width() - beside - space::S16;
+            let mut items = self.toolbar_items(&status, 0, false);
+            if !fits(&items, beside_one) {
+                items = self.toolbar_items(&status, 1, false);
+            }
+            if !fits(&items, title_w) {
+                items = self.toolbar_items(&status, 2, false);
+            }
+            action = toolbar_capsule(ui, &items);
+        }
+        // The title, the line beside it and, on one row, the tabs after a hairline, in the room the capsule leaves.
+        let room = Rect::from_min_max(row1.min, egui::pos2((right.min_rect().left() - space::S16).max(row1.left()), row1.bottom()));
+        let mut left = ui.new_child(egui::UiBuilder::new().max_rect(room).layout(Layout::left_to_right(Align::Center)));
+        let mut tabs_rect = None;
+        {
+            let ui = &mut left;
+            ui.spacing_mut().item_spacing.x = 0.0;
+            let t = ui.add(egui::Label::new(role::HEADING.text(title)).truncate());
+            if !tip.is_empty() {
+                t.on_hover_text(tip);
+            }
+            if !line.is_empty() {
+                ui.add_space(BAR_LINE_GAP);
+                // Too long for its room it ends in an ellipsis; the label's own tooltip has it whole. On one row the tabs
+                // keep their room after it.
+                let after = if tabs.is_some() && one_row { BAR_SEP_BEFORE + 1.0 + BAR_SEP_AFTER + tabs_w } else { 0.0 };
+                let max = (ui.available_width() - after).max(0.0);
+                ui.allocate_ui(Vec2::new(max, BAR_ROW_H), |ui| {
+                    ui.add(egui::Label::new(role::SECONDARY.text(line)).truncate());
+                });
+            }
+            if tabs.is_some() && one_row {
+                ui.add_space(BAR_SEP_BEFORE);
+                let (sep, _) = ui.allocate_exact_size(Vec2::new(1.0, BAR_ROW_H), Sense::hover());
+                ui.painter().vline(sep.center().x, (sep.center().y - 10.0)..=(sep.center().y + 10.0), Stroke::new(1.0, pal::SEPARATOR));
+                let x = sep.right() + BAR_SEP_AFTER;
+                tabs_rect = Some(Rect::from_min_size(egui::pos2(x, row1.center().y - widgets::BAR_TAB_H / 2.0), Vec2::new(tabs_w, widgets::BAR_TAB_H)));
+            }
+        }
+        if let Some(t) = &tabs {
+            let rect = tabs_rect.unwrap_or_else(|| Rect::from_min_size(egui::pos2(bar.left() + tabs_left, row1.bottom() + BAR_ROW_GAP), Vec2::new(row2_w, row2_h - BAR_ROW_GAP)));
+            let clicked = widgets::bar_tab_row(ui, egui::Id::new(("header-bar-tabs", title)), rect, t, compact);
+            widgets::set_bar_click(&ctx, clicked);
+        }
+        ui.add_space(m.gap_under - ui.spacing().item_spacing.y);
+        // Done once the page has drawn ([`Self::apply_cap_action`]): opening another page here would draw its body
+        // under this page's bar for a frame.
+        self.cap_action = action;
+    }
+
+    /// Settings › Display › Header and tabs as it applies this frame: a screenshot's `--tab header-roomy` wins.
+    fn header(&self) -> crate::settings::HeaderSize {
+        self.header_shot.unwrap_or(self.settings.header)
+    }
+
+    /// The Roomy header (Settings › Display › Header and tabs; docs/DESIGN.md, Page anatomy): no panel; the title in
+    /// `PAGE_TITLE` with its line under it, the toolbar capsule and the round buttons at the right, then the page's
+    /// tabs as underline tabs ([`widgets::tabs`]) on as many rows as they need, never More (Roomy is never
+    /// [`widgets::compact`]). The line is the commander's figures where the page has them, otherwise what the page is,
+    /// unless Hide explanations is on (then that is in the title's tooltip). The title block is two lines high on every
+    /// page, so a line that comes and goes moves nothing. The tabs are drawn here, in the header's flow, and the click
+    /// goes to the page's `widgets::page_tabs` this frame as the bar's does; their rows follow the width alone.
+    fn roomy_header(&mut self, ui: &mut Ui, title: &str, line: &str, about: &str, tabs: Option<widgets::BarTabs>) {
+        let status = self.core.status.read().clone();
+        let ctx = ui.ctx().clone();
+        let figures = title_line(line, about).0;
+        let hide = crate::texts::read(&ctx, |t| t.hide_explanations);
+        let shown = if !figures.is_empty() { figures } else if hide { "" } else { about };
+        let tip = if shown == about { "" } else { about };
+        let w = (ui.available_width() - widgets::GUTTER).max(0.0);
+        ui.add_space(NO_BAR_TOP);
+        let (head, _) = ui.allocate_exact_size(Vec2::new(w, roomy_head_h()), Sense::hover());
+        let width = |text: &str, look: Role| ui.painter().layout_job(LayoutJob::single_section(text.to_owned(), look.format())).size().x;
+        let title_w = width(title, role::PAGE_TITLE);
+        let lines_w = title_w.max(width(shown, role::BODY));
+        let action;
+        let mut right = ui.new_child(egui::UiBuilder::new().max_rect(head).layout(Layout::right_to_left(Align::Center)));
+        {
+            let ui = &mut right;
+            ui.spacing_mut().item_spacing.x = space::S8;
+            self.toolbar_buttons(ui);
+            // The capsule as long as the room beside the title lets it be: shorter credits to keep the line under the
+            // title whole, and shorter still to keep the title whole.
+            let fits = |items: &[CapItem], beside: f32| capsule_width(ui, items) <= ui.available_width() - beside - space::S16;
+            let mut items = self.toolbar_items(&status, 0, false);
+            if !fits(&items, lines_w) {
+                items = self.toolbar_items(&status, 1, false);
+            }
+            if !fits(&items, title_w) {
+                items = self.toolbar_items(&status, 2, false);
+            }
+            action = toolbar_capsule(ui, &items);
+        }
+        let room = Rect::from_min_max(head.min, egui::pos2((right.min_rect().left() - space::S16).max(head.left()), head.bottom()));
+        let mut left = ui.new_child(egui::UiBuilder::new().max_rect(room).layout(Layout::top_down(Align::Min)));
+        {
+            let ui = &mut left;
+            ui.spacing_mut().item_spacing.y = ROOMY_LINE_GAP;
+            let t = ui.add(egui::Label::new(role::PAGE_TITLE.text(title)).truncate());
+            if !tip.is_empty() {
+                t.on_hover_text(tip);
+            }
+            if !shown.is_empty() {
+                ui.add(egui::Label::new(role::BODY.with_color(pal::DIM).text(shown)).truncate());
+            }
+        }
+        let mut bottom = head.bottom();
+        ui.add_space(ROOMY_UNDER_HEAD - ui.spacing().item_spacing.y);
+        if let Some(t) = &tabs {
+            bottom = roomy_tabs(ui, t, w);
+        }
+        // For tools/dev/spacing-check.ps1, as the bar marks itself: the title block and the tabs under it.
+        crate::layout_dump::mark(ui, "header", Rect::from_min_max(head.min, egui::pos2(head.left() + w, bottom)));
+        // Toasts start under the header, as they start under the bar.
+        ctx.data_mut(|d| d.insert_temp(egui::Id::new("header-bar-bottom"), bottom));
+        self.cap_action = action;
+    }
+
+    /// The round buttons at the header's right, right to left: the alert history, the overlay and its lock.
+    fn toolbar_buttons(&mut self, ui: &mut Ui) {
+        // The alert history, at the far right as macOS keeps its notifications.
+        let unseen = self.alert_history.unseen();
+        let tip = match unseen {
+            0 => "Alerts: every banner shown since Elite Nexus started, newest first, with its time".to_string(),
+            1 => "1 new alert since you last looked. Click for the alert history.".to_string(),
+            n => format!("{n} new alerts since you last looked. Click for the alert history."),
+        };
+        let bell = toolbar_button(ui, icon::BELL, &tip, self.alert_history.is_open(), unseen > 0);
+        if bell.clicked() {
+            self.alert_history.toggle();
+        }
+        self.alert_history.show(&bell);
+        let ov = &mut self.settings.overlay;
+        // Wayland doesn't let a window keep itself above the others; XWayland does.
+        let wayland = cfg!(target_os = "linux") && std::env::var_os("WAYLAND_DISPLAY").is_some_and(|v| !v.is_empty());
+        let tip = match (ov.enabled, wayland) {
+            (true, _) => "Overlay on: the island at the top of the game's screen. Click to switch it off.",
+            (false, true) => {
+                "Overlay: a small island at the top of the game's screen that says what's going on. Wayland doesn't let apps stay on top: to keep it above the game, start Elite Nexus as WAYLAND_DISPLAY= ./EliteNexus (it then runs through XWayland)."
+            }
+            (false, false) => "Overlay: a small island at the top of the game's screen that says what's going on",
+        };
+        if toolbar_button(ui, icon::PICTURE_IN_PICTURE, tip, ov.enabled, false).clicked() {
+            ov.enabled = !ov.enabled;
+            self.settings_dirty = Some(Instant::now());
+        }
+        if ov.enabled {
+            let (glyph, tip) = if ov.locked {
+                (icon::LOCK_SIMPLE, "Locked: clicks go to the game. Click to unlock the overlay, then drag it where you want it.")
+            } else {
+                (icon::LOCK_SIMPLE_OPEN, "Unlocked: drag the overlay to move it, or click it to open its page here. Click to lock it again.")
+            };
+            if toolbar_button(ui, glyph, tip, !ov.locked, false).clicked() {
+                ov.locked = !ov.locked;
+                self.settings_dirty = Some(Instant::now());
+            }
+        }
+    }
+
+    /// What a click in the header bar's capsule (or a notice under it) asked for, done after the page has drawn this
+    /// frame.
+    fn apply_cap_action(&mut self) {
+        match self.cap_action.take() {
+            Some(CapAction::CockpitLights) => {
+                self.hud.show_cockpit();
+                self.page = Page::Hud;
+            }
+            Some(CapAction::MarketDb) => {
+                self.page = Page::Market;
+                self.market_ui.tab = pages::market::Tab::Database;
+            }
+            Some(CapAction::Accounts) => self.page = Page::Accounts,
+            Some(CapAction::TogglePause) => {
+                // Nothing paused: pause them all. Anything paused: resume them all.
+                let acc = &mut self.settings.accounts;
+                let pause = !acc.uploads().iter().any(|u| u.1);
+                acc.pause_uploads(pause);
+                self.sync.apply(&self.settings.accounts);
+                self.settings_dirty = Some(Instant::now());
+            }
+            None => {}
+        }
+    }
+
+    /// Writes settings.json, unless it couldn't be read at start (then the file stays as the commander left it).
+    fn save_settings(&self) {
+        if !self.settings_read_only {
+            self.settings.save(&self.data_dir);
+        }
+    }
+
+    /// The notices, above every page until closed.
+    fn notices(&mut self, ui: &mut Ui) {
+        if let Some(found) = self.dimmer_check.as_mut().and_then(crate::jobs::Job::poll) {
+            self.dimmer_check = None;
+            if found {
+                self.notices.push(crate::notices::old_dimmer());
+            }
+        }
+        // Done once the page has drawn, as a click in the capsule is: the notice sits under the bar.
+        if crate::notices::show(ui, &mut self.notices, &self.data_dir) == Some(crate::notices::Action::CockpitLights) {
+            self.cap_action = Some(CapAction::CockpitLights);
+        }
+    }
+
+    /// The page's own tabs, for the header bar to draw ([`Self::page_header`]); `None` for a page without.
+    fn bar_tabs(&self, ctx: &egui::Context) -> Option<widgets::BarTabs> {
+        use widgets::bar_tabs as of;
+        Some(match self.page {
+            Page::Market => of(&pages::market::TABS, self.market_ui.tab),
+            Page::Engineering => of(&pages::engineering::TABS, self.eng.tab),
+            Page::Exploration => of(&pages::exploration::TABS, self.explo.tab),
+            Page::Exobiology => of(&pages::exobio::TABS, self.exo.tab),
+            Page::Fleet => of(&pages::fleet::TABS, self.fleet.tab),
+            Page::Mining => of(&pages::mining::TABS, self.mining_ui.tab),
+            Page::Combat => of(&pages::combat::TABS, self.combat.tab),
+            Page::Logbook => of(&pages::logbook::TABS, self.log.tab),
+            Page::Hud => pages::hud::bar_tabs(&self.hud),
+            Page::Kit => pages::kit::bar_tabs(&self.kit),
+            Page::Statistics => pages::stats::bar_tabs(ctx),
+            _ => return None,
+        })
+    }
+
+    /// The notices and the update banner: under the header bar, so the bar's top stays level with the sidebar's.
+    /// They end where the bar and the cards end, `GUTTER` short of the page's right edge.
+    fn banners(&mut self, ui: &mut Ui) {
+        let shown = ui.scope(|ui| {
+            ui.set_max_width((ui.available_width() - widgets::GUTTER).max(0.0));
+            self.notices(ui);
+            self.update.banner(ui, &self.settings.updates);
+        });
+        // Nothing to show: the scope took no room, and gives back the spacing it added after itself.
+        if shown.response.rect.height() <= 0.0 {
+            ui.add_space(-ui.spacing().item_spacing.y);
+        } else {
+            crate::layout_dump::mark(ui, "banners", shown.response.rect);
+        }
+    }
+
+    fn content(&mut self, ui: &mut Ui) {
+        widgets::clear_bar_click(ui.ctx());
+        if self.page == Page::Kit {
+            // Sample data only: the kit needs no commander, nor journals read.
+            let tabs = self.bar_tabs(ui.ctx());
+            self.page_header(ui, Page::Kit.label(), page_about(Page::Kit), page_about(Page::Kit), tabs);
+            self.banners(ui);
+            widgets::page_scroll(ui, ("page", Page::Kit as u8), |ui| pages::kit::show(ui, &mut self.kit));
+            return;
+        }
+        let status = self.core.status.read().clone();
+        // Settings with a journal problem draws its header bar (`before_commander`), and the banners under it.
+        let settings_bar = self.page == Page::Settings && matches!(status.phase, Phase::Error(_));
+        if !matches!(status.phase, Phase::Live) && !settings_bar {
+            // No header bar here: the page keeps the room the bar's top would leave.
+            ui.add_space(NO_BAR_TOP);
+            self.banners(ui);
+        }
+        match &status.phase {
+            Phase::Loading { done, total } => {
+                ui.add_space(80.0);
+                ui.vertical_centered(|ui| {
+                    ui.label(RichText::new("Reading your journals…").font(display(22.0)));
+                    ui.add_space(8.0);
+                    ui.scope(|ui| {
+                        ui.set_max_width(400.0);
+                        widgets::bar(ui, *done as f32 / (*total).max(1) as f32, pal::ACCENT, 10.0, None);
+                    });
+                    ui.label(RichText::new(format!("{done} / {total} files")).color(pal::DIM));
+                });
+                return;
+            }
+            Phase::Error(e) => {
+                let hint = format!("{e} If the game runs on another computer, share its journal folder and pick it here.");
+                self.before_commander(ui, &status, icon::WARNING, "Journal problem", &hint);
+                return;
+            }
+            Phase::Starting => return,
+            Phase::Live => {}
+        }
+        let model = self.core.model.read();
+        let Some(gs) = model.active() else {
+            drop(model);
+            if self.page != Page::Settings {
+                ui.add_space(NO_BAR_TOP);
+                self.banners(ui);
+            }
+            let hint = "Start Elite Dangerous: Elite Nexus picks everything up live. If the game runs on another computer, share its journal folder and pick it here.";
+            self.before_commander(ui, &status, icon::USER, "No commander found", hint);
+            return;
+        };
+        let (title, mut subtitle) = page_heading(self.page, gs);
+        // Navigation says where the route it follows goes.
+        if self.page == Page::Navigation
+            && let Some(line) = pages::navigation::header_line(gs, &self.nav)
+        {
+            subtitle = line;
+        }
+        drop(model);
+        if self.page == Page::Settings {
+            subtitle = self.settings_about().to_string();
+        }
+        let tabs = self.bar_tabs(ui.ctx());
+        self.page_header(ui, &title, &subtitle, self.page_tip(), tabs);
+        self.banners(ui);
+        let model = self.core.model.read();
+        let Some(gs) = model.active() else { return };
+        // Whose unsold exobiology list a Clear on the Exobiology page clears, as the model keys its commanders.
+        let cmdr_key = model.active.clone();
+        let mut clear_exobio = None;
+        let scroll = !matches!(self.page, Page::Ask | Page::Exploration | Page::Logbook | Page::GalaxyMap | Page::Fleet | Page::Navigation | Page::Bindings | Page::Market);
+        let page = self.page;
+        let high_value = self.settings.high_value_threshold;
+        let mut settings_changed = false;
+        let mut test_voice = false;
+        let mut restart = false;
+        let mut refresh_voices = false;
+        let mut map_action = None;
+        let mut follow = None;
+        // A "where to get it" panel (Engineering, Missions) opens the Market page on its answer.
+        let mut market_goto = None;
+        // The Fleet carrier page asks Navigation for a route to the carrier, or its planner.
+        let mut carrier_action = None;
+        // A link on the Dashboard opens the page it names.
+        let mut dashboard_goto = None;
+        let route = if page == Page::GalaxyMap { pages::navigation::active_route(gs, self.nav.planned.as_ref()) } else { Vec::new() };
+        let mut body = |ui: &mut Ui| match page {
+            Page::Dashboard => dashboard_goto = pages::dashboard::show(ui, gs, &self.settings.colonisation.hidden),
+            Page::Exploration => follow = pages::exploration::show(ui, gs, &mut self.explo, high_value, &self.spansh, self.rt.handle()),
+            Page::Exobiology => match pages::exobio::show(ui, gs, &mut self.exo, &self.spansh, self.rt.handle(), self.market.db.as_ref()) {
+                Some(pages::exobio::ExoAction::PlotTo(s)) => map_action = Some(pages::galaxy_map::MapAction::PlotTo(s)),
+                Some(pages::exobio::ExoAction::Follow(r)) => follow = Some(r),
+                Some(pages::exobio::ExoAction::ClearUnsold(upto)) => clear_exobio = Some(upto),
+                None => {}
+            },
+            Page::GalaxyMap => map_action = pages::galaxy_map::show(ui, gs, &mut self.map, &route),
+            Page::Mining => {
+                // Where to mine plans towards the end of the active route when no destination is typed.
+                let route_end = match &self.nav.planned {
+                    Some(p) => p.waypoints.last().map(|w| w.system.clone()),
+                    None => gs.route_remaining().last().map(|h| h.star_system.clone()),
+                };
+                let (changed, action, route) = pages::mining::show(ui, gs, &mut self.settings.mining, &mut self.mining_ui, &self.spansh, self.rt.handle(), route_end.as_deref());
+                settings_changed |= changed;
+                if action.is_some() {
+                    map_action = action;
+                }
+                if route.is_some() {
+                    follow = route;
+                }
+            }
+            Page::Colonisation => settings_changed |= pages::colonisation::show(ui, gs, &self.market, &mut self.colo, &mut self.settings.colonisation),
+            Page::Ask => match pages::ask::show(ui, &mut self.assistant, &mut self.ask_ui, &mut self.settings.ai) {
+                pages::ask::AskAction::Ask(question) => {
+                    let tools = crate::ai_tools::NexusTools {
+                        model: self.core.model.clone(),
+                        db: self.market.db.clone(),
+                        index: self.core.index.clone(),
+                        spansh: self.spansh.clone(),
+                        rt: self.rt.handle().clone(),
+                        routes: self.ai_routes.clone(),
+                        caller: crate::ai_tools::Caller::Ask,
+                        budget: crate::ai_tools::Caller::Ask.budget(),
+                    };
+                    let context = crate::ai_tools::context_line(gs);
+                    self.assistant.ask(question, self.settings.ai.provider(), tools, context, ui.ctx());
+                }
+                pages::ask::AskAction::SettingsChanged => settings_changed = true,
+                pages::ask::AskAction::None => {}
+            },
+            Page::Carrier => {
+                let (changed, action) = pages::carrier::show(ui, gs, &mut self.settings.carrier);
+                settings_changed |= changed;
+                carrier_action = action;
+            }
+            Page::Engineering => {
+                let sources = pages::where_to_get::Sources { db: self.market.db.as_ref(), spansh: &self.spansh, rt: self.rt.handle() };
+                let (changed, goto) = pages::engineering::show(ui, gs, &mut self.eng, &mut self.settings.wishlist, &mut self.settings.engineering, &sources);
+                settings_changed |= changed;
+                market_goto = goto;
+            }
+            Page::Fleet => {
+                if let Some(pages::fleet::FleetAction::PlotTo(s)) = pages::fleet::show(ui, gs, &mut self.fleet, &self.spansh, self.rt.handle()) {
+                    map_action = Some(pages::galaxy_map::MapAction::PlotTo(s));
+                }
+            }
+            Page::Missions => {
+                let sources = pages::where_to_get::Sources { db: self.market.db.as_ref(), spansh: &self.spansh, rt: self.rt.handle() };
+                let (changed, goto) = pages::missions::show(ui, gs, &mut self.missions, &mut self.settings.missions, &sources);
+                settings_changed |= changed;
+                market_goto = goto;
+            }
+            Page::Combat => {
+                let feed = self.settings.accounts.eddn_listen;
+                if let Some(pages::combat::CombatAction::PlotTo(s)) = pages::combat::show(ui, gs, self.market.db.as_ref(), feed, &mut self.combat) {
+                    map_action = Some(pages::galaxy_map::MapAction::PlotTo(s));
+                }
+            }
+            Page::Bgs => settings_changed |= pages::bgs::show(ui, gs, &mut self.settings.bgs),
+            Page::Logbook => pages::logbook::show(ui, gs, &mut self.log, &self.core.index),
+            Page::Statistics => pages::stats::show(ui, gs),
+            Page::Settings => {
+                let mut cx = pages::settings::SettingsCtx {
+                    settings: &mut self.settings,
+                    ui: &mut self.settings_ui,
+                    status: &status,
+                    data_dir: &self.data_dir,
+                    changed: false,
+                    test_voice: false,
+                    restart_core: false,
+                    voice: self.speaker.status(),
+                    voices: self.speaker.voices(),
+                    refresh_voices: false,
+                    overlay_see_through: self.overlay.see_through(),
+                    last_screenshot: self.shots.last(),
+                    agents: self.mcp.status(),
+                    update: &mut self.update,
+                    live: self.overrides.journal_dir.is_none() && self.shot.is_none(),
+                };
+                pages::settings::show(ui, &mut cx);
+                settings_changed = cx.changed;
+                test_voice = cx.test_voice;
+                restart = cx.restart_core;
+                refresh_voices = cx.refresh_voices;
+            }
+            Page::Navigation => {
+                settings_changed |=
+                    pages::navigation::show(ui, gs, &mut self.nav, &mut self.settings.auto_copy_next_system, &mut self.settings.carrier, &self.spansh, self.market.db.as_ref(), self.rt.handle())
+            }
+            Page::Bindings => settings_changed |= pages::bindings::show(ui, &mut self.binds, &self.data_dir, &mut self.settings.game_dir),
+            Page::Hud => {
+                let s = &mut self.settings;
+                // Running unless surely stopped: a calibration of the cockpit lights finishes only once the game has closed,
+                // never on a journal that's merely quiet (`GameState::game_stopped`).
+                settings_changed |= pages::hud::show(ui, &mut self.hud, &mut s.hud_themes, &mut s.game_dir, !gs.game_stopped(), (&gs.cmdr.game_version, &gs.cmdr.game_build), self.rt.handle());
+            }
+            Page::Accounts if self.shot.is_some() && self.overrides.tab.as_deref() == Some("sync") => pages::accounts::show_sample(ui, &mut self.accounts),
+            Page::Accounts => {
+                let name = gs.cmdr.name.clone();
+                let status = pages::accounts::StatusView { eddn_feed: self.market.feed_summary().map(|(_, line)| line), uplink: self.sync.status() };
+                settings_changed |= pages::accounts::show(ui, &mut self.settings.accounts, &mut self.accounts, &name, &status);
+                if std::mem::take(&mut self.accounts.check_inara) {
+                    self.sync.check_inara();
+                }
+                if self.sync.any_enabled() {
+                    ui.ctx().request_repaint_after(Duration::from_millis(500));
+                }
+            }
+            Page::Market => {
+                settings_changed |= pages::market::show(ui, gs, &mut self.market, &mut self.market_ui, self.rt.handle(), &mut self.settings.price_watches);
+                // A planned trade run becomes the active route.
+                if let Some(r) = self.market_ui.follow.take() {
+                    follow = Some(r);
+                }
+                // Searches, filters and pins are kept for the next run.
+                if self.market_ui.prefs != self.settings.market {
+                    self.settings.market.clone_from(&self.market_ui.prefs);
+                    self.settings_dirty = Some(Instant::now());
+                }
+                // The feed's counters move every second or so.
+                ui.ctx().request_repaint_after(Duration::from_millis(1000));
+            }
+            // Shown before the commander is looked at (above).
+            Page::Kit => {}
+        };
+        if scroll {
+            widgets::page_scroll(ui, ("page", page as u8), |ui| body(ui));
+        } else {
+            body(ui);
+        }
+        drop(model);
+        // Clear list: the list empties at once, and settings.json keeps how far, for the next time the journals are read.
+        if let (Some(upto), Some(cmdr)) = (clear_exobio, cmdr_key) {
+            self.core.model.write().clear_exobio_unsold(&cmdr, upto);
+            self.settings.exobio.clear(&cmdr, upto);
+            settings_changed = true;
+        }
+        if refresh_voices {
+            self.speaker.refresh_voices();
+        }
+        if let Some(to) = market_goto {
+            self.market_ui.open_source(self.market.db.as_ref(), to);
+            self.page = Page::Market;
+        }
+        if let Some(pages::galaxy_map::MapAction::PlotTo(system)) = map_action {
+            self.nav.to = system;
+            self.nav.pick(pages::navigation::Planner::Exact);
+            self.page = Page::Navigation;
+        }
+        match carrier_action {
+            Some(pages::carrier::CarrierAction::RouteShipTo(system)) => {
+                self.nav.route_ship_to(&system);
+                self.page = Page::Navigation;
+            }
+            Some(pages::carrier::CarrierAction::Plan) => {
+                self.nav.pick(pages::navigation::Planner::Carrier);
+                self.page = Page::Navigation;
+            }
+            Some(pages::carrier::CarrierAction::Administration) => {
+                self.nav.show_admin();
+                self.page = Page::Navigation;
+            }
+            None => {}
+        }
+        // A tour picked on Exploration, Exobiology or Mining becomes the active route.
+        if let Some(route) = follow {
+            self.nav.planned = Some(route);
+            self.nav.pick(pages::navigation::Planner::InGame);
+            self.page = Page::Navigation;
+        }
+        match dashboard_goto {
+            Some(pages::dashboard::Goto::Engineers) => {
+                self.eng.tab = pages::engineering::Tab::Engineers;
+                self.page = Page::Engineering;
+            }
+            Some(pages::dashboard::Goto::Fleet) => {
+                self.fleet.tab = pages::fleet::Tab::Ships;
+                self.page = Page::Fleet;
+            }
+            Some(pages::dashboard::Goto::FindBodies) => {
+                self.explo.tab = pages::exploration::Tab::Find;
+                self.page = Page::Exploration;
+            }
+            Some(pages::dashboard::Goto::Logbook) => {
+                self.log.tab = pages::logbook::Tab::Activity;
+                self.page = Page::Logbook;
+            }
+            None => {}
+        }
+        match self.nav.goto.take() {
+            Some(pages::navigation::Goto::Exploration) => {
+                self.explo.tab = pages::exploration::Tab::Find;
+                self.page = Page::Exploration;
+            }
+            Some(pages::navigation::Goto::Exobiology) => {
+                self.exo.tab = pages::exobio::Tab::Find;
+                self.page = Page::Exobiology;
+            }
+            Some(pages::navigation::Goto::Carrier) => self.page = Page::Carrier,
+            None => {}
+        }
+        self.after_settings(ui.ctx(), settings_changed, test_voice, restart);
+    }
+
+    /// Before a commander is loaded: the journal folder can't be read, or holds no commander yet. Settings opens as
+    /// usual; every other page shows the problem with the journal folder setting right under it (a laptop reading
+    /// another PC's journals has no Saved Games folder of its own to fall back on).
+    fn before_commander(&mut self, ui: &mut Ui, status: &crate::core::CoreStatus, _icon: &str, title: &str, hint: &str) {
+        let settings_page = self.page == Page::Settings;
+        if settings_page {
+            let about = self.settings_about();
+            self.page_header(ui, Page::Settings.label(), about, self.page_tip(), None);
+            self.banners(ui);
+        }
+        let mut cx = pages::settings::SettingsCtx {
+            settings: &mut self.settings,
+            ui: &mut self.settings_ui,
+            status,
+            data_dir: &self.data_dir,
+            changed: false,
+            test_voice: false,
+            restart_core: false,
+            voice: self.speaker.status(),
+            voices: self.speaker.voices(),
+            refresh_voices: false,
+            overlay_see_through: self.overlay.see_through(),
+            last_screenshot: self.shots.last(),
+            agents: self.mcp.status(),
+            update: &mut self.update,
+            live: self.overrides.journal_dir.is_none() && self.shot.is_none(),
+        };
+        // Scrolls: with the settings banner above it, a short window would otherwise cut off the folder's buttons.
+        widgets::page_scroll(ui, ("page", Page::Settings as u8, settings_page), |ui| {
+            if settings_page {
+                pages::settings::show(ui, &mut cx);
+            } else {
+                pages::settings::journal_problem(ui, &mut cx, title, hint);
+            }
+        });
+        let (changed, test_voice, restart) = (cx.changed, cx.test_voice, cx.restart_core);
+        if cx.refresh_voices {
+            self.speaker.refresh_voices();
+        }
+        self.after_settings(ui.ctx(), changed, test_voice, restart);
+    }
+
+    /// Applies what the Settings page changed: services, voice, and reading the journals again from a new folder.
+    fn after_settings(&mut self, ctx: &egui::Context, changed: bool, test_voice: bool, restart: bool) {
+        if changed {
+            self.settings_dirty = Some(Instant::now());
+            self.speaker.set_rate(self.settings.tts_rate);
+            self.speaker.set_volume(self.settings.tts_volume);
+            self.speaker.set_voice(&self.settings.tts_voice);
+            self.speaker.set_engine(self.settings.tts_engine);
+            self.sync.apply(&self.settings.accounts);
+            self.shots.apply(&self.settings.screenshots);
+            self.market.set_watches(&self.settings.price_watches);
+            self.market.set_listen(self.settings.accounts.eddn_listen, self.rt.handle());
+            let on = self.settings.ai.agents && self.shot.is_none();
+            self.mcp.apply(on, || agent_tools(&self.core, self.market.db.clone(), self.rt.handle(), &self.agents_spansh), self.rt.handle());
+        }
+        if test_voice {
+            self.speaker.say("Elite Nexus voice check. All systems nominal, commander.");
+        }
+        if restart {
+            self.core = start_core(ctx, self.overrides.journal_dir.as_ref().or(self.settings.journal_dir.as_ref()), self.market.history_sink(), &self.settings);
+            self.sync.attach(&self.core);
+            self.shots.attach(&self.core);
+            self.market.attach(&self.core);
+            self.mcp.attach(agent_tools(&self.core, self.market.db.clone(), self.rt.handle(), &self.agents_spansh));
+            // A new model: Follow my flight starts afresh instead of comparing it with the old one.
+            self.flight = Default::default();
+            // Another journal folder may be another computer's: the game seen here says nothing about it.
+            self.game_seen_here = false;
+            self.own_journals = self.overrides.journal_dir.is_none() && self.settings.journal_dir.is_none();
+            // Nor does the old count of jumps: one more in the journals read now isn't a jump just made.
+            self.last_jump_count = None;
+        }
+    }
+
+    /// Alerts as macOS-style notification banners, top right, newest first. None over the open alert history, which
+    /// lists them at its top anyway.
+    fn toasts(&mut self, ctx: &egui::Context) {
+        let life = Duration::from_secs_f32(self.settings.toast_seconds.max(1.0));
+        self.toasts.retain(|t| t.born.elapsed() < life);
+        if self.toasts.is_empty() || self.alert_history.is_open() {
+            return;
+        }
+        ctx.request_repaint_after(Duration::from_millis(100));
+        // Under the header bar, lined up with its right edge (the page's margin and the gutter from the window's right).
+        let right = if ctx.content_rect().width() >= 1180.0 { 28.0 } else { 24.0 } + widgets::GUTTER;
+        let below = ctx.data(|d| d.get_temp::<f32>(egui::Id::new("header-bar-bottom"))).unwrap_or(80.0) + space::S12;
+        egui::Area::new(egui::Id::new("toasts"))
+            .anchor(Align2::RIGHT_TOP, [-right, below])
+            .order(egui::Order::Foreground)
+            .interactable(false)
+            .show(ctx, |ui| {
+                ui.set_width(360.0);
+                for t in self.toasts.iter().rev() {
+                    let age = t.born.elapsed().as_secs_f32();
+                    // Slide in from the right, fade out at the end.
+                    let fade = ((life.as_secs_f32() - age) / 0.5).clamp(0.0, 1.0);
+                    let enter = (age / 0.25).clamp(0.0, 1.0);
+                    let slide = (1.0 - enter).powi(3) * 40.0;
+                    let tint = crate::alert_history::tint(t.alert.priority);
+                    let top = ui.cursor().min;
+                    let width = 360.0;
+                    // Measure first so the glass is drawn under the text.
+                    let title = ui.painter().layout(t.alert.title.clone(), display(size::BODY), pal::TEXT.gamma_multiply(fade), width - 76.0);
+                    let detail = (!t.alert.detail.is_empty()).then(|| ui.painter().layout(t.alert.detail.clone(), egui::FontId::proportional(size::FOOTNOTE), pal::DIM.gamma_multiply(fade), width - 76.0));
+                    let h = 14.0 + 18.0 + title.size().y + detail.as_ref().map_or(0.0, |d| d.size().y + 2.0) + 14.0;
+                    let rect = Rect::from_min_size(top + Vec2::new(slide, 0.0), Vec2::new(width, h));
+                    let p = ui.painter();
+                    p.add(egui::Shadow { offset: [0, 10], blur: 30, spread: 0, color: Color32::from_black_alpha((120.0 * fade) as u8) }.as_shape(rect, CornerRadius::same(18)));
+                    p.rect_filled(rect, CornerRadius::same(18), Color32::from_rgb(52, 52, 56).gamma_multiply(fade));
+                    p.rect_stroke(rect, CornerRadius::same(18), Stroke::new(1.0, Color32::from_white_alpha((20.0 * fade) as u8)), egui::StrokeKind::Inside);
+                    // App icon, kind and time, then the message.
+                    let icon_rect = Rect::from_min_size(rect.min + Vec2::new(14.0, 14.0), Vec2::splat(34.0));
+                    paint_app_tile(p, icon_rect, fade);
+                    let x = icon_rect.right() + 12.0;
+                    p.text(egui::pos2(x, rect.top() + 14.0), Align2::LEFT_TOP, t.alert.kind.label().to_uppercase(), display(size::CAPTION), tint.gamma_multiply(fade));
+                    p.text(egui::pos2(rect.right() - 14.0, rect.top() + 14.0), Align2::RIGHT_TOP, "now", egui::FontId::proportional(size::CAPTION), pal::DIM.gamma_multiply(fade));
+                    let mut y = rect.top() + 14.0 + 18.0;
+                    let th = title.size().y;
+                    p.galley(egui::pos2(x, y), title, pal::TEXT);
+                    y += th + 2.0;
+                    if let Some(d) = detail {
+                        p.galley(egui::pos2(x, y), d, pal::DIM);
+                    }
+                    ui.allocate_space(Vec2::new(width, h));
+                    ui.add_space(10.0);
+                }
+            });
+    }
+}
+
+/// The tools AI agents get over MCP: the commander's model and journal, the market database, a Spansh client of their
+/// own. They plan no routes, so theirs go nowhere.
+fn agent_tools(core: &Core, db: Option<nexus_galaxy::GalaxyDb>, rt: &tokio::runtime::Handle, spansh: &nexus_spansh::Spansh) -> crate::ai_tools::NexusTools {
+    crate::ai_tools::NexusTools {
+        model: core.model.clone(),
+        db,
+        index: core.index.clone(),
+        spansh: spansh.clone(),
+        rt: rt.clone(),
+        routes: Default::default(),
+        caller: crate::ai_tools::Caller::Mcp,
+        budget: crate::ai_tools::Caller::Mcp.budget(),
+    }
+}
+
+/// Reads the journals into a new model, which starts with what the settings keep from earlier runs: the Rhino drops
+/// and how far each commander cleared their unsold exobiology list.
+fn start_core(ctx: &egui::Context, journal_dir: Option<&PathBuf>, history: Option<crate::core::HistorySink>, settings: &Settings) -> Core {
+    let repaint_ctx = ctx.clone();
+    Core::start(journal_dir.cloned(), move || repaint_ctx.request_repaint(), history, pages::mining::drops(&settings.mining), settings.exobio.cleared.clone())
+}
+
+#[derive(Clone, Copy)]
+enum CapAction {
+    MarketDb,
+    Accounts,
+    TogglePause,
+    /// Not the capsule's: the old-dimmer notice's button, under the bar, opening HUD & cockpit › Cockpit lights.
+    CockpitLights,
+}
+
+/// One item in the toolbar capsule: a status dot, text in one or more roles, the feed's trend line; what a click on it
+/// does.
+struct CapItem {
+    dot: Option<Color32>,
+    text: LayoutJob,
+    trend: Vec<f64>,
+    tip: String,
+    action: Option<CapAction>,
+}
+
+impl CapItem {
+    /// The item's text, each part in its role (`27,625,680,057` in `CAP_FIGURE`, ` Cr` in `CAP_UNIT`).
+    fn new(parts: &[(&str, Role)]) -> Self {
+        let mut text = LayoutJob::default();
+        for (part, look) in parts {
+            text.append(part, 0.0, look.format());
+        }
+        CapItem { dot: None, text, trend: Vec::new(), tip: String::new(), action: None }
+    }
+    fn dot(mut self, c: Color32) -> Self {
+        self.dot = Some(c);
+        self
+    }
+    fn tip(mut self, t: impl Into<String>) -> Self {
+        self.tip = t.into();
+        self
+    }
+    fn action(mut self, a: CapAction) -> Self {
+        self.action = Some(a);
+        self
+    }
+    /// Its width in the capsule, its text `text` wide.
+    fn width(&self, text: f32) -> f32 {
+        let dot = if self.dot.is_some() { CAP_DOT + space::S8 } else { 0.0 };
+        let trend = if self.trend.len() >= 2 { space::S8 + CAP_TREND.x } else { 0.0 };
+        dot + text + trend
+    }
+}
+
+/// The toolbar capsule and its round buttons are 36 high; the capsule pads 16 at its ends and keeps 14 either side of
+/// the hairlines between its items.
+const CAP_H: f32 = 36.0;
+const CAP_PAD: f32 = 16.0;
+const CAP_GAP: f32 = 14.0;
+/// A status dot's width, and the feed's trend line.
+const CAP_DOT: f32 = 7.0;
+const CAP_TREND: Vec2 = Vec2::new(56.0, 16.0);
+/// The capsule's text: 13 pt, figures SemiBold with tabular digits, units Medium in `DIM`.
+const CAP_TEXT: Role = Role { color: pal::TEXT, ..role::SECONDARY };
+const CAP_DIM: Role = role::SECONDARY;
+const CAP_FIGURE: Role = CAP_TEXT.semibold().tabular();
+const CAP_UNIT: Role = Role { weight: Weight::Medium, ..role::SECONDARY };
+
+/// The page's top margin is the header bar's (10, level with the sidebar's top); a view without the bar (reading the
+/// journals, no commander yet) starts this much lower, where the page started before the bar.
+const NO_BAR_TOP: f32 = 18.0;
+
+/// The header bar's first row, as tall as the capsule and the round buttons in it.
+const BAR_ROW_H: f32 = 36.0;
+/// From the bar's left edge to the title: the text inside the cards under it starts there too.
+const BAR_PAD_L: f32 = 20.0;
+const BAR_PAD_R: f32 = 12.0;
+/// Between the title and the line beside it.
+const BAR_LINE_GAP: f32 = 12.0;
+/// What the line beside the title counts as when the bar picks one row or two, whatever it says now. Wide enough for
+/// the lines the pages with tabs write ("Exobiologist: Elite V", "26 engineers unlocked", Exploration's "1,234 systems
+/// explored · 12 with unsold data, 45.2M"); Exploration's longest ("… · all sold, the last on 03 Dec for 120.5M")
+/// ends in an ellipsis where the room is that tight.
+const BAR_LINE_ROOM: f32 = 340.0;
+/// Around the hairline before the tabs on a bar of one row.
+const BAR_SEP_BEFORE: f32 = 16.0;
+const BAR_SEP_AFTER: f32 = 12.0;
+/// Between the bar's first row and the row of tabs under it.
+const BAR_ROW_GAP: f32 = 4.0;
+/// Where the second row of tabs starts: a pill's own room left of the title, so the first pill's text lines up under it.
+const BAR_TABS_LEFT: f32 = BAR_PAD_L - 12.0;
+
+/// Between the Roomy header's title and the line under it.
+const ROOMY_LINE_GAP: f32 = 2.0;
+/// Under the Roomy header's title block, to its tabs or, on a page without tabs, to the content: more than the 16
+/// between blocks, because the title block is a heading with no panel around it and needs the air to read as one.
+const ROOMY_UNDER_HEAD: f32 = space::S24;
+
+/// The Roomy header's title block: the title and its line, or the round buttons if taller. The same on every page.
+fn roomy_head_h() -> f32 {
+    (role::PAGE_TITLE.line + ROOMY_LINE_GAP + role::BODY.line).max(CAP_H)
+}
+
+/// The Roomy header's tabs, `w` wide: underline tabs on as many rows as they need, the clicked one handed to the
+/// page's `widgets::page_tabs` this frame, then the gap the content starts under. Returns the tabs' bottom.
+fn roomy_tabs(ui: &mut Ui, tabs: &widgets::BarTabs, w: f32) -> f32 {
+    let options: Vec<(usize, &str)> = tabs.labels.iter().copied().enumerate().collect();
+    let row = ui.scope(|ui| {
+        ui.set_max_width(w);
+        widgets::tabs(ui, tabs.selected, &options)
+    });
+    widgets::set_bar_click(ui.ctx(), row.inner);
+    widgets::page_gap(ui);
+    row.response.rect.bottom()
+}
+
+/// What differs between the roomy and the compact bar: the room above and below its rows, and the gap under it.
+struct BarMetrics {
+    pad_y: f32,
+    gap_under: f32,
+}
+
+impl BarMetrics {
+    fn new(compact: bool) -> Self {
+        if compact { BarMetrics { pad_y: 6.0, gap_under: space::S12 } } else { BarMetrics { pad_y: 8.0, gap_under: space::S16 } }
+    }
+}
+
+/// What the header bar shows beside a page's title, and what the title's tooltip says. A line with the commander's own
+/// figures (`line`) shows; one that only says what the page is (`about`, from [`page_about`]) never does: it is the
+/// tooltip, always.
+fn title_line<'a>(line: &'a str, about: &'a str) -> (&'a str, &'a str) {
+    (if line == about { "" } else { line }, about)
+}
+
+/// How wide the header bar's first row has to be for everything on one row: the title, the line's room (`line`: 0 or
+/// `BAR_LINE_GAP + BAR_LINE_ROOM`), the tabs with their hairline, the capsule's room and the round buttons.
+fn bar_need(title: f32, line: f32, tabs: f32, capsule: f32, buttons: f32) -> f32 {
+    BAR_PAD_L + title + line + tabs + space::S16 + capsule + space::S8 + buttons + BAR_PAD_R
+}
+
+/// How wide the capsule holding `items` is.
+fn capsule_width(ui: &Ui, items: &[CapItem]) -> f32 {
+    let widths: f32 = items.iter().map(|it| it.width(ui.painter().layout_job(it.text.clone()).size().x)).sum();
+    2.0 * CAP_PAD + widths + items.len().saturating_sub(1) as f32 * (2.0 * CAP_GAP + 1.0)
+}
+
+/// The room the header bar keeps for the capsule when it decides one row or two: the capsule of `widest` items
+/// (`toolbar_items(.., widest: true)`, whose last item is the live state) with the widest state label. So the bar's
+/// height changes only with the window, the page or a setting, never with what the feed or the game is doing.
+fn capsule_room(ui: &Ui, mut items: Vec<CapItem>) -> f32 {
+    let mut room: f32 = 0.0;
+    for label in ["Live", "Offline", "Loading", "Error"] {
+        if let Some(last) = items.last_mut() {
+            *last = CapItem::new(&[(label, CAP_TEXT)]).dot(pal::GOOD);
+        }
+        room = room.max(capsule_width(ui, &items));
+    }
+    room
+}
+
+/// A count for the widest capsule: one digit more than `n`, and never under `floor`, so it holds still while `n` grows.
+fn widest_count(n: i64, floor: i64) -> i64 {
+    n.max(0).saturating_mul(10).saturating_add(9).max(floor)
+}
+
+/// The EDDN feed's item in the capsule: `connected` with its rate per minute (`short` 0 adds the `trend` line, 2 drops
+/// the feed's name), or still connecting.
+fn feed_item(connected: bool, per_min: u64, trend: &VecDeque<f64>, short: u8) -> CapItem {
+    let mut tip = "Live market feed from EDDN: messages received in the last minute.".to_string();
+    let item = if connected {
+        let rate = format!("{per_min}/min");
+        let mut item = if short > 1 { CapItem::new(&[(&rate, CAP_FIGURE)]) } else { CapItem::new(&[("EDDN ", CAP_DIM), (&rate, CAP_FIGURE)]) };
+        if short == 0 && trend.len() >= 2 {
+            item.trend = trend.iter().copied().collect();
+            tip += " The line shows how that went over the last ten minutes (since Elite Nexus started, if that's less).";
+        }
+        item.dot(pal::GOOD)
+    } else {
+        tip = "Connecting to EDDN's live market feed.".to_string();
+        CapItem::new(&[("EDDN…", CAP_DIM)]).dot(pal::WARN)
+    };
+    item.action(CapAction::MarketDb).tip(tip + " Click for the market database.")
+}
+
+/// The feed's item at its widest: connected, five figures a minute and the trend line.
+fn widest_feed_item() -> CapItem {
+    feed_item(true, 99_999, &VecDeque::from([0.0, 0.0]), 0)
+}
+
+/// The toolbar capsule as docs/DESIGN.md draws it: its items in a row with hairlines between them, those that do
+/// something lit on hover. Returns the action of the item clicked.
+fn toolbar_capsule(ui: &mut Ui, items: &[CapItem]) -> Option<CapAction> {
+    let galleys: Vec<_> = items.iter().map(|it| ui.painter().layout_job(it.text.clone())).collect();
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(capsule_width(ui, items), CAP_H), Sense::hover());
+    let p = ui.painter().clone();
+    p.rect_filled(rect, corner::ROUND, pal::CARD);
+    p.rect_stroke(rect, corner::ROUND, Stroke::new(1.0, pal::CARD_HI), egui::StrokeKind::Inside);
+    let mid = rect.center().y;
+    let mut clicked = None;
+    let mut x = rect.left() + CAP_PAD;
+    for (i, (it, g)) in items.iter().zip(galleys).enumerate() {
+        if i > 0 {
+            p.vline(x + CAP_GAP, (mid - 8.0)..=(mid + 8.0), Stroke::new(1.0, pal::SEPARATOR));
+            x += 2.0 * CAP_GAP + 1.0;
+        }
+        let w = it.width(g.size().x);
+        let hit = Rect::from_min_max(egui::pos2(x - CAP_GAP / 2.0, rect.top()), egui::pos2(x + w + CAP_GAP / 2.0, rect.bottom()));
+        let r = ui.interact(hit, resp.id.with(i), if it.action.is_some() { Sense::click() } else { Sense::hover() });
+        if it.action.is_some() {
+            r.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, it.text.text.trim()));
+            if r.hovered() || r.has_focus() {
+                p.rect_filled(hit.shrink2(Vec2::new(0.0, 5.0)), corner::ROUND, pal::CARD_HI);
+            }
+        }
+        let mut tx = x;
+        if let Some(d) = it.dot {
+            p.circle_filled(egui::pos2(x + CAP_DOT / 2.0, mid), CAP_DOT / 2.0, d);
+            tx += CAP_DOT + space::S8;
+        }
+        let text_w = g.size().x;
+        p.galley(egui::pos2(tx, mid - g.size().y / 2.0), g, pal::TEXT);
+        if it.trend.len() >= 2 {
+            let line = Rect::from_min_size(egui::pos2(tx + text_w + space::S8, mid - CAP_TREND.y / 2.0), CAP_TREND);
+            p.add(egui::Shape::line(widgets::trend_points(line, &it.trend), Stroke::new(1.5, pal::BLUE)));
+        }
+        let r = if it.tip.is_empty() { r } else { r.on_hover_text(it.tip.as_str()) };
+        if r.clicked() {
+            clicked = it.action;
+        }
+        x += w;
+    }
+    clicked
+}
+
+/// A round toolbar button: its icon in `DIM`, in `ACCENT` while what it switches is `on`. `news` puts an accent dot on
+/// its corner (the bell, with alerts not yet seen).
+fn toolbar_button(ui: &mut Ui, glyph: &str, tip: &str, on: bool, news: bool) -> egui::Response {
+    let (rect, resp) = ui.allocate_exact_size(Vec2::splat(CAP_H), Sense::click());
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::Button, true, on, tip));
+    let p = ui.painter();
+    let hovered = resp.hovered() || resp.has_focus();
+    let fill = if hovered { ui.visuals().widgets.hovered.weak_bg_fill } else { pal::CARD };
+    p.rect_filled(rect, corner::ROUND, fill);
+    p.rect_stroke(rect, corner::ROUND, Stroke::new(1.0, pal::CARD_HI), egui::StrokeKind::Inside);
+    let ink = if on {
+        pal::ACCENT
+    } else if hovered {
+        pal::TEXT
+    } else {
+        pal::DIM
+    };
+    p.text(rect.center(), Align2::CENTER_CENTER, glyph, egui::FontId::proportional(18.0), ink);
+    if news {
+        // 8 across, 7 from the top and 8 from the right, ringed in the button's own fill.
+        let dot = egui::pos2(rect.right() - 12.0, rect.top() + 11.0);
+        p.circle_filled(dot, 6.0, fill);
+        p.circle_filled(dot, 4.0, pal::ACCENT);
+    }
+    resp.on_hover_text(tip)
+}
+
+/// A jump since the last look (`last`): one more than then, by the same commander. The first look (after the journals
+/// are read, or read again) and another commander only take the count, so loading one with more jumps copies nothing.
+fn jumped(last: &mut Option<(String, usize)>, fid: &str, jumps: usize) -> bool {
+    let more = last.as_ref().is_some_and(|(f, n)| f == fid && jumps > *n);
+    if last.as_ref().is_none_or(|(f, n)| *n != jumps || f != fid) {
+        *last = Some((fid.to_string(), jumps));
+    }
+    more
+}
+
+/// The game is running and its journal followed live (`phase_live`): it has neither closed nor ended without a
+/// `Shutdown` (`GameState::game_running`), or, between a `Shutdown` and its next `LoadGame`, it wrote something in the
+/// last two minutes (`last_live`). A game found gone after a crash isn't live, however recent its last line.
+fn game_live(phase_live: bool, last_live: Option<Instant>, gs: Option<&nexus_model::GameState>) -> bool {
+    let fresh = last_live.is_some_and(|t| t.elapsed() < Duration::from_secs(120));
+    phase_live && !gs.is_some_and(|g| g.game_gone.is_some()) && (fresh || gs.is_some_and(|g| g.game_running()))
+}
+
+/// Sample alerts for `--demo` screenshots of the alert history, oldest first.
+fn demo_alerts() -> Vec<Alert> {
+    use nexus_model::AlertKind;
+    let ago = |min: i64| nexus_journal::Timestamp(nexus_journal::Timestamp::now().0 - min * 60);
+    vec![
+        Alert::new(ago(52), AlertKind::Exploration, Priority::Low, "System scan complete").detail("23 bodies, ~4.1 M Cr"),
+        Alert::new(ago(47), AlertKind::Exploration, Priority::High, "Earth-like world").detail("Brestla A 1 · 3.2 M Cr if mapped, first discovery"),
+        Alert::new(ago(31), AlertKind::Exobiology, Priority::Normal, "Stratum Tectonicas: sample 1 of 3").detail("Move at least 500 m before the next sample"),
+        Alert::new(ago(12), AlertKind::Combat, Priority::High, "Interdiction").detail("By Lucan Ward"),
+        Alert::new(ago(9), AlertKind::Navigation, Priority::High, "Next star is not scoopable").detail("Brestla AB-C d14 — White dwarf; fuel 38%"),
+        Alert::new(ago(2), AlertKind::Navigation, Priority::Low, "Next: Brestla AB-C d14").detail("Copied to clipboard"),
+    ]
+}
+
+/// The app icon: Elite orange tile with the diamond, as in the Dock.
+fn paint_app_tile(p: &egui::Painter, rect: Rect, fade: f32) {
+    let r = CornerRadius::same((rect.width() * 0.26) as u8);
+    p.rect_filled(rect, r, pal::ACCENT.gamma_multiply(fade));
+    // A lighter top half gives the tile some depth.
+    let top = Rect::from_min_max(rect.min, egui::pos2(rect.max.x, rect.center().y));
+    p.with_clip_rect(top).rect_filled(rect, r, Color32::from_white_alpha((28.0 * fade) as u8));
+    p.text(rect.center(), Align2::CENTER_CENTER, icon::DIAMOND, egui::FontId::proportional(rect.width() * 0.58), pal::ON_ACCENT.gamma_multiply(fade));
+}
+
+/// Small text in `DIM`: the version under the app's name, where the commander is.
+const SMALL: Role = Role { weight: Weight::Regular, ..role::LABEL };
+
+/// The app at the top of the sidebar: its tile, name and version (the tile alone on the rail).
+/// How far the app's name sits from the sidebar's inner edge: the tile's 8 in, its 32 and 11 more.
+const SIDEBAR_NAME_X: f32 = 8.0 + 32.0 + 11.0;
+
+fn sidebar_app(ui: &mut Ui, wide: bool) {
+    const TILE: f32 = 32.0;
+    let (row, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 2.0 + TILE + 10.0), Sense::hover());
+    if !wide {
+        // The rail has no room for the name and version: the tile says them.
+        resp.on_hover_text(format!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+    }
+    let left = if wide { row.left() + 8.0 } else { row.center().x - TILE / 2.0 };
+    let tile = Rect::from_min_size(egui::pos2(left, row.top() + 2.0), Vec2::splat(TILE));
+    let p = ui.painter();
+    paint_app_tile(p, tile, 1.0);
+    if wide {
+        let name = p.layout_job(LayoutJob::single_section("Elite Nexus".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
+        let version = p.layout_job(LayoutJob::single_section(env!("CARGO_PKG_VERSION").into(), SMALL.format()));
+        let top = tile.center().y - (name.size().y + version.size().y) / 2.0;
+        let x = row.left() + SIDEBAR_NAME_X;
+        let below = top + name.size().y;
+        p.galley(egui::pos2(x, top), name, pal::TEXT);
+        p.galley(egui::pos2(x, below), version, pal::DIM);
+    }
+}
+
+/// The commander's foot of the sidebar: a hairline 20 under the pages, then 14 lower their initials, name and status.
+const SIDEBAR_FOOT: f32 = 20.0 + 1.0 + 14.0 + 32.0;
+
+/// How tall the sidebar's rows are: 34 pt with roomy group labels while the window has the height for them, closer
+/// together in a short one, down to 28 pt (docs/DESIGN.md's least for a control); a window shorter still scrolls the
+/// list.
+struct NavFit {
+    item_h: f32,
+    /// Room over a group's label; on the rail, between the groups.
+    label_top: f32,
+    group_gap: f32,
+}
+
+impl NavFit {
+    fn new(room: f32, wide: bool) -> Self {
+        let groups = Page::GROUPS.len() as f32;
+        let items = Page::GROUPS.iter().map(|g| g.1.len()).sum::<usize>() as f32;
+        // Each row and label is 1 pt from the next.
+        let (natural, give) = if wide {
+            (groups * (16.0 + role::LABEL.line + 6.0 + 1.0) + items * (34.0 + 1.0), groups * 10.0 + items * 6.0)
+        } else {
+            ((groups - 1.0) * (16.0 + 1.0) + items * (34.0 + 1.0), (groups - 1.0) * 8.0 + items * 6.0)
+        };
+        let t = ((natural - room) / give).clamp(0.0, 1.0);
+        NavFit { item_h: 34.0 - 6.0 * t, label_top: 16.0 - 10.0 * t, group_gap: 16.0 - 8.0 * t }
+    }
+}
+
+/// The commander at the foot of the sidebar: their initials, name, and whether the game is running and where. Hover for
+/// the ship and what they're doing, click for the Dashboard. Returns true if clicked.
+fn commander_foot(ui: &mut Ui, foot: Rect, gs: &nexus_model::GameState, live: bool, wide: bool) -> bool {
+    let line = foot.top() + 20.0;
+    ui.painter().hline(foot.x_range(), line + 0.5, Stroke::new(1.0, pal::SEPARATOR));
+    let hit = Rect::from_min_max(egui::pos2(foot.left(), line + 7.0), egui::pos2(foot.right(), foot.bottom() + 7.0));
+    let resp = ui.interact(hit, ui.id().with("commander"), Sense::click());
+    let p = ui.painter();
+    if resp.hovered() || resp.has_focus() {
+        p.rect_filled(hit, corner::CONTROL, nav_hover());
+    }
+    let avatar = if wide { egui::pos2(foot.left() + 8.0 + 16.0, line + 15.0 + 16.0) } else { egui::pos2(foot.center().x, line + 15.0 + 16.0) };
+    p.circle_filled(avatar, 16.0, pal::CARD_HI);
+    let initials: String = gs.cmdr.name.split_whitespace().filter_map(|w| w.chars().next()).take(2).collect::<String>().to_uppercase();
+    p.text(avatar, Align2::CENTER_CENTER, &initials, role::LABEL.semibold().font(), pal::TEXT);
+    let ship = gs.fleet.current().map(|s| if s.name.trim().is_empty() { s.type_name.clone() } else { format!("{} · {}", s.name, s.type_name) }).unwrap_or_default();
+    let (dot, state) = if live { (pal::GOOD, "In game") } else { (pal::GRAY, "Offline") };
+    if wide {
+        let x = avatar.x + 16.0 + 10.0;
+        let width = (foot.right() - 8.0 - x).max(0.0);
+        let one_line = |text: String, look: Role, width: f32| {
+            let mut job = LayoutJob::single_section(text, look.format());
+            job.wrap = egui::text::TextWrapping::truncate_at_width(width);
+            p.layout_job(job)
+        };
+        let name = one_line(format!("CMDR {}", gs.cmdr.name), role::SECONDARY.semibold().with_color(pal::TEXT), width);
+        let status = one_line(format!("{state} · {}", gs.location.system), SMALL, width - 12.0);
+        let top = avatar.y - (name.size().y + status.size().y) / 2.0;
+        let below = top + name.size().y;
+        p.circle_filled(egui::pos2(x + 3.0, below + status.size().y / 2.0), 3.0, dot);
+        p.galley(egui::pos2(x, top), name, pal::TEXT);
+        p.galley(egui::pos2(x + 12.0, below), status, pal::DIM);
+    }
+    let tip = if wide { format!("{ship}\n{} · {}", gs.location.system, gs.location.situation()) } else { format!("CMDR {}\n{ship}\n{state} · {}", gs.cmdr.name, gs.location.system) };
+    resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, format!("CMDR {}: open the Dashboard", gs.cmdr.name)));
+    resp.on_hover_text(tip).clicked()
+}
+
+/// A hovered row in the sidebar: halfway from a card to `CARD_HI`.
+fn nav_hover() -> Color32 {
+    pal::CARD.lerp_to_gamma(pal::CARD_HI, 0.5)
+}
+
+/// A page in the sidebar: its icon in `ACCENT` and its name, the current one on `CARD_HI` in SemiBold. On the rail, the
+/// icon alone (the current one in `ACCENT`), its name on hover.
+fn nav_item(ui: &mut Ui, page: Page, selected: bool, wide: bool, height: f32) -> bool {
+    let (rect, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), height), Sense::click());
+    resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::SelectableLabel, true, selected, page.label()));
+    let p = ui.painter();
+    if selected {
+        p.rect_filled(rect, corner::CONTROL, pal::CARD_HI);
+    } else if resp.hovered() {
+        p.rect_filled(rect, corner::CONTROL, nav_hover());
+    }
+    if resp.has_focus() {
+        p.rect_stroke(rect, corner::CONTROL, Stroke::new(2.0, pal::ACCENT), egui::StrokeKind::Inside);
+    }
+    let glyph = egui::FontId::proportional(18.0);
+    if wide {
+        p.text(rect.left_center() + Vec2::new(10.0 + 9.0, 0.0), Align2::CENTER_CENTER, page.icon(), glyph, pal::ACCENT);
+        let look = if selected { role::BODY.semibold() } else { role::BODY };
+        p.text(rect.left_center() + Vec2::new(10.0 + 18.0 + 11.0, 0.0), Align2::LEFT_CENTER, page.label(), look.font(), pal::TEXT);
+        resp.clicked()
+    } else {
+        p.text(rect.center(), Align2::CENTER_CENTER, page.icon(), glyph, if selected { pal::ACCENT } else { pal::DIM });
+        resp.on_hover_text(page.label()).clicked()
+    }
+}
+
+/// The arrow on the sidebar's edge, halfway down, in the gap (`gap` wide) between the sidebar (`panel`) and the page, so
+/// it never covers the page: a `DIM` chevron at rest, `TEXT` on a chip under the pointer, pointing the way the sidebar
+/// goes. Reachable with Tab; Enter or Space clicks it. `hover`: drawn hovered, for screenshots. True when clicked.
+fn sidebar_handle(ctx: &egui::Context, panel: Rect, gap: f32, full: bool, hover: bool) -> bool {
+    // The chip 16 by 40, 3 from the sidebar; the pointer catches the whole gap 64 high.
+    const CHIP: Vec2 = Vec2::new(16.0, 40.0);
+    let hit = Rect::from_center_size(egui::pos2(panel.right() + gap / 2.0, panel.center().y), Vec2::new(gap, 64.0));
+    egui::Area::new(egui::Id::new("sidebar-handle"))
+        .fixed_pos(hit.min)
+        .order(egui::Order::Middle)
+        .show(ctx, |ui| {
+            let (rect, resp) = ui.allocate_exact_size(hit.size(), Sense::click());
+            let (label, tip) = if full { (icon::CARET_LEFT, "Show icons only") } else { (icon::CARET_RIGHT, "Show page names") };
+            resp.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, tip));
+            let chip = Rect::from_min_size(egui::pos2(rect.left() + 3.0, rect.center().y - CHIP.y / 2.0), CHIP);
+            let lit = hover || resp.hovered() || resp.has_focus();
+            let p = ui.painter();
+            if lit {
+                p.rect_filled(chip, corner::CONTROL, pal::CARD_HI);
+            }
+            if resp.has_focus() {
+                p.rect_stroke(chip, corner::CONTROL, Stroke::new(2.0, pal::ACCENT), egui::StrokeKind::Inside);
+            }
+            p.text(chip.center(), Align2::CENTER_CENTER, label, egui::FontId::proportional(14.0), if lit { pal::TEXT } else { pal::DIM });
+            resp.on_hover_text(tip).on_hover_cursor(egui::CursorIcon::PointingHand).clicked()
+        })
+        .inner
+}
+
+/// A page's title and the line under it: where you are, or where its data comes from.
+fn page_heading(page: Page, gs: &nexus_model::GameState) -> (String, String) {
+    let sub = match page {
+        Page::Dashboard => pages::dashboard::header_line(gs),
+        Page::Exploration => pages::exploration::header_line(gs),
+        Page::Exobiology => format!("Exobiologist: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Exobiologist)),
+        Page::Engineering => format!("{} engineers unlocked", gs.cmdr.unlocked_engineers().count()),
+        Page::Fleet => format!("{} ships", gs.fleet.ships.len()),
+        Page::Missions => format!("{} active", gs.missions.active.len()),
+        Page::Combat => format!("Combat rank: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat)),
+        _ => page_about(page).to_string(),
+    };
+    (page.label().to_string(), sub)
+}
+
+/// The line under a page's title that doesn't depend on the commander.
+fn page_about(page: Page) -> &'static str {
+    match page {
+        Page::Ask => "Ask anything about the game in plain words",
+        Page::Navigation => "Your plotted route, and planners for longer trips",
+        Page::GalaxyMap => "Everywhere you've been, from your journals",
+        Page::Market => "Prices from EDDN, your journal and Spansh, kept on this PC",
+        Page::Mining => "Your mining sessions, from your journals",
+        Page::Colonisation => "Construction depots, what they need and where to buy it",
+        Page::Carrier => "Your fleet carrier and your squadron's",
+        Page::Bgs => "What you did for which faction, from your journals",
+        Page::Logbook => "Every event in your journals, searchable",
+        Page::Statistics => "From your journals and the game's own statistics",
+        Page::Bindings => "Your controls, from the game's bindings files",
+        Page::Hud => "The game's HUD colours and cockpit lights",
+        Page::Accounts => "Uploads to EDDN, EDSM, Inara and EDAstro: each off until you switch it on",
+        Page::Settings => "Changes save as you make them",
+        Page::Kit => "Every token, type role and component of docs/DESIGN.md, with sample data",
+        Page::Dashboard | Page::Exploration | Page::Exobiology | Page::Engineering | Page::Fleet | Page::Missions | Page::Combat => "",
+    }
+}
+
+impl eframe::App for NexusApp {
+    fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
+        self.frame_started = Some(Instant::now());
+        self.screenshot_tick(ctx);
+        self.drain_alerts();
+        self.assistant.poll();
+        self.sync.tick(&self.core);
+        self.sample_eddn();
+        // A route the assistant planned goes to the Navigation page (and the clipboard flow).
+        let planned = self.ai_routes.lock().take();
+        if let Some(route) = planned {
+            let first = route.waypoints.first().map(|w| w.system.clone());
+            self.notify(
+                Alert::new(nexus_journal::Timestamp::now(), nexus_model::AlertKind::Navigation, Priority::Low, format!("{} route ready", route.kind))
+                    .detail(first.map(|s| format!("{} · first stop {s} (see Navigation)", route.summary)).unwrap_or_else(|| route.summary.clone())),
+            );
+            self.nav.planned = Some(route);
+        }
+        self.watch_game();
+        // While the game runs, a downloaded update waits for Elite Nexus to close (the banner says so).
+        let playing = self.game_process.running() == Some(true);
+        if self.update.tick(ctx, &mut self.settings.updates, playing) {
+            self.settings_dirty = Some(Instant::now());
+        }
+        self.auto_copy_next();
+        self.remember_deposits();
+        self.follow_flight();
+        let here = self.core.model.read().active().and_then(|g| g.location.star_pos);
+        self.market.set_origin(here);
+        self.overlay_logic(ctx);
+        // egui's Ctrl +/−/0 zoom changes the factor directly; keep the setting in step with it.
+        let zoom = ctx.zoom_factor();
+        if self.applied_scale > 0.0 && (zoom - self.applied_scale).abs() > 1e-3 {
+            self.settings.ui_scale = zoom;
+            self.applied_scale = zoom;
+            self.settings_dirty = Some(Instant::now());
+        }
+        if (self.settings.ui_scale - self.applied_scale).abs() > f32::EPSILON {
+            ctx.set_zoom_factor(self.settings.ui_scale);
+            self.applied_scale = self.settings.ui_scale;
+        }
+        let zoom = ctx.zoom_factor();
+        if let Some(seen) = ctx.input(|i| crate::window_state::Saved::from_viewport(i.viewport(), zoom)).filter(|s| s.restorable(zoom)) {
+            self.window_seen = Some(seen);
+        }
+        // A text closed or opened again: kept in the settings, except in a test run, which writes none of it.
+        if let Some(texts) = crate::texts::changed(ctx, &mut self.texts_seen)
+            && self.live_run()
+        {
+            self.settings.texts = texts;
+            self.settings_dirty = Some(Instant::now());
+        }
+        if let Some(t) = self.settings_dirty
+            && t.elapsed() > Duration::from_millis(600) {
+                self.save_settings();
+                self.settings_dirty = None;
+            }
+        // Keep clocks/countdowns ticking even without journal activity.
+        ctx.request_repaint_after(Duration::from_secs(1));
+    }
+
+    /// Transparent: a see-through overlay is see-through wherever the island isn't. The main window paints all of its
+    /// area anyway.
+    fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
+        [0.0; 4]
+    }
+
+    fn ui(&mut self, ui: &mut Ui, _frame: &mut eframe::Frame) {
+        self.draw(ui);
+        // What this frame put on the clipboard, from any page: the route's Next says "copied" only while it's that.
+        let copied = ui.ctx().output(|o| {
+            o.commands.iter().rev().find_map(|c| match c {
+                egui::OutputCommand::CopyText(t) => Some(Some(t.clone())),
+                egui::OutputCommand::CopyImage(_) => Some(None),
+                _ => None,
+            })
+        });
+        if let Some(copied) = copied {
+            self.nav.copied = copied;
+        }
+        // A frame that took long goes to nexus.log with its page, so a report of the window freezing can be traced.
+        if let Some(took) = self.frame_started.take().map(|t| t.elapsed())
+            && took > Duration::from_millis(250)
+            && self.slow_frame_logged.is_none_or(|t| t.elapsed() > Duration::from_secs(10))
+        {
+            self.slow_frame_logged = Some(Instant::now());
+            tracing::warn!(page = ?self.page, ms = took.as_millis() as u64, "slow frame");
+        }
+    }
+
+    fn save(&mut self, storage: &mut dyn eframe::Storage) {
+        // The kit is for checking the design: the next start opens on the page before it.
+        if !Page::HIDDEN.contains(&self.page) {
+            eframe::set_value(storage, "page", &self.page);
+        }
+        // eframe has just written the window as it is: minimised, that's 0x0, which mustn't replace its real size.
+        if self.shot.is_none() {
+            let zoom = if self.applied_scale > 0.0 { self.applied_scale } else { self.settings.ui_scale };
+            crate::window_state::keep_good(storage, zoom, self.window_seen.as_ref());
+        }
+        self.save_settings();
+    }
+
+    fn on_exit(&mut self) {
+        // Close open batches; whatever the rate limits hold back stays queued on disk.
+        self.sync.flush();
+        // A normal exit: the next start has nothing to report.
+        if self.shot.is_none() {
+            crate::notices::clean_exit(&self.data_dir);
+        }
+    }
+}
+
+impl NexusApp {
+    /// The overlay: its view from the model (read-locked for this call only; the overlay's window never locks it),
+    /// and what it asks of the main window.
+    fn overlay_logic(&mut self, ctx: &egui::Context) {
+        // Read and let go before the model is locked: the core thread takes the two the other way round.
+        let (phase_live, last_live) = {
+            let status = self.core.status.read();
+            (matches!(status.phase, Phase::Live), status.last_live)
+        };
+        let requests = {
+            let model = self.core.model.read();
+            let gs = model.active();
+            // The journal is followed live and the game is running (as the page header's "Live" says).
+            let live = game_live(phase_live, last_live, gs);
+            let src = crate::overlay::Sources {
+                // A finished tour hands over to the in-game route, as on Navigation and for the clipboard.
+                route: self.nav.planned.as_ref().filter(|p| !p.complete()),
+                pins: &self.settings.market.pins,
+                mining: &self.settings.mining,
+                auto_copy: self.settings.auto_copy_next_system,
+                high_value: self.settings.high_value_threshold,
+                now: nexus_journal::Timestamp::now().0,
+            };
+            self.overlay.logic(ctx, gs, &src, &mut self.settings.overlay, live)
+        };
+        if requests.prefs_changed {
+            self.settings_dirty = Some(Instant::now());
+        }
+        if let Some(page) = requests.open {
+            self.page = page;
+        }
+    }
+
+    /// The whole window: the sidebar and the page, the welcome, the banners; and the overlay's window beside it.
+    fn draw(&mut self, ui: &mut Ui) {
+        crate::layout_dump::begin_frame();
+        let ctx = ui.ctx().clone();
+        self.overlay.show(&ctx, &self.settings.overlay);
+        // `--overlay <moment>`: the moment compact and expanded, for screenshots.
+        if let Some(name) = self.overrides.overlay_demo.clone()
+            && let Some(views) = crate::overlay::demo(&name)
+        {
+            use crate::overlay::draw::{stage, Anchor, Look};
+            let look = Look { scale: self.settings.overlay.scale.clamp(1.0, 2.5), see_through: true, vr: false, anchor: Anchor::Centre, locked: true };
+            egui::CentralPanel::default().frame(Frame::new()).show(ui, |ui| stage(ui, &name, &views, &look));
+            return;
+        }
+        // Minimised, nothing of this window is seen: only the overlay's frames run.
+        if ctx.input(|i| i.viewport().minimized == Some(true)) {
+            return;
+        }
+        // The sidebar with the pages' names or an icon rail: Settings › Display › Sidebar and the arrow on its edge
+        // choose; Automatic gives the rail in a narrow window. The page's margins follow the window, not the sidebar.
+        let window_w = ui.ctx().content_rect().width();
+        let (sidebar, shot_hover) = self.sidebar_shot.unwrap_or((self.settings.sidebar, false));
+        let wide = sidebar.full(window_w);
+        // The sidebar 248 wide (a 68-pt rail), 10 from the window's edges; the page 28 from it and the window's top.
+        let nav = egui::Panel::left("nav")
+            .exact_size(if wide { 258.0 } else { 78.0 })
+            .resizable(false)
+            .show_separator_line(false)
+            .frame(Frame::new().fill(pal::WINDOW).inner_margin(Margin { left: 10, right: 0, top: 10, bottom: 10 }))
+            .show(ui, |ui| self.sidebar(ui, wide));
+        crate::layout_dump::mark(ui, "sidebar", nav.response.rect.shrink2(Vec2::new(0.0, 10.0)).with_min_x(nav.response.rect.left() + 10.0));
+        let side =if window_w >= crate::settings::SidebarSize::ICONS_BELOW_WIDTH { 28 } else { 24 };
+        if sidebar_handle(&ctx, nav.response.rect, side as f32, wide, shot_hover) && self.sidebar_shot.is_none() {
+            self.settings.sidebar = crate::settings::SidebarSize::toggled(wide);
+            self.settings_dirty = Some(Instant::now());
+        }
+        // Compact header and tabs (Settings › Display › Header and tabs): the window's size in points decides
+        // Automatic; the header bar and widgets::tabs read it from the context this frame. The header bar's top is level
+        // with the sidebar's, 10 from the window's top.
+        let compact = self.header().compact(ctx.content_rect().size());
+        widgets::set_compact(&ctx, compact);
+        egui::CentralPanel::default()
+            .frame(Frame::new().fill(pal::WINDOW).inner_margin(Margin { left: side, right: side, top: 10, bottom: 16 }))
+            .show(ui, |ui| {
+                crate::layout_dump::mark(ui, "page", ui.max_rect());
+                self.content(ui)
+            });
+        self.apply_cap_action();
+        if !self.settings.welcomed && (self.shot.is_none() || self.overrides.tab.as_deref() == Some("welcome")) && matches!(self.core.status.read().phase, Phase::Live) {
+            let files = self.core.status.read().files;
+            let ctx = ui.ctx().clone();
+            let model = self.core.model.read();
+            let res = pages::welcome::show(&ctx, &mut self.settings, model.active(), files);
+            drop(model);
+            match res {
+                pages::welcome::WelcomeResult::Open => {}
+                pages::welcome::WelcomeResult::Done => {
+                    self.settings.welcomed = true;
+                    self.settings_dirty = Some(Instant::now());
+                }
+                pages::welcome::WelcomeResult::GoToAccounts => {
+                    self.settings.welcomed = true;
+                    self.settings_dirty = Some(Instant::now());
+                    self.page = Page::Accounts;
+                }
+            }
+        }
+        // The support card, after the welcome sheet on a first start: the sheet waits for the journals, so the card
+        // does too, unless they can't be read (then no sheet comes).
+        let welcome_ahead = !self.settings.welcomed && self.shot.is_none() && !matches!(self.core.status.read().phase, Phase::Error(_));
+        if !welcome_ahead &&self.support.as_mut().is_some_and(|card| card.show(&ctx)) {
+            self.support = None;
+        }
+        // "What's new" for an update, when the commander opened it.
+        if self.update.windows(&ctx, &mut self.settings.updates) {
+            self.settings_dirty = Some(Instant::now());
+        }
+        self.toasts(&ctx);
+        // "Copied Orrere" and the like, at the bottom, clear of the alerts at the top right.
+        widgets::show_toast(&ctx);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::jumped;
+
+    /// The header bar shows a line with the commander's own figures beside the title, never one that only says what
+    /// the page is: that one is the title's tooltip, always, also on a page that shows figures.
+    #[test]
+    fn a_title_line_that_only_says_what_the_page_is_lives_in_its_tooltip() {
+        use super::{page_about, title_line, Page};
+        let about = page_about(Page::Market);
+        assert_eq!(title_line(about, about), ("", about));
+        // Navigation following a route: the route beside the title, what the page is in the tooltip.
+        let nav = page_about(Page::Navigation);
+        assert_eq!(title_line("To Colonia · 12 jumps", nav), ("To Colonia · 12 jumps", nav));
+        // The Dashboard has figures and nothing to explain: no tooltip.
+        assert_eq!(title_line("Docked at TCG BARBAROS in Orrere", page_about(Page::Dashboard)), ("Docked at TCG BARBAROS in Orrere", ""));
+        // Settings that can't save says so beside its title (the app passes no tooltip then).
+        assert_eq!(title_line("Changes aren't saved this run", ""), ("Changes aren't saved this run", ""));
+        assert_eq!(title_line("", ""), ("", ""));
+    }
+
+    /// One row or two is decided with the capsule at its widest, so the feed connecting ("EDDN…") and then showing its
+    /// rate and trend line, or the credits and uploads gaining a digit, never changes the bar's height. The case: a page
+    /// whose bar fits on one row while the feed connects and wouldn't once the rate shows.
+    #[test]
+    fn the_header_bar_keeps_its_rows_whatever_the_feed_is_doing() {
+        use super::{capsule_room, capsule_width, feed_item, widest_count, widest_feed_item, CapItem, CAP_FIGURE, CAP_TEXT, CAP_UNIT};
+        use std::collections::VecDeque;
+        let ctx = egui::Context::default();
+        crate::theme::install(&ctx);
+        let item = |text: &str| CapItem::new(&[(text, CAP_FIGURE), (" Cr", CAP_UNIT)]);
+        let state = || CapItem::new(&[("Live", CAP_TEXT)]).dot(crate::theme::pal::GOOD);
+        let trend: VecDeque<f64> = (0..20).map(|i| f64::from(i % 7) * 10.0).collect();
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let now = |feed: CapItem| capsule_width(ui, &[item("27,625,680,057"), feed, state()]);
+            let connecting = now(feed_item(false, 0, &trend, 0));
+            let busy = now(feed_item(true, 4_821, &trend, 0));
+            let quiet = now(feed_item(true, 7, &VecDeque::new(), 0));
+            let room = capsule_room(ui, vec![item(&nexus_data::names::group_digits(widest_count(27_625_680_057, 99_999_999_999))), widest_feed_item(), state()]);
+            assert!(busy > connecting + 40.0, "the edge case: connecting {connecting}, busy {busy}");
+            for w in [connecting, busy, quiet] {
+                assert!(w <= room, "{w} > room {room}");
+            }
+            // Room for everything else plus the capsule, in a window where the capsule as it is now flips the answer.
+            let rest = 1_200.0;
+            let bar = rest + connecting + 10.0;
+            assert!(crate::widgets::bar_one_row(rest + connecting, bar, None));
+            assert!(!crate::widgets::bar_one_row(rest + busy, bar, None));
+            let mut rows = Vec::new();
+            let mut was = None;
+            for _feed in [connecting, busy, connecting, quiet, busy] {
+                let one = crate::widgets::bar_one_row(rest + room, bar, was);
+                was = Some(one);
+                rows.push(one);
+            }
+            assert!(rows.iter().all(|r| *r == rows[0]), "{rows:?}");
+            // A credit balance that gains a digit stays inside the room too.
+            assert_eq!(widest_count(27_625_680_057, 99_999_999_999), 276_256_800_579);
+            assert_eq!(widest_count(1_000, 99_999_999_999), 99_999_999_999);
+            assert_eq!(widest_count(-5, 99_999), 99_999);
+            let richer = capsule_width(ui, &[item("276,256,800,570"), feed_item(true, 4_821, &trend, 0), state()]);
+            assert!(richer <= room, "{richer} > room {room}");
+        });
+        out.textures_delta.clear();
+    }
+
+    /// The line beside the title counts as `BAR_LINE_ROOM` whatever it says: Exploration's line changing when its data
+    /// is sold keeps the bar's rows, at every window width. The room holds the lines the pages with tabs usually write.
+    #[test]
+    fn the_header_bar_keeps_its_rows_whatever_the_line_says() {
+        use super::{bar_need, BAR_LINE_GAP, BAR_LINE_ROOM};
+        use crate::theme::role;
+        let ctx = egui::Context::default();
+        crate::theme::install(&ctx);
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            let width = |t: &str| ui.painter().layout_no_wrap(t.to_owned(), role::SECONDARY.font(), role::SECONDARY.color).size().x;
+            let short = "1,234 systems explored · 12 with unsold data, 45.2M";
+            let long = "12,345 systems explored · all sold, the last on 03 Dec for 120.5M";
+            for fits in ["Exobiologist: Elite V", "26 engineers unlocked", "12 ships", "Combat rank: Elite V", short] {
+                assert!(width(fits) <= BAR_LINE_ROOM, "{fits}: {}", width(fits));
+            }
+            assert!(width(long) > BAR_LINE_ROOM, "the long line: {}", width(long));
+            // The page asks the same of the bar whichever line it shows (the line's room, not its width) ...
+            let line = BAR_LINE_GAP + BAR_LINE_ROOM;
+            let need = bar_need(110.0, line, 520.0, 380.0, 80.0);
+            // ... so at every width, through a sale and back, its rows hold still.
+            for room in [need - 30.0, need - 1.0, need, need + 10.0, need + 30.0] {
+                let mut was = None;
+                let mut rows = Vec::new();
+                for _shown in [short, long, short, long] {
+                    let one = crate::widgets::bar_one_row(need, room, was);
+                    was = Some(one);
+                    rows.push(one);
+                }
+                assert!(rows.iter().all(|r| *r == rows[0]), "at {room}: {rows:?}");
+            }
+            // Counted at its width it would flip: one row with the short line, two with the long one.
+            let at = |t: &str| bar_need(110.0, BAR_LINE_GAP + width(t), 520.0, 380.0, 80.0);
+            let room = at(short) + 1.0;
+            assert!(crate::widgets::bar_one_row(at(short), room, None) && !crate::widgets::bar_one_row(at(long), room, Some(true)));
+        });
+        out.textures_delta.clear();
+    }
+
+    /// The next system goes on the clipboard after a jump: not after the journals are read again, nor when another
+    /// commander with more jumps is loaded.
+    #[test]
+    fn a_jump_is_one_more_by_the_same_commander() {
+        let mut last = None;
+        assert!(!jumped(&mut last, "F1", 120), "the first look only counts");
+        assert!(!jumped(&mut last, "F1", 120));
+        assert!(jumped(&mut last, "F1", 121), "a jump");
+        assert!(!jumped(&mut last, "F2", 900), "another commander with more jumps");
+        assert!(!jumped(&mut last, "F1", 121), "back to the first: its count starts again");
+        assert!(jumped(&mut last, "F1", 122));
+        // Reload journals or another journal folder: the app forgets the count.
+        last = None;
+        assert!(!jumped(&mut last, "F1", 5000), "another folder's journals, with more jumps");
+    }
+
+    /// How many rows of tabs the Roomy header gives Market's 11 tabs `w` wide, and how far down the content starts
+    /// under them (from the tabs' top).
+    fn roomy_rows(ctx: &egui::Context, w: f32) -> (usize, f32) {
+        let tabs = crate::widgets::bar_tabs(&crate::pages::market::TABS, crate::pages::market::TABS[0].0);
+        let mut got = (0, 0.0);
+        let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
+            // Roomy is never compact: no More, whatever the window.
+            crate::widgets::set_compact(ui.ctx(), false);
+            let top = ui.cursor().top();
+            let bottom = super::roomy_tabs(ui, &tabs, w);
+            got = (((bottom - top) / 40.0).round() as usize, ui.cursor().top() - top);
+        });
+        out.textures_delta.clear();
+        got
+    }
+
+    /// Roomy's tabs wrap onto as many rows as they need, never More, and their rows follow the width alone: a window
+    /// dragged narrower and wider gets the same rows at the same width, fewer (never more) as it widens. The content
+    /// starts one gap under the last row.
+    #[test]
+    fn roomy_tabs_wrap_by_the_width_alone() {
+        let ctx = egui::Context::default();
+        crate::theme::install(&ctx);
+        let widths: Vec<f32> = (40..=170).map(|n| n as f32 * 10.0).collect();
+        let first: Vec<usize> = widths.iter().map(|w| roomy_rows(&ctx, *w).0).collect();
+        // Wider never means more rows.
+        assert!(first.windows(2).all(|p| p[1] <= p[0]), "{first:?}");
+        // Market on one row in a wide window, on several in a narrow one (1000x760: 862 points beside the rail).
+        assert_eq!(roomy_rows(&ctx, 1500.0).0, 1);
+        assert!(roomy_rows(&ctx, 862.0).0 >= 2, "{}", roomy_rows(&ctx, 862.0).0);
+        assert!(roomy_rows(&ctx, 400.0).0 >= 4);
+        // Dragged back and forth: the same width, the same rows.
+        for _ in 0..2 {
+            let back: Vec<usize> = widths.iter().rev().map(|w| roomy_rows(&ctx, *w).0).collect();
+            assert_eq!(back.iter().rev().copied().collect::<Vec<_>>(), first);
+        }
+        // The content starts 16 under the tabs, whatever their rows.
+        for w in [400.0, 862.0, 1500.0] {
+            let (rows, used) = roomy_rows(&ctx, w);
+            assert_eq!(used, rows as f32 * 40.0 + crate::widgets::GAP, "at {w}");
+        }
+        // The title block is the same height on every page, line or not.
+        assert_eq!(super::roomy_head_h(), crate::theme::role::PAGE_TITLE.line + super::ROOMY_LINE_GAP + crate::theme::role::BODY.line);
+    }
+
+    /// A tab clicked in the Roomy header, on its second row too, reaches the page's `page_tabs` in the same frame,
+    /// which then draws nothing and takes no room.
+    #[test]
+    fn roomy_tab_click_reaches_the_page_in_the_same_frame() {
+        use crate::pages::market::{Tab, TABS};
+        use egui::{Event, PointerButton, Pos2};
+        let ctx = egui::Context::default();
+        crate::theme::install(&ctx);
+        let tabs = crate::widgets::bar_tabs(&TABS, Tab::Database);
+        // Narrow, so the tabs wrap: the click goes to the first tab of the second row.
+        let w = 600.0;
+        let at = Pos2::new(10.0, 40.0 + 20.0);
+        let mut got = Vec::new();
+        let input = |events: Vec<Event>| egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, egui::vec2(800.0, 600.0))),
+            events,
+            ..Default::default()
+        };
+        let press = |pressed| Event::PointerButton { pos: at, button: PointerButton::Primary, pressed, modifiers: Default::default() };
+        for events in [vec![], vec![Event::PointerMoved(at), press(true)], vec![press(false)]] {
+            let mut out = ctx.run_ui(input(events), |ui| {
+                crate::widgets::clear_bar_click(ui.ctx());
+                crate::widgets::set_compact(ui.ctx(), false);
+                ui.spacing_mut().item_spacing = egui::Vec2::ZERO;
+                let tabs_top = ui.cursor().top();
+                let _ = super::roomy_tabs(ui, &tabs, w);
+                let before = ui.cursor().top();
+                let clicked = crate::widgets::page_tabs(ui, Tab::Database, &TABS);
+                assert_eq!(ui.cursor().top(), before, "page_tabs took room under the header's tabs");
+                got.push((clicked, tabs_top));
+            });
+            out.textures_delta.clear();
+        }
+        let clicked = got.last().and_then(|g| g.0);
+        assert!(clicked.is_some(), "{:?}", got.iter().map(|g| g.0.is_some()).collect::<Vec<_>>());
+        // Not the first row's first tab: the click landed on the second row.
+        assert_ne!(clicked, Some(TABS[0].0));
+        assert_eq!(got[0].0, None);
+        assert_eq!(got[1].0, None, "a press alone isn't a click");
+    }
+}
+

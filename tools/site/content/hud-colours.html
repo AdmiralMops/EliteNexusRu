@@ -1,0 +1,32 @@
+<section class="section container" id="create">
+<div class="section-heading"><p class="eyebrow">From a favourite to your own</p><h2>Start from a theme. Refine every shade.</h2><p>Start from the standard orange or a credited community theme such as Mocha, Lemon or Empire blue, then make it feel right for your cockpit.</p></div>
+<div class="feature-grid">
+<article class="feature-card"><h3>Colour, saturation, brightness</h3><p>Turn the colour wheel, lower the saturation to soften a vivid palette, or lower the brightness to dim the whole HUD for a long night in the black. The preview responds as you adjust.</p></article>
+<article class="feature-card"><h3>See what changes</h3><p>Swatches under the preview show what each standard colour becomes: HUD orange, hostile red, friendly green, highlight blue and white. The page warns when hostile and friendly contacts would look alike, or when the HUD gets too dark.</p></article>
+<article class="feature-card"><h3>Exact matrix control</h3><p>Matrix shows the nine numbers behind the theme, for bringing an existing setup across exactly or fine-tuning beyond the simple controls.</p></article>
+</div>
+<figure class="screenshot"><a href="screenshots/hud-colours.png" aria-label="View the full-size screenshot: The HUD colour editor with its Colour slider turning through every hue while the cockpit preview recolours, hostile contacts kept red and friendly ones green"><picture><source srcset="screenshots/hud-colours.webp" type="image/webp"><img src="screenshots/hud-colours.png" width="1480" height="920" loading="lazy" decoding="async" alt="The HUD colour editor with its Colour slider turning through every hue while the cockpit preview recolours, hostile contacts kept red and friendly ones green"></picture></a><figcaption>The Colour slider turning from the standard orange through every hue. With Keep hostile red, friendly green and shield blue on, only the HUD’s orange changes.</figcaption></figure>
+</section>
+<section class="section container" id="contact-colours">
+<div class="split"><div class="section-heading"><p class="eyebrow">Keep the colours that mean something</p><h2>Blue HUD. Red hostile. No second guess.</h2><p>The game has one colour matrix for the whole interface, so a blue theme turns hostile contacts blue too: the commonest complaint about themes. Elite Nexus can apply your theme to the HUD’s orange only.</p></div>
+<div class="stack">
+<div class="feature-card"><h3>Keep hostile red, friendly green and shield blue</h3><p>With Elite Nexus’s graphics hook installed and calibrated from the <a href="cockpit-lights.html#setup">Cockpit lights</a> tab (its dimmer can stay off), the HUD shaders apply the game’s matrix only to the HUD’s orange: hostile contacts stay red, friendly ones green, and shields, other highlights and white keep their standard colours. The preview, the swatches and the warnings then show it that way. The switch is saved as soon as you flip it, and the game picks it up when it next starts.</p><p>Whether a colour counts as the HUD’s orange is decided by its green and blue as shares of its red, and Options sets those shares. Frontier documents none of this, so if hostile contacts still change colour or parts of the HUD stay orange, adjust them there.</p></div>
+</div></div>
+</section>
+<section class="section container" id="save-share">
+<div class="section-heading"><p class="eyebrow">A theme worth keeping</p><h2>Save it. Share it. Apply it.</h2></div>
+<ol class="numbered-steps">
+<li><h3>Save your favourites</h3><p>Name a theme and choose Save theme. Your own palettes join the presets, ready whenever you want a different cockpit; right-click one to delete it.</p></li>
+<li><h3>Share, or use a shared one</h3><p>Copy as XML gives you the three colour-matrix lines commanders post on forums. Found a theme there? Paste its lines into Use a theme someone shared to load it into the editor.</p></li>
+<li><h3>Apply, then restart the game</h3><p>Apply to Elite Dangerous writes only the three colour lines of the game’s GraphicsConfigurationOverride.xml and keeps everything else in it; your original file is copied aside the first time. The game reads the file only when it starts, so quit to the desktop and restart to see the change.</p></li>
+</ol>
+</section>
+<section class="section container" id="details">
+<div class="section-heading"><p class="eyebrow">Good to know</p><h2>What it can and can’t do.</h2></div>
+<div class="faq-list">
+<details><summary>Does the preview show exactly how the game will look?</summary><p>It is an interactive illustration of the colour changes. The game adds glow, transparency and its own rendering, so the final appearance can differ. Check your theme in the game after restarting.</p></details>
+<details><summary>Can I give each HUD element its own colour?</summary><p>No. The game’s colour matrix affects the whole interface together, including station menus, the on-foot HUD and mission-board portraits, while the main menu stays orange. Elite Nexus can keep the standard contact and highlight colours out of a theme with its graphics hook, but it can’t colour one element on its own, and it can’t dim or recolour the cockpit’s lighting: that is what Cockpit lights is for.</p></details>
+<details><summary>Do ordinary themes need the graphics hook?</summary><p>No. Themes, brightness and saturation use the game’s own settings file. Only keeping hostile red, friendly green and shield blue needs the optional hook, which can’t run alongside EDHM or another 3Dmigoto mod. If EDHM is installed, the page warns that EDHM needs this setting left at the standard orange.</p></details>
+<details><summary>Does it work on Linux and on a Mac?</summary><p>HUD colours uses the game’s Options folder inside its Proton, Wine, CrossOver or Whisky prefix, where Elite Nexus finds it. It hasn’t been confirmed with the game there yet; reports are collected in <a href="https://github.com/uruskan/EliteNexus/discussions/17">GitHub discussion 17</a>.</p></details>
+</div>
+</section>

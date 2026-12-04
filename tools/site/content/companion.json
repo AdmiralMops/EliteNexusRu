@@ -1,0 +1,38 @@
+{
+  "slug": "companion",
+  "title": "AI Co-pilot, Voice Alerts & Your Data | Elite Nexus",
+  "description": "Ask an AI co-pilot grounded in your commander data, hear spoken alerts, choose which community services receive live events, and keep your settings safe: Elite Nexus never silently resets them.",
+  "kicker": "AI, voice & your data",
+  "heading": "A co-pilot with your next move in view.",
+  "lead": "Ask a question in plain words, hear what matters while you fly, and decide for yourself what leaves your PC.",
+  "hero_image": "ask.png",
+  "hero_alt": "Elite Nexus Ask page showing the AI co-pilot answering an exobiology question",
+  "hero_caption": "Ask in plain language, with tools that query your commander state, the market database and Spansh.",
+  "toc": [
+    {
+      "id": "ask",
+      "label": "AI co-pilot"
+    },
+    {
+      "id": "providers",
+      "label": "Model providers"
+    },
+    {
+      "id": "voice",
+      "label": "Alerts & voice"
+    },
+    {
+      "id": "privacy",
+      "label": "Data & sync"
+    },
+    {
+      "id": "settings",
+      "label": "Settings & recovery"
+    }
+  ],
+  "next": {
+    "href": "index.html#download",
+    "label": "Get Elite Nexus",
+    "description": "One download for Windows, Linux or a Mac. Unpack, run, fly."
+  }
+}

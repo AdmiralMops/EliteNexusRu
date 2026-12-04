@@ -1,0 +1,46 @@
+{
+  "slug": "commander",
+  "title": "Fleet, Engineering & Commander Tools | Elite Nexus",
+  "description": "Elite Nexus keeps your dashboard, ships and carriers with a live jump timer, engineering wishlist and shopping list, missions and massacre stacks, BGS activity, logbook, statistics and bindings in one place.",
+  "kicker": "Commander tools",
+  "heading": "Give every ambition a plan.",
+  "lead": "The next upgrade, the next mission stack, the next carrier jump. Your ships, materials and commitments together, with the details ready when you need them.",
+  "hero_image": "engineering.png",
+  "hero_alt": "Elite Nexus engineering page with blueprint wishlist and materials shopping list",
+  "hero_caption": "A blueprint wishlist becomes a shopping list and a material trader plan.",
+  "toc": [
+    {
+      "id": "dashboard",
+      "label": "Dashboard & overlay"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering"
+    },
+    {
+      "id": "fleet",
+      "label": "Ships & carriers"
+    },
+    {
+      "id": "missions",
+      "label": "Missions & BGS"
+    },
+    {
+      "id": "combat",
+      "label": "Combat"
+    },
+    {
+      "id": "history",
+      "label": "Logbook & statistics"
+    },
+    {
+      "id": "bindings",
+      "label": "Bindings"
+    }
+  ],
+  "next": {
+    "href": "companion.html",
+    "label": "Next: AI, voice & your data",
+    "description": "An AI co-pilot that knows your ship, spoken alerts, opt-in community sync and settings that are never silently reset."
+  }
+}

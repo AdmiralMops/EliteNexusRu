@@ -1,0 +1,30 @@
+# Build output
+/target/
+/target-agents/
+/dist/
+
+# Local app data (settings, API keys, galaxy database, upload queues, logs) — never commit
+/nexus-data/
+*.db
+*.db-wal
+*.db-shm
+*.log
+*.pdb
+
+# Local notes and toolchain paths for one machine
+/CLAUDE.local.md
+/tools/env.local.ps1
+
+# Editors / OS
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+__pycache__/
+
+# Website assets assembled from their canonical sources by tools/site/build.py
+/site/screenshots/
+/site/fonts/
+/site/social-preview.png
+/site/user-guide.md

@@ -1,0 +1,38 @@
+{
+  "slug": "exobiology",
+  "title": "Elite Dangerous Exobiology Radar, Species Predictions & Routes | Elite Nexus",
+  "description": "Track sample spacing with a live radar, see species predictions before you land, plan first-logged bonus hunts or known-species tours, and follow unsold Vista Genomics value in Elite Nexus.",
+  "kicker": "Odyssey exobiology",
+  "heading": "Find the planet. Finish the samples.",
+  "lead": "Choose promising worlds before you land. Know when you’ve travelled far enough for the next sample. Keep your progress and unsold value in view from the first biological signal to Vista Genomics.",
+  "hero_image": "exobiology.png",
+  "hero_alt": "Elite Nexus Exobiology bonus hunt for Stratum Tectonicas, counting the planets with no record of sampling and listing the ones to try.",
+  "hero_caption": "The bonus hunt says how many planets it found, why it left each group out, and which ones nobody has a record of sampling.",
+  "toc": [
+    {
+      "id": "sampling-radar",
+      "label": "Sampling radar"
+    },
+    {
+      "id": "species-predictions",
+      "label": "Species predictions"
+    },
+    {
+      "id": "bonus-hunt",
+      "label": "Bonus hunt"
+    },
+    {
+      "id": "known-species",
+      "label": "Known-species tours"
+    },
+    {
+      "id": "unsold-value",
+      "label": "Unsold value"
+    }
+  ],
+  "next": {
+    "href": "commander.html",
+    "label": "Next: Fleet & engineering",
+    "description": "Your dashboard, ships and carriers, engineering plans, missions, logbook, statistics and bindings."
+  }
+}

@@ -1,0 +1,34 @@
+<section class="section container" id="controls">
+<div class="section-heading"><p class="eyebrow">Set the mood of the cabin</p><h2>Two controls. Only the cockpit’s own lights.</h2><p>Elite Dangerous has no setting for its cockpit lights. Elite Nexus adds a dimmer through an optional graphics hook: lights within reach of your eyes keep only the share of their light you choose.</p></div>
+<div class="feature-grid two">
+<article class="feature-card"><h3>Light kept</h3><p>How much of the cockpit’s light remains. Lower it for a subdued cabin; raise it when you want more of the interior in view. The lamps and their glow change; HUD brightness doesn’t.</p></article>
+<article class="feature-card"><h3>Reach</h3><p>How far from your viewpoint the dimmer reaches. About 5 metres covers most cockpits; a larger reach gives room for a different ship.</p></article>
+</div>
+<div class="callout"><p>Stations, carriers, planets and the HUD stay as they are: the fix changes the game’s light shader for the cockpit’s own lights and nothing else.</p></div>
+</section>
+<section class="section container" id="flight-controls">
+<div class="section-heading"><p class="eyebrow">Adjust without leaving the game</p><h2>Three keys, with the game window in front.</h2><p>Set your starting values in Elite Nexus; they apply the next time the game starts. Then adjust in flight.</p></div>
+<div class="feature-grid">
+<article class="feature-card"><p class="eyebrow"><kbd>F9</kbd></p><h3>Dimmer on or off</h3><p>Compare the cockpit lighting in place.</p></article>
+<article class="feature-card"><p class="eyebrow"><kbd>F7</kbd></p><h3>Step the light kept</h3><p>0, 15, 35, 60 and 100 %.</p></article>
+<article class="feature-card"><p class="eyebrow"><kbd>F8</kbd></p><h3>Step the reach</h3><p>5, 8 and 12 metres.</p></article>
+</div>
+<p>They work without Shift, Ctrl or Alt held. None of the game’s built-in control presets uses them, and they leave the game’s own screenshot key, F10, alone. The game gets every press of these keys too (Elite Nexus can’t hold one back, and never changes your controls), so if the control presets the game uses bind one of them on its own, the tab names the action; if it can’t read those presets, it says so instead of guessing. A dimmer installed by an earlier version had the light kept on F10, so every screenshot changed it too: the tab says so, and Save moves the keys.</p>
+</section>
+<section class="section container" id="setup">
+<div class="split"><div class="section-heading"><p class="eyebrow">One installation, two cockpit features</p><h2>Install, calibrate once, remove in one click.</h2><p>The dimmer is 3Dmigoto, an open-source Direct3D 11 hook placed next to the game, plus a fix for the game’s light shader. The same hook lets <a href="hud-colours.html#contact-colours">HUD colours</a> keep hostile red, friendly green and shield blue; either feature works without the other.</p></div>
+<ol class="numbered-steps">
+<li><h3>Install from the tab</h3><p>Install the dimmer first says exactly what will happen, then downloads 3Dmigoto 1.4.9 from its official GitHub release, checks it against pinned checksums and puts its files next to EliteDangerous64.exe. None of the game’s own files is changed, and everything added is listed so it can come out again.</p></li>
+<li><h3>Calibrate once</h3><p>Start the game, get into your cockpit somewhere quiet and quit to the desktop. For that one session the game records the shaders it loads (about 21 MB, deleted afterwards); Elite Nexus then finds the light shader among them and keeps a fix for exactly that shader. In the game, 3Dmigoto swaps only those shaders; everything else, including shaders the game adds later, is left alone.</p></li>
+<li><h3>Remove whenever you like</h3><p>Remove takes out exactly the files Elite Nexus installed (any that changed since are left in place), the calibration and its fixes. Because the same hook keeps hostile red, friendly green and shield blue, Remove switches that off too.</p></li>
+</ol></div>
+</section>
+<section class="section container" id="details">
+<div class="section-heading"><p class="eyebrow">Good to know</p><h2>Compatibility, and what happens after a game update.</h2></div>
+<div class="faq-list">
+<details><summary>Can I use the dimmer with EDHM?</summary><p>No. The hook can’t run alongside EDHM or another 3Dmigoto mod, and the tab says so if one is there. It is an unofficial graphics modification: Frontier tolerates mods like this without having approved them. The fixes are made on your PC from your own game and never leave it.</p></details>
+<details><summary>What happens after a game update?</summary><p>The tab shows when and for which game build it was calibrated. After an update it asks you to calibrate again, because a changed light shader no longer matches; until then the dimmer is simply off and the game is unaffected.</p></details>
+<details><summary>I installed the dimmer with Elite Nexus 0.3.0. Is that a problem?</summary><p>Yes: that version’s patterns crash the game near the newer fleet carriers. Elite Nexus says so at start while that hook is in place, and Update and calibrate replaces it (it also puts back a d3d11.dll that was renamed to switch the hook off).</p></details>
+<details><summary>Does it work on Linux and on a Mac?</summary><p>It is untested there. Proton, CrossOver and Whisky bring their own Direct3D 11 and may skip the hook in the game folder; if calibrating finds no shaders, add <code>WINEDLLOVERRIDES="d3d11,d3dcompiler_47=n,b" %command%</code> to the game’s launch options in Steam. If it still finds none, the hook can’t run there, and Remove takes it out again.</p></details>
+</div>
+</section>

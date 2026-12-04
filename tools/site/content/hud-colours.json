@@ -1,0 +1,34 @@
+{
+  "slug": "hud-colours",
+  "title": "Elite Dangerous HUD Colour Editor — Elite Nexus",
+  "description": "Create your Elite Dangerous HUD theme with community presets, colour controls and a live cockpit preview. Save and share themes, and keep hostile red, friendly green and shield blue with an optional graphics hook.",
+  "kicker": "HUD colours",
+  "heading": "A different colour. The same instincts.",
+  "lead": "Make the HUD yours with community themes, precise colour controls and a live cockpit preview. Keep the cues you fly by: hostile red, friendly green and shield blue.",
+  "hero_image": "hud-colours.png",
+  "hero_alt": "Elite Nexus HUD colour editor showing the Empire blue theme, colour controls and an illustrative cockpit preview with red hostile and green friendly contacts.",
+  "hero_caption": "Empire blue in the live editor preview, with contact and shield colours preserved.",
+  "toc": [
+    {
+      "id": "create",
+      "label": "Theme editor"
+    },
+    {
+      "id": "contact-colours",
+      "label": "Keep hostile red"
+    },
+    {
+      "id": "save-share",
+      "label": "Save, share, apply"
+    },
+    {
+      "id": "details",
+      "label": "Good to know"
+    }
+  ],
+  "next": {
+    "href": "cockpit-lights.html",
+    "label": "Next: Cockpit lights",
+    "description": "Dim the cockpit's own lamps and glow, and nothing else, with keys you can use while flying."
+  }
+}

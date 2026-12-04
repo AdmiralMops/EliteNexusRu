@@ -1,0 +1,46 @@
+{
+  "slug": "trading",
+  "title": "Elite Dangerous Trading Tools, Live Markets & Cargo Selling | Elite Nexus",
+  "description": "Find buyers for your cargo, look up any commodity, pin orders and plan a run, spot abnormal prices and set live price alerts from a local market database fed by EDDN. Mining and colonisation tools included.",
+  "kicker": "Trading, mining & colonisation",
+  "heading": "Make every tonne count.",
+  "lead": "Find a buyer for the hold you already have. Plan the next profitable run. Catch unusual prices as commanders report them. Your cargo, your ship and the community’s market data in one place.",
+  "hero_image": "market.png",
+  "hero_alt": "Elite Nexus Market Station tab with four markets side by side, their prices against the galactic average and the best prices standing out.",
+  "hero_caption": "The Station tab puts up to eight markets side by side, and the cheapest place to buy a good and the best to sell it stand out.",
+  "toc": [
+    {
+      "id": "sell-cargo",
+      "label": "Cargo & commodities"
+    },
+    {
+      "id": "trade-routes",
+      "label": "Trade routes"
+    },
+    {
+      "id": "run-planner",
+      "label": "Pins & run planner"
+    },
+    {
+      "id": "abnormal-prices",
+      "label": "Abnormal prices"
+    },
+    {
+      "id": "price-alerts",
+      "label": "Alerts & data"
+    },
+    {
+      "id": "mining-colonisation",
+      "label": "Mining & colonisation"
+    },
+    {
+      "id": "services",
+      "label": "Nearest services"
+    }
+  ],
+  "next": {
+    "href": "exploration.html",
+    "label": "Next: Exploration & navigation",
+    "description": "Know what’s worth the detour, plan a Road to Riches tour and follow every route in one place."
+  }
+}
