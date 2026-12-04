@@ -17,6 +17,7 @@ mod folders;
 mod follow;
 mod game_process;
 mod gpu;
+mod i18n;
 mod icon;
 mod jobs;
 mod layout_dump;
@@ -198,6 +199,11 @@ fn main() -> eframe::Result {
     // Optional: --page <name>  --screenshot <file.png>
     let args: Vec<String> = std::env::args().collect();
     let arg = |flag: &str| args.iter().position(|a| a == flag).and_then(|i| args.get(i + 1)).cloned();
+
+    // --language ru: a screenshot run checks the Russian layout whatever settings.json says.
+    if let Some(language) = arg("--language").as_deref().and_then(i18n::Language::from_code) {
+        i18n::force(language);
+    }
     let start_page = arg("--page").and_then(|p| {
         pages::Page::GROUPS
             .iter()

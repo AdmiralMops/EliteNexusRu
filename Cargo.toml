@@ -12,6 +12,7 @@ members = [
     "crates/nexus-hud",
     "crates/nexus-ai",
     "crates/nexus-update",
+    "crates/nexus-i18n-macros",
     "crates/nexus-app",
 ]
 default-members = ["crates/nexus-app"]
@@ -37,6 +38,7 @@ nexus-binds = { path = "crates/nexus-binds" }
 nexus-hud = { path = "crates/nexus-hud" }
 nexus-ai = { path = "crates/nexus-ai" }
 nexus-update = { path = "crates/nexus-update" }
+nexus-i18n-macros = { path = "crates/nexus-i18n-macros" }
 
 # core
 serde = { version = "1", features = ["derive", "rc"] }

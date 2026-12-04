@@ -6,6 +6,9 @@ use std::path::{Path, PathBuf};
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Settings {
+    /// The language of the interface; `None` follows the system, so Russian Windows opens in Russian
+    /// and the commander chooses once in Settings.
+    pub language: Option<crate::i18n::Language>,
     /// Override for the journal folder (None = auto-detect Saved Games).
     pub journal_dir: Option<PathBuf>,
     /// The game's folder (None = found automatically): HUD & cockpit and Bindings' built-in presets use it.
@@ -293,6 +296,7 @@ impl Accounts {
 impl Default for Settings {
     fn default() -> Self {
         Settings {
+            language: None,
             journal_dir: None,
             game_dir: None,
             tts_enabled: true,
@@ -342,6 +346,11 @@ pub struct LoadProblem {
 }
 
 impl Settings {
+    /// The language to draw in: the commander's choice, or what the system is set to.
+    pub fn ui_language(&self) -> crate::i18n::Language {
+        self.language.unwrap_or_else(crate::i18n::Language::system)
+    }
+
     /// Reads settings.json; a missing file gives the defaults. A file that can't be used as it is never means a
     /// silent start from scratch (settings are saved every half minute, which would overwrite it): it's copied
     /// aside first, every setting that still reads is kept (from a file that isn't valid JSON at all, the API keys),

@@ -2590,6 +2590,7 @@ dependencies = [
  "nexus-eddn",
  "nexus-galaxy",
  "nexus-hud",
+ "nexus-i18n-macros",
  "nexus-journal",
  "nexus-model",
  "nexus-spansh",
@@ -2684,6 +2685,10 @@ dependencies = [
  "thiserror 2.0.21",
  "tracing",
 ]
+
+[[package]]
+name = "nexus-i18n-macros"
+version = "0.9.0-beta.1"
 
 [[package]]
 name = "nexus-journal"

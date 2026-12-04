@@ -1,0 +1,293 @@
+//! The language of the interface: English as written in the code, and Russian from `locales/ru.tsv`.
+//!
+//! Every string a commander reads goes through [`t`], keyed by its English text. A string with no Russian
+//! row stays English, so a half-finished translation shows English where it is missing rather than keys or
+//! blanks, and a translation can land page by page.
+//!
+//! The catalog is compiled in (`include_str!`), so a translation ships inside the executable and needs no
+//! files beside it. Counted words take their Russian plural form through [`tn`] (Russian needs three forms
+//! where English usually has one), and the form is chosen by the number, not by the string.
+
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::atomic::{AtomicU8, Ordering};
+use std::sync::OnceLock;
+
+/// The language the interface is drawn in.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Language {
+    /// As written in the code.
+    #[default]
+    English,
+    /// Russian, from `locales/ru.tsv`.
+    Russian,
+}
+
+impl Language {
+    /// The language's own name, for the switch: a commander looking for Russian looks for «Русский», not
+    /// for the word in whatever language the app happens to be in.
+    pub fn native_name(self) -> &'static str {
+        match self {
+            Language::English => "English",
+            Language::Russian => "Русский",
+        }
+    }
+
+    /// The language for a command-line code: `--language ru` in any case, `en` for English.
+    pub fn from_code(code: &str) -> Option<Language> {
+        match code.trim().to_lowercase().as_str() {
+            "ru" | "ru-ru" => Some(Language::Russian),
+            "en" | "en-us" | "en-gb" => Some(Language::English),
+            _ => None,
+        }
+    }
+
+    /// The language the system is set to, for a commander who has not chosen one: Russian Windows and a
+    /// Russian `LANG` mean Russian, everything else English.
+    pub fn system() -> Language {
+        if system_is_russian() { Language::Russian } else { Language::English }
+    }
+}
+
+#[cfg(windows)]
+fn system_is_russian() -> bool {
+    // GetUserDefaultUILanguage returns a Windows LANGID: the primary language in its low ten bits,
+    // MAKELANGID(LANG_RUSSIAN, ...) is 0x04_19.
+    const LANG_RUSSIAN: u16 = 0x19;
+    // SAFETY: a pure query of a per-session setting; the call takes no arguments and owns no memory.
+    let langid = unsafe { windows_sys::Win32::Globalization::GetUserDefaultUILanguage() };
+    langid & 0x3ff == LANG_RUSSIAN
+}
+
+#[cfg(not(windows))]
+fn system_is_russian() -> bool {
+    // The POSIX locale variables, most specific first; `ru_RU.UTF-8`, `ru-UA`, `russian`.
+    const VARS: [&str; 3] = ["LC_ALL", "LC_MESSAGES", "LANG"];
+    VARS.iter()
+        .filter_map(|var| std::env::var(var).ok())
+        .find(|value| !value.trim().is_empty())
+        .is_some_and(|value| value.trim().to_lowercase().starts_with("ru"))
+}
+
+/// 0 = English, 1 = Russian: one relaxed load per drawn string, which is nothing beside laying it out.
+static CURRENT: AtomicU8 = AtomicU8::new(0);
+
+/// A language forced by `--language` on the command line: screenshot runs pass `ru` to check the Russian
+/// layout without touching the commander's settings.
+static OVERRIDE: OnceLock<Language> = OnceLock::new();
+
+/// Whether the interface is being drawn in Russian: the flag `tr!`'s generated branches ask.
+pub fn is_russian() -> bool {
+    current() == Language::Russian
+}
+
+/// The language being drawn in.
+pub fn current() -> Language {
+    if CURRENT.load(Ordering::Relaxed) == 1 { Language::Russian } else { Language::English }
+}
+
+/// Draws the interface in `language` from the next frame on, unless `--language` overrode it.
+pub fn set(language: Language) {
+    let language = OVERRIDE.get().copied().unwrap_or(language);
+    CURRENT.store(u8::from(language == Language::Russian), Ordering::Relaxed);
+}
+
+/// Forgets the commander's choice for this run: `--language` wins over settings, so a screenshot of the
+/// Russian interface exists whatever settings.json says.
+pub fn force(language: Language) {
+    let _ = OVERRIDE.set(language);
+    CURRENT.store(u8::from(language == Language::Russian), Ordering::Relaxed);
+}
+
+/// The Russian rows, compiled in: `English<TAB>Russian`, one to a line. `#` starts a comment; a
+/// `#plural` line carries the three Russian forms of a counted word (`{} jump`, one, few, many).
+const CATALOG: &str = include_str!("../../../locales/ru.tsv");
+
+/// The parsed catalog: plain rows by their English text, plural rows by their English template.
+struct Rows {
+    plain: HashMap<&'static str, &'static str>,
+    plural: HashMap<&'static str, [&'static str; 3]>,
+}
+
+fn rows() -> &'static Rows {
+    static ROWS: OnceLock<Rows> = OnceLock::new();
+    ROWS.get_or_init(|| {
+        let mut rows = Rows { plain: HashMap::new(), plural: HashMap::new() };
+        for line in CATALOG.lines() {
+            let line = line.strip_suffix('\r').unwrap_or(line);
+            if line.trim().is_empty() || (line.starts_with('#') && !line.starts_with("#plural\t")) {
+                continue;
+            }
+            if let Some(rest) = line.strip_prefix("#plural\t") {
+                let mut parts = rest.split('\t');
+                if let (Some(english), Some(one), Some(few), Some(many)) =
+                    (parts.next(), parts.next(), parts.next(), parts.next())
+                    && !english.is_empty() && !one.is_empty() && !few.is_empty() && !many.is_empty()
+                {
+                    rows.plural.insert(english, [one, few, many]);
+                }
+                continue;
+            }
+            if let Some((english, russian)) = line.split_once('\t')
+                && !english.is_empty() && !russian.is_empty()
+            {
+                rows.plain.insert(english, russian);
+            }
+        }
+        rows
+    })
+}
+
+/// The Russian text for this English one, or the English text when the catalog has no row for it.
+pub fn t(english: &'static str) -> &'static str {
+    if is_russian() { rows().plain.get(english).copied().unwrap_or(english) } else { english }
+}
+
+/// Which of the three Russian forms a number takes: 1 прыжок, 2 прыжка, 5 прыжков (and 21 прыжок,
+/// 11 прыжков — the teens are the exception that catches most first attempts).
+///
+/// `tr!` writes a `match` over this for every `#plural` row, and passes the count it was given.
+#[allow(dead_code)] // reached through the `tr!` expansions of the translated pages, and by the tests.
+pub fn plural_index(n: i64) -> usize {
+    let n = n.unsigned_abs();
+    let (last, teens) = (n % 10, n % 100);
+    if last == 1 && teens != 11 {
+        0
+    } else if (2..=4).contains(&last) && !(12..=14).contains(&teens) {
+        1
+    } else {
+        2
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use nexus_i18n_macros::tr;
+
+    /// The tests share one global language: Russian while a test asks for it, English after, which is what
+    /// every other test (and every page's own assertions) expects.
+    fn russian() {
+        force(Language::Russian);
+    }
+
+    fn english() {
+        force(Language::English);
+    }
+
+    #[test]
+    fn a_missing_row_falls_back_to_english() {
+        russian();
+        assert_eq!(t("A string the catalog cannot have"), "A string the catalog cannot have");
+        english();
+    }
+
+    #[test]
+    fn english_never_reads_the_catalog() {
+        // Whatever the catalog holds, English is what the code says: the pages' own tests rely on it.
+        english();
+        assert_eq!(t("Language"), "Language");
+    }
+
+    #[test]
+    fn the_catalog_translates_its_rows() {
+        russian();
+        assert_eq!(t("Language"), "Язык");
+        english();
+        assert_eq!(t("Language"), "Language");
+    }
+
+    #[test]
+    fn a_template_takes_its_numbers_in_both_languages() {
+        assert_eq!(tr!("{} jumps flown", 5), "5 jumps flown", "English until Russian is asked for");
+        russian();
+        assert_eq!(tr!("{} jumps flown", 5), "5 прыжков пройдено");
+        assert_eq!(tr!("{} jump", 1), "1 прыжок");
+        assert_eq!(tr!("{} jump", 3), "3 прыжка");
+        assert_eq!(tr!("{} jump", 5), "5 прыжков");
+        assert_eq!(tr!("{} jump", 21), "21 прыжок", "the 21 form, past the teens' exception");
+        assert_eq!(tr!("{} jump", 11), "11 прыжков");
+        english();
+        assert_eq!(tr!("{} jump", 5), "5 jump");
+    }
+
+    #[test]
+    fn a_template_keeps_its_format_specs() {
+        russian();
+        assert_eq!(tr!("{:.1} ly", 12.34), "12.3 св. лет");
+        english();
+        assert_eq!(tr!("{:.1} ly", 12.34), "12.3 ly");
+    }
+
+    #[test]
+    fn plural_forms_follow_the_russian_rule() {
+        assert_eq!(plural_index(1), 0);
+        assert_eq!(plural_index(21), 0);
+        assert_eq!(plural_index(101), 0);
+        assert_eq!(plural_index(2), 1);
+        assert_eq!(plural_index(4), 1);
+        assert_eq!(plural_index(0), 2);
+        assert_eq!(plural_index(5), 2);
+        assert_eq!(plural_index(11), 2);
+        assert_eq!(plural_index(12), 2);
+        assert_eq!(plural_index(111), 2);
+        assert_eq!(plural_index(1_000_021), 0);
+        assert_eq!(plural_index(-3), 1, "a count can be negative (a deficit) and still needs its form");
+    }
+
+    /// The format placeholders of a row, in order: `{}`, `{:.2}`, `{name}`. A translation that drops,
+    /// adds or reorders one produces a wrong line at run time, so the catalog is checked as a whole here.
+    fn placeholders(text: &str) -> Vec<String> {
+        let mut out = Vec::new();
+        let mut chars = text.char_indices().peekable();
+        while let Some((start, ch)) = chars.next() {
+            if ch != '{' {
+                continue;
+            }
+            if chars.peek().is_some_and(|(_, next)| *next == '{') {
+                chars.next();
+                continue;
+            }
+            let end = text[start..].find('}').map(|i| start + i).unwrap_or(text.len());
+            out.push(text[start..=end.min(text.len() - 1)].to_string());
+            while let Some((i, _)) = chars.peek() {
+                if *i <= end {
+                    chars.next();
+                } else {
+                    break;
+                }
+            }
+        }
+        out
+    }
+
+    #[test]
+    fn every_row_keeps_its_placeholders_and_its_text() {
+        for line in CATALOG.lines() {
+            let line = line.strip_suffix('\n').unwrap_or(line);
+            if line.trim().is_empty() || (line.starts_with('#') && !line.starts_with("#plural\t")) {
+                continue;
+            }
+            let fields: Vec<&str> = line.trim_start_matches("#plural\t").split('\t').collect();
+            assert!(fields.len() >= 2, "a row needs an English and a Russian side: {line:?}");
+            let english = fields[0];
+            assert!(!english.trim().is_empty(), "an empty English side: {line:?}");
+            for &russian in &fields[1..] {
+                assert!(!russian.trim().is_empty(), "an empty Russian side: {line:?}");
+                assert_eq!(
+                    placeholders(english),
+                    placeholders(russian),
+                    "a translation must keep the placeholders of {english:?}: {russian:?}"
+                );
+                assert_ne!(english, russian, "a row that changes nothing is noise, not a translation");
+            }
+        }
+    }
+
+    #[test]
+    fn the_catalog_is_not_empty() {
+        let rows = rows();
+        assert!(rows.plain.len() + rows.plural.len() >= 4, "the rows ship with the app");
+    }
+}

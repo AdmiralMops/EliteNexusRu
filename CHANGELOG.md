@@ -6,6 +6,13 @@ the summary it opens with (the lines before its first group), with a link to the
 
 ## Unreleased
 
+### Added
+
+- **Russian interface**: **Settings › Language** switches the interface between English and Russian, and a machine
+  whose system language is Russian opens in Russian by then. English stays the fallback: a string with no Russian
+  row is drawn in English, so the translation can land page by page. The game's own names and words stay as the game
+  writes them.
+
 ### Changed
 
 - **Roomy is a header of its own again**: **Settings › Display › Header and tabs** now has two choices. **Compact**,

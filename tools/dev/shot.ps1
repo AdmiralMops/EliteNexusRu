@@ -84,6 +84,8 @@ param(
     [string]$Exe = "",
     [string]$JournalDir = "",
     [string]$Overlay = "",
+    # ru: draw the interface in Russian, whatever settings.json says (i18n.rs).
+    [string]$Lang = "",
     [int]$TimeoutSec = 120
 )
 $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
@@ -103,6 +105,7 @@ if ($Demo) { $cmd += " --demo" }
 if ($Overlay -ne "") { $cmd += " --overlay $Overlay" }
 if ($JournalDir -ne "") { $cmd += " --journal-dir `"$JournalDir`"" }
 if ($Delay -gt 0) { $cmd += " --shot-delay $Delay" }
+if ($Lang -ne "") { $cmd += " --language $Lang" }
 $p = Start-Process -FilePath $Exe -ArgumentList $cmd -PassThru -WindowStyle Hidden
 $null = $p.Handle
 $p.PriorityClass = 'BelowNormal'

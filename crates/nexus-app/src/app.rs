@@ -175,6 +175,7 @@ impl NexusApp {
         crate::theme::install(&cc.egui_ctx);
         crate::gpu::watch(cc.wgpu_render_state.as_ref());
         let (mut settings, settings_problem) = Settings::load(&data_dir);
+        crate::i18n::set(settings.ui_language());
         crate::texts::install(&cc.egui_ctx, settings.texts.clone());
         let settings_read_only = settings_problem.as_ref().is_some_and(|p| !p.can_save);
         let mut notices = Vec::new();

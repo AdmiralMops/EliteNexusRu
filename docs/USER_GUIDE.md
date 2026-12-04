@@ -74,6 +74,15 @@ while its banner was up can still be read; an orange dot on the bell means some 
 While the list is open no banners cover it: new alerts appear at its top. **Clear** empties it. It holds the last 200,
 and only while Elite Nexus runs.
 
+## Language
+
+**Settings › Language** switches the interface between English and Russian, and takes effect at once — nothing
+restarts. On a computer whose system language is Russian the interface opens in Russian until you choose otherwise;
+English is never removed, it is the text the code is written in. A phrase with no Russian wording yet is shown in
+English, so the translation arrives page by page rather than all at once. What the game itself calls things — systems,
+stations, ships, modules, commodities, engineers — stays in the game's language, as do the BGS states, economy types
+and blueprint names until they are translated. The game's own HUD, its menus and its journal are English and stay so.
+
 ## Simple first, everything still there
 
 Each page shows the one thing you usually need, with smart defaults (your current system, your ship's jump range and

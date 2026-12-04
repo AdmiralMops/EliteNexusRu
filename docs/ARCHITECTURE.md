@@ -51,6 +51,7 @@ a real install.
 | `nexus-hud` | HUD colour matrix: maths and previews (linear light), surgical edits of `GraphicsConfigurationOverride.xml` (only the `<Matrix…>` rows, backup once, atomic), credited community presets, friend/foe readability checks, game install and EDHM detection, tone mapping (glare, ACES curve, auto-exposure targets in `<HDRNode_Reference>`), Elite Nexus's graphics hook (`dimmer`: 3Dmigoto from its official release with pinned SHA-256s and a pure-Rust 7z reader; `[ShaderRegex]` patterns that patch the game's box-light shader at load (cockpit-light dimmer) and, when switched on, the HUD shaders that apply the colour matrix (keep hostile red, friendly green and shield blue; `palette::is_hud_orange` is the same rule in Rust for previews); install / settings / removal tracked by a manifest in the game folder) | — |
 | `nexus-ai` | built-in assistant: providers (Gemini via its OpenAI-compatible endpoint, Claude Messages API with prompt caching, local/other OpenAI-compatible), tool-calling loop, embedded knowledge base (`knowledge/*.md` + `docs/USER_GUIDE.md`, BM25 search) | — |
 | `nexus-update` | updates: release versions in semver's order, the signed release manifest (`update.json` + its minisign signature, checked against `src/minisign.pub`), what to take from a release archive (the program and its documents, by name), staging the new program beside the old one and swapping it in at exit, the changelog's sections for What's new; `examples/update_sign.rs` makes the key and writes and signs a release's manifest (release.yml) | — |
+| `nexus-i18n-macros` | `tr!`: a translated format string, resolved at compile time from `locales/ru.tsv` and chosen at run time (`crate::i18n`) | — |
 | `nexus-app` | egui 0.36 / eframe (wgpu) GUI, services wiring, TTS, toasts; `update.rs` checks for updates, downloads and stages them, and `main.rs` swaps the program once the window has closed | everything |
 
 ## Runtime
@@ -179,6 +180,31 @@ UI pages ──► background jobs (jobs.rs) ──► galaxy read pool / Spansh
 * All serde structs for external data use `#[serde(default)]`; unknown fields ignored; never panic on input data.
 * No `unwrap()` on I/O or network data. `tracing` for logs. Clippy-clean.
 * Research specs live in `docs/research/*.md` (EDDN, EDSM, Inara, CAPI, Spansh, websites, journal, engineering, exploration, HUD colours and cockpit lights, tool feature matrix).
+
+## Language
+
+The interface is written in English in the code and drawn in the language the commander picks (`i18n.rs`, Settings ›
+Language). English is the default and the fallback, so nothing breaks while a translation is unfinished.
+
+* Every string a commander reads goes through `i18n::t("The English text")`. The English text is the key: a row in
+  `locales/ru.tsv` is `The English text<TAB>Русский текст`, so no key has to be invented, and a reworded English
+  string is a search-and-replace in one file rather than a rename across the code.
+* A string with no row is drawn in English. That is deliberate: the translation lands page by page, and a missing
+  row is never a blank or a raw key. `python tools/i18n/validate.py --coverage` counts what is left.
+* Counted words take their Russian form through `i18n::tn(n, "{} jump")` (one / few / many, `#plural` rows in the
+  catalog). Russian needs three forms where English has one, so the form is chosen by the number, not by the string.
+* A drawn format string reaches `format!` as a runtime `&str`, which it refuses: `formatx!` (same `{}`/`{:.2}`
+  syntax) fills it instead. `tools/i18n/validate.py` refuses a translation that drops or adds a placeholder.
+* **Never translated:** the game's own names and words — systems, stations, ships, modules, commodities,
+  engineers — and every string that is also a key: journal symbols, EDDN and Spansh field names, page and tab
+  ids, deep-link parameters, JSON, logs, and the AI agents' tool descriptions (a language model reads those, and
+  they are a contract with it).
+* Game *categories* — faction states, economies, governments, security levels, ranks, blueprints and experimental
+  effects — are not names: they are translated at the point of drawing from `locales/terms-ru.tsv`, keyed by the
+  English display name the database stores (`nexus-galaxy::names`), never in the data or in a comparison.
+* Tests assert English, which is the default language in `cargo test`: a page's own assertions keep working
+  whoever translates it. `tools/dev/shot.ps1 -Lang ru` draws a screenshot in Russian (`--language ru` on the
+  command line overrides settings, so screenshot runs never touch `settings.json`).
 
 ## Licensing notes
 

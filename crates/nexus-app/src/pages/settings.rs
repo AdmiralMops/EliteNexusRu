@@ -81,6 +81,7 @@ pub const UI_SCALES: [(f32, &str); 6] = [(0.9, "90 %"), (1.0, "100 %"), (1.1, "1
 enum Section {
     Journal,
     Voice,
+    Language,
     Display,
     Overlay,
     Exploration,
@@ -95,8 +96,8 @@ enum Section {
 fn columns(n: usize) -> Vec<Vec<Section>> {
     use Section::*;
     match n {
-        2 => vec![vec![Journal, Voice, Display, Exploration, About], vec![Game, Overlay, Screenshots, Agents]],
-        _ => vec![vec![Journal, Voice, Display, Exploration, Overlay, Game, Screenshots, Agents, About]],
+        2 => vec![vec![Journal, Voice, Language, Display, Exploration, About], vec![Game, Overlay, Screenshots, Agents]],
+        _ => vec![vec![Journal, Voice, Language, Display, Exploration, Overlay, Game, Screenshots, Agents, About]],
     }
 }
 
@@ -125,6 +126,7 @@ pub fn show(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             match s {
                 Section::Journal => journal(&mut col, cx),
                 Section::Voice => voice(&mut col, cx),
+                Section::Language => language(&mut col, cx),
                 Section::Display => {
                     let card = col.scope(|ui| display(ui, cx)).response.rect;
                     if std::mem::take(&mut cx.ui.reveal_display) {
@@ -272,12 +274,41 @@ fn exploration(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
 
 /// Settings › Display: the size of text and controls, in fixed steps; explanations hidden, and what was closed brought
 /// back (texts.rs keeps both, and saves them in a live run only).
+/// Settings › Language: the interface in English as written in the code, or in Russian from
+/// `locales/ru.tsv`.
+///
+/// The switch lands on the next frame: every string reads the language as it is drawn, so nothing is
+/// reloaded and the app does not restart.
+fn language(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
+    let s = &mut *cx.settings;
+    let mut changed = false;
+    widgets::settings_card(ui, crate::i18n::t("Language"), |_| {}, |g| {
+        g.stacked(
+            crate::i18n::t("Interface language"),
+            crate::i18n::t("The Russian interface is a work in progress: strings without a translation stay English."),
+            |ui| {
+                let mut choice = s.ui_language();
+                let options = [
+                    (crate::i18n::Language::English, crate::i18n::Language::English.native_name()),
+                    (crate::i18n::Language::Russian, crate::i18n::Language::Russian.native_name()),
+                ];
+                if widgets::segmented(ui, &mut choice, &options) {
+                    s.language = Some(choice);
+                    crate::i18n::set(choice);
+                    changed = true;
+                }
+            },
+        );
+    });
+    cx.changed |= changed;
+}
+
 fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let s = &mut *cx.settings;
     let mut changed = false;
     let ctx = ui.ctx().clone();
     let (mut hide, any_closed) = crate::texts::read(&ctx, |t| (t.hide_explanations, t.any_closed()));
-    widgets::settings_card(ui, "Display", |_| {}, |g| {
+    widgets::settings_card(ui, crate::i18n::t("Display"), |_| {}, |g| {
         // Fixed steps, not a slider: zooming while dragging rescales the slider under the pointer, which runs the value
         // off to either end.
         g.stacked("Text and controls size", "Ctrl + and Ctrl − also change the size; Ctrl 0 goes back to 100 %.", |ui| {
