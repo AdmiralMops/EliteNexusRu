@@ -864,7 +864,7 @@ fn resolve_commodity(db: &GalaxyDb, all: &[CommodityInfo], text: &str) -> Option
 
 /// A commodity as a suggestion: its category on the right, rare goods starred.
 fn commodity_suggestion(c: &CommodityInfo) -> Suggestion {
-    Suggestion { text: c.name.clone(), detail: if c.is_rare { format!("{} · rare", c.category) } else { c.category.clone() }, starred: c.is_rare }
+    Suggestion { text: crate::i18n::item(&c.name).to_string(), detail: if c.is_rare { format!("{} · {}", crate::i18n::td(&c.category), crate::i18n::t("rare")) } else { crate::i18n::td(&c.category).to_string() }, starred: c.is_rare }
 }
 
 /// The Rare Goods page's name: every rare good taken as one commodity.
@@ -6749,7 +6749,7 @@ fn alert_reference_buttons(ui: &mut Ui, w: &PriceWatch, r: &AlertRef) -> Option<
         {
             set = Some(a);
         }
-        let range = if w.max_ly > 0.0 { format!(" within {:.0} ly", w.max_ly) } else { String::new() };
+        let range = if w.max_ly > 0.0 { tr!(" within {:.0} ly", w.max_ly) } else { String::new() };
         match &r.best {
             Some(h) => {
                 let what = if w.sell { "Best paid" } else { "Cheapest" };
