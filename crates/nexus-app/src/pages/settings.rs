@@ -442,7 +442,7 @@ fn agents(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
         g.content(|ui| {
             footnote(
                 ui,
-                "The agent starts Elite Nexus' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Elite Nexus and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData).",
+                crate::i18n::t("The agent starts Elite Nexus' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Elite Nexus and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData)."),
             );
         });
     });

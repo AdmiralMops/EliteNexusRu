@@ -321,7 +321,7 @@ fn inara(ui: &mut Ui, acc: &mut Accounts, st: &mut AccountsUi, status: &StatusVi
             );
         }
         changed |= key_row(g, &mut acc.inara_api_key, &mut st.inara_key_input, "Inara API key", "inara");
-        g.content(|ui| web_link(ui, "Get your Inara API key", "https://inara.cz/elite/cmdr-settings-api/"));
+        g.content(|ui| web_link(ui, crate::i18n::t("Get your Inara API key"), "https://inara.cz/elite/cmdr-settings-api/"));
         // Proof that it works: who Inara says the key belongs to, with a link to the profile.
         // Paused, nothing goes to Inara: not even the question of who the key belongs to.
         let paused = acc.inara_paused;
