@@ -639,7 +639,7 @@ fn services_panel(ui: &mut Ui, c: &Carrier) {
                     for m in &c.crew {
                         body.row(ROW_H, |mut row| {
                             row.col(|ui| {
-                                ui.add(Label::new(role::BODY.text(split_camel(&m.crew_role))).truncate());
+                                ui.add(Label::new(role::BODY.text(crate::i18n::td(&split_camel(&m.crew_role)))).truncate());
                             });
                             row.col(|ui| {
                                 let (word, dot) = if !m.activated {

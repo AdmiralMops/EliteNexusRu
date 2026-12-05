@@ -5077,6 +5077,7 @@ pub fn ratio_bar(ui: &mut Ui, frac: f32, color: Color32) -> Response {
 /// A state in a table cell or a row: a 7-pt dot in the state's colour and the word that says it, 13 pt `DIM` ("Open",
 /// "Next"). The word carries the meaning, the dot helps the eye; [`freshness`] is this for an age.
 pub fn status_dot(ui: &mut Ui, dot: Color32, word: &str) -> Response {
+    let word = crate::i18n::td(word);
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = space::S8;
         let (r, _) = ui.allocate_exact_size(Vec2::new(7.0, role::SECONDARY.line), Sense::hover());
