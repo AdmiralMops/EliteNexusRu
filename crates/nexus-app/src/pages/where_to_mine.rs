@@ -239,7 +239,7 @@ fn arrival_field(f: &mut widgets::Filters, st: &mut WhereUi) {
 /// The filter card's Search, at the end of its row: true when pressed. Greyed out until the search can run.
 fn search_action(f: &mut widgets::Filters, busy: bool, ready: bool) -> bool {
     f.action(|ui| {
-        ui.add_enabled_ui(ready || busy, |ui| widgets::search_action(ui, "Search", busy.then_some("Searching…"))).inner
+        ui.add_enabled_ui(ready || busy, |ui| widgets::search_action(ui, crate::i18n::t("Search"), busy.then_some(crate::i18n::t("Searching…")))).inner
     })
 }
 
@@ -299,7 +299,7 @@ fn odds_line(ground: Option<Ground>, locations: u32, material: Option<&str>) -> 
             let likely = if locations > 0 && s.listed > 0 { format!(", {} of its {locations}", likely_text(s.expected(locations))) } else { String::new() };
             format!("{m}: {} of {} read{likely}", share(s), s.of)
         }
-        None => survey.listed.iter().take(3).map(|(m, _)| format!("{m} {}", share(survey.share(m)))).collect::<Vec<_>>().join(" · "),
+        None => survey.listed.iter().take(3).map(|(m, _)| format!("{} {}", crate::i18n::item(m), share(survey.share(m)))).collect::<Vec<_>>().join(" · "),
     })
 }
 
