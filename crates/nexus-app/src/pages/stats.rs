@@ -281,17 +281,17 @@ fn career_tab(ui: &mut Ui, gs: &GameState) {
     let tile = plain_tile;
     tile_row(ui, |cs| {
         cs.add(|ui| {
-            let note = if hours >= 1.0 && earned > 0 { format!("About {} an hour, by the game's totals", short_credits((earned as f64 / hours) as i64)) } else { String::new() };
+            let note = if hours >= 1.0 && earned > 0 { tr!("About {} an hour, by the game's totals", short_credits((earned as f64 / hours) as i64)) } else { String::new() };
             tile(ui, "Time in the game", &career::duration(get("Exploration", "Time_Played") as i64), &note);
         });
         cs.add(|ui| tile(ui, "Wealth", &short_credits(c.int("Bank_Account", "Current_Wealth")), "Your credits and what you own, as the game counts it"));
         cs.add(|ui| {
-            let per = if jumps > 0.0 { format!("{} jumps · {:.1} ly a jump", group_digits(jumps as i64), ly / jumps) } else { String::new() };
+            let per = if jumps > 0.0 { tr!("{} jumps · {:.1} ly a jump", group_digits(jumps as i64), ly / jumps) } else { String::new() };
             tile(ui, "Distance jumped", &career::show(ly, Unit::Ly), &per);
         });
         cs.add(|ui| {
             let far = get("Exploration", "Greatest_Distance_From_Start");
-            let note = if far > 0.0 { format!("Farthest {} from where you started", career::show(far, Unit::Ly)) } else { String::new() };
+            let note = if far > 0.0 { tr!("Farthest {} from where you started", career::show(far, Unit::Ly)) } else { String::new() };
             tile(ui, "Systems visited", &group_digits(get("Exploration", "Systems_Visited") as i64), &note);
         });
     });

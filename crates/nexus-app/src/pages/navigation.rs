@@ -565,7 +565,7 @@ fn tours_line(ui: &mut Ui, st: &mut NavUi) {
         if widgets::link(ui, crate::i18n::t("Exobiology › Find planets")).clicked() {
             st.goto = Some(Goto::Exobiology);
         }
-        ui.label(role::SECONDARY.text("and it shows up here."));
+        ui.label(role::SECONDARY.text(crate::i18n::t("and it shows up here.")));
     });
     crate::layout_dump::mark(ui, "line", line.response.rect);
 }
