@@ -344,7 +344,7 @@ fn ships_tab(ui: &mut Ui, gs: &GameState, st: &mut FleetUi) -> Option<u64> {
 /// showing, as `widgets::capped_list` shows it.
 fn ship_list(ui: &mut Ui, gs: &GameState, ships: &[&Ship], selected: Option<u64>, pick: &mut Option<u64>, height: Option<f32>) {
     let count = if ships.len() == 1 { "1 ship".to_string() } else { format!("{} ships", ships.len()) };
-    let note = format!("{count} · {} with their modules", short_credits(gs.fleet.total_value()));
+    let note = tr!("{count} · {} with their modules", short_credits(gs.fleet.total_value()));
     let top = ui.cursor().top();
     widgets::panel(ui, "Your ships", &note, |_| {}, |ui| {
         let gap = ui.spacing().item_spacing.y;
@@ -593,8 +593,8 @@ fn ship_detail(ui: &mut Ui, gs: &GameState, s: &Ship) -> bool {
     modules.sort_by(|a, b| slot_group(&a.slot).0.cmp(&slot_group(&b.slot).0).then(a.slot.cmp(&b.slot)));
     let engineered = modules.iter().filter(|m| m.engineering.is_some()).count();
     let note = match engineered {
-        0 => format!("{} modules, none engineered", modules.len()),
-        n => format!("{} modules, {n} engineered: point at a blueprint for what it changes", modules.len()),
+        0 => tr!("{} modules, none engineered", modules.len()),
+        n => tr!("{} modules, {n} engineered: point at a blueprint for what it changes", modules.len()),
     };
     widgets::panel(ui, "Modules", &note, |_| {}, |ui| module_table(ui, &modules));
     plan
