@@ -1048,7 +1048,7 @@ fn bio_bodies(ui: &mut Ui, gs: &GameState) {
     let signals: u32 = bodies.iter().map(|b| b.bio_signals).sum();
     let note = match bodies.len() {
         0 => format!("In {}", sys.name),
-        n => format!("{} in {} with {} in all", count(n, "body", "bodies"), sys.name, count(signals as usize, "signal", "signals")),
+        n => tr!("{} in {}: signals in all {}", tr!("{} body", n), sys.name, tr!("{} signal", signals as usize)),
     };
     widgets::panel(ui, "Biological signals", &note, |_| {}, |ui| {
         if bodies.is_empty() {

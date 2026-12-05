@@ -854,4 +854,143 @@ Only screenshots taken while Elite Nexus is running are saved as PNG; the ones a
 Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages.	«Исследование», пока летите по системе; «Экзобиология» рядом с планетой с жизнью; «Навигация» в карте галактики или когда заряжается прыжок либо система завершена. Только когда вы на одной из этих страниц.
 The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.	Игра сохраняет каждый скриншот (F10 или Alt+F10 в высоком разрешении) как несжатый BMP на несколько мегабайт. Elite Nexus сохраняет каждый новый ещё и как PNG, все пиксели сохранены, имя — по системе, ближайшему телу и времени.
 Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool.	Elite Nexus — свободное ПО под GNU GPL версии 3 или новее, без гарантий. Изменённая версия обязана это указывать и не может выдаваться за Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Исходники: github.com/uruskan/EliteNexus. Elite Dangerous — торговая марка Frontier Developments plc; Elite Nexus — неофициальный инструмент сообщества.
+
+# --- Исследование ---
+From	От
+Lost	Потеряно
+Sold	Продано
+Type	Тип
+Order	Порядок
+Stops	Остановки
+{} ls	{} св. с
+Bodies	Тела
+Unsold	Не продано
+Values	Значения
+Copy {}	Копировать {}
+Sold {}	Продано {}
+All types	Все типы
+{} Mapped	{} нанесено
+Jump range	Дальность прыжка
+Partly sold	Частично продано
+Unsold data	Непроданные данные
+No scans yet	Сканов пока нет
+Not sellable	Не продаётся
+Nothing here	Здесь ничего
+Gravity up to	Гравитация до
+Distance up to	Расстояние до
+Value at least	Стоимость не менее
+Worth the most	Самое ценное
+Any for no limit	«Любой» — без предела
+Temperature up to	Температура до
+{n} × {k} hotspot	{n} × {k} горячих точек
+If mapped at least	Если нанесено, не менее
+No matching bodies	Нет подходящих тел
+The search failed.	Поиск не удался.
+No codex entries yet	Записей кодекса пока нет
+{} Follow this route	{} Следовать этим маршрутом
+Bodies worth at least	Тела стоимостью не менее
+Furthest from the star	Дальше всех от звезды
+Nothing scanned here yet.	Здесь пока ничего не просканировано.
+No unsold cartographic data	Нет непроданных картографических данных
+Which bodies the tour looks for	Какие тела ищет тур
+What became of each system's data	Что стало с данными каждой системы
+Route data © Spansh (spansh.co.uk)	Данные маршрута © Spansh (spansh.co.uk)
+Nothing worth scanning within {} ly	В радиусе {} св. лет сканировать нечего
+Unsold when the ship was destroyed.	Не продано: корабль был уничтожен.
+From the arrival star; Any for no limit	От звезды прибытия; «Любой» — без предела
+Scan anything new and it shows up here.	Просканируйте что-то новое — и оно появится здесь.
+What the body is, as the table names it	Что это за тело, по названию в таблице
+Show All for every system you've scanned.	«Все» — для каждой просканированной системы.
+What your codex logged, the latest first.	Что записал ваш кодекс, сначала новое.
+What it's worth as scanned; Any for no limit	Сколько стоит просканированным; «Любой» — без предела
+Systems in the tour: Spansh plans up to 2,000.	Систем в туре: Spansh планирует до 2 000.
+Change or reset the filters to see more bodies.	Измените или сбросьте фильтры, чтобы увидеть больше тел.
+Every system you scan is listed here, sold or not.	Каждая просканированная система есть здесь, продана или нет.
+Values include the likely first-logged bonus (5×).	Значения включают вероятный бонус за первое открытие (5×).
+Where the tour starts: empty for where you are now.	Откуда начинать тур: пусто — от текущего места.
+Bodies further out take long to reach in supercruise.	До дальних тел долго лететь в сверхкруизе.
+Bodies worth less than this are left out of the tour.	Тела дешевле этого в тур не попадают.
+Planets only: what it pays once mapped; Any for no limit	Только планеты: сколько платят после нанесения; «Любой» — без предела
+Systems within {} ly with bodies worth scanning, in the order to fly them.	Системы в радиусе {} св. лет с телами, стоящими сканирования, в порядке полёта.
+Shows it on the Navigation page and copies the next system after every jump	Показывает на странице «Навигация» и копирует следующую систему после каждого прыжка
+
+# --- Экзобиология ---
+Chance	Шанс
+Gravity	Грав.
+Species	Виды
+{:.0} m	{:.0} м
+Sampling	Сбор образцов
+Base value	Базовая стоимость
+Clear list	Очистить список
+Show {} more	Показать ещё {}
+From the star	От звезды
+Sample {} of 3	Образец {} из 3
+{nearest:.0} m	{nearest:.0} м
+No system data.	Нет данных системы.
+No planets to show	Нет планет для показа
+{} Tour the best {n}	{} Тур по лучшим {n}
+No sample in progress	Образец не отбирается
+Planets worth at least	Планеты стоимостью не менее
+{} · {} ({} first logged)	{} · {} ({} открыто первым)
+Unsold Vista Genomics data	Непроданные данные Vista Genomics
+The planet's gravity, at most	Гравитация планеты, не более
+No biological signals detected	Биологических сигналов не обнаружено
+No species on record within {} ly	В радиусе {} св. лет видов не записано
+Spansh plans up to 2,000 systems.	Spansh планирует до 2 000 систем.
+Three samples complete the analysis	Три образца завершают анализ
+Newest data Spansh has about this planet	Свежие данные Spansh об этой планете
+Spansh searches up to 1,000 ly around you.	Spansh ищет в радиусе до 1 000 св. лет.
+Position appears once you're on the surface.	Позиция появится, когда вы будете на поверхности.
+Move another {:.0} m away from the nearest sample	Отойдите ещё на {:.0} м от ближайшего образца
+How far the planet is from the arrival star, at most	Насколько планета далека от звезды прибытия, не более
+It fills in once you arrive in a system and scan it.	Заполнится, когда вы прибудете в систему и просканируете её.
+Which planets to list, by what's on record about them	Какие планеты показывать, по записям о них
+Organic data is lost if you die. Sell it at Vista Genomics.	Органические данные теряются при смерти. Продавайте их в Vista Genomics.
+Nothing within {asked} ly, so the search was widened to {} ly.	В радиусе {asked} св. лет ничего, поэтому поиск расширен до {} св. лет.
+Sample positions are only recorded while Elite Nexus is running.	Позиции образцов записываются только при работающем Elite Nexus.
+A route through the best of these, nearest first, on the Navigation page	Маршрут по лучшим из них, сначала ближние, на странице «Навигация»
+FSS-scan the system; bodies with life appear here, DSS-map them to reveal the genera.	Просканируйте систему FSS; тела с жизнью появятся здесь, нанесите их DSS, чтобы увидеть роды.
+Systems within {} ly with planets where commanders logged species, in the order to fly them.	Системы в радиусе {} св. лет с планетами, где командиры записали виды, в порядке полёта.
+Species worth 10 M Cr or more, the most valuable first, with what each pays the first to log it	Виды от 10 млн кр., сначала самые дорогие, с ценой за первое открытие
+Each species you analyse waits here, with what it should pay, until you sell it at Vista Genomics.	Каждый проанализированный вид ждёт здесь со своей ценой, пока вы не продадите его в Vista Genomics.
+How likely the species is there, at least: the genus's odds on such a planet, times the species' share of it	Насколько вид вероятен там, минимум: шанс рода на такой планете, умноженный на долю вида
+Use the genetic sampler on a plant: progress, the distance to the next valid sample and the colony range appear here live.	Возьмите генетический пробоотборник на растении: прогресс, расстояние до следующего образца и радиус колонии появятся здесь вживую.
+Pick a species and a range, then Search. Every planet that suits it is checked against everything commanders have shared through EDDN.	Выберите вид и радиус, затем «Поиск». Каждая подходящая планета сверяется со всем, чем командиры делились через EDDN.
+Spansh found no planets with logged species worth this much, even with the search widened. Lower the value, or search from somewhere else.	Spansh не нашёл планет с записанными видами такой стоимости даже при расширенном поиске. Уменьшите стоимость или ищите из другого места.
+
+# --- Исследование: длинные подсказки ---
+What you scanned or mapped here after that sale was lost when the ship was destroyed.	Просканированное или нанесённое после продажи потеряно при уничтожении корабля.
+Cartographic data is lost if your ship is destroyed. Sell it at Universal Cartographics.	Картографические данные теряются при уничтожении корабля. Продавайте их в Universal Cartographics.
+Nothing within {asked} ly (Spansh skips populated systems), so the search was widened to {} ly.	В радиусе {asked} св. лет ничего (Spansh пропускает населённые системы), поэтому поиск расширен до {} св. лет.
+Values are estimated from your scans. Those worth at least {} (Settings › High-value body) are in bold.	Значения оценены по вашим сканам. Те, что не менее {} («Настройки › Ценное тело»), выделены жирным.
+Each system you scan waits here, with what its data should pay, until you sell it at Universal Cartographics.	Каждая просканированная система ждёт здесь со своей ценой, пока вы не продадите её в Universal Cartographics.
+Each body by its latest scan or mapping, from this visit and earlier ones; mapping a body brings it back to the top.	Каждое тело по последнему скану или нанесению, из этого и прошлых визитов; нанесение поднимает тело наверх.
+System Map lists moons under their planet; Newest First puts the latest scan or mapping first, with what it was and when	«Карта системы» показывает луны под планетой; «Сначала новые» ставит последний скан или нанесение вперёд, с типом и временем
+How far from the start Spansh looks, up to 1,000 ly. When it finds nothing (it skips populated systems), the search widens by itself.	Насколько далеко от старта ищет Spansh, до 1 000 св. лет. Если ничего не найдено (он пропускает населённые системы), поиск расширяется сам.
+Sold on {}. What you scanned or mapped here since isn't sold yet: about {}, and only that counts as unsold. Value is the whole system's.	Продано {}. Просканированное или нанесённое после этого ещё не продано: около {}, и только это считается непроданным. Стоимость — всей системы.
+What a body is worth to you: once mapped with the Detailed Surface Scanner, or from the FSS scan alone (quicker, but it pays much less).	Сколько тело стоит для вас: после нанесения подробным сканером поверхности или только по скану FSS (быстрее, но платят гораздо меньше).
+Spansh skips populated systems and found no bodies that match, even with the search widened. Lower "Bodies worth at least", or start from somewhere further out.	Spansh пропускает населённые системы и не нашёл подходящих тел даже при расширенном поиске. Уменьшите «Тела стоимостью не менее» или начните из другого места.
+From your journal: the game lists a system's signal sources as you enter or drop out of supercruise there, and the Full Spectrum Scanner (FSS) adds what it finds.{older}	Из журнала: игра перечисляет источники сигналов системы при входе или выходе из сверхкруиза, а полноспектральный сканер (FSS) добавляет найденное.{older}
+Where you sold data before, only what you scanned or mapped since counts. A planet mapped after you sold its scan counts at its full mapped value: what Universal Cartographics pays for it then isn't known.	Если вы уже продавали данные, считается только просканированное или нанесённое после. Планета, нанесённая после продажи скана, считается по полной стоимости нанесения: сколько заплатит Universal Cartographics, неизвестно.
+From {from}, Spansh plans a route through the planets where commanders logged species worth this much. Choose how far, how many stops and how much, then Search.	Из {from} Spansh планирует маршрут по планетам, где командиры записали виды такой стоимости. Выберите дальность, число остановок и стоимость, затем «Поиск».
+How far from you to look. The search reads the nearest planets first, up to 2,000 of them (or until 200 are worth trying), which keeps it quick: what it found says how far out it got.	Насколько далеко искать. Поиск читает ближайшие планеты, до 2 000 (или пока 200 не окажутся стоящими), чтобы оставаться быстрым: что найдено — покажет, как далеко он добрался.
+This is only what commanders share through EDDN (EDMC, EDDiscovery…), collected by Spansh. Anyone who sampled without such a tool, or who already had the species in their codex for this region, left no record, so nothing here is guaranteed.	Это только то, чем командиры делятся через EDDN (EDMC, EDDiscovery…), собранное Spansh. Те, кто собирал образцы без такого инструмента или уже имел вид в кодексе региона, не оставили записи, так что здесь ничего не гарантировано.
+{} marks a species you analysed, 2/3 the samples of one you're taking. For a genus you haven't sampled: its most likely species, what that pays and how far apart its samples must be; before a DSS map, the species likely there. Those are predictions from the body's conditions, not certain.	{} отмечает проанализированный вид, 2/3 — образцы того, что вы берёте. Для рода, который вы не отбирали: вероятный вид, сколько он платит и как далеко должны быть образцы; до карты DSS — вероятный там вид. Это предсказания по условиям тела, а не гарантия.
+
+# --- Экзобиология: таблица ---
+Body	Тело
+Atmosphere	Атмосфера
+Temp	Темп.
+Genera and species	Роды и виды
+This system	Эта система
+Find planets	Найти планеты
+Species analysed	Видов изучено
+Exobiologist rank	Ранг экзобиолога
+Everything sold.	Всё продано.
+Sold so far	Продано всего
+Nothing unsold since you cleared this list.	С момента очистки списка непроданного нет.
+{} in {}: signals in all {}	{} в {}: всего {}
+Biological signals	Биологические сигналы
+#plural	{} body	{} тело	{} тела	{} тел
+#plural	{} signal	{} сигнал	{} сигнала	{} сигналов
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
