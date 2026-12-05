@@ -53,6 +53,8 @@ pub fn card_with<R>(ui: &mut Ui, title: &str, title_right: impl FnOnce(&mut Ui),
 /// A card that holds a chart or a table: its title in `role::PANEL_TITLE` with a line under it saying what it shows,
 /// and `right` (a segmented control, a button) at the right of the title.
 pub fn panel<R>(ui: &mut Ui, title: &str, note: &str, right: impl FnOnce(&mut Ui), add: impl FnOnce(&mut Ui) -> R) -> R {
+    let title = crate::i18n::td(title);
+    let note = crate::i18n::td(note);
     card_impl(ui, |ui| {
         ui.horizontal(|ui| {
             // The control first, from the right, so a long note wraps beside it instead of running under it.
@@ -556,6 +558,7 @@ impl ColorIfDefault for RichText {
 
 /// Small secondary heading above a group or a block of cards.
 pub fn section(ui: &mut Ui, title: &str) {
+    let title = crate::i18n::td(title);
     ui.add_space(10.0);
     let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 18.0), Sense::hover());
     crate::layout_dump::mark(ui, "section", r);
@@ -566,6 +569,7 @@ pub fn section(ui: &mut Ui, title: &str) {
 /// A source note: where the data comes from and what it can't show, or what a setting does, after an info icon in
 /// `DIM`.
 pub fn footnote(ui: &mut Ui, text: &str) {
+    let text = crate::i18n::td(text);
     ui.add_space(2.0);
     ui.horizontal_top(|ui| {
         ui.spacing_mut().item_spacing.x = space::S8;
@@ -580,6 +584,8 @@ pub fn footnote(ui: &mut Ui, text: &str) {
 /// to this explanation, keeps that across starts). Nothing that changes what to do right now goes here: that is a
 /// [`callout`] or a [`banner`].
 pub fn explain(ui: &mut Ui, key: &str, title: &str, text: &str) {
+    let title = crate::i18n::td(title);
+    let text = crate::i18n::td(text);
     explain_with(ui, key, title, |ui| {
         for para in text.split("\n\n").filter(|p| !p.trim().is_empty()) {
             ui.add(egui::Label::new(role::SECONDARY.paragraph(para.trim())).wrap());
@@ -589,6 +595,7 @@ pub fn explain(ui: &mut Ui, key: &str, title: &str, text: &str) {
 
 /// [`explain`] with content of its own when open (several notes, a list).
 pub fn explain_with(ui: &mut Ui, key: &str, title: &str, add: impl FnOnce(&mut Ui)) {
+    let title = crate::i18n::td(title);
     use egui_phosphor::regular as icon;
     let id = egui::Id::new(("explain", key));
     let mut open = ui.data_mut(|d| *d.get_persisted_mut_or(id, false));
@@ -635,6 +642,7 @@ pub fn explain_with(ui: &mut Ui, key: &str, title: &str, add: impl FnOnce(&mut U
 /// caption in `DIM`. A colour should mean something (a gain, a loss); otherwise pass `pal::TEXT`. Never breaks inside:
 /// measured first, so in a wrapping row the whole figure moves to the next line.
 pub fn stat(ui: &mut Ui, caption: &str, value: impl Into<String>, color: Color32) -> Response {
+    let caption = crate::i18n::td(caption);
     let (v, c) = stat_galleys(ui, caption, &value.into(), color);
     let (rect, resp) = ui.allocate_exact_size(stat_size(&v, &c), Sense::hover());
     if ui.is_rect_visible(rect) {
@@ -1162,11 +1170,15 @@ pub fn age_text(secs: i64) -> String {
 
 /// The empty state: an icon in a circle, what's missing, and one line saying how to fill it.
 pub fn empty(ui: &mut Ui, icon: &str, title: &str, hint: &str) {
+    let title = crate::i18n::td(title);
+    let hint = crate::i18n::td(hint);
     empty_with(ui, icon, title, hint, None);
 }
 
 /// [`empty`] with an action under it; true when it's clicked.
 pub fn empty_with(ui: &mut Ui, icon: &str, title: &str, hint: &str, action: Option<&str>) -> bool {
+    let title = crate::i18n::td(title);
+    let hint = crate::i18n::td(hint);
     let mut clicked = false;
     // In a card it sits 32 below what's above it and leaves 24 under it; on the page itself it is a block like any other,
     // [`page_gap`] from its neighbours, which the page writes.
@@ -1232,11 +1244,15 @@ const CLOSE_EASE: f32 = 0.15;
 /// "accounts.promise"; not its words, which may carry figures); a closed banner stays closed across starts until
 /// Settings › Display › Show closed texts again. `gap`: the space under it, which goes with it.
 pub fn info_banner(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     closable_banner(ui, key, title, detail, gap, None);
 }
 
 /// [`info_banner`] held open or closed (the UI kit), whatever the commander closed.
 pub fn info_banner_as(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32, closed: bool) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     closable_banner(ui, key, title, detail, gap, Some(closed));
 }
 
@@ -1261,11 +1277,15 @@ fn closable_banner(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32, 
 /// as [`info_banner`].
 #[allow(dead_code)] // No work on main needs it yet; the price index's banner will (the kit shows it).
 pub fn progress_banner(ui: &mut Ui, key: &str, title: &str, detail: &str) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     progress_impl(ui, key, title, detail, None, Sign::Working);
 }
 
 /// [`progress_banner`] held open or closed (the UI kit).
 pub fn progress_banner_as(ui: &mut Ui, key: &str, title: &str, detail: &str, closed: bool) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     progress_impl(ui, key, title, detail, Some(closed), Sign::Working);
 }
 
@@ -4208,6 +4228,8 @@ const FACT_VALUE: Role = Role { weight: Weight::Medium, color: pal::TEXT, ..role
 /// value (13 pt Medium, `TEXT` unless the value is given a colour that means something), 14 apart down and 16 across. A
 /// long value wraps in its column, and the fact beside it keeps its place.
 pub fn facts<'a>(ui: &mut Ui, items: impl IntoIterator<Item = (&'a str, RichText)>) {
+    let items: Vec<(&str, RichText)> = items.into_iter().map(|(label, value)| (crate::i18n::td(label), value)).collect();
+
     let items: Vec<(&str, RichText)> = items.into_iter().collect();
     let avail = ui.available_width();
     let width = ((avail - space::S16) / 2.0).max(0.0);
@@ -5047,6 +5069,9 @@ pub fn credits(v: i64) -> String {
 }
 
 pub fn short_credits(v: i64) -> String {
+    if crate::i18n::is_russian() {
+        return crate::i18n::short_credits(v);
+    }
     format!("{} Cr", nexus_data::names::compact_credits(v))
 }
 

@@ -161,6 +161,70 @@ pub fn td(english: &str) -> &str {
     english
 }
 
+/// English month and day names that a date format leaves behind, and the Russian forms a Russian date needs:
+/// months in the genitive (`4 декабря`), weekdays as they read in a sentence.
+const DATE_WORDS: [(&str, &str); 38] = [
+    ("January", "января"), ("February", "февраля"), ("March", "марта"), ("April", "апреля"),
+    ("May", "мая"), ("June", "июня"), ("July", "июля"), ("August", "августа"),
+    ("September", "сентября"), ("October", "октября"), ("November", "ноября"), ("December", "декабря"),
+    ("Jan", "янв"), ("Feb", "фев"), ("Mar", "мар"), ("Apr", "апр"), ("May", "май"), ("Jun", "июн"),
+    ("Jul", "июл"), ("Aug", "авг"), ("Sep", "сен"), ("Oct", "окт"), ("Nov", "ноя"), ("Dec", "дек"),
+    ("Monday", "понедельник"), ("Tuesday", "вторник"), ("Wednesday", "среда"), ("Thursday", "четверг"),
+    ("Friday", "пятница"), ("Saturday", "суббота"), ("Sunday", "воскресенье"),
+    ("Mon", "пн"), ("Tue", "вт"), ("Wed", "ср"), ("Thu", "чт"), ("Fri", "пт"), ("Sat", "сб"), ("Sun", "вс"),
+];
+
+/// A formatted date in Russian: the month and day names chrono leaves in English, rewritten. `nexus-journal`
+/// hands every `to_local_string` through this, so one hook localises the whole app's dates.
+pub fn localise_date(text: String) -> String {
+    if !is_russian() {
+        return text;
+    }
+    let mut out = text;
+    for (english, russian) in DATE_WORDS {
+        out = replace_word(&out, english, russian);
+    }
+    out
+}
+
+/// `text` with whole words `from` replaced by `to`: "Mar" in "Marker" is left alone.
+fn replace_word(text: &str, from: &str, to: &str) -> String {
+    let mut out = String::with_capacity(text.len());
+    let mut rest = text;
+    while let Some(position) = rest.find(from) {
+        let end = position + from.len();
+        let before = rest[..position].chars().next_back().is_none_or(|c| !c.is_alphanumeric());
+        let after = rest[end..].chars().next().is_none_or(|c| !c.is_alphanumeric());
+        if before && after {
+            out.push_str(&rest[..position]);
+            out.push_str(to);
+        } else {
+            out.push_str(&rest[..end]);
+        }
+        rest = &rest[end..];
+    }
+    out.push_str(rest);
+    out
+}
+
+/// An amount the way Russian writes it, for `widgets::short_credits`: «1,87 млрд кр.», «458,6 млн кр.».
+pub fn short_credits(v: i64) -> String {
+    let a = v.unsigned_abs() as f64;
+    let sign = if v < 0 { "−" } else { "" };
+    let number = |value: f64, decimals: usize| format!("{value:.decimals$}").replace('.', ",");
+    // No «кр.»: a compact figure sits in a column that says credits, and the word would not fit beside a
+    // long number in the narrow ship list.
+    if a >= 1e9 {
+        format!("{sign}{} млрд", number(a / 1e9, 2))
+    } else if a >= 1e6 {
+        format!("{sign}{} млн", number(a / 1e6, 1))
+    } else if a >= 1e4 {
+        format!("{sign}{} тыс.", number(a / 1e3, 0))
+    } else {
+        format!("{sign}{} кр.", nexus_data::names::group_digits(v))
+    }
+}
+
 /// The Russian rows of the items catalog: the game's own wording for commodities, materials and modules,
 /// harvested from the journal (`tools/i18n/harvest_items.py`).
 const ITEMS: &str = include_str!("../../../locales/items-ru.tsv");

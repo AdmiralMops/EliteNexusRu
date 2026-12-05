@@ -177,6 +177,7 @@ impl NexusApp {
         crate::gpu::watch(cc.wgpu_render_state.as_ref());
         let (mut settings, settings_problem) = Settings::load(&data_dir);
         crate::i18n::set(settings.ui_language());
+        nexus_journal::set_date_localiser(crate::i18n::localise_date);
         crate::texts::install(&cc.egui_ctx, settings.texts.clone());
         let settings_read_only = settings_problem.as_ref().is_some_and(|p| !p.can_save);
         let mut notices = Vec::new();
@@ -1901,11 +1902,11 @@ fn page_heading(page: Page, gs: &nexus_model::GameState) -> (String, String) {
     let sub = match page {
         Page::Dashboard => pages::dashboard::header_line(gs),
         Page::Exploration => pages::exploration::header_line(gs),
-        Page::Exobiology => format!("Exobiologist: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Exobiologist)),
+        Page::Exobiology => tr!("Exobiologist: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Exobiologist)),
         Page::Engineering => tr!("{} engineers unlocked", gs.cmdr.unlocked_engineers().count()),
-        Page::Fleet => format!("{} ships", gs.fleet.ships.len()),
-        Page::Missions => format!("{} active", gs.missions.active.len()),
-        Page::Combat => format!("Combat rank: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat)),
+        Page::Fleet => tr!("{} ships", gs.fleet.ships.len()),
+        Page::Missions => tr!("{} active", gs.missions.active.len()),
+        Page::Combat => tr!("Combat rank: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat)),
         _ => page_about(page).to_string(),
     };
     (page.label().to_string(), sub)

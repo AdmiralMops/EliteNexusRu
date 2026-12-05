@@ -394,4 +394,53 @@ In hyperspace	В гиперпространстве
 In hyperspace to {to}	В гиперпространстве: {to}
 Large pad · {} engineered module	Большая площадка · {} улучшенный модуль
 Loadout seen {}	Конфигурация от {}
+
+# --- Флот ---
+Hot	Горячее
+Near	Рядом
+Build	Сборка
+Active	Активная
+Change	Изменить
+Read build	Прочитать сборку
+Buy {} here	Купить {} здесь
+No ships yet	Кораблей пока нет
+Plan changes	Планировать изменения
+Ship or module	Корабль или модуль
+No station found	Станция не найдена
+The ship you fly	Корабль, на котором вы летите
+Outfitting data no older than	Данные оснащения не старше
+Open this exact build in edsy.org	Открыть эту сборку в edsy.org
+Open this exact build in coriolis.io	Открыть эту сборку в coriolis.io
+Paste another build or pick another ship	Вставьте другую сборку или выберите другой корабль
+Plot a route there on the Navigation page	Проложить туда маршрут на странице «Навигация»
+Open on Spansh: everything this station sells	Открыть на Spansh: всё, что продаёт эта станция
+Type what you want to buy and pick it from the list	Введите, что хотите купить, и выберите из списка
+{} more weren't looked up one by one (at most {} are).	Ещё {} не просматривались по одному (не более {}).
+Open this build in edsy.org: power, shields, jump range	Открыть эту сборку в edsy.org: мощность, щиты, дальность прыжка
+Open this build in coriolis.io: power, shields, jump range	Открыть эту сборку в coriolis.io: мощность, щиты, дальность прыжка
+Spansh has no price for {} at these stations, so the totals leave {them} out.	У Spansh нет цены на {} на этих станциях, поэтому итоги без {them}.
+{unpriced} of these have no price on Spansh, so the total leaves them out.{why}	{unpriced} из них без цены на Spansh, поэтому итог их не учитывает.{why}
+Engineered in the build: stations sell the plain module, and engineers do the rest	Улучшено в сборке: станции продают обычный модуль, остальное делают инженеры
+When Spansh last had this station's outfitting list (the shipyard too, for a hull)	Когда Spansh последний раз видел оснащение этой станции (и верфь, если это корпус)
+Copy the build as the game records it, to paste into EDSY, Coriolis or Where to buy	Скопировать сборку как её пишет игра, чтобы вставить в EDSY, Coriolis или «Где купить»
+Untick what you don't need to buy. Stations sell modules plain: engineer them afterwards.	Снимите галочки с того, что покупать не нужно. Станции продают модули обычными: улучшайте их потом.
+No loadout recorded for this ship yet — fly it once and Elite Nexus captures the full build.	Конфигурация этого корабля ещё не записана — полетайте на нём, и Elite Nexus запишет сборку целиком.
+The system to search from; left empty, where you are. Press Enter to search from a system typed here.	Система, откуда искать; пусто — от текущей. Нажмите Enter, чтобы искать из введённой системы.
+Your ships appear once the game records them: the one you fly when you start the game, the others when you open a shipyard.	Корабли появятся, когда игра их запишет: тот, на котором летаете при запуске, остальные — когда откроете верфь.
+Carriers sell what their owner stocks, and they move. Those that let only the owner's friends or squadron dock are left out.	Авианосцы продают то, что завёз владелец, и они перемещаются. Те, что пускают только друзей или эскадрилью владельца, не учитываются.
+Spansh knows no station near {from} that sells {what}{}. Try without the data-age limit, with fleet carriers, or from another system.	Spansh не знает станций рядом с {from}, где продаётся {what}{}. Попробуйте без лимита возраста данных, с авианосцами или из другой системы.
+
+# --- Флот: подписи ---
+{} ships	Кораблей: {}
+{} active	Активных: {}
+Combat rank: {}	Боевой ранг: {}
+Exobiologist: {}	Экзобиолог: {}
+Ships	Корабли
+Plan a loadout	Планировать сборку
+Where to buy	Где купить
+Your ships	Ваши корабли
+Hull value	Стоимость корпуса
+Unladen mass	Масса без груза
+Fuel tank	Топливный бак
+Loadout seen	Конфигурация от
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
