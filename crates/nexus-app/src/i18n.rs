@@ -104,6 +104,9 @@ fn install_phrases() {
         {
             return Some(format!("Отстыковка от {station} · {system}"));
         }
+        if let Some(rest) = before.strip_prefix("Docked at ") {
+            return Some(format!("На стоянке: {rest}"));
+        }
         if before == "Carrier jumped to " {
             return Some(format!("Авианосец прыгнул в {system}"));
         }

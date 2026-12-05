@@ -328,7 +328,8 @@ impl Location {
         }
         if let Some(st) = &self.station
             && self.docked {
-                return format!("Docked at {}", st.name);
+                return crate::state::locale::line(&format!("Docked at {}", st.name), "", "")
+                    .unwrap_or_else(|| format!("Docked at {}", st.name));
             }
         if self.landed {
             return format!("Landed on {}", self.body.as_deref().unwrap_or("a body"));
