@@ -4487,7 +4487,7 @@ fn services_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, k
     }
     let (near, far) = (list.first().map_or(0.0, |h| h.distance_ly), list.last().map_or(0.0, |h| h.distance_ly));
     let what = if list.len() < limit {
-        format!("Every station with {} that Elite Nexus knows, {} to {} from you.", with_article(name), ly(near), ly(far))
+        tr!("Every station with {} that Elite Nexus knows, {} to {} from you.", with_article(name), ly(near), ly(far))
     } else {
         format!("The {} nearest stations with {}, {} to {} from you.", list.len(), with_article(name), ly(near), ly(far))
     };

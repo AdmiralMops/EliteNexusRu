@@ -1097,7 +1097,7 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, kind: Option<Carrie
             }
             widgets::block_gap(ui);
             let seen = if c.stats_updated.is_zero() { String::new() } else { format!("From carrier management, {}.", widgets::ago(c.stats_updated)) };
-            if widgets::card_footer(ui, &seen, "Fleet carrier") {
+            if widgets::card_footer(ui, &seen, crate::i18n::t("Fleet carrier")) {
                 st.goto = Some(Goto::Carrier);
             }
         },

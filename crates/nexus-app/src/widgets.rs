@@ -2202,6 +2202,8 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T,
 /// [`segmented`]'s control. Returns the segment clicked this frame. Too narrow for one control, the options wrap as
 /// pills instead of overflowing.
 fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    let translated: Vec<(T, &str)> = options.iter().map(|(v, l)| (*v, crate::i18n::td(l))).collect();
+    let options: &[(T, &str)] = &translated;
     let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
     let options = &drawn[..];
     const INSET: f32 = 3.0;
@@ -2217,7 +2219,7 @@ fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::new(6.0, 6.0);
             for (v, label) in options {
-                if pill(ui, *v == value, label).clicked() {
+                if pill(ui, *v == value, crate::i18n::td(label)).clicked() {
                     clicked = Some(*v);
                 }
             }
@@ -2892,7 +2894,7 @@ pub fn icon_button(ui: &mut Ui, icon: &str, tip: &str) -> Response {
 pub fn pill(ui: &mut Ui, selected: bool, text: &str) -> Response {
     let (fill, col, stroke) = if selected { (pal::ACCENT_BG, pal::ACCENT, pal::ACCENT.gamma_multiply(0.5)) } else { (pal::CARD_HI, pal::TEXT, pal::CARD_HI) };
     let font = if selected { role::SECONDARY.semibold().font() } else { UNIT.font() };
-    ui.add(egui::Button::new(RichText::new(text).font(font).color(col)).fill(fill).stroke(Stroke::new(1.0, stroke)).corner_radius(corner::CONTROL).min_size(Vec2::new(0.0, CONTROL_H)))
+    ui.add(egui::Button::new(RichText::new(crate::i18n::td(text)).font(font).color(col)).fill(fill).stroke(Stroke::new(1.0, stroke)).corner_radius(corner::CONTROL).min_size(Vec2::new(0.0, CONTROL_H)))
 }
 
 /// A suggestion chip.

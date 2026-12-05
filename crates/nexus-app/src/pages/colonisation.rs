@@ -145,7 +145,7 @@ fn constructions_note(yours: &[(&Depot, Involvement)], now: Timestamp) -> String
 }
 
 fn depot_name(d: &Depot) -> String {
-    d.station.clone().unwrap_or_else(|| if d.colonisation_ship { "Colonisation ship".into() } else { "Construction site".into() })
+    d.station.clone().unwrap_or_else(|| if d.colonisation_ship { crate::i18n::t("Colonisation ship").into() } else { "Construction site".into() })
 }
 
 /// One depot's card; returns true when its Hide button was clicked. Its name and system, whose it is and how fresh, the
