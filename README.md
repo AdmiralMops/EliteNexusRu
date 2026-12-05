@@ -17,6 +17,8 @@ native app instead of a pile of tools and browser tabs.</p>
   <img src="https://img.shields.io/badge/babayla-yar%C4%B1%C5%9F%C4%B1lmaz-ff69b4" alt="Babayla yarışılmaz">
 </p>
 
+<p align="center"><a href="README.ru.md"><strong>Русская версия этой страницы</strong></a></p>
+
 Elite Nexus reads the game's journal as you play and brings together what commanders usually run side by side:
 EDDiscovery, ED Market Connector, Odyssey Materials Helper, Observatory, Exploration Buddy, voice alerts, and the
 websites you alt-tab to (Inara, Spansh, EDSM, EDSY, Coriolis, EDAstro). It works with Horizons and Odyssey on
