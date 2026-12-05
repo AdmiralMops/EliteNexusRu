@@ -68,9 +68,9 @@ impl Fresh {
 
     fn words(self) -> &'static str {
         match self {
-            Fresh::Day => "the last 24 hours",
-            Fresh::ThreeDays => "the last 3 days",
-            Fresh::Week => "the last 7 days",
+            Fresh::Day => crate::i18n::t("the last 24 hours"),
+            Fresh::ThreeDays => crate::i18n::t("the last 3 days"),
+            Fresh::Week => crate::i18n::t("the last 7 days"),
         }
     }
 }
@@ -225,7 +225,7 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
     let hits: Vec<&ConflictHit> = scan.hits.iter().filter(|h| h.system_id64 != gs.location.system_address || h.updated_unix > journal).collect();
     let here = scan.hits.len() > hits.len();
     let within = match prefs.range.ly() {
-        Some(ly) => format!("within {ly:.0} ly"),
+        Some(ly) => tr!("within {ly:.0} ly"),
         None => "anywhere".to_string(),
     };
     let mut note = format!(
@@ -265,7 +265,7 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
         widgets::card(ui, "", |ui| {
             empty(ui, icon::CROSSHAIR, &tr!("{what} reported {within}"), &hint);
             widgets::block_gap(ui);
-            widgets::explain(ui, "combat-fights-sources", "Where these reports come from", &note);
+            widgets::explain(ui, "combat-fights-sources", crate::i18n::t("Where these reports come from"), &note);
         });
     } else {
         let systems = {
@@ -273,15 +273,15 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
             ids.dedup();
             ids.len()
         };
-        let (one, many) = if prefs.elections { ("conflict", "conflicts") } else { ("fight", "fights") };
+        
         // Found in all, without the current system's (shown above).
         let total = scan.total - (scan.hits.len() - hits.len());
         let count = if total > hits.len() {
-            format!("The {} nearest of {} {many}", hits.len(), nexus_data::names::group_digits(total as i64))
+            tr!("The {} nearest of {} conflicts", hits.len(), nexus_data::names::group_digits(total as i64))
         } else {
-            format!("{} {} in {} {}", hits.len(), if hits.len() == 1 { one } else { many }, systems, if systems == 1 { "system" } else { "systems" })
+            format!("{} · {}", tr!("{} fights", hits.len() as i64), tr!("{} systems", systems as i64))
         };
-        let kinds = if prefs.elections { "Wars, civil wars and elections" } else { "Wars and civil wars" };
+        let kinds = if prefs.elections { crate::i18n::t("Wars, civil wars and elections") } else { crate::i18n::t("Wars and civil wars") };
         widgets::results_note(ui, "combat.fights", &tr!("{kinds} {within} reported in {}, nearest first.", prefs.fresh.words()), "", &count);
         widgets::page_gap(ui);
         widgets::card(ui, "", |ui| {
@@ -371,7 +371,7 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
             }
             h.col(|ui| widgets::th(ui, "Conflict"));
             h.col(|ui| {
-                ui.add(Label::new(role::LABEL.semibold().text("Sides and days won"))).on_hover_text(DAYS_TIP);
+                ui.add(Label::new(role::LABEL.semibold().text(crate::i18n::t("Sides and days won")))).on_hover_text(DAYS_TIP);
             });
             if !here {
                 h.col(|ui| {
@@ -418,7 +418,7 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
                     row.col(|ui| {
                         // A button is taller than a line of text: its middle on the first line's.
                         let clicked = top(ui, egui::Align::Max, -6.0, |ui| if wide {
-                            widgets::button(ui, &tr!("{}  Plot route", icon::NAVIGATION_ARROW)).on_hover_text("Plan the route on the Navigation page").clicked()
+                            widgets::button(ui, &tr!("{}  Route", icon::NAVIGATION_ARROW)).on_hover_text("Plan the route on the Navigation page").clicked()
                         } else {
                             widgets::icon_button(ui, icon::NAVIGATION_ARROW, crate::i18n::t("Plot route: plan the route on the Navigation page")).clicked()
                         });

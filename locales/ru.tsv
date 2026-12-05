@@ -498,7 +498,7 @@ The galaxy database isn't open	База галактики не открыта
 Conflicts as of your arrival, {}	Конфликты на момент прибытия, {}
 These rules change in December 2026.	Эти правила меняются в декабре 2026.
 Plan the route on the Navigation page	Проложить маршрут на странице «Навигация»
-{kinds} {within} reported in {}, nearest first.	{kinds} {within} сообщено в {}, сначала ближние.
+{kinds} {within} reported in {}, nearest first.	{kinds} {within} — сообщено {}, сначала ближайшие.
 Plot route: plan the route on the Navigation page	Проложить маршрут: спланируйте на странице «Навигация»
 Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why.	Войны ищутся в базе галактики Elite Nexus, а её не удалось открыть. Причина — в «Рынок › База».
 Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once.	Elite Nexus найдёт ближайшие бои, как только игра сообщит, где вы: запустите игру или прыгните.
@@ -1495,6 +1495,35 @@ This install still uses the patterns of Elite Nexus 0.3.0, which the game runs o
 If the update changed the light shader, the dimmer is off until you calibrate again; the game itself is fine either way.	Если обновление изменило шейдер света, затемнение не работает, пока вы не откалибруете снова; с самой игрой всё в порядке в любом случае.
 They crash the game when it loads the newer fleet carriers. The update replaces them with fixes for exactly the shaders the dimmer needs, found in one calibration.	Они роняют игру при загрузке новых авианосцев. Обновление заменяет их исправлениями именно для шейдеров, нужных затемнению, найденными за одну калибровку.
 the light kept was on F10, the game's screenshot key, so every screenshot changed it too. Save to move the keys to {}: F7 steps the light kept, F8 the reach, F9 switches it on and off.	сохраняемый свет был на F10, клавише скриншота игры, поэтому каждый скриншот его менял. «Сохранить» перенесёт клавиши на {}: F7 меняет сохраняемый свет, F8 — дальность, F9 включает и выключает.
+
+# --- Бой: подписи и склонения ---
+Fights near you	Бои рядом
+How to fight legally	Как воевать легально
+Where these reports come from	Откуда эти отчёты
+within {ly:.0} ly	в радиусе {ly:.0} св. лет
+the last 24 hours	за последние 24 часа
+the last 3 days	за последние 3 дня
+the last 7 days	за последние 7 дней
+Wars and civil wars	Войны и гражданские войны
+Wars, civil wars and elections	Войны, гражданские войны и выборы
+The {} nearest of {} conflicts	Ближайшие {} из {} конфликтов
+{} fights	{} боёв
+{} systems	{} систем
+Anywhere	Везде
+24 h	24 ч
+3 days	3 дня
+Conflict	Конфликт
+Reported	Сообщено
+Nav beacon	Навигационный маяк
+Pending	Ожидается
+
+{}  Route	{}  Маршрут
+Elite Nexus has only the factions' states for this system (a report stored by an earlier version, a Spansh dump, or a sender that left the game's list of conflicts out): which factions are at war is known, not the days each has won or what's at stake. The next report from someone there fills it in.	Elite Nexus знает о этой системе только состояния фракций (отчёт старой версии, выгрузка Spansh или отправитель без списка конфликтов игры): известно, какие фракции воюют, но не сколько дней каждая выиграла и что на кону. Следующий отчёт оттуда заполнит это.
+
+Low security	Низкая безопасность
+War	Война
+#plural	{} fights	{} бой	{} боя	{} боёв
+#plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
 #plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
 #plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}

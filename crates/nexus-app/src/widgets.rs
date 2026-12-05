@@ -1585,6 +1585,7 @@ pub fn system_name(ui: &mut Ui, name: &str, look: Role) -> Response {
 
 /// "Copy" with its icon: copies `text`, says "Copied" with a check for a moment and raises a toast.
 pub fn copy_button(ui: &mut Ui, text: &str) -> Response {
+    let text = crate::i18n::td(text);
     copy_impl(ui, text, false, None)
 }
 
@@ -2056,6 +2057,7 @@ pub fn step_dots(ui: &mut Ui, steps: usize, done: usize, now: Color32) -> Respon
 /// A small tinted pill (status, count, tag). Never wraps: in a wrapping row the whole pill moves to
 /// the next line.
 pub fn badge(ui: &mut Ui, text: &str, color: Color32) -> Response {
+    let text = crate::i18n::td(text);
     // A state or a tag in 12 pt SemiBold on a small rounded tile, tinted only when the colour means something.
     let (fill, ink) = badge_colours(color);
     badge_impl(ui, text, BADGE_FONT.font(), fill, ink, None)
