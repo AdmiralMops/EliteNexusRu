@@ -210,7 +210,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         }
                         ui.horizontal(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
-                            widgets::badge(ui, m.context.label(), pal::WARN);
+                            widgets::badge(ui, crate::i18n::td(m.context.label()), pal::WARN);
                             ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(m.label))).wrap());
                         });
                     }
@@ -320,7 +320,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                     body.rows(ROW_H, rows.len(), |mut row| {
                         let (a, info) = &rows[row.index()];
                         row.col(|ui| {
-                            ui.label(role::SECONDARY.text(info.context.label()));
+                            ui.label(role::SECONDARY.text(crate::i18n::td(info.context.label())));
                         });
                         row.col(|ui| {
                             ui.vertical(|ui| {
