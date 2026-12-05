@@ -138,10 +138,10 @@ fn fact_row(ui: &mut Ui, label: &str, value: &str) {
     let p = ui.painter().clone();
     let v = p.layout_job(LayoutJob::single_section(value.to_owned(), VALUE.format()));
     let room = width - v.size().x - space::S12;
-    let natural = p.layout_job(LayoutJob::single_section(label.to_owned(), role::SECONDARY.format())).size().x;
+    let natural = p.layout_job(LayoutJob::single_section(crate::i18n::td(label).to_owned(), role::SECONDARY.format())).size().x;
     // Side by side while the label keeps 40 % of the row or its whole width; else the value goes under it.
     let beside = room >= natural || room >= width * 0.4;
-    let mut job = LayoutJob::single_section(label.to_owned(), role::SECONDARY.format());
+    let mut job = LayoutJob::single_section(crate::i18n::td(label).to_owned(), role::SECONDARY.format());
     job.wrap.max_width = if beside { room } else { width };
     let k = p.layout_job(job);
     let h = if beside { k.size().y.max(v.size().y) } else { k.size().y + 2.0 + v.size().y };
