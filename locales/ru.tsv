@@ -2577,3 +2577,41 @@ never	никогда
 {}m {:02}s	{} мин {:02} с
 No orders you set.	Вы не задавали ордера.
 No jump you scheduled	Прыжок не запланирован
+Target Panel	Панель цели
+Contacts Panel	Панель контактов
+Modules Panel	Панель модулей
+Fire Group Panel	Панель огневых групп
+Cargo Panel	Панель груза
+Galaxy Map Panel	Карта галактики
+System Map Panel	Карта системы
+Open Left Panel	Левая панель
+Open Right Panel	Правая панель
+Open Top Panel	Верхняя панель
+Open Bottom Panel	Нижняя панель
+Interface Focus Left	Фокус влево
+Interface Focus Right	Фокус вправо
+Interface Focus Up	Фокус вверх
+Interface Focus Down	Фокус вниз
+Headlook Mode	Режим обзора
+Mouse Headlook	Обзор мышью
+Reset Headlook	Сброс обзора
+Toggle Cockpit Camera	Камера кокпита
+Next Camera	Следующая камера
+Previous Camera	Предыдущая камера
+Enter FSS Mode	Режим FSS
+Exit FSS Mode	Выйти из FSS
+Enter SAA Mode	Режим DSS
+Exit SAA Mode	Выйти из DSS
+Fire Probe	Запустить зонд
+Honk System	Зондировать систему
+Night Vision Toggle	Ночное зрение
+On Foot: Interact	Пешком: действие
+On Foot: Reload Weapon	Пешком: перезарядка
+On Foot: Use Item	Пешком: использовать предмет
+On Foot: Switch Tool	Пешком: сменить инструмент
+On Foot: Holster	Пешком: убрать оружие
+On Foot: Scan	Пешком: сканирование
+SRV: Turret Deploy	SRV: развернуть турель
+SRV: Turret Retract	SRV: сложить турель
+SRV: Cargo Scoop Toggle	SRV: грузовой захват
+SRV: Data Link Scan	SRV: сканирование канала данных
