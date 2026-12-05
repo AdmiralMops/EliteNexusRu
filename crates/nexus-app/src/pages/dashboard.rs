@@ -88,7 +88,7 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             let s = &gs.session;
             let delta = c.credits - s.start_credits;
             let amount = signed_credits(delta);
-            let change = (!s.start.is_zero() && delta != 0).then(|| widgets::Change { amount: &amount, good: delta > 0, period: "this session" });
+            let change = (!s.start.is_zero() && delta != 0).then(|| widgets::Change { amount: &amount, good: delta > 0, period: crate::i18n::t("this session") });
             widgets::hero(ui, &widgets::short_credits(c.credits), &widgets::credits(c.credits), change);
             widgets::divider(ui);
             ranks(ui, c);
@@ -108,7 +108,7 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             widgets::block_gap(ui);
             let n = c.unlocked_engineers().count();
             let unlocked = tr!("{} engineers unlocked", n as i64);
-            if widgets::card_footer(ui, &format!("{} {unlocked}", icon::WRENCH), "Engineering") {
+            if widgets::card_footer(ui, &format!("{} {unlocked}", icon::WRENCH), crate::i18n::t("Engineering")) {
                 *goto = Some(Goto::Engineers);
             }
         },
