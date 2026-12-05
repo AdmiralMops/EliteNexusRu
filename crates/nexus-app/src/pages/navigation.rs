@@ -675,7 +675,7 @@ fn labelled_at<R>(ui: &mut Ui, label: &str, tip: &str, width: f32, add: impl FnO
     ui.allocate_ui_with_layout(Vec2::new(width, h), Layout::top_down(Align::Min), |ui| {
         ui.set_width(width);
         ui.spacing_mut().item_spacing.y = LABEL_GAP;
-        let r = ui.add(egui::Label::new(role::LABEL.text(label)).selectable(false));
+        let r = ui.add(egui::Label::new(role::LABEL.text(crate::i18n::td(label))).selectable(false));
         if !tip.is_empty() {
             r.on_hover_text(tip);
         }
@@ -809,7 +809,7 @@ fn planner_form(ui: &mut Ui, gs: &GameState, st: &mut NavUi, carrier: Option<Car
             ui.spacing_mut().item_spacing.x = FORM_GAP;
             labelled_at(ui, "From", "", field_w, |ui| widgets::text_field(ui, from, from_hint, field_w));
             form_arrow(ui);
-            labelled_at(ui, "To", "", field_w, |ui| widgets::text_field(ui, to, "Destination system", field_w));
+            labelled_at(ui, "To", "", field_w, |ui| widgets::text_field(ui, to, crate::i18n::t("Destination system"), field_w));
             if one_line {
                 clicked = controls(ui);
             }

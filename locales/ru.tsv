@@ -2680,3 +2680,21 @@ Murdering a player also brings a Pilots' Federation bounty, valid everywhere but
 A player can switch off reporting crimes against them; switched back on, it takes 15 seconds to count.	Игрок может отключить сообщения о преступлениях против него; после включения обратно нужно 15 секунд, чтобы они засчитывались.
 To stay out: pay your bounties first, at Interstellar Factors (in low-security and anarchy systems) once notoriety is 0, but not in a system where the faction that issued them is present. Waiting doesn't clear a bounty.	Чтобы туда не попасть: сначала оплатите награды за голову у межзвёздных факторов (в системах низкой безопасности и анархиях), когда дурная слава равна 0, но не в системе, где присутствует выдавшая их фракция. Ожидание награду не снимает.
 Handing yourself in at a station's security contact also pays them, and sends you to the nearest detention centre.	Явка с повинной у контакта безопасности станции тоже оплачивает их и отправляет вас в ближайший центр задержания.
+Jump range	Дальность прыжка
+Efficiency	Эффективность
+Neutron boost	Нейтронный разгон
+Routing	Маршрутизация
+Fuel reserve	Запас топлива
+To	Куда
+From	Откуда
+Destination system	Система назначения
+Optimistic (fastest)	Оптимистично (быстрее всего)
+Pessimistic	Пессимистично
+Neutron-guided	По нейтронным звёздам
+Least fuel	Минимум топлива
+Least fuel, fewer jumps	Минимум топлива, меньше прыжков
+Refuel at every scoopable	Заправляться у каждой заправочной звезды
+Plan the carrier's jumps	Планировать прыжки авианосца
+Fleet carrier	Авианосец
+Fleet Carrier Administration	Администрация авианосцев
+Near me	Рядом со мной
