@@ -214,7 +214,7 @@ fn main() -> eframe::Result {
             .find(|pg| {
                 let key = |s: &str| s.replace(' ', "").to_lowercase();
                 let wanted = key(&p);
-                key(&format!("{pg:?}")) == wanted || key(pg.label()) == wanted
+                key(&format!("{pg:?}")) == wanted || key(pg.english_label()) == wanted || key(pg.label()) == wanted
             })
             .copied()
     });

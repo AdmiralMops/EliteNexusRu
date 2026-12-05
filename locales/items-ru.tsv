@@ -4,6 +4,123 @@
 # с другой языковой версией игры будут свои значения.
 #
 # Формат: английский<TAB>русский.
+None	Нет
+Boom	Бум
+Bust	Спад
+Civil Unrest	Гражданские беспорядки
+Civil War	Гражданская война
+War	Война
+Election	Выборы
+Expansion	Экспансия
+Retreat	Отступление
+Lockdown	Блокировка
+Famine	Голод
+Outbreak	Вспышка
+Investment	Инвестиции
+Pirate Attack	Атака пиратов
+Terrorist Attack	Теракт
+Natural Disaster	Стихийное бедствие
+Infrastructure Failure	Отказ инфраструктуры
+Public Holiday	Праздник
+Civil Liberty	Гражданские свободы
+Colonisation	Колонизация
+Blight	Порча
+Cold War	Холодная война
+Historic Election	Исторические выборы
+Trade War	Торговая война
+Agriculture	Сельское хозяйство
+Extraction	Добыча
+Industrial	Промышленность
+High Tech	Высокие технологии
+Refinery	Переработка
+Tourism	Туризм
+Service	Услуги
+Military	Военные
+Colony	Колония
+Terraforming	Терраформирование
+Engineer	Инженеры
+Carrier	Авианосец
+Prison	Тюрьма
+Anarchy	Анархия
+Communism	Коммунизм
+Confederacy	Конфедерация
+Corporate	Корпорация
+Cooperative	Кооператив
+Democracy	Демократия
+Dictatorship	Диктатура
+Feudal	Феодализм
+Patronage	Патронаж
+Prison Colony	Колония-тюрьма
+Theocracy	Теократия
+Workshop	Мастерская
+High	Высокий
+Low	Низкий
+Medium	Средний
+Lawless	Беззаконие
+Independent	Независимые
+Alliance	Альянс
+Federation	Федерация
+Empire	Империя
+Pilots Federation	Федерация пилотов
+None Allegiance	Нет
+Engineer Allegiance	Инженеры
+Harmless	Безобидный
+Mostly Harmless	Почти безобидный
+Novice	Новичок
+Competent	Компетентный
+Expert	Эксперт
+Master	Мастер
+Dangerous	Опасный
+Deadly	Смертельный
+Elite	Элита
+Penniless	Без гроша
+Mostly Penniless	Почти без гроша
+Peddler	Коробейник
+Dealer	Дилер
+Merchant	Торговец
+Broker	Брокер
+Entrepreneur	Предприниматель
+Tycoon	Магнат
+Aimless	Бесцельный
+Mostly Aimless	Почти бесцельный
+Scout	Разведчик
+Surveyor	Топограф
+Trailblazer	Первопроходец
+Pathfinder	Следопыт
+Ranger	Рейнджер
+Pioneer	Пионер
+Helpless	Беспомощный
+Mostly Helpless	Почти беспомощный
+Amateur	Любитель
+Semi Professional	Полупрофессионал
+Professional	Профессионал
+Outsider	Чужак
+Serf	Крепостной
+Squire	Оруженосец
+Knight	Рыцарь
+Lord	Лорд
+Baron	Барон
+Viscount	Виконт
+Count	Граф
+Earl	Эрл
+Marquis	Маркиз
+Duke	Герцог
+Prince	Принц
+King	Король
+Recruit	Новобранец
+Cadet	Кадет
+Midshipman	Мичман
+Petty Officer	Старшина
+Chief Petty Officer	Главный старшина
+Warrant Officer	Прапорщик
+Ensign	Прапорщик флота
+Lieutenant	Лейтенант
+Lieutenant Commander	Капитан-лейтенант
+Post Commander	Командир
+Post Captain	Капитан
+Rear Admiral	Контр-адмирал
+Vice Admiral	Вице-адмирал
+Admiral	Адмирал
 Hardened Surface Fragments	Затвердевшие фрагменты поверхности
 Tactical Core Chip	Тактический чип ядра
 Phasing Membrane Residue	Остатки фазирующей мембраны

@@ -70,31 +70,35 @@ impl Page {
     /// Pages that only `--page` opens.
     pub const HIDDEN: &'static [Page] = &[Page::Kit];
 
-    pub fn label(self) -> &'static str {
+    pub fn english_label(self) -> &'static str {
         match self {
-            Page::Ask => crate::i18n::t("Ask"),
-            Page::Dashboard => crate::i18n::t("Dashboard"),
-            Page::Navigation => crate::i18n::t("Navigation"),
-            Page::Exploration => crate::i18n::t("Exploration"),
-            Page::Exobiology => crate::i18n::t("Exobiology"),
-            Page::GalaxyMap => crate::i18n::t("Galaxy map"),
-            Page::Market => crate::i18n::t("Market"),
-            Page::Mining => crate::i18n::t("Mining"),
-            Page::Colonisation => crate::i18n::t("Colonisation"),
-            Page::Carrier => crate::i18n::t("Fleet carrier"),
-            Page::Engineering => crate::i18n::t("Engineering"),
-            Page::Fleet => crate::i18n::t("Fleet"),
-            Page::Missions => crate::i18n::t("Missions"),
-            Page::Combat => crate::i18n::t("Combat"),
-            Page::Bgs => crate::i18n::t("BGS & Powerplay"),
-            Page::Logbook => crate::i18n::t("Logbook"),
-            Page::Statistics => crate::i18n::t("Statistics"),
-            Page::Bindings => crate::i18n::t("Bindings"),
-            Page::Hud => crate::i18n::t("HUD & cockpit"),
-            Page::Accounts => crate::i18n::t("Accounts & sync"),
-            Page::Settings => crate::i18n::t("Settings"),
-            Page::Kit => crate::i18n::t("UI kit"),
+            Page::Ask => "Ask",
+            Page::Dashboard => "Dashboard",
+            Page::Navigation => "Navigation",
+            Page::Exploration => "Exploration",
+            Page::Exobiology => "Exobiology",
+            Page::GalaxyMap => "Galaxy map",
+            Page::Market => "Market",
+            Page::Mining => "Mining",
+            Page::Colonisation => "Colonisation",
+            Page::Carrier => "Fleet carrier",
+            Page::Engineering => "Engineering",
+            Page::Fleet => "Fleet",
+            Page::Missions => "Missions",
+            Page::Combat => "Combat",
+            Page::Bgs => "BGS & Powerplay",
+            Page::Logbook => "Logbook",
+            Page::Statistics => "Statistics",
+            Page::Bindings => "Bindings",
+            Page::Hud => "HUD & cockpit",
+            Page::Accounts => "Accounts & sync",
+            Page::Settings => "Settings",
+            Page::Kit => "UI kit",
         }
+    }
+    /// The page's name as the interface draws it: the English name through the catalog.
+    pub fn label(self) -> &'static str {
+        crate::i18n::t(self.english_label())
     }
 
     pub fn icon(self) -> &'static str {
