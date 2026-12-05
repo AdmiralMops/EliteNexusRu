@@ -648,7 +648,7 @@ fn whereabouts(gs: &GameState, now: Timestamp) -> LayoutJob {
     } else if let Some(st) = l.station.as_ref().filter(|_| l.docked) {
         match docked_carrier(gs, st, now) {
             Some((kind, c)) => {
-                put(if kind == CarrierKind::Squadron { "At your squadron's carrier " } else { "At your carrier " }, &plain);
+                put(if kind == CarrierKind::Squadron { crate::i18n::t("At your squadron's carrier ") } else { crate::i18n::t("At your carrier ") }, &plain);
                 let name = carrier_name(kind, c);
                 put(&name, &strong);
                 if !c.callsign.is_empty() && c.callsign != name {
@@ -657,7 +657,7 @@ fn whereabouts(gs: &GameState, now: Timestamp) -> LayoutJob {
                 }
             }
             None => {
-                put("At ", &plain);
+                put(crate::i18n::t("At "), &plain);
                 put(&st.name, &strong);
             }
         }
