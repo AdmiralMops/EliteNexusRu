@@ -987,7 +987,7 @@ pub struct ShareRow {
 /// A part of a whole with its figures: a thin [`share_bar`], then a line a part, its colour, name, amount and share.
 /// Six parts at most: fold the rest into one ("3 more") first.
 pub fn share_list(ui: &mut Ui, id: impl Hash + Debug, rows: &[ShareRow]) {
-    let parts: Vec<Share> = rows.iter().map(|r| Share { name: crate::i18n::td(&r.name).to_string(), value: r.value, detail: r.detail.clone() }).collect();
+    let parts: Vec<Share> = rows.iter().map(|r| Share { name: crate::i18n::td(crate::i18n::td(&r.name)).to_string(), value: r.value, detail: r.detail.clone() }).collect();
     share_bar(ui, id, &parts, false);
     ui.add_space(6.0);
     for (i, r) in rows.iter().enumerate() {
@@ -1001,7 +1001,7 @@ pub fn share_list(ui: &mut Ui, id: impl Hash + Debug, rows: &[ShareRow]) {
                 });
                 ui.label(FIGURE.semibold().text(&r.amount));
                 ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                    ui.add(egui::Label::new(role::SECONDARY.with_color(pal::TEXT).text(&r.name)).truncate());
+                    ui.add(egui::Label::new(role::SECONDARY.with_color(pal::TEXT).text(crate::i18n::td(&r.name))).truncate());
                 });
             });
         });
