@@ -4582,7 +4582,7 @@ fn services_table(ui: &mut Ui, list: &[StationHit], rows: Option<f32>) -> Option
                     };
                 });
                 row.col(|ui| {
-                    ui.add(egui::Label::new(role::BODY.text(s.economy.as_deref().unwrap_or_default())).truncate());
+                    ui.add(egui::Label::new(role::BODY.text(crate::i18n::item(s.economy.as_deref().unwrap_or_default()))).truncate());
                 });
             });
         });
