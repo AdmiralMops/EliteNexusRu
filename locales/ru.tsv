@@ -2568,3 +2568,10 @@ Permits	Разрешения
 What you did before sync was on	Что было до включения синхронизации
 What you did while it was paused	Что было, пока она стояла на паузе
 Spansh plans the route, on Navigation.	Маршрут планируется на странице «Навигация».
+{}s ago	{} с назад
+{}m ago	{} мин назад
+{}h {}m ago	{} ч {} мин назад
+{}d ago	{} дн. назад
+never	никогда
+{}h {:02}m	{} ч {:02} мин
+{}m {:02}s	{} мин {:02} с

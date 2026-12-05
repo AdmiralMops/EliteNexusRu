@@ -5115,20 +5115,20 @@ pub fn signed_credits(v: i64) -> String {
 /// "3 m ago", "2 h ago" for a unix timestamp.
 pub fn ago(ts: nexus_journal::Timestamp) -> String {
     if ts.is_zero() {
-        return "never".into();
+        return crate::i18n::t("never").into();
     }
     let s = (nexus_journal::Timestamp::now().0 - ts.0).max(0);
     match s {
-        0..=59 => format!("{s}s ago"),
-        60..=3599 => format!("{}m ago", s / 60),
-        3600..=86_399 => format!("{}h {}m ago", s / 3600, (s % 3600) / 60),
-        _ => format!("{}d ago", s / 86_400),
+        0..=59 => tr!("{}s ago", s),
+        60..=3599 => tr!("{}m ago", s / 60),
+        3600..=86_399 => tr!("{}h {}m ago", s / 3600, (s % 3600) / 60),
+        _ => tr!("{}d ago", s / 86_400),
     }
 }
 
 pub fn duration(secs: i64) -> String {
     let s = secs.max(0);
-    if s >= 3600 { format!("{}h {:02}m", s / 3600, (s % 3600) / 60) } else { format!("{}m {:02}s", s / 60, s % 60) }
+    if s >= 3600 { tr!("{}h {:02}m", s / 3600, (s % 3600) / 60) } else { tr!("{}m {:02}s", s / 60, s % 60) }
 }
 
 // ---------------------------------------------------------------------------------------------
