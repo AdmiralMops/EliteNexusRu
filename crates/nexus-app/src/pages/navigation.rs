@@ -497,7 +497,7 @@ fn page(ui: &mut Ui, gs: &GameState, st: &mut NavUi, auto_copy: &mut bool, carri
     // Each planner says what it's for, so the choice is made knowing the difference.
     let ship = gs.fleet.current().map(|s| s.type_name.clone()).filter(|n| !n.is_empty());
     let exact = match &ship {
-        Some(s) => format!("Every jump for your {s}: its FSD, fuel and cargo, where to scoop. Best for most trips."),
+        Some(s) => tr!("Every jump for your {s}: its FSD, fuel and cargo, where to scoop. Best for most trips.", s = s),
         None => "Every jump for your ship: its FSD, fuel and cargo, where to scoop. Best for most trips.".to_string(),
     };
     let options = [
@@ -928,11 +928,11 @@ fn form_footer_rows(ui: &mut Ui, auto_copy: &mut bool, source: &str) -> bool {
     };
     if switch_w + space::S12 + source_w <= avail {
         ui.horizontal(|ui| {
-            changed = widgets::toggle(ui, auto_copy, SWITCH).on_hover_text("Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.").changed();
+            changed = widgets::toggle(ui, auto_copy, crate::i18n::td(SWITCH)).on_hover_text("Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.").changed();
             ui.with_layout(Layout::right_to_left(Align::Center), source_label);
         });
     } else {
-        changed = widgets::toggle(ui, auto_copy, SWITCH).on_hover_text("Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.").changed();
+        changed = widgets::toggle(ui, auto_copy, crate::i18n::td(SWITCH)).on_hover_text("Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.").changed();
         source_label(ui);
     }
     changed

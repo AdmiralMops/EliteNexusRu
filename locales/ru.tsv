@@ -2444,3 +2444,6 @@ Repair Limpet	Дрон-ремонтник
 Decontamination Limpet	Дрон-деконтаминации
 Research Limpet	Исследовательский дрон
 Recon Limpet	Дрон-разведчик
+Every jump for your {s}: its FSD, fuel and cargo, where to scoop. Best for most trips.	Каждый прыжок вашего {s}: ПСД, топливо и груз, где заправляться. Лучше всего для большинства рейсов.
+Long trips: hops between neutron stars to boost your jump range. Needs only the range; fuel isn't planned.	Долгие перелёты: прыжки между нейтронными звёздами для увеличения дальности. Нужна только дальность, топливо не планируется.
+Copy the next system to the clipboard after every jump	Копировать следующую систему в буфер после каждого прыжка
