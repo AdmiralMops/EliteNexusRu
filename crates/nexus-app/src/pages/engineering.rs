@@ -1421,8 +1421,8 @@ const ENGINEERS_TABLE: f32 = ENGINEER_COLUMNS[0] + ENGINEER_COLUMNS[1] + ENGINEE
 
 /// The engineers in a panel.
 fn engineers_panel(ui: &mut Ui, gs: &GameState, list: &[&'static Engineer], st: &mut EngineeringUi) {
-    let note = format!("{} engineers: those who work for you first, then by how far each is", list.len());
-    widgets::panel(ui, "Engineers", &note, |_| {}, |ui| engineers_table(ui, gs, list, st));
+    let note = tr!("{} engineers: those who work for you first, then by how far each is", list.len() as i64);
+    widgets::panel(ui, crate::i18n::t("Engineers"), &note, |_| {}, |ui| engineers_table(ui, gs, list, st));
 }
 
 /// The engineers as a table: who and in which system (with its copy button), how far and their base, the commander's

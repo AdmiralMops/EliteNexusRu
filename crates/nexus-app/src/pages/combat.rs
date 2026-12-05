@@ -1003,8 +1003,8 @@ fn guide(ui: &mut Ui, gs: &GameState) {
         widgets::explain(
             ui,
             "combat-guide-sources",
-            "How sure this guide is",
-            "As the game works in November 2026. Frontier doesn't document every detail: how long a war stays pending, and exactly which stations take a side's bonds, vary between reports, so the advice on this page takes the safe side.",
+            crate::i18n::t("How sure this guide is"),
+            crate::i18n::t("As the game works in November 2026. Frontier doesn't document every detail: how long a war stays pending, and exactly which stations take a side's bonds, vary between reports, so the advice on this page takes the safe side."),
         );
     });
 
