@@ -991,6 +991,14 @@ Sold so far	Продано всего
 Nothing unsold since you cleared this list.	С момента очистки списка непроданного нет.
 {} in {}: signals in all {}	{} в {}: всего {}
 Biological signals	Биологические сигналы
+
+# --- BGS: периоды ---
+Since last tick	С последнего тика
+Last 24 h	Последние 24 ч
+7 days	7 дней
+All time	Всё время
+Counting from {}	Считая с {}
+{} system, {} faction	{} система, {} фракция
 #plural	{} body	{} тело	{} тела	{} тел
 #plural	{} signal	{} сигнал	{} сигнала	{} сигналов
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
