@@ -2618,7 +2618,7 @@ fn pick_card(ui: &mut Ui, d: &PickDetail, (symbol, name): (&str, &str), origin: 
         widgets::block_gap(ui);
         let mut facts: Vec<(&str, RichText)> = Vec::new();
         if let Some(t) = &st.station_type {
-            facts.push(("Type", RichText::new(t)));
+            facts.push(("Type", RichText::new(crate::i18n::td(t))));
         }
         if let Some(p) = st.max_pad {
             facts.push(("Largest pad", RichText::new(p.to_string())));
@@ -2628,7 +2628,7 @@ fn pick_card(ui: &mut Ui, d: &PickDetail, (symbol, name): (&str, &str), origin: 
         }
         if let (Some(o), Some(pos)) = (origin, st.pos) {
             let d = ((o[0] - pos[0]).powi(2) + (o[1] - pos[1]).powi(2) + (o[2] - pos[2]).powi(2)).sqrt();
-            facts.push(("From you", RichText::new(format!("{d:.1} ly"))));
+            facts.push(("From you", RichText::new(format!("{d:.1} {}", crate::i18n::t("ly")))));
         }
         if st.is_carrier {
             let who = st.carrier_docking_access.as_deref().map(carrier_access).unwrap_or("unknown");
