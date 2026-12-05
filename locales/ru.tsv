@@ -443,4 +443,98 @@ Hull value	Стоимость корпуса
 Unladen mass	Масса без груза
 Fuel tank	Топливный бак
 Loadout seen	Конфигурация от
+
+# --- Навигация ---
+Options	Параметры
+Route complete	Маршрут пройден
+No route plotted	Маршрут не проложен
+Open on Spansh {}	Открыть на Spansh {}
+{} Route to {next}	{} Маршрут до {next}
+{} Try Spansh again	{} Попробовать Spansh снова
+and it shows up here.	и он появится здесь.
+{} Route my ship here	{} Маршрут для корабля сюда
+{} Route my ship there	{} Маршрут для корабля туда
+Exobiology › Find planets	Экзобиология › Найти планеты
+A neutron star: supercharge here	Нейтронная звезда: подзарядка здесь
+No fleet carrier in your journal	В журнале нет авианосца
+Where the carrier is jumping to.	Куда прыгает авианосец.
+{} Plan the carrier's jumps there	{} Спланировать прыжки авианосца там
+Exploration › Find valuable bodies	Исследование › Найти ценные тела
+Looking for something to scan? Plan a tour in	Ищете, что просканировать? Спланируйте тур в
+Supercharge the FSD at neutron stars on the way.	Подзаряжайте FSD у нейтронных звёзд по пути.
+Use FSD injections (synthesis) for longer jumps.	Используйте инъекции FSD (синтез) для длинных прыжков.
+Asking Spansh for the stations nearest {reference}…	Запрашиваю у Spansh станции рядом с {reference}…
+Click to copy {next}, to paste into the galaxy map.{after}	Нажмите, чтобы скопировать {next} и вставить в карту галактики.{after}
+Top up at every scoopable star, not only when the tank runs low.	Заправляйтесь у каждой заправочной звезды, не только когда бак почти пуст.
+Your FSD is supercharged now: you've just boosted at a neutron star.	FSD уже подзаряжен: вы только что ускорились у нейтронной звезды.
+Drops this route: the route plotted in the game's galaxy map shows here again.	Сбрасывает маршрут: снова показывается маршрут из карты галактики игры.
+Don't plan stops at a system's secondary stars, which can be far from where you arrive.	Не планируйте остановки у вторых звёзд системы: они могут быть далеко от точки прибытия.
+
+# --- Навигация и Бой: продолжение ---
+Plots the carrier's jumps to {} with its tritium and cargo, in the form at the top of the tab.	Планирует прыжки авианосца до {} с его тритием и грузом, по форме вверху вкладки.
+You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above.	Вы прошли все остановки. Проложите маршрут в карте галактики — он появится здесь, или спланируйте новый выше.
+Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.	Elite Nexus копирует следующую систему маршрута в буфер при прибытии: вставьте её в карту галактики.
+Plots a route to {} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут до {} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+Plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут из {} в {sys} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+{next} is the last thing Elite Nexus copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}	{next} — последнее, что скопировал Elite Nexus: вставьте в карту галактики. Скопированное потом в другой программе здесь не видно. Нажмите, чтобы скопировать снова.{after}
+Elections	Выборы
+Reported in	Сообщено в
+Step {} of {}	Шаг {} из {}
+Where you are	Где вы
+Where are you?	Где вы?
+{}  Plot route	{}  Проложить маршрут
+The short version	Кратко
+Score not reported	Счёт не сообщён
+Sides and days won	Стороны и дни побед
+No fighting here now.	Боёв здесь сейчас нет.
+stands to lose {stake}	может потерять {stake}
+Couldn't look for wars.	Не удалось найти войны.
+Seen in your scans here	Видно в ваших сканах здесь
+{what} reported {within}	{what} сообщено {within}
+{won} {} won. {DAYS_TIP}	{won} {} побед. {DAYS_TIP}
+Looking for wars near you…	Ищу войны рядом…
+Your status where you are:	Ваш статус на текущем месте:
+The galaxy database isn't open	База галактики не открыта
+Conflicts as of your arrival, {}	Конфликты на момент прибытия, {}
+These rules change in December 2026.	Эти правила меняются в декабре 2026.
+Plan the route on the Navigation page	Проложить маршрут на странице «Навигация»
+{kinds} {within} reported in {}, nearest first.	{kinds} {within} сообщено в {}, сначала ближние.
+Plot route: plan the route on the Navigation page	Проложить маршрут: спланируйте на странице «Навигация»
+Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why.	Войны ищутся в базе галактики Elite Nexus, а её не удалось открыть. Причина — в «Рынок › База».
+Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once.	Elite Nexus найдёт ближайшие бои, как только игра сообщит, где вы: запустите игру или прыгните.
+
+# --- Добыча и Миссии ---
+0 t	0 т
+All	Все
+Gave	Дал
+{t} t	{t} т
+{total} t	{total} т
+Live session	Текущая сессия
+Placing rigs	Расстановка вышек
+What came out	Что получилось
+{:.1} t per hour	{:.1} т в час
+Plot a route there	Проложить туда маршрут
+{worked} of {total}	{worked} из {total}
+{} · rings every {}	{} · кольца через {}
+Not mining right now	Добычи сейчас нет
+Nothing refined or prospected yet.	Пока ничего не переработано и не разведано.
+Only the locations that gave this commodity	Только места, где давали этот товар
+North up · a ring is the ground the Rhino refined on	Север сверху · кольцо — это грунт, на котором работал Rhino
+Asteroids prospected, and of those how many were of high, medium and low material content	Разведано астероидов и сколько из них с высоким, средним и низким содержанием
+Rigs need about {spacing} between them, and commanders report up to {MAX_RIGS} working at once. A round deposit takes:	Вышкам нужно около {spacing} между собой, и командиры сообщают до {MAX_RIGS} работающих одновременно. Круглое месторождение занимает:
+Fire a prospector limpet, or refine with the Rhino on a planet, and a live session starts: tonnes/hour, prospect quality, motherlodes.	Запустите лимпет-разведчик или перерабатывайте Rhino на планете — и начнётся сессия: тонны в час, качество разведки, самородки.
+Undo	Отменить
+Wing	Крыло
+Expires {}	Истекает {}
+Massacre stack	Набор на массовое уничтожение
+None recorded.	Ничего не записано.
+History cleared	История очищена
+Show them again	Показать снова
+No active missions	Нет активных миссий
+Bring back the missions you just cleared	Вернуть только что очищенные миссии
+A wing mission: you can share it with your wing	Миссия крыла: ею можно поделиться с крылом
+Missions you complete, fail or abandon from now on show here.	Миссии, которые вы завершите, провалите или бросите, появятся здесь.
+Missions you accept show here, with their time left and how far along they are.	Принятые миссии появятся здесь с оставшимся временем и прогрессом.
+What your missions ask you to source, mine or donate. A delivery's cargo is handed to you with the mission, so it isn't here.	Что миссии просят добыть, найти или пожертвовать. Груз доставки выдаётся вместе с миссией, поэтому его здесь нет.
+Each kill counts once for every issuing faction (its oldest open mission). The stack is done after the largest per-faction requirement.	Каждое убийство идёт в зачёт каждой выдавшей фракции (её старейшая открытая миссия). Набор закрывается по наибольшему требованию среди фракций.
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
