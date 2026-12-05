@@ -209,12 +209,12 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi, high_value: i64
 /// sold it.
 pub fn header_line(gs: &GameState) -> String {
     let ex = &gs.exploration;
-    let explored = format!("{} explored", count(ex.systems.len(), "system", "systems"));
+    let explored = tr!("{} explored", count(ex.systems.len(), "system", "systems"));
     let unsold = ex.unsold().count();
     if unsold > 0 {
         tr!("{explored} · {} with unsold data, {}", group(unsold), short_credits(ex.unsold_value()))
     } else if let Some(s) = ex.last_sale() {
-        format!("{explored} · all sold, the last on {} for {}", s.ts.to_local_string("%d %b"), short_credits(s.earnings))
+        tr!("{explored} · all sold, the last on {} for {}", s.ts.to_local_string("%d %b %Y"), short_credits(s.earnings))
     } else {
         explored
     }

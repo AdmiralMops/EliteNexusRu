@@ -1611,7 +1611,7 @@ fn copy_sized(ui: &mut Ui, text: &str, icon_only: bool, still: Option<bool>, sid
     let id = ui.next_auto_id().with("copied");
     let now = ui.input(|i| i.time);
     let copied = still.unwrap_or_else(|| ui.data(|d| d.get_temp::<f64>(id)).is_some_and(|at| now - at < COPIED_FOR));
-    let galley = (!icon_only).then(|| ui.painter().layout_no_wrap(if copied { "Copied" } else { "Copy" }.into(), role::LABEL.semibold().font(), Color32::PLACEHOLDER));
+    let galley = (!icon_only).then(|| ui.painter().layout_no_wrap(if copied { crate::i18n::t("Copied") } else { crate::i18n::t("Copy") }.into(), role::LABEL.semibold().font(), Color32::PLACEHOLDER));
     let size = galley.as_ref().map_or(Vec2::splat(side), |g| Vec2::new(7.0 + 14.0 + 5.0 + g.size().x + 7.0, 26.0));
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let hovered = resp.hovered() && still.is_none();
