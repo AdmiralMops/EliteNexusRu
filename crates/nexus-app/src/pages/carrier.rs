@@ -276,7 +276,7 @@ fn carrier_view(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, now
             widgets::card(ui, crate::i18n::t("Jump"), |ui| {
                 jump_timer(ui, kind, c);
                 widgets::block_gap(ui);
-                if widgets::card_footer(ui, "Spansh plans the route, on Navigation.", "Plan jumps") {
+                if widgets::card_footer(ui, crate::i18n::t("Spansh plans the route, on Navigation."), crate::i18n::t("Plan jumps")) {
                     action = Some(CarrierAction::Plan);
                 }
             });

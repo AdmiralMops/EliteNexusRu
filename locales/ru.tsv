@@ -2538,7 +2538,6 @@ No jump scheduled	Прыжок не запланирован
 Schedule a jump in the carrier management screen: the countdown, and the cooldown after the jump, show here.	Запланируйте прыжок в экране управления авианосцем: здесь появятся отсчёт и перезарядка после прыжка.
 Docking: everyone	Стыковка: всем
 Jump range now	Дальность прыжка сейчас
-Spanh plans the route, on Navigation.	Маршрут планируется на странице «Навигация».
 Plan jumps	Планировать прыжки
 Available	Доступно
 Reserved	Зарезервировано
@@ -2568,3 +2567,4 @@ Jumps and docking	Прыжки и стыковки
 Permits	Разрешения
 What you did before sync was on	Что было до включения синхронизации
 What you did while it was paused	Что было, пока она стояла на паузе
+Spansh plans the route, on Navigation.	Маршрут планируется на странице «Навигация».
