@@ -694,7 +694,7 @@ fn along_route(
     match &st.route.last {
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
         None => {
-            widgets::results_note(ui, "mining.route-start", ROUTE_INTRO, "", "");
+            widgets::results_note(ui, "mining.route-start", crate::i18n::td(ROUTE_INTRO), "", "");
             if to.is_none() {
                 ui.add_space(space::S8);
                 footnote(ui, crate::i18n::t("Type a destination, or plot a route in the game's galaxy map or on the Navigation page: its end is used."));
@@ -746,7 +746,7 @@ fn route_results(ui: &mut Ui, gs: &GameState, found: &Found, q: &Query, stops_as
     widgets::panel(
         ui,
         "Stops",
-        ROUTE_INTRO,
+        crate::i18n::td(ROUTE_INTRO),
         |ui| {
             follow = widgets::button(ui, &tr!("{} Follow this route", icon::NAVIGATION_ARROW))
                 .on_hover_text("The stops in order, then your destination, on the Navigation page; the next system goes to the clipboard after every jump")

@@ -1786,7 +1786,7 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
         (Side::Latest, _) | (_, Sort::Freshest) => crate::i18n::t("newest price first"),
         (_, Sort::Nearest) => crate::i18n::t("nearest first"),
         (Side::Buy, Sort::BestPrice) => crate::i18n::t("cheapest first"),
-        (Side::Sell, Sort::BestPrice) => "best price first",
+        (Side::Sell, Sort::BestPrice) => crate::i18n::t("best price first"),
     };
     let n = match side {
         Side::Buy => page.buy.len(),
@@ -2898,7 +2898,7 @@ fn abnormal_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, h
     // A cap is a fact about this result: it stays when the explanation is closed.
     let mut fact = String::new();
     if TableSort::load(ui, ABN_TABLE).column.is_none() && !deals.is_empty() {
-        what.push_str(&format!(" Best first, by what one hold of {cargo} t {gain} the average."));
+        what.push_str(&format!(" {}", tr!("Best first, by what one hold of {} t {} the average.", cargo, gain)));
         if capped {
             fact = format!("The best {ABN_LIMIT} are listed.");
         }
