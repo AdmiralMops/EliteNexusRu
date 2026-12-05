@@ -2047,3 +2047,7 @@ Flight miscellaneous	Прочее
 #plural	{} events	{} событие	{} события	{} событий
 #plural	{} entries	{} запись	{} записи	{} записей
 #plural	{} docks	{} стыковка	{} стыковки	{} стыковок
+#plural	{} lines	{} строка	{} строки	{} строк
+#plural	{} days	{} день	{} дня	{} дней
+#plural	{} sessions	{} сессия	{} сессии	{} сессий
+#plural	{} modules	{} модуль	{} модуля	{} модулей

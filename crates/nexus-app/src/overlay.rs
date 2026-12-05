@@ -1021,6 +1021,10 @@ fn icon(icon: &'static str, tint: Tint, size: u8) -> Glyph {
 
 fn plural(n: impl Into<u64>, one: &str, many: &str) -> String {
     let n = n.into();
+    let t = format!("{{}} {many}");
+    if let Some(f) = crate::i18n::counted(&t, n as i64) {
+        return f.replace("{}", &n.to_string());
+    }
     format!("{n} {}", if n == 1 { one } else { many })
 }
 

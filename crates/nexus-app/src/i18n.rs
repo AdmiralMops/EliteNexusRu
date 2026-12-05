@@ -270,6 +270,11 @@ pub fn t(english: &'static str) -> &'static str {
 ///
 /// `tr!` writes a `match` over this for every `#plural` row, and passes the count it was given.
 #[allow(dead_code)] // reached through the `tr!` expansions of the translated pages, and by the tests.
+/// The Russian form of a counted template (`{} events`), if the catalog carries one.
+pub fn counted(template: &str, n: i64) -> Option<&'static str> {
+    rows().plural.get(template).map(|forms| forms[plural_index(n)])
+}
+
 pub fn plural_index(n: i64) -> usize {
     let n = n.unsigned_abs();
     let (last, teens) = (n % 10, n % 100);
