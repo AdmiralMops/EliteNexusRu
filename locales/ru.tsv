@@ -1793,3 +1793,253 @@ Scan only	Только сканировать
 Where these figures come from	Откуда эти цифры
 Where the data comes from	Откуда эти данные
 How money is counted	Как считаются деньги
+Shutdown	Выключение игры
+Music	Музыка
+Undocked	Отстыковка
+DockingGranted	Стыковка разрешена
+DockingDenied	Стыковка отклонена
+DockingTimeout	Время стыковки истекло
+FSDJump	Прыжок
+SupercruiseEntry	Вход в сверхкруиз
+SupercruiseExit	Выход из сверхкруиза
+LoadGame	Загрузка игры
+Rank	Ранг
+MissionAccepted	Миссия принята
+MissionCompleted	Миссия выполнена
+MissionFailed	Миссия провалена
+MissionAbandoned	Миссия брошена
+MarketBuy	Покупка на рынке
+MarketSell	Продажа на рынке
+Scan	Сканирование
+FSSDiscoveryScan	Обзор системы
+FSSSignalDiscovered	Сигнал обнаружен
+SAAScanComplete	Поверхность просканирована
+SAASignalsFound	Сигналы найдены
+SellExplorationData	Продажа данных
+SellOrganicData	Продажа образцов
+CollectCargo	Груз собран
+EjectCargo	Груз выброшен
+MaterialCollected	Материал собран
+MaterialTrade	Обмен материалов
+EngineerProgress	Прогресс инженера
+EngineerContribution	Вклад инженеру
+EngineerCraft	Чертёж создан
+BuyAmmo	Покупка боеприпасов
+BuyDrones	Покупка дронов
+Repair	Ремонт
+RefuelAll	Полная заправка
+RefuelPartial	Дозаправка
+Resurrect	Возрождение
+Died	Смерть
+ShipyardBuy	Покупка корабля
+ShipyardSell	Продажа корабля
+ShipyardSwap	Смена корабля
+Loadout	Оснащение
+ModuleBuy	Покупка модуля
+ModuleSell	Продажа модуля
+ModuleStore	Модуль на хранении
+ModuleRetrieve	Модуль получен
+ModuleSwap	Смена модуля
+FactionKillBond	Бонд за фракцию
+Bounty	Награда за голову
+CommitCrime	Преступление
+CrewHire	Найм экипажа
+CrewFire	Увольнение экипажа
+CrewAssign	Назначение экипажа
+Interdiction	Перехват
+Interdicted	Перехват вас
+EscapeInterdiction	Уход от перехвата
+PVPKill	Убийство игрока
+WingJoin	Вступление в крыло
+WingLeave	Выход из крыла
+Friends	Друзья
+CommunityGoal	Цель сообщества
+CommunityGoalReward	Награда цели сообщества
+CarrierJump	Прыжок авианосца
+CarrierBuy	Покупка авианосца
+CarrierStats	Состояние авианосца
+CarrierTradeOrder	Торговый ордер авианосца
+CarrierDepositFuel	Заправка авианосца
+ColonisationConstructionDepot	Склад стройки
+ColonisationContribution	Вклад в стройку
+ColonisationSystemClaimed	Система заявлена
+DropshipDeploy	Десантирование
+Embark	Посадка
+Disembark	Высадка
+Touchdown	Приземление
+Liftoff	Взлёт
+CodexEntry	Запись кодекса
+NavRoute	Маршрут
+NavBeaconScan	Сканирование маяка
+ReceiveText	Сообщение
+SendText	Отправлено сообщение
+ScanOrganic	Организм просканирован
+Analyze	Анализ
+SuitLoadout	Снаряжение скафандра
+BuySuit	Покупка скафандра
+SellSuit	Продажа скафандра
+UpgradeSuit	Улучшение скафандра
+BuyWeapon	Покупка оружия
+SellWeapon	Продажа оружия
+UpgradeWeapon	Улучшение оружия
+Planetary construction depot	Планетарный строительный склад
+Planetary outpost	Планетарный аванпост
+Coriolis starport	Звёздный порт «Кориолис»
+Ocellus starport	Звёздный порт «Оцелл»
+Orbis starport	Звёздный порт «Орбис»
+Outpost	Аванпост
+Megaship	Мегакорабль
+Surface settlement	Поверхностное поселение
+Surface station	Поверхностная станция
+Asteroid base	Астероидная база
+Crater outpost	Кратерный аванпост
+Planetary port	Планетарный порт
+Installation	Установка
+Starport	Звёздный порт
+Settlement	Поселение
+Trade profit	Прибыль от торговли
+Passengers	Пассажиры
+Thargoids	Таргоиды
+Search and rescue	Поиск и спасение
+Money and assets	Деньги и имущество
+Exploration and travel	Исследование и полёты
+Career bests	Лучшие результаты
+Your records	Ваши рекорды
+Milestones within reach	Ближайшие рубежи
+Ship by ship	По кораблям
+By day	По дням
+Money in and out	Приход и расход
+Earned	Заработано
+Costs	Затраты
+Bought	Куплен
+Most time in	Больше всего времени
+Earned most	Больше всего заработано
+Jumped farthest	Дальше всех улетел
+Ships flown	Кораблей в полёте
+Profit from trade	Прибыль от торговли
+Goods traded	Товаров продано
+Markets traded with	Рынков посещено
+Best single sale	Лучшая разовая продажа
+Trade rank	Ранг торговли
+Bounties claimed	Наград получено
+Assassinations	Убийств по заказу
+Best single reward	Лучшая разовая награда
+Thargoids destroyed	Таргоидов уничтожено
+Exploration rank	Ранг исследования
+Planets mapped (level 3)	Планет нанесено (уровень 3)
+Planets mapped within the probe target	Планет нанесено в пределах цели зондов
+Best single exploration payout	Лучшая выплата за исследование
+Passengers delivered	Пассажиров доставлено
+Passenger missions accepted	Пассажирских миссий принято
+Search and rescue hand-ins	Сдач поиска и спасения
+Profit from mining	Прибыль от добычи
+Quantity mined	Добыто ресурсов
+Materials collected	Материалов собрано
+Earned from organic data	Заработано на образцах
+Organic data sold	Образцов продано
+Species logged first	Видов открыто первым
+Genera found	Родов найдено
+Species found	Видов найдено
+Variants found	Вариантов найдено
+Genera analysed	Родов изучено
+Planets with organics analysed	Планет с изученными организмами
+Systems with organics analysed	Систем с изученными организмами
+Stars and planets scanned	Звёзд и планет просканировано
+First discovered by you	Открыто вами впервые
+First mapped by you	Нанесено вами впервые
+New codex entries	Новых записей кодекса
+Data sold	Данных продано
+Systems jumped to	Прыжков в системы
+Carrier jumps you rode	Прыжков на авианосце
+Kills for bounties and combat bonds	Убийств за награды и бонды
+Worth	Стоимость
+Handed in	Сдано
+Deaths	Смертей
+Sales	Продаж
+Profit per tonne	Прибыль с тонны
+Cargo bought	Груза куплено
+Bought and not sold	Куплено и не продано
+Completed	Выполнено
+Rewards	Награды
+Abandoned	Брошено
+Raw	Сырьё
+Manufactured	Произведённые
+Encoded	Зашифрованные
+G1 - Very Common	G1 · Очень частые
+G2 - Common	G2 · Частые
+G3 - Standard	G3 · Обычные
+G4 - Rare	G4 · Редкие
+G5 - Very Rare	G5 · Очень редкие
+Full	Полно
+Near cap	Почти предел
+Suits	Скафандры
+Unlocked	Открыт
+Invited	Приглашён
+Known	Известен
+Next step	Следующий шаг
+Inactive	Неактивна
+Black Market	Чёрный рынок
+Captain	Капитан
+Refuel	Заправка
+Rearm	Боеприпасы
+Commodities	Товары
+Voucher Redemption	Выкуп ваучеров
+Shipyard	Верфь
+Armoury	Арсенал
+Bar	Бар
+Bartender	Бармен
+Cartographics	Картография
+Concourse	Конкорс
+Crew Lounge	Зал экипажа
+Flight Deck	Полётная палуба
+Interstellar Factors	Межзвёздные факторы
+Material Trader	Торговец материалами
+Redemption Office	Пункт выдачи
+Mass	Масса
+Internals	Внутренние слоты
+Primary	Основная
+Secondary	Дополнительная
+Axis	Ось
+Action	Действие
+Keyboard	Клавиатура
+Mouse	Мышь
+Recommended	Рекомендуется
+Folder	Папка
+Following	Отслеживается
+Found	Найдена
+Top left	Слева сверху
+Top centre	По центру
+Top right	Справа сверху
+Normal	Обычный
+Windows speech	Речь Windows
+Connected	Подключено
+Beacon deployed	Маяк развёрнут
+Construction site	Стройка
+Still needed	Ещё нужно
+In all	Всего
+Your claims	Ваши заявки
+Roll Left	Крен влево
+Roll Right	Крен вправо
+Pitch Up	Тангаж вверх
+Pitch Down	Тангаж вниз
+Yaw Left	Рыскание влево
+Yaw Right	Рыскание вправо
+Thrust Left	Тяга влево
+Thrust Right	Тяга вправо
+Thrust Up	Тяга вверх
+Thrust Down	Тяга вниз
+Increase Throttle	Увеличить тягу
+Decrease Throttle	Уменьшить тягу
+Set Speed to 0%	Скорость 0 %
+Toggle Flight Assist	Ассистент полёта
+Engine Boost	Ускорение двигателя
+Toggle Frame Shift Drive	Прыжковый двигатель
+Supercruise	Сверхкруиз
+Hyperspace	Гиперпространство
+Target next system in route	Следующая система маршрута
+System map	Карта системы
+Recall / dismiss ship	Вызвать или отозвать корабль
+Flight rotation	Вращение
+Flight thrust	Тяга
+Flight throttle	Ход
+Flight miscellaneous	Прочее
