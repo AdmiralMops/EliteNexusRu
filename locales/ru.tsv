@@ -2585,3 +2585,10 @@ SRV: Turret Deploy	SRV: развернуть турель
 SRV: Turret Retract	SRV: сложить турель
 SRV: Cargo Scoop Toggle	SRV: грузовой захват
 SRV: Data Link Scan	SRV: сканирование канала данных
+Journal files	Файлов журнала
+On disk	На диске
+History load time	Загрузка истории
+Live events this run	Живых событий за запуск
+Browse...	Обзор…
+Found automatically	Найдена автоматически
+Live	В сети
