@@ -262,7 +262,8 @@ fn material_grounds(f: &mut widgets::Filters, st: &mut WhereUi) {
             for (g, s) in ground_odds::grounds_for(m) {
                 let on = st.class == Some(g.class) && st.volcanism == g.volcanism;
                 let tip = format!("{} of the {} locations read on {} listed it. Click to search this ground.", s.listed, s.of, g.label().to_lowercase());
-                if widgets::pill(ui, on, &format!("{} {:.0}%", g.label(), s.pct())).on_hover_text(tip).clicked() {
+                let label = format!("{} {:.0}%", crate::i18n::td(&g.label()), s.pct());
+                if widgets::pill(ui, on, &label).on_hover_text(tip).clicked() {
                     // The search starts on this frame, or when the one running ends.
                     (st.class, st.volcanism, st.autorun) = (Some(g.class), g.volcanism, true);
                 }
@@ -788,7 +789,7 @@ fn stop_tags(gs: &GameState, s: &RouteStop, material: Option<&str>) -> Vec<Vec<(
             if let Some(m) = material
                 && let Some(s) = c.odds(m)
             {
-                tags.push((format!("{m} {:.0}%", s.pct()), pal::DIM));
+                tags.push((format!("{} {:.0}%", crate::i18n::item(m), s.pct()), pal::DIM));
             }
             if let Some(d) = c.distance_ls {
                 tags.push((format!("{} ls", group_digits(d.round() as i64)), pal::DIM));
