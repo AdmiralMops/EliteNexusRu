@@ -421,7 +421,7 @@ fn events_table(ui: &mut Ui, st: &mut LogbookUi, idx: &JournalIndex, rows: &[usi
                     ui.label(WHEN.text(Timestamp(e.ts).to_local_string(SECOND)));
                 });
                 row.col(|ui| {
-                    ui.add(egui::Label::new(NAME.text(idx.name(e.name))).truncate());
+                    ui.add(egui::Label::new(NAME.text(crate::i18n::td(idx.name(e.name)))).truncate());
                 });
                 if wide {
                     row.col(|ui| {
