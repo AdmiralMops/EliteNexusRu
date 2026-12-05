@@ -132,6 +132,8 @@ impl GameState {
         if amount == 0 {
             return;
         }
+        let note: String = note.into();
+        let note = crate::state::locale::line(&note, "", "").unwrap_or(note);
         self.history.ledger(ts, cat, amount, note);
         self.cmdr.credits += amount;
         if cat != LedgerCategory::Transfer {

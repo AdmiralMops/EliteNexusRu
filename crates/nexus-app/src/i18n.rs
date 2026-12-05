@@ -136,6 +136,16 @@ fn install_phrases() {
         if before == "Ship destroyed" {
             return Some("Корабль уничтожен".to_string());
         }
+        if let Some(rest) = before.strip_prefix("Bought ") {
+            return Some(format!("Куплено: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Sold ") {
+            return Some(format!("Продано: {rest}"));
+        }
+        let exact = td(before);
+        if exact != before {
+            return Some(exact.to_string());
+        }
         if before == "Game closed" {
             return Some("Игра закрыта".to_string());
         }
