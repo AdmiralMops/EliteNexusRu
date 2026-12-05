@@ -196,7 +196,7 @@ fn summary(ui: &mut Ui, d: &Depot, inv: Involvement, now: Timestamp, stale: bool
         });
     }
     let whose = match inv {
-        Involvement::Claimed => "In a system you claimed".to_string(),
+        Involvement::Claimed => crate::i18n::t("In a system you claimed").to_string(),
         Involvement::Contributed => format!("You delivered {} t", group_digits(d.delivered_tons())),
         Involvement::Visited => "You only docked here".to_string(),
     };
@@ -246,7 +246,7 @@ fn needs_table(ui: &mut Ui, gs: &GameState, d: &Depot, res: &[&nexus_model::colo
                     widgets::right(ui, |ui| widgets::th(ui, "In your hold"));
                 });
                 h.col(|ui| {
-                    widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text("Paid / t"))).on_hover_text("What the depot pays you per tonne delivered");
+                    widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text(crate::i18n::t("Paid / t")))).on_hover_text("What the depot pays you per tonne delivered");
                 });
             })
             .body(|mut body| {
