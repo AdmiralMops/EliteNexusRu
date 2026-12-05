@@ -1036,6 +1036,58 @@ The arrow on the sidebar's edge switches between page names and icons only, and 
 
 Check now	Проверить
 A build from source doesn't check by itself: Check now asks once.	Сборка из исходников не проверяется сама: «Проверить» спросит один раз.
+
+# --- Планировщик сборки ---
+New	Новый
+Keep	Сохранить
+Empty	Пусто
+Rolled	Прокручено
+{} pad	{} площадка
+{} Save	{} Сохранить
+To grade	До уровня
+Bulkheads	Переборки
+{} Delete	{} Удалить
+Back to {}	Назад к {}
+No figures	Нет данных
+Start over	Начать заново
+Its figures	Его данные
+{} Share {}	{} Поделиться {}
+Compare with	Сравнить с
+Experimental	Экспериментальный
+Plan: G{} {}	План: G{} {}
+Side by side	Рядом
+G{grade} from	G{grade} от
+· switched off	· выключено
+Empty this slot	Очистить слот
+{} Undo changes	{} Отменить изменения
+{} Find stations	{} Найти станции
+No figures for {}:	Нет данных для {}:
+{} Where to buy it	{} Где купить
+Plan from this build	Планировать из этой сборки
+Back to the roll's value	Вернуться к значению прокрутки
+Nothing that fits here matches.	Ничего подходящего не найдено.
+The landing pad this hull needs	Площадка, нужная этому корпусу
+Delete this saved build for good	Удалить эту сохранённую сборку навсегда
+Pick another hull, ship or saved build	Выберите другой корпус, корабль или сборку
+Search Where to buy for stations that sell it	Искать в «Где купить» станции, где это продаётся
+No other modules yet: open a slot and pick one.	Других модулей пока нет: откройте слот и выберите.
+Open this build in EDSY or Coriolis, or copy it	Открыть сборку в EDSY или Coriolis либо скопировать
+{} Saving replaces your saved build “{}”.	{} Сохранение заменит вашу сохранённую сборку «{}».
+This version of Elite Nexus has no figures for that hull.	В этой версии Elite Nexus нет данных для этого корпуса.
+Find the nearest stations that sell the module in this slot	Найти ближайшие станции, где продаётся модуль из этого слота
+newer than this version's data, so their mass, power and the rest aren't counted.	новее данных этой версии, поэтому их масса, мощность и остальное не учитываются.
+Your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships	Ваш корабль как есть, корпус как продаёт верфь, сохранённая сборка или другой ваш корабль
+How far through the grade's range its rolls get: 100 % is a full roll, the most the grade gives	Насколько прокрутки проходят диапазон уровня: 100 % — полная прокрутка, максимум уровня
+Keep this build on this computer, with the engineering planned for it, to open, compare or share later	Сохранить сборку на этом компьютере вместе с запланированной инженерией, чтобы открыть, сравнить или поделиться позже
+Saved on this computer, in Elite Nexus's data folder (builds.json), with the engineering planned for each.	Сохранено на этом компьютере, в папке данных Elite Nexus (builds.json), с запланированной инженерией для каждой.
+Green where this plan does better, red where it does worse. Both at the same pips, cargo, fuel and discount.	Зелёным — где план лучше, красным — где хуже. Оба при одинаковых пипсах, грузе, топливе и скидке.
+Put the plan beside your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships.	Поставить план рядом с вашим кораблём как есть, корпусом с верфи, сохранённой сборкой или другим вашим кораблём.
+This module is newer than the figures in this version of Elite Nexus: its mass, power and the rest aren't counted.	Этот модуль новее данных этой версии Elite Nexus: его масса, мощность и остальное не учитываются.
+Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.	Улучшен, как сообщила игра: данные берут его улучшенные значения. Другой модуль здесь был бы обычным.
+With the engineering on its modules, and the engineering planned here at the rolls you set, as the game writes engineering.	С инженерией на модулях и с запланированной здесь инженерией при заданных прокрутках, как её пишет игра.
+Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage	Найти ближайшие станции, где продаётся нужное для этой сборки: то, чего у вас нет — на вашем корабле этого типа или в хранилище
+Plan a ship's modules and see what they come to as you change them: jump range, speed, shields, armour, power, mass and cost. Then find the stations that sell what you'd buy.	Планируйте модули корабля и смотрите, что получается по мере изменений: дальность прыжка, скорость, щиты, броня, мощность, масса и стоимость. Затем найдите станции, где продаётся нужное.
+As rolled. Type a module's real values, as the game shows them, to plan from it: a value typed replaces what the roll works out, until the blueprint, grade, roll or effect changes.	Как прокручено. Введите реальные значения модуля, как их показывает игра, чтобы планировать от них: введённое значение заменяет результат прокрутки, пока чертёж, уровень, прокрутка или эффект не изменятся.
 #plural	{} system	{} система	{} системы	{} систем
 #plural	{} faction	{} фракция	{} фракции	{} фракций
 #plural	{} body	{} тело	{} тела	{} тел
