@@ -694,7 +694,7 @@ fn needs(ui: &mut Ui, gs: &GameState, inv: &HashMap<String, i64>, need: &[(Strin
     match short.len() {
         0 => {}
         1 => gaps.push("1 material".to_string()),
-        n => gaps.push(format!("{n} materials")),
+        n => gaps.push(tr!("{} materials", n as i64)),
     }
     if coins_short > 0 {
         gaps.push(format!("{coins_short} Merc Coins"));
@@ -990,7 +990,7 @@ fn from_your_ship(ui: &mut Ui, gs: &GameState, wishlist: &mut Vec<WishItem>, rol
     let mut changed = false;
     widgets::panel(ui, "From your ship", note, |_| {}, |ui| {
         if upgrades.is_empty() {
-            ui.label(role::SECONDARY.text("Every engineered module on this ship is at its top grade."));
+            ui.label(role::SECONDARY.text(crate::i18n::t("Every engineered module on this ship is at its top grade.")));
             return;
         }
         widgets::table(ui, "eng-ship", |t| {
@@ -1199,11 +1199,11 @@ fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
     let shown: usize = lists.iter().map(Vec::len).sum();
     let near = |items: &[(String, u8, i64)]| items.iter().filter(|(_, g, n)| fill(*g, *n) >= NEAR_CAP).count();
     let what = if filter.is_empty() {
-        "Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.".to_string()
+        crate::i18n::t("Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.").to_string()
     } else {
         format!("Materials whose name has \u{201c}{}\u{201d}, against the most you can hold of each.", st.filter.trim())
     };
-    let count = if shown == 1 { "1 material".to_string() } else { format!("{shown} materials") };
+    let count = tr!("{} materials", shown as i64);
     widgets::page_gap(ui);
     widgets::results_note(ui, "engineering.materials", &what, "", &count);
     widgets::page_gap(ui);
@@ -1213,7 +1213,7 @@ fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
                 let at_cap = near(items);
                 let note = match at_cap {
                     0 => format!("{} held", group(u64::try_from(m.total(*cat)).unwrap_or(0))),
-                    n => format!("{} held · {n} near or at the cap", group(u64::try_from(m.total(*cat)).unwrap_or(0))),
+                    n => tr!("{} held · {n} near or at the cap", group(u64::try_from(m.total(*cat)).unwrap_or(0))),
                 };
                 widgets::panel(ui, cat.label(), &note, |_| {}, |ui| {
                     if items.is_empty() {

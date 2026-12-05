@@ -2731,3 +2731,6 @@ Gravity	Гравитация
 Chance	Шанс
 If first logged	За первое открытие
 Last data	Последние данные
+#plural	{} materials	{} материал	{} материала	{} материалов
+Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.	Каждый материал каждого рода по грейду, в сравнении с максимумом, который можно держать: 300 на G1 и до 100 на G5.
+{} held · {n} near or at the cap	{} в запасе · {n} у предела
