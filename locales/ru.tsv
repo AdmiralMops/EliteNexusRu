@@ -2396,3 +2396,24 @@ Your whole career, as the game counts it: from its own statistics, written when 
 {count} · {} with their modules	{count} · {} с модулями
 {} modules, none engineered	{} модулей, ни один не улучшен
 {} modules, {n} engineered: point at a blueprint for what it changes	{} модулей, улучшено {n}: наведите на чертёж, чтобы увидеть, что он меняет
+Local galaxy database	Локальная база галактики
+What it holds now, from the live feed, your journal and the Spansh import.	Что в ней сейчас: из живого потока, вашего журнала и импорта Spansh.
+Stations	Станции
+Prices	Цены
+Ring hotspots	Горячие точки колец
+Faction entries	Записи фракций
+Price history points	Точки истории цен
+Size on disk	Размер на диске
+Newest market report	Последний отчёт рынка
+Live feed (EDDN)	Живой поток (EDDN)
+What commanders all over the galaxy report as they dock, since Elite Nexus started.	Что сообщают командиры по всей галактике при стыковке с момента запуска Elite Nexus.
+Messages a minute	Сообщений в минуту
+Received	Получено
+Stored	Сохранено
+Duplicates	Дубликаты
+Test messages skipped	Тестовые сообщения пропущены
+Import every station (Spansh)	Импорт всех станций (Spansh)
+The live feed only sees the markets commanders visit while Elite Nexus runs: this fills in the rest.	Живой поток видит только те рынки, которые командиры посещают при работающем Elite Nexus: это дополняет остальное.
+What it downloads, and how long it takes	Что скачивается и сколько это занимает
+Or import a dump you downloaded	Или импортируйте скачанный дамп
+Import file	Импортировать файл
