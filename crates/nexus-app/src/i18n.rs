@@ -150,6 +150,41 @@ pub fn td(english: &str) -> &str {
     english
 }
 
+/// The Russian rows of the items catalog: the game's own wording for commodities, materials and modules,
+/// harvested from the journal (`tools/i18n/harvest_items.py`).
+const ITEMS: &str = include_str!("../../../locales/items-ru.tsv");
+
+fn items() -> &'static HashMap<&'static str, &'static str> {
+    static ITEMS_ROWS: OnceLock<HashMap<&'static str, &'static str>> = OnceLock::new();
+    ITEMS_ROWS.get_or_init(|| {
+        let mut rows = HashMap::new();
+        for line in ITEMS.lines() {
+            let line = line.trim_end();
+            if line.is_empty() || line.starts_with('#') {
+                continue;
+            }
+            if let Some((english, russian)) = line.split_once(char::from(9))
+                && !english.is_empty() && !russian.is_empty()
+            {
+                rows.insert(english, russian);
+            }
+        }
+        rows
+    })
+}
+
+/// The game's own Russian name for an item (a commodity, a material, a module), or the English name the
+/// database and EDDN use while the catalog has no row for it: a name is a display, never a key.
+pub fn item(english: &str) -> &str {
+    if is_russian()
+        && let Some(row) = items().get(english).copied()
+    {
+        return row;
+    }
+    english
+}
+
+
 /// The Russian text for this English one, or the English text when the catalog has no row for it.
 pub fn t(english: &'static str) -> &'static str {
     if is_russian() { rows().plain.get(english).copied().unwrap_or(english) } else { english }

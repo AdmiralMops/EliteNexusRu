@@ -1,0 +1,159 @@
+# Названия предметов, как их печатает сама игра (журнал, поля *_Localised).
+# Ключ — английское отображаемое имя, которым оперируют EDDN, Spansh и база приложения.
+# Файл собирается tools/i18n/harvest_items.py из журналов этого командира: у другого игрока
+# с другой языковой версией игры будут свои значения.
+#
+# Формат: английский<TAB>русский.
+Chemicals	Химикаты
+Consumer Items	Потребительские товары
+Foods	Продукты
+Industrial Materials	Промышленные материалы
+Legal Drugs	Легальные наркотики
+Machinery	Механизмы
+Medicines	Медикаменты
+Metals	Металлы
+Minerals	Минералы
+Salvage	Утиль
+Slavery	Рабы
+Technology	Технологии
+Textiles	Текстиль
+Waste	Отходы
+Weapons	Оружие
+Tritium	Тритий
+Platinum	Платина
+Osmium	Осмий
+Painite	Паинит
+Alexandrite	Александрит
+Benitoite	Бенитоит
+Bertrandite	Бертранит
+Bromellite	Бромеллит
+Grandidierite	Грандидьерит
+Monazite	Монацит
+Musgravite	Мусгравит
+Rhodplumsite	Родплюмсит
+Serendibite	Серендибит
+Void Opal	Пустотный опал
+Low Temperature Diamonds	Низкотемпературные алмазы
+Methane Clathrate	Метановый клатрат
+Methanol Monohydrate Crystals	Кристаллы метанол-моногидрата
+Lithium Hydroxide	Гидроксид лития
+Hydrogen Fuel	Водородное топливо
+Meta-Alloys	Мета-сплавы
+Cobalt	Кобальт
+Indium	Индий
+Gallium	Галлий
+Uranium	Уран
+Lepidolite	Лепидолит
+Cryolite	Криолит
+Goslarite	Госларит
+Pyrophyllite	Пирофиллит
+Samarium	Самарий
+Bismuth	Висмут
+Sulphur	Сера
+Phosphorus	Фосфор
+Carbon	Углерод
+Iron	Железо
+Nickel	Никель
+Chromium	Хром
+Manganese	Марганец
+Zinc	Цинк
+Tin	Олово
+Zirconium	Цирконий
+Niobium	Ниобий
+Molybdenum	Молибден
+Mercury	Ртуть
+Lead	Свинец
+Tungsten	Вольфрам
+Vanadium	Ванадий
+Technetium	Технеций
+Ruthenium	Рутений
+Cadmium	Кадмий
+Arsenic	Мышьяк
+Selenium	Селен
+Antimony	Сурьма
+Tellurium	Теллур
+Yttrium	Иттрий
+Germanium	Германий
+Polonium	Полоний
+Thallium	Таллий
+Methane	Метан
+Ammonia	Аммиак
+Hydrogen Peroxide	Перекись водорода
+Liquid Oxygen	Жидкий кислород
+
+Aberrant Shield Pattern Analysis	Анализ аномального поведения щита
+Abnormal Compact Emissions Data	Аномальные компактные данные об излучении
+Advanced Docking Computer	Стыковочный компьютер
+Aluminium	Алюминий
+Bauxite	Боксит
+Beam Laser	Пучковый лазер
+Bi-Weave Shield Generator	Двухпоточный щит
+Building Fabricators	Строительные синтезаторы
+Business Class Passenger Cabin	Каюта пассажира БК
+CMM Composite	CMM-композит
+Cannon	Орудие
+Cargo Rack	Груз. стеллаж
+Ceramic Composites	Керамокомпозиты
+Computer Components	Компьютерные компоненты
+Copper	Медь
+Decoded Emission Data	Расшифрованные данные об излучении
+Emergency Power Cells	Аварийные энергоячейки
+Evacuation Shelter	Эвакуационное убежище
+Food Cartridges	Пищевые брикеты
+Fragment Cannon	Залп. орудие
+Frame Shift Drive (SCO)	FSD (ПГР)
+Fruit and Vegetables	Фрукты и овощи
+Fuel Scoop	Топливозаборник
+Gold	Золото
+Guardian FSD Booster	Ускоритель FSD Стражей
+Guardian Hybrid Power Plant	Силовая установка Стражей
+Guardian Module Reinforcement	Усилитель для модуля Стражей
+H.E. Suits	Защитные костюмы
+Heat Sink Launcher	Теплоотвод
+Hull Reinforcement Package	Усилитель корпуса
+Inconsistent Shield Soak Analysis	Неполный анализ поглощения щита
+Insulating Membrane	Изолирующая мембрана
+Kill Warrant Scanner	Сканер преступников
+Land Enrichment Systems	Системы обогащения почвы
+Lavian Brandy	Лавианский бренди
+Life Support	Сист. жизнеобеспечения
+Lightweight Alloy	Легкие сплавы
+Liquid oxygen	Жидкий кислород
+Medical Diagnostic Equipment	Диагностическое медоборудование
+Military Grade Composite	Композит военного класса
+Mk II Cargo Rack	Грузовой стеллаж Mk II
+Mk II Supercharge Optimised Frame Shift Drive (SCO)	FSD (ПГР)
+Mk II Vessel Hangar	Ангар для ЛА Mk II
+Module Reinforcement Package	Усилитель для модуля
+Multi-Cannon	Многоствольное орудие
+Non-Lethal Weapons	Нелетальное оружие
+Palladium	Палладий
+Peculiar Shield Frequency Data	Специфические данные о частоте щитов
+Point Defence	Турель точечной обороны
+Polymers	Полимеры
+Power Distributor	Распределитель питания
+Power Generators	Электрогенераторы
+Power Plant	Силовая установка
+Pulse Laser	Импульсный лазер
+Rutile	Рутил
+Seeker Missile Rack	Блок ракет с самонаведением
+Semiconductors	Полупроводники
+Sensors	Сенсоры
+Shield Booster	Усилитель щита
+Shield Cell Bank	Щитонакопитель
+Shield Generator	Щитогенератор
+Silver	Серебро
+Steel	Сталь
+Structural Regulators	Конструкционные регуляторы
+Superconductors	Сверхпроводники
+Supercruise Assist	Помощь в гиперкрейсерском режиме
+Surface Stabilisers	Стабилизаторы поверхности
+Survival Equipment	Снаряжение для выживания
+Thrusters	Маневровые двигатели
+Titanium	Титан
+Unexpected Emission Data	Неожиданные данные об излучении
+Untypical Shield Scans	Нетипичные данные сканирования щитов
+Vessel Hangar	Ангар для ЛА
+Water	Вода
+Water Purifiers	Водоочистители
+Xeno Multi Limpet Controller	Мультиконтроллер дронов иных

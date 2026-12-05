@@ -283,4 +283,5 @@ Grey: 1 to 12 h old	Серый: 1–12 ч
 Yellow: older than 12 h, check before you fly	Жёлтый: старше 12 ч, проверьте перед вылетом
 No market in range trades {}	В радиусе нет рынка, который торгует {}
 trades	торгует
+What you can buy at {} that sells for more within {} ly, for a {} t hold, the most a trip earns first.	Что можно купить в {} и выгоднее продать в радиусе {} св. лет, для трюма {} т, сначала самое прибыльное.
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

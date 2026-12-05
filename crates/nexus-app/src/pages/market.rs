@@ -1419,7 +1419,7 @@ impl Place<'_> {
     /// Its name cell (`widgets::NameCell`): the kind's icon, the name (a carrier's callsign in mono, with who may dock
     /// as its tag), and the system under it with a copy button. True when the name is clicked: its whole market.
     fn show(&self, ui: &mut Ui) -> bool {
-        let mut cell = crate::widgets::NameCell::new(self.icon(), self.name).system(self.system);
+        let mut cell = crate::widgets::NameCell::new(self.icon(), crate::i18n::item(self.name)).system(self.system);
         if self.carrier {
             cell = cell.mono();
             if !self.access_unread {
@@ -1745,7 +1745,7 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
     // What the view shows, in what order (until a heading sorts the table), and how many.
     let side = st.side;
     let p = &st.prefs;
-    let name = &page.summary.name;
+    let name = crate::i18n::item(&page.summary.name);
     let range = if origin.is_some() { tr!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
     let sorted = TableSort::load(ui, if side == Side::Latest { LATEST_TABLE } else { HITS_TABLE }).column.is_some();
     let order = match (side, p.sort) {
@@ -2008,8 +2008,8 @@ fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origi
     }
     let note = if facts.is_empty() { String::new() } else { format!("Whole database: {}.", facts.join(" · ")) };
     let rare = if s.is_rare { "★ Rare" } else { "" };
-    widgets::StatStrip::new(&s.name, &figures)
-        .chip(&s.category, "")
+    widgets::StatStrip::new(crate::i18n::item(&s.name), &figures)
+        .chip(crate::i18n::item(&s.category), "")
         .chip(rare, crate::i18n::t("Rare goods are sold only at their home station, in small allocations, and are worth more the farther you carry them."))
         .note(&note)
         .show(ui);
@@ -2079,9 +2079,9 @@ impl Relax {
 fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, have_origin: bool) -> Option<Relax> {
     let s = &page.summary;
     let (title, any, hint, verb) = match side {
-        Side::Buy => (tr!("Nobody in range sells {}", s.name), s.sellers, page.buy_hint.as_ref(), crate::i18n::t("sells")),
-        Side::Sell => (tr!("Nobody in range buys {}", s.name), s.buyers, page.sell_hint.as_ref(), crate::i18n::t("buys")),
-        Side::Latest => (tr!("No market in range trades {}", s.name), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), crate::i18n::t("trades")),
+        Side::Buy => (tr!("Nobody in range sells {}", crate::i18n::item(&s.name)), s.sellers, page.buy_hint.as_ref(), crate::i18n::t("sells")),
+        Side::Sell => (tr!("Nobody in range buys {}", crate::i18n::item(&s.name)), s.buyers, page.sell_hint.as_ref(), crate::i18n::t("buys")),
+        Side::Latest => (tr!("No market in range trades {}", crate::i18n::item(&s.name)), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), crate::i18n::t("trades")),
     };
     let mut relax = None;
     ui.scope(|ui| {
@@ -3205,9 +3205,9 @@ fn pins_panel(ui: &mut Ui, gs: &GameState, st: &mut MarketUi) -> Option<Nav> {
                                     Some(None) => {
                                         ui.label(role::BODY.semibold().with_color(pal::BAD_TEXT).text(if p.sell_here { crate::i18n::t("No longer buys") } else { crate::i18n::t("Sold out") }))
                                             .on_hover_text(if p.sell_here {
-                    tr!("The latest market no longer wants {}. It was {} when pinned.", p.name, cr(p.price))
+                    tr!("The latest market no longer wants {}. It was {} when pinned.", crate::i18n::item(&p.name), cr(p.price))
                 } else {
-                    tr!("The latest market is sold out of {}. It was {} when pinned.", p.name, cr(p.price))
+                    tr!("The latest market is sold out of {}. It was {} when pinned.", crate::i18n::item(&p.name), cr(p.price))
                 });
                                     }
                                     None => {
@@ -4008,7 +4008,7 @@ fn routes_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, hei
             }
             match docked.filter(|_| p.routes_here) {
                 Some(s) => {
-                    f.field(&tr!("Buy at {}, sell within", s.name), crate::i18n::t("Up to 500 ly. Every market within reach is loaded, so far reaches take a few seconds."), |ui| {
+                    f.field(&tr!("Buy at {}, sell within", crate::i18n::item(&s.name)), crate::i18n::t("Up to 500 ly. Every market within reach is loaded, so far reaches take a few seconds."), |ui| {
                         widgets::number_field(ui, &mut p.hop, 1.0..=500.0, Steps::Through(LY), 0, " ly");
                     });
                 }
@@ -4078,7 +4078,7 @@ fn routes_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, hei
         };
         let here = if gs.location.system.is_empty() { "where you are".to_string() } else { gs.location.system.clone() };
         st.routes_what = match from {
-            Some(s) => format!("What you can buy at {} that sells for more within {} ly, for a {} t hold, the most a trip earns first.", s.name, group(p.hop.round() as i64), group(cargo)),
+            Some(s) => tr!("What you can buy at {} that sells for more within {} ly, for a {} t hold, the most a trip earns first.", crate::i18n::item(&s.name), group(p.hop.round() as i64), group(cargo)),
             None => format!(
                 "Routes within {} ly of {here} with hops up to {} ly, for a {} t hold, the most a trip earns first.",
                 group(p.radius.round() as i64),
