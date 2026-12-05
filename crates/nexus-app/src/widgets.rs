@@ -3060,8 +3060,8 @@ pub fn choices<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[Choice<'_,
     let text: Vec<_> = options
         .iter()
         .map(|o| {
-            let title = ui.painter().layout(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT, w - 2.0 * PAD - ICON);
-            let detail = ui.painter().layout(o.detail.to_owned(), CAPTION.font(), pal::DIM, w - 2.0 * PAD);
+            let title = ui.painter().layout(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT, w - 2.0 * PAD - ICON);
+            let detail = ui.painter().layout(crate::i18n::td(o.detail).to_owned(), CAPTION.font(), pal::DIM, w - 2.0 * PAD);
             (title, detail)
         })
         .collect();
@@ -3136,7 +3136,7 @@ pub fn colour_choices(ui: &mut Ui, options: &[ColourChoice<'_>], min_width: f32)
     // Measured in the picked chip's SemiBold, so a chip keeps its width as the pick moves.
     let widths: Vec<f32> = options
         .iter()
-        .map(|o| (left + ui.painter().layout_no_wrap(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT).size().x + PAD).max(min_width).min(avail))
+        .map(|o| (left + ui.painter().layout_no_wrap(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT).size().x + PAD).max(min_width).min(avail))
         .collect();
     let lines = wrap_lines(&widths, avail, gap);
     let mut out = Vec::with_capacity(options.len());
