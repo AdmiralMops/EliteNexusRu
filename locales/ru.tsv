@@ -2797,3 +2797,18 @@ Major	сильный
 best price first	по лучшей цене
 Best first, by what one hold of {} t {} the average.	Сначала лучшее: по тому, насколько один трюм в {} т {} среднего.
 Stops on the way to a destination: in each stretch of the trip, the system nearby with the most mining locations.	Остановки по пути к пункту назначения: на каждом отрезке — ближайшая система с наибольшим числом мест добычи.
+pays at least	платит не менее
+sells for at most	продаёт не дороже
+sells it for at most	продаёт не дороже
+Demand at least	Спрос не менее
+Stock at least	Запас не менее
+Add alert	Добавить оповещение
+Every station with {}, that Elite Nexus knows: {} to {} from you.	Все станции с «{}», известные Elite Nexus: {} — {} от вас.
+The {} nearest stations with {}, {} to {} from you.	Ближайшие {} станций с «{}»: {} — {} от вас.
+The main menu and the store's ship previews stay in the standard colours.	Главное меню и предпросмотр кораблей в магазине остаются в стандартных цветах.
+It doesn't touch the cockpit's own lighting: dashboard lights and cabin glow keep their colour and brightness.	Он не трогает собственное освещение кокпита: подсветка приборов и свечение кабины сохраняют цвет и яркость.
+The game reads it only at launch; there is no way to reload it while playing.	Игра читает его только при запуске; перезагрузить на ходу нельзя.
+Save theme	Сохранить тему
+Use a theme someone shared	Взять тему, которой поделились
+From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {} reported in {}. A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. Days won, sides and stakes come from the game's own list of a system's conflicts; where Elite Nexus has only the factions' states (reports stored by an earlier version, a Spansh dump), the table says the score isn't reported.	По отчётам игровых клиентов, которые Elite Nexus получает от EDDN во время работы, и по вашему журналу: {} обитаемых систем {} — сообщено за {}. Система, которую никто не посещал с начала или с конца войны, показывает последний отчёт, поэтому перед долгим перелётом проверьте её в карте галактики игры. Дни побед, стороны и ставки берутся из собственного списка конфликтов системы; там, где у Elite Nexus есть только состояния фракций (отчёты прошлой версии, дамп Spansh), таблица сообщает, что счёт не сообщён.
+The live feed is switched off (Accounts & sync › Receive the live market feed), so only the systems you visit yourself are reported.	Живой поток выключен («Аккаунты и синхронизация» › «Получать живой поток рынка»), поэтому сообщаются только системы, которые вы посещаете сами.

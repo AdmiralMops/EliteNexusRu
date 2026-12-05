@@ -482,7 +482,7 @@ fn controls(ui: &mut Ui, st: &mut HudUi, themes: &mut Vec<HudTheme>, playing: bo
                 ui.add(
                     egui::TextEdit::multiline(&mut st.paste)
                         .frame(egui::Frame::NONE)
-                        .hint_text(role::MONO.with_color(pal::DIM).text("Paste the <MatrixRed>, <MatrixGreen> and <MatrixBlue> lines"))
+                        .hint_text(role::MONO.with_color(pal::DIM).text(crate::i18n::td("Paste the <MatrixRed>, <MatrixGreen> and <MatrixBlue> lines")))
                         .desired_rows(3)
                         .desired_width(f32::INFINITY),
                 );

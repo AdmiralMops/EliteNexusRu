@@ -228,16 +228,14 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
         Some(ly) => tr!("within {ly:.0} ly"),
         None => "anywhere".to_string(),
     };
-    let mut note = format!(
-        "From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {within} reported in {}. \
-         A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. \
-         Days won, sides and stakes come from the game's own list of a system's conflicts; where Elite Nexus has only the factions' states (reports stored by an \
-         earlier version, a Spansh dump), the table says the score isn't reported.",
+    let mut note = tr!(
+        "From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {} reported in {}. A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. Days won, sides and stakes come from the game's own list of a system's conflicts; where Elite Nexus has only the factions' states (reports stored by an earlier version, a Spansh dump), the table says the score isn't reported.",
         nexus_data::names::group_digits(scan.systems_reported as i64),
+        within,
         prefs.fresh.words()
     );
     if !feed {
-        note.push_str(" The live feed is switched off (Accounts & sync › Receive the live market feed), so only the systems you visit yourself are reported.");
+        note.push_str(&format!(" {}", crate::i18n::t("The live feed is switched off (Accounts & sync › Receive the live market feed), so only the systems you visit yourself are reported.")));
     }
     if hits.is_empty() {
         let other = if here { " other" } else { "" };

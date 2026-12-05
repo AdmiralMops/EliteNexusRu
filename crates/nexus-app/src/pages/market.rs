@@ -4486,10 +4486,11 @@ fn services_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, k
         return None;
     }
     let (near, far) = (list.first().map_or(0.0, |h| h.distance_ly), list.last().map_or(0.0, |h| h.distance_ly));
+    let service = crate::i18n::td(name);
     let what = if list.len() < limit {
-        tr!("Every station with {} that Elite Nexus knows, {} to {} from you.", with_article(name), ly(near), ly(far))
+        tr!("Every station with {}, that Elite Nexus knows: {} to {} from you.", service, ly(near), ly(far))
     } else {
-        format!("The {} nearest stations with {}, {} to {} from you.", list.len(), with_article(name), ly(near), ly(far))
+        tr!("The {} nearest stations with {}, {} to {} from you.", list.len(), service, ly(near), ly(far))
     };
     let count = if busy { String::new() } else { took_words(list.len(), "station", "stations", st.stations.took) };
     widgets::results_line(ui, "market.services", &what, &count);
@@ -6843,7 +6844,7 @@ fn alerts_tab(ui: &mut Ui, gs: &GameState, svc: &MarketService, db: &GalaxyDb, s
                 f.field(crate::i18n::t("Measure it against"), crate::i18n::t("Click one to make it the alert's price."), |ui| set = alert_reference_buttons(ui, w, r));
             }
             f.action(|ui| {
-                add = ui.add_enabled_ui(known, |ui| widgets::action_tall(ui, &format!("{} Add alert", icon::BELL_RINGING), widgets::Action::Primary)).inner.clicked();
+                add = ui.add_enabled_ui(known, |ui| widgets::action_tall(ui, &format!("{} {}", icon::BELL_RINGING, crate::i18n::t("Add alert")), widgets::Action::Primary)).inner.clicked();
             });
         });
     }
