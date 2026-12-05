@@ -594,8 +594,8 @@ fn planner_cards(ui: &mut Ui, value: Planner, options: &[Choice<'_, Planner>]) -
     let laid: Vec<_> = options
         .iter()
         .map(|o| {
-            let title = ui.painter().layout_no_wrap(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT);
-            let detail = ui.painter().layout(o.detail.to_owned(), role::SECONDARY.font(), pal::DIM, w - 2.0 * PAD.x);
+            let title = ui.painter().layout_no_wrap(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT);
+            let detail = ui.painter().layout(crate::i18n::td(o.detail).to_owned(), role::SECONDARY.font(), pal::DIM, w - 2.0 * PAD.x);
             (title, detail)
         })
         .collect();
