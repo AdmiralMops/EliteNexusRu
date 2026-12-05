@@ -390,8 +390,8 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut MissionsUi, prefs: &mut Mission
     let note = match list.len() {
         0 => String::new(),
         1 => "1 mission completed, failed or abandoned".to_string(),
-        n if n > HISTORY_ROWS => format!("The newest {HISTORY_ROWS} of {}, newest first", group_digits(n as i64)),
-        n => format!("{n} missions completed, failed or abandoned, newest first"),
+        n if n > HISTORY_ROWS => tr!("The newest {} of {}, newest first", HISTORY_ROWS, group_digits(n as i64)),
+        n => tr!("{} missions completed, failed or abandoned, newest first", n),
     };
     widgets::panel(ui, "Recent mission history", &note, right, |ui| {
         // Reported by other developers and on Frontier's forums: the wingmate who handed the mission in gets the
@@ -512,7 +512,7 @@ fn paid(r: &MissionRecord) -> (String, Color32) {
         MissionOutcome::Completed if r.reward == 0 => (short_credits(0), pal::DIM),
         MissionOutcome::Completed => (short_credits(r.reward), pal::TEXT),
         _ if r.reward < 0 => (format!("fined {}", short_credits(-r.reward)), pal::BAD_TEXT),
-        _ => ("no reward".into(), pal::DIM),
+        _ => (crate::i18n::t("no reward").into(), pal::DIM),
     }
 }
 

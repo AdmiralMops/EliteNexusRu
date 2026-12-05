@@ -908,7 +908,7 @@ fn system_card(ui: &mut Ui, sys: &SystemScan, here: bool, away: bool) -> bool {
             let scanned = sys.scanned_bodies();
             match sys.fss_body_count.filter(|n| *n > 0) {
                 Some(total) => {
-                    let all = if sys.all_bodies_found { " · all found" } else { "" };
+                    let all = if sys.all_bodies_found { crate::i18n::t(" · all found") } else { "" };
                     widgets::meter(ui, "Bodies scanned", &format!("{scanned} of {total}{all}"), scanned as f32 / total as f32, None);
                 }
                 None => widgets::kv_line(ui, "Bodies scanned", AMOUNT.text(scanned.to_string())),

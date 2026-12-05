@@ -1709,6 +1709,10 @@ Newest First	Сначала новые
 Landable	Для посадки
 First footfall possible	Возможен первый след
 Earthlike body	Землеподобное тело
+
+ · all found	 · всё найдено
+The newest {} of {}, newest first	Новейшие {} из {}, сначала новые
+{} missions completed, failed or abandoned, newest first	{} миссий завершено, провалено или брошено, сначала новые
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
