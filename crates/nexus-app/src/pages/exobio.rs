@@ -1197,7 +1197,12 @@ fn capitalised(s: &str) -> String {
 
 /// "1 body", "5 bodies".
 fn count(n: usize, one: &str, many: &str) -> String {
-    format!("{} {}", group(n), if n == 1 { one } else { many })
+    let num = group(n);
+    let t = format!("{{}} {many}");
+    if let Some(f) = crate::i18n::counted(&t, n as i64) {
+        return f.replace("{}", &num);
+    }
+    format!("{num} {}", if n == 1 { one } else { many })
 }
 
 /// `n` with its thousands grouped: "2,000".

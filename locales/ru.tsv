@@ -2059,3 +2059,8 @@ Credits in and out as your journals record them, newest first.	Приход и �
 Back to {}.	Начиная с {}.
 The latest {}, back to {}.	Последние {}, начиная с {}.
 Back to {}. Those listed come to {} and {}	Начиная с {}. Перечисленное даёт {} и {}
+#plural	{} signal sources	{} сигнал	{} сигнала	{} сигналов
+#plural	{} stations	{} станция	{} станции	{} станций
+#plural	{} planets	{} планета	{} планеты	{} планет
+#plural	{} bodies	{} тело	{} тела	{} тел
+#plural	{} species	{} вид	{} вида	{} видов
