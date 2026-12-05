@@ -113,6 +113,52 @@ const MONTHS: [(&str, &str); 12] = [
     ("December", "декабря"),
 ];
 
+const MODULE_WORDS: [(&str, &str); 26] = [
+    ("Frame Shift Drive Interdictor", "перехватчик ПСД"),
+    ("Frame Shift Wake Scanner", "сканер следа прыжка"),
+    ("Frame Shift Drive", "прыжковый двигатель"),
+    ("Detailed Surface Scanner", "детальный сканер поверхности"),
+    ("Auto Field-Maintenance Unit", "автоматический ремонтный блок"),
+    ("Hull Reinforcement Package", "усиление корпуса"),
+    ("Module Reinforcement Package", "усиление модулей"),
+    ("Shield Cell Bank", "банк щитовых ячеек"),
+    ("Shield Generator", "генератор щита"),
+    ("Power Distributor", "распределитель питания"),
+    ("Power Plant", "энергоустановка"),
+    ("Life Support", "жизнеобеспечение"),
+    ("Fuel Tank", "топливный бак"),
+    ("Fuel Scoop", "топливозаборник"),
+    ("Cargo Rack", "грузовой отсек"),
+    ("Sensor", "сенсор"),
+    ("Thrusters", "двигатели"),
+    ("Bulkheads", "силовой набор"),
+    ("Lightweight Alloy", "лёгкий сплав"),
+    ("Multi-cannon", "многоствольная пушка"),
+    ("Beam Laser", "лучевой лазер"),
+    ("Burst Laser", "импульсный лазер"),
+    ("Pulse Laser", "пульсовой лазер"),
+    ("Mining Laser", "добывающий лазер"),
+    ("Abrasion Blaster", "абразивный бластер"),
+    ("Refinery", "обогатитель"),
+];
+
+/// A module's name in the interface's language: "7A Прыжковый двигатель (SCO)" from "7A Frame Shift Drive (SCO)".
+pub fn module_name(english: &str) -> String {
+    if !is_russian() {
+        return english.to_string();
+    }
+    if let Some(row) = items().get(english) {
+        return (*row).to_string();
+    }
+    let mut out = english.to_string();
+    for (en, ru) in MODULE_WORDS {
+        if out.contains(en) {
+            out = out.replace(en, ru);
+        }
+    }
+    out
+}
+
 /// A chrono date written in English ("Thursday 3 December") in the interface's language.
 pub fn date_words(english: &str) -> String {
     let mut out = english.to_string();

@@ -1008,7 +1008,7 @@ fn slot_row(ui: &mut Ui, s: &SlotDef, fitted: Option<&Fitted>, before: Option<&F
                             badge(ui, &tr!("Plan: G{} {}", g.grade, nexus_data::engineering::blueprint_name(&f.item, &g.blueprint)), pal::ACCENT).on_hover_text(tip);
                         }
                         (None, Some((bp, grade))) => {
-                            badge(ui, &tr!("G{grade} {}", nexus_data::engineering::blueprint_name(&f.item, bp)), pal::TEXT).on_hover_text("Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.");
+                            badge(ui, &tr!("G{grade} {}", crate::i18n::item(&nexus_data::engineering::blueprint_name(&f.item, bp))), pal::TEXT).on_hover_text("Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.");
                         }
                         (None, None) => {}
                     }

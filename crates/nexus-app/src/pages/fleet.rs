@@ -668,8 +668,8 @@ fn module_cell(ui: &mut Ui, name: &str, slot: &str, on: bool) {
     ui.allocate_ui_with_layout(Vec2::new(ui.available_width(), height), Layout::top_down(Align::Min), |ui| {
         ui.spacing_mut().item_spacing.y = 2.0;
         let look = if on { NAME } else { NAME.with_color(pal::DIM) };
-        ui.add(Label::new(look.text(name)).truncate());
-        let slot = if on { slot.to_string() } else { format!("{slot} · switched off") };
+        ui.add(Label::new(look.text(crate::i18n::module_name(name))).truncate());
+        let slot = if on { crate::i18n::module_name(slot) } else { format!("{} · выключен", crate::i18n::module_name(slot)) };
         ui.add(Label::new(role::SECONDARY.text(slot)).truncate());
     });
 }

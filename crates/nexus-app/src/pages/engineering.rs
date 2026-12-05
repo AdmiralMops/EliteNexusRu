@@ -431,9 +431,10 @@ fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp
     let mut add = false;
     widgets::filter_card(ui, |f| {
         f.field(crate::i18n::t("Module"), "", |ui| {
-            widgets::select(ui, "eng-module", &nexus_data::names::split_camel(&st.module), 230.0, |ui| {
+            let module_title = crate::i18n::module_name(&nexus_data::names::split_camel(&st.module));
+            widgets::select(ui, "eng-module", &module_title, 230.0, |ui| {
                 for m in eng::module_types() {
-                    if ui.selectable_label(st.module == *m, nexus_data::names::split_camel(m)).clicked() && st.module != *m {
+                    if ui.selectable_label(st.module == *m, crate::i18n::module_name(&nexus_data::names::split_camel(m))).clicked() && st.module != *m {
                         st.module = (*m).to_string();
                         st.blueprint = None;
                         st.experimental = None;
