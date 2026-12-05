@@ -3660,6 +3660,7 @@ fn field_step(ui: &mut Ui, rect: Rect, id: egui::Id, glyph: &str, enabled: bool)
 /// 14 pt and a chevron at the right; its list opens under it. `add` fills the list (`ui.selectable_value`). `width` is
 /// the whole box's. Returns what `add` returned while the list is open.
 pub fn select<R>(ui: &mut Ui, id_salt: impl egui::AsIdSalt, selected: &str, width: f32, add: impl FnOnce(&mut Ui) -> R) -> Option<R> {
+    let selected = crate::i18n::td(selected);
     ui.scope(|ui| {
         let s = ui.style_mut();
         s.spacing.interact_size.y = FIELD_H;

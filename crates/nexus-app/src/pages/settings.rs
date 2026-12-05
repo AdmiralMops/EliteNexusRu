@@ -740,7 +740,7 @@ fn game_folder(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                     say(ui, Tone::Warn, "No EliteDangerous64.exe in that folder or under it.");
                 }
             });
-            g.content(|ui| footnote(ui, folders::GAME_FOLDER_HINT));
+            g.content(|ui| footnote(ui, crate::i18n::t(folders::GAME_FOLDER_HINT)));
         },
     );
     if let Some(dir) = entered {

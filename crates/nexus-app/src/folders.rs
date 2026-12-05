@@ -104,7 +104,7 @@ impl FolderField {
     /// ([`widgets::text_edit_field`]) and the button as tall as it. While the system's picker is open, a line under them
     /// says so. Returns the new value when one is typed or picked.
     pub fn line(&mut self, ui: &mut Ui, id_salt: &str, value: &Option<PathBuf>, hint: &str, picker_title: &str) -> Option<Option<PathBuf>> {
-        let browse = format!("{} Browse…", icon::FOLDER_OPEN);
+        let browse = format!("{} {}", icon::FOLDER_OPEN, crate::i18n::t("Browse…"));
         let browse_w = ui.painter().layout_no_wrap(browse.clone(), crate::theme::role::BODY.semibold().font(), pal::TEXT).size().x + 28.0;
         let mut entered = None;
         ui.horizontal(|ui| {
