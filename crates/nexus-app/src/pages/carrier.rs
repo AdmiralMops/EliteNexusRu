@@ -668,10 +668,10 @@ fn history_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
     let note = match n {
         0 => "None in your journal yet".to_string(),
         1 => "1 jump in your journal".to_string(),
-        n if n > HISTORY => format!("{} jumps in your journal; the last {HISTORY} here, newest first", group_digits(n as i64)),
-        n => format!("{n} jumps in your journal, newest first"),
+        n if n > HISTORY => tr!("{} jumps in your journal; the last {HISTORY} here, newest first", group_digits(n as i64)),
+        n => tr!("{n} jumps in your journal, newest first", n = n),
     };
-    widgets::panel(ui, "Jump history", &note, |_| {}, |ui| {
+    widgets::panel(ui, crate::i18n::t("Jump history"), &note, |_| {}, |ui| {
         if n == 0 {
             ui.label(role::SECONDARY.text("No jumps recorded yet."));
         } else {

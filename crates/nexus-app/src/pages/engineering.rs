@@ -1336,7 +1336,7 @@ fn engineer_kind(e: &Engineer) -> String {
         s.push_str(" · Colonia");
     }
     if e.permit {
-        s.push_str(" · system permit");
+        s.push_str(&format!(" · {}", crate::i18n::t("system permit")));
     }
     s
 }
