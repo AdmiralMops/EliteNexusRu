@@ -2051,3 +2051,5 @@ Flight miscellaneous	Прочее
 #plural	{} days	{} день	{} дня	{} дней
 #plural	{} sessions	{} сессия	{} сессии	{} сессий
 #plural	{} modules	{} модуль	{} модуля	{} модулей
+{explored} · {} with unsold data, {}	{explored} · {} с непроданными данными, {}
+#plural	{} engineered modules	{} инженерный модуль	{} инженерных модуля	{} инженерных модулей
