@@ -2259,3 +2259,34 @@ While it's above 0, Interstellar Factors won't clear your bounties, and every po
 Kills in a conflict zone you've joined, and clean kills in an anarchy, add none.	Убийства в зоне конфликта, куда вы вступили, и чистые убийства в анархии её не добавляют.
 Get destroyed, or killed on foot, where you have a bounty, and whoever claims it sends you there.	Если вас уничтожат или убьют пешком там, где на вас есть награда за голову, тот, кто её заберёт, отправит вас туда.
 You pay your rebuy plus the fines and bounties of that jurisdiction; the others stay on record. A ship you committed crimes in is impounded and costs a release fee. If you can't pay, you start over in a Sidewinder.	Вы платите выкуп корабля плюс штрафы и награды этой юрисдикции; остальные остаются в записи. Корабль, на котором вы совершали преступления, задерживают, и за его выдачу надо заплатить. Если платить нечем, вы начинаете заново на Sidewinder.
+Headlook Reset	Сброс обзора
+Toggle Headlook	Обзор головой
+Look Up	Взгляд вверх
+Look Down	Взгляд вниз
+Look Left	Взгляд влево
+Look Right	Взгляд вправо
+Quick Comms	Быстрая связь
+Open Comms Panel	Панель связи
+Open Role Panel	Панель ролей
+Open Nav Panel	Навигационная панель
+Open Contacts	Контакты
+Open Social	Соцсеть
+Open Shop	Магазин
+Open Modules	Модули
+Open Cargo	Груз
+Open Ship	Корабль
+Open Squad	Эскадрилья
+Open Codex	Кодекс
+Honk	Зондирование
+Use Discovery Scanner	Сканер обнаружения
+Fire Detailed Surface Scanner	Детальный сканер поверхности
+Select Target	Выбрать цель
+Clear Target	Сбросить цель
+Target Next	Следующая цель
+Target Previous	Предыдущая цель
+Supercruise Overcharge	Разгон сверхкруиза
+Deploy Landing Gear	Выпустить шасси
+Cargo Hatch	Люк трюма
+Self Destruct	Самоуничтожение
+Exit Ship	Выйти из корабля
+Enter Ship	Сесть в корабль
