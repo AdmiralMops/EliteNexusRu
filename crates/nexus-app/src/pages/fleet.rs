@@ -442,13 +442,12 @@ fn kind_parts(s: &Ship, long: bool) -> Vec<String> {
     }
     // A hull newer than this build's ship list has no pad to show, rather than a wrong one.
     if let Some(pad) = nexus_data::ships::known_pad_size(&s.ship_type) {
-        parts.push(format!("{} pad", pad_name(pad)));
+        parts.push(format!("{} площадка", crate::i18n::td(pad_name(pad))));
     }
-    let modules = if long { " modules" } else { "" };
     match s.engineered_modules() {
         0 => {}
-        1 => parts.push(format!("1 engineered{}", if long { " module" } else { "" })),
-        n => parts.push(format!("{n} engineered{modules}")),
+        n if long => parts.push(tr!("{} engineered modules", n as i64)),
+        n => parts.push(tr!("{} engineered", n as i64)),
     }
     parts
 }
