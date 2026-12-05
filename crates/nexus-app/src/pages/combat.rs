@@ -984,7 +984,7 @@ fn guide(ui: &mut Ui, gs: &GameState) {
                 widgets::icon_tile(ui, glyph, 28.0, pal::TEXT);
                 ui.vertical(|ui| {
                     ui.add_space(4.0);
-                    ui.add(Label::new(role::BODY.paragraph(*text)).wrap());
+                    ui.add(Label::new(role::BODY.paragraph(crate::i18n::td(text))).wrap());
                 });
             });
         }
