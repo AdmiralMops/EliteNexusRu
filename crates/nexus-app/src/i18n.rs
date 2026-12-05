@@ -152,6 +152,22 @@ fn install_phrases() {
         if let Some((kind, name)) = before.split_once(" rank: ") {
             return Some(format!("{}: {}", td(kind), td(name)));
         }
+        if let Some(rest) = before.strip_prefix("Sold cartographic data: ") {
+            return Some(format!("Проданы картографические данные: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Sample ") {
+            return Some(format!("Образец {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Delivered ")
+            && let Some(tons) = rest.strip_suffix(" to construction")
+        {
+            return Some(format!("Доставлено {tons} на стройку"));
+        }
+        if let Some(rest) = before.strip_prefix("Sold ")
+            && let Some((what, price)) = rest.rsplit_once(" for ")
+        {
+            return Some(format!("Продано {what} за {price}"));
+        }
         if let Some(rest) = before.strip_prefix("Bought ") {
             return Some(format!("Куплено: {rest}"));
         }
