@@ -150,7 +150,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
             card(ui, crate::i18n::t("Active presets"), |ui| {
                 let rows: Vec<(&str, RichText)> = [PresetCategory::General, PresetCategory::Ship, PresetCategory::Srv, PresetCategory::OnFoot]
                     .into_iter()
-                    .map(|cat| (cat.label(), role::BODY.text(loaded.dir.active_name(cat).unwrap_or("?"))))
+                    .map(|cat| (crate::i18n::td(cat.label()), role::BODY.text(loaded.dir.active_name(cat).unwrap_or("?"))))
                     .collect();
                 widgets::kv_list(ui, rows);
                 widgets::block_gap(ui);
@@ -326,7 +326,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                             ui.vertical(|ui| {
                                 ui.spacing_mut().item_spacing.y = 2.0;
                                 ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(info.name.as_ref()))).truncate());
-                                ui.add(egui::Label::new(role::SECONDARY.text(info.category.label())).truncate());
+                                ui.add(egui::Label::new(role::SECONDARY.text(crate::i18n::td(info.category.label()))).truncate());
                             });
                         });
                         for slot in [Slot::Primary, Slot::Secondary] {
