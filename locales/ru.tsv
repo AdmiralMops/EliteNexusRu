@@ -2669,3 +2669,14 @@ Best squadron leaderboard contribution: combat	Лучший вклад эска�
 Best squadron leaderboard contribution: exploration	Лучший вклад эскадрильи: исследование
 Every figure the game keeps about your career, in plain words. The game updates them only at login, so today's play shows from your next one.	Каждая цифра, которую игра хранит о вашей карьере, простыми словами. Игра обновляет их только при входе, поэтому сегодняшняя игра появится в следующей записи.
 A name or a group	Имя или группа
+Your first conflict zone	Ваша первая зона конфликта
+Staying out of trouble	Как не нажить неприятностей
+Pick an active war in Fights near you and press Plot route; low intensity zones are the place to start.	Выберите идущую войну в «Боях рядом» и нажмите «Проложить маршрут»; начинать лучше с зон низкой интенсивности.
+In the system, open the navigation panel in supercruise and drop into a Conflict Zone.	В системе откройте навигационную панель в сверхкруизе и войдите в «Зону конфликта».
+Choose a side in the Comms panel as soon as you arrive. Before each kill, check the target's faction: only the other side.	Сразу по прибытии выберите сторону в панели связи. Перед каждым выстрелом проверяйте фракцию цели: стрелять можно только по другой стороне.
+Cash your bonds at a station of your side before you take the ship back out. If your shields fail, leave: bonds go down with the ship.	Обналичьте бонды на станции своей стороны, прежде чем снова вылетать. Если щиты падают — уходите: бонды пропадают вместе с кораблём.
+Attacking another commander is a crime like any other, unless they're Wanted here, you're in an anarchy, or you're both pledged to rival Powers.	Нападение на другого командира — такое же преступление, если только он не в розыске здесь, вы не в анархии и не присягнули враждующим державам.
+Murdering a player also brings a Pilots' Federation bounty, valid everywhere but in anarchies.	Убийство игрока вдобавок даёт награду Федерации пилотов, действующую везде, кроме анархий.
+A player can switch off reporting crimes against them; switched back on, it takes 15 seconds to count.	Игрок может отключить сообщения о преступлениях против него; после включения обратно нужно 15 секунд, чтобы они засчитывались.
+To stay out: pay your bounties first, at Interstellar Factors (in low-security and anarchy systems) once notoriety is 0, but not in a system where the faction that issued them is present. Waiting doesn't clear a bounty.	Чтобы туда не попасть: сначала оплатите награды за голову у межзвёздных факторов (в системах низкой безопасности и анархиях), когда дурная слава равна 0, но не в системе, где присутствует выдавшая их фракция. Ожидание награду не снимает.
+Handing yourself in at a station's security contact also pays them, and sends you to the nearest detention centre.	Явка с повинной у контакта безопасности станции тоже оплачивает их и отправляет вас в ближайший центр задержания.

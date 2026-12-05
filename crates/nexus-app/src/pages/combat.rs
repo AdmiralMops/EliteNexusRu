@@ -1022,7 +1022,7 @@ fn guide(ui: &mut Ui, gs: &GameState) {
                         ui.label(role::LABEL.text(tr!("Step {} of {}", i + 1, FIRST.len())));
                     });
                     ui.add_space(space::S12);
-                    ui.add(Label::new(role::BODY.paragraph(*step)).wrap());
+                    ui.add(Label::new(role::BODY.paragraph(crate::i18n::td(step))).wrap());
                 });
             });
         }
