@@ -2760,6 +2760,7 @@ pub enum Look {
 
 /// A button for `kind`, drawn as `look` says, or as the pointer and keyboard leave it.
 pub fn action(ui: &mut Ui, text: &str, kind: Action, look: Option<Look>) -> Response {
+    let text = crate::i18n::td(text);
     let strong = matches!(kind, Action::Primary | Action::Destructive);
     let font = if strong { BUTTON_LABEL.semibold().font() } else { BUTTON_LABEL.font() };
     let galley = ui.painter().layout_no_wrap(text.to_owned(), font, Color32::PLACEHOLDER);
@@ -3682,6 +3683,7 @@ pub fn select<R>(ui: &mut Ui, id_salt: impl egui::AsIdSalt, selected: &str, widt
 /// A button as tall as the fields beside it ([`FIELD_H`]), for the action at the end of a form's row ("Plot route"):
 /// [`action`]'s look and states at 36 pt.
 pub fn action_tall(ui: &mut Ui, text: &str, kind: Action) -> Response {
+    let text = crate::i18n::td(text);
     let strong = matches!(kind, Action::Primary | Action::Destructive);
     let font = if strong { BUTTON_LABEL.semibold().font() } else { BUTTON_LABEL.font() };
     let galley = ui.painter().layout_no_wrap(text.to_owned(), font, Color32::PLACEHOLDER);
@@ -4912,6 +4914,14 @@ fn note_icon_at(ui: &Ui, p: &egui::Painter, rect: Rect, id: egui::Id, note: &str
 
 /// "1 result", "12 results", "1,204 results", with the time it took when there's one: "12 results in 160.3 ms".
 pub fn results_count(n: usize, took: Option<std::time::Duration>) -> String {
+    // Russian needs its own plural forms; English keeps "1 result" and the grouped digits it always had.
+    if crate::i18n::is_russian() {
+        let count = tr!("{} results", n as i64);
+        return match took {
+            Some(t) => tr!("{} in {:.1} ms", count, t.as_secs_f64() * 1000.0),
+            None => count,
+        };
+    }
     let count = if n == 1 { "1 result".to_string() } else { format!("{} results", nexus_data::names::group_digits(n as i64)) };
     match took {
         Some(t) => format!("{count} in {:.1} ms", t.as_secs_f64() * 1000.0),

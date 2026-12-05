@@ -7,6 +7,7 @@ use crate::pages::navigation::{PlannedRoute, Waypoint};
 use nexus_galaxy::{CommodityHit, CommodityQuery, GalaxyDb, Sort, TradeMode};
 use nexus_model::location::distance;
 use rustc_hash::{FxHashMap, FxHashSet};
+use nexus_i18n_macros::tr;
 
 /// One thing to buy or sell: (symbol, display name, tonnes).
 pub type Line = (String, String, i64);
@@ -305,36 +306,36 @@ fn sellers(db: &GalaxyDb, at: [f64; 3], (symbol, _, tonnes): &Line, f: &TripFilt
 fn why_missing(db: &GalaxyDb, origin: [f64; 3], (symbol, name, tonnes): &Line, f: &TripFilters) -> Result<String, String> {
     // Nearest first: a seller the database can place comes before one it can't.
     let nearest = sellers(db, origin, &(symbol.clone(), name.clone(), 1), &TripFilters::default(), 1)?;
-    let Some(h) = nearest.first() else { return Ok("no market in the database sells it".into()) };
-    let Some(pos) = h.pos else { return Ok("the database doesn't know where its sellers are".into()) };
+    let Some(h) = nearest.first() else { return Ok(crate::i18n::t("no market in the database sells it").to_string()) };
+    let Some(pos) = h.pos else { return Ok(crate::i18n::t("the database doesn't know where its sellers are").to_string()) };
     let mut fails = Vec::new();
     if *tonnes > 1 && h.quantity < *tonnes {
-        fails.push(format!("only {} t in stock", nexus_data::names::group_digits(h.quantity)));
+        fails.push(tr!("only {} t in stock", nexus_data::names::group_digits(h.quantity)));
     }
     let hours = (nexus_journal::Timestamp::now().0 - h.updated_unix).max(0) as f64 / 3600.0;
     if let Some(max) = f.max_age_hours
         && hours > max
     {
-        fails.push(format!("prices {hours:.0} h old"));
+        fails.push(tr!("prices {hours:.0} h old"));
     }
     // S leaves nothing out (every station has one), as in the database's searches.
     if f.min_pad.is_some_and(|m| m != 'S') && pad_rank(h.max_pad) < pad_rank(f.min_pad) {
         fails.push(match h.max_pad {
-            Some(p) => format!("an {p} pad"),
-            None => "its pads never reported".into(),
+            Some(p) => tr!("an {} pad", p),
+            None => crate::i18n::t("its pads never reported").to_string(),
         });
     }
     if h.is_carrier && !f.include_carriers {
-        fails.push("a fleet carrier, and they're left out".into());
+        fails.push(crate::i18n::t("a fleet carrier, and they're left out").to_string());
     }
     if h.is_planetary && !f.include_planetary {
-        fails.push("planetary, and those are left out".into());
+        fails.push(crate::i18n::t("planetary, and those are left out").to_string());
     }
     // None failed: only at the edge of the age limit, as the search rounds it.
     if fails.is_empty() {
-        return Ok("no seller passes the filters".into());
+        return Ok(crate::i18n::t("no seller passes the filters").to_string());
     }
-    Ok(format!("{} ({}, {:.0} ly), the nearest seller, is left out: {}", h.station, h.system, distance(origin, pos), fails.join(", ")))
+    Ok(tr!("{} ({}, {:.0} ly), the nearest seller, is left out: {}", h.station, h.system, distance(origin, pos), fails.join(", ")))
 }
 
 /// A landing pad's size, for comparing: L 3, M 2, S 1, none known 0.

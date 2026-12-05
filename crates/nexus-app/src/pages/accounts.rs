@@ -38,11 +38,11 @@ fn has_status(s: &ServiceStatus) -> bool {
 fn state_tag(ui: &mut Ui, enabled: bool, paused: bool, s: &ServiceStatus, on: &str) {
     let failing = s.last_error.is_some() && !s.recovered;
     let (text, color) = if !enabled {
-        ("Off", pal::GRAY)
+        (crate::i18n::t("Off"), pal::GRAY)
     } else if paused || s.paused.is_some() {
-        ("Paused", pal::WARN)
+        (crate::i18n::t("Paused"), pal::WARN)
     } else if failing {
-        ("Error", pal::BAD)
+        (crate::i18n::t("Error"), pal::BAD)
     } else {
         (on, pal::GOOD)
     };
@@ -100,8 +100,9 @@ fn status_rows(g: &mut Group, s: &ServiceStatus) {
 /// An API key: a masked field with Save (and Remove once a key is stored), under its label. Returns true when the
 /// stored (sealed) value changed.
 fn key_row(g: &mut Group, stored: &mut String, input: &mut String, hint: &str, id: &str) -> bool {
+    let hint = crate::i18n::td(hint);
     let mut changed = false;
-    let detail = if stored.is_empty() { "Not set".to_string() } else { format!("Saved, {}", secrets::KEPT) };
+    let detail = if stored.is_empty() { "Not set".to_string() } else { format!("Saved, {}", crate::i18n::t(secrets::KEPT)) };
     g.stacked(crate::i18n::t("API key"), &detail, |ui| {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::S8;
@@ -133,7 +134,8 @@ fn key_row(g: &mut Group, stored: &mut String, input: &mut String, hint: &str, i
 
 /// A link to a page on the service's site.
 fn web_link(ui: &mut Ui, text: &str, url: &str) {
-    if widgets::link(ui, &tr!("{text} {}", icon::ARROW_SQUARE_OUT)).on_hover_text(url).clicked() {
+    let label = format!("{} {}", crate::i18n::td(text), icon::ARROW_SQUARE_OUT);
+    if widgets::link(ui, &label).on_hover_text(url).clicked() {
         ui.ctx().open_url(egui::OpenUrl::new_tab(url));
     }
 }
@@ -157,7 +159,7 @@ pub fn show(ui: &mut Ui, acc: &mut Accounts, st: &mut AccountsUi, cmdr_name: &st
         ui,
         "accounts.promise",
         crate::i18n::t("Connect your commander to the community services."),
-        &tr!("Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Elite Nexus is running.", secrets::KEPT),
+        &tr!("Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Elite Nexus is running.", crate::i18n::t(secrets::KEPT)),
         widgets::GAP,
     );
     let gap = widgets::GAP;

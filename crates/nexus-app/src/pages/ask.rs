@@ -142,7 +142,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                     if !ai.api_key.is_empty() {
                         ui.horizontal(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
-                            widgets::status_dot(ui, pal::GOOD, &format!("A key is saved, {}", secrets::KEPT));
+                            widgets::status_dot(ui, pal::GOOD, &tr!("A key is saved, {}", crate::i18n::t(secrets::KEPT)));
                             if widgets::ghost_button(ui, "Remove").clicked() {
                                 ai.api_key.clear();
                                 action = AskAction::SettingsChanged;
@@ -158,7 +158,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                     }
                 }
                 ui.add_space(space::S4);
-                let kept = format!("Your key stays {}.", secrets::KEPT);
+                let kept = tr!("Your key stays {}.", crate::i18n::t(secrets::KEPT));
                 let note = match kind {
                     ProviderKind::Gemini => format!("{kept} On Google's free tier, questions may be used to improve Google's models; paid use is not."),
                     ProviderKind::Claude => format!("{kept} Claude Haiku costs about a tenth of a cent per question."),

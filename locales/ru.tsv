@@ -1356,6 +1356,56 @@ Out	Расход
 More	Больше
 Most	Больше всего
 Fewer	Меньше
+
+# --- Составные фразы: счётчики и причины ---
+{} in {:.1} ms	{} за {:.1} мс
+no market in the database sells it	в базе нет рынка, который его продаёт
+the database doesn't know where its sellers are	база не знает, где его продавцы
+only {} t in stock	только {} т в наличии
+prices {hours:.0} h old	ценым {hours:.0} ч
+an {} pad	площадка {}
+its pads never reported	о площадках не сообщалось
+a fleet carrier, and they're left out	авианосец, а они не учитываются
+planetary, and those are left out	планетарный, а такие не учитываются
+no seller passes the filters	ни один продавец не проходит фильтры
+{} ({}, {:.0} ly), the nearest seller, is left out: {}	{} ({}, {:.0} св. лет) — ближайший продавец — не учтён: {}
+no {} pad	без площадки {}
+{} pad · {} t, {} t free · {}	площадка {} · {} т, свободно {} т · {}
+
+{} in {:.1} s	{} за {:.1} с
+
+# --- Карточка товара: сводка ---
+cheapest anywhere {}	дешевле всего {}
+best price anywhere {}	лучшая цена {}
+newest price {} ago	последняя цена {} назад
+Whole database: {}.	Вся база: {}.
+wanted	нужно
+in stock	в наличии
+
+# --- Аккаунты: пауза отправки ---
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later, so your EDSM flight log has a gap for that time.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже, поэтому в журнале полётов EDSM за это время будет пробел.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later; when you resume, your profile is brought up to date as it is then.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже; при возобновлении профиль приводится к состоянию на тот момент.
+Inara accepts uploads only from apps it has approved by name; it approved "Elite Nexus" in October 2026. Updates go in batches at least 35 seconds apart, within Inara's limit of about two requests a minute.	Inara принимает загрузки только от приложений, одобренных по имени; «Elite Nexus» одобрен в октябре 2026. Обновления идут пакетами с интервалом не менее 35 секунд, в пределах лимита Inara около двух запросов в минуту.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later. Prices are only sent when you undock, so pausing while docked keeps a market you just found to yourself.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже. Цены отправляются только при отходе от станции, поэтому пауза на стоянке оставляет найденный рынок при вас.
+
+# --- Аккаунты: состояния и метки ---
+{} msgs/min · {} received · {} updates stored	{} сообщ/мин · {} получено · {} обновлений сохранено
+Off	Выкл.
+Paused	Пауза
+Error	Ошибка
+Carrier jumps	Прыжки авианосца
+Carrier stats	Данные авианосца
+Docking	Стыковка
+Organic scans	Сканы органики
+Any other event	Любое другое событие
+Fields beyond what EDAstro asks for	Поля сверх запрошенного EDAstro
+EDSM API key	Ключ API EDSM
+
+A key is saved, {}	Ключ сохранён, {}
+Your key stays {}.	Ваш ключ хранится {}.
+
+EDDN · Elite Dangerous Data Network	EDDN · Сеть данных Elite Dangerous
+#plural	{} results	{} результат	{} результата	{} результатов
 #plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
 #plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
 #plural	{} system	{} система	{} системы	{} систем

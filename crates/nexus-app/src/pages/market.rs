@@ -1360,12 +1360,34 @@ fn took_text(n: usize, took: Option<std::time::Duration>) -> String {
 
 /// [`took_text`] counting something else: "1 stop", "3 stops in 412.0 ms".
 fn took_words(n: usize, one: &str, many: &str, took: Option<std::time::Duration>) -> String {
-    let count = if n == 1 { format!("1 {one}") } else { format!("{} {many}", group(n as i64)) };
+    let count = if crate::i18n::is_russian() {
+        match russian_forms(many) {
+            Some(forms) => format!("{} {}", group(n as i64), forms[crate::i18n::plural_index(n as i64)]),
+            None => format!("{} {many}", group(n as i64)),
+        }
+    } else if n == 1 {
+        format!("1 {one}")
+    } else {
+        format!("{} {many}", group(n as i64))
+    };
     match took {
-        Some(t) if t.as_secs_f64() >= 1.0 => format!("{count} in {:.1} s", t.as_secs_f64()),
-        Some(t) => format!("{count} in {:.1} ms", t.as_secs_f64() * 1000.0),
+        Some(t) if t.as_secs_f64() >= 1.0 => tr!("{} in {:.1} s", count, t.as_secs_f64()),
+        Some(t) => tr!("{} in {:.1} ms", count, t.as_secs_f64() * 1000.0),
         None => count,
     }
+}
+
+/// The three Russian forms of the counted words this page's results lines use, by their English plural.
+fn russian_forms(many: &str) -> Option<[&'static str; 3]> {
+    Some(match many {
+        "results" => ["результат", "результата", "результатов"],
+        "stops" => ["остановка", "остановки", "остановок"],
+        "routes" => ["маршрут", "маршрута", "маршрутов"],
+        "stations" => ["станция", "станции", "станций"],
+        "rings" => ["кольцо", "кольца", "колец"],
+        "alerts" => ["оповещение", "оповещения", "оповещений"],
+        _ => return None,
+    })
 }
 
 /// A station as a table's row names it, for its name cell ([`Place::show`]).
@@ -2010,15 +2032,15 @@ fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origi
     ];
     let mut facts = Vec::new();
     if let Some(v) = s.lowest_buy {
-        facts.push(format!("cheapest anywhere {}", cr(v)));
+        facts.push(tr!("cheapest anywhere {}", cr(v)));
     }
     if let Some(v) = s.highest_sell {
-        facts.push(format!("best price anywhere {}", cr(v)));
+        facts.push(tr!("best price anywhere {}", cr(v)));
     }
     if let Some(t) = s.newest_unix {
-        facts.push(format!("newest price {} ago", age(t).0));
+        facts.push(tr!("newest price {} ago", age(t).0));
     }
-    let note = if facts.is_empty() { String::new() } else { format!("Whole database: {}.", facts.join(" · ")) };
+    let note = if facts.is_empty() { String::new() } else { tr!("Whole database: {}.", facts.join(" · ")) };
     let rare = if s.is_rare { "★ Rare" } else { "" };
     widgets::StatStrip::new(crate::i18n::item(&s.name), &figures)
         .chip(crate::i18n::item(&s.category), "")
@@ -2058,7 +2080,7 @@ impl Relax {
             r.push(format!("fewer than {} t", p.min_qty));
         }
         if self.pad {
-            r.push(format!("no {} pad", p.min_pad.unwrap_or('L')));
+            r.push(tr!("no {} pad", p.min_pad.unwrap_or('L')));
         }
         if self.carriers {
             r.push("fleet carrier (switched off)".into());
@@ -2122,7 +2144,7 @@ fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, ha
             }
             if let Some(h) = hint {
                 let r = Relax::for_hit(h, p, have_origin);
-                let qty = if h.quantity > 0 { format!(", {} {}", group(h.quantity), if side == Side::Sell { "wanted" } else { "in stock" }) } else { String::new() };
+                let qty = if h.quantity > 0 { format!(", {} {}", group(h.quantity), if side == Side::Sell { crate::i18n::t("wanted") } else { crate::i18n::t("in stock") }) } else { String::new() };
                 let dist = h.distance_ly.map(|d| format!(", {d:.0} ly away")).unwrap_or_default();
                 let kind = if h.is_carrier { " (fleet carrier)" } else { "" };
                 let nearest = tr!("The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.", h.station, h.system, cr(h.price), age(h.updated_unix).0);
@@ -3458,7 +3480,7 @@ fn plan_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, heigh
             },
         );
         f.field(crate::i18n::t("For your ship"), crate::i18n::t("The run fits this hold and these credits, at stations with this pad, with prices up to Find commodity's age limit."), |ui| {
-            value_label(ui, &format!("{} pad · {} t, {} t free · {}", pad.unwrap_or('L'), capacity, (capacity - cargo_used).max(0), short_credits(gs.cmdr.credits)));
+            value_label(ui, &tr!("{} pad · {} t, {} t free · {}", pad.unwrap_or('L'), capacity, (capacity - cargo_used).max(0), short_credits(gs.cmdr.credits)));
         });
         f.action(|ui| again = widgets::icon_action(ui, icon::ARROWS_CLOCKWISE, "Plan again with the latest prices and stock").clicked());
     });

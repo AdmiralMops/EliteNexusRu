@@ -19,6 +19,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
+use nexus_i18n_macros::tr;
 
 /// How often the database counters are counted again while a page shows them.
 const STATS_EVERY: Duration = Duration::from_secs(10);
@@ -144,7 +145,7 @@ impl MarketService {
     /// most scanned bodies aren't kept, and a market report older than the stored one isn't either.
     pub fn feed_summary(&self) -> Option<(bool, String)> {
         let s = self.eddn.as_ref()?.stats().snapshot();
-        let mut line = format!(
+        let mut line = tr!(
             "{} msgs/min · {} received · {} updates stored",
             s.messages_per_minute,
             nexus_data::names::group_digits(s.total_messages as i64),
