@@ -90,19 +90,19 @@ pub fn current() -> Language {
 /// Draws the interface in `language` from the next frame on, unless `--language` overrode it.
 /// Teaches the journal feed the few sentences the model builds itself (docked, jumps, location).
 fn install_phrases() {
-    let _ = nexus_model::state::locale::set(|before, system, after| {
+    nexus_model::state::locale::set(|before, system, after| {
         if !is_russian() {
             return None;
         }
-        if let Some(rest) = before.strip_prefix("Docked at ") {
-            if let Some(station) = rest.strip_suffix(" in ") {
-                return Some(format!("Стыковка: {station} · {system}"));
-            }
+        if let Some(rest) = before.strip_prefix("Docked at ")
+            && let Some(station) = rest.strip_suffix(" in ")
+        {
+            return Some(format!("Стыковка: {station} · {system}"));
         }
-        if let Some(rest) = before.strip_prefix("Undocked from ") {
-            if let Some(station) = rest.strip_suffix(" in ") {
-                return Some(format!("Отстыковка от {station} · {system}"));
-            }
+        if let Some(rest) = before.strip_prefix("Undocked from ")
+            && let Some(station) = rest.strip_suffix(" in ")
+        {
+            return Some(format!("Отстыковка от {station} · {system}"));
         }
         if before == "Carrier jumped to " {
             return Some(format!("Авианосец прыгнул в {system}"));
@@ -113,10 +113,10 @@ fn install_phrases() {
         if let Some(rest) = before.strip_prefix("Docking denied at ") {
             return Some(format!("Стыковка отклонена: {rest}"));
         }
-        if let Some(rest) = before.strip_prefix("Jumped ") {
-            if let Some((dist, _)) = rest.split_once(" ly to ") {
-                return Some(format!("Прыжок {dist} св. лет в {system}{after}"));
-            }
+        if let Some(rest) = before.strip_prefix("Jumped ")
+            && let Some((dist, _)) = rest.split_once(" ly to ")
+        {
+            return Some(format!("Прыжок {dist} св. лет в {system}{after}"));
         }
         if before == "Game closed" {
             return Some("Игра закрыта".to_string());
