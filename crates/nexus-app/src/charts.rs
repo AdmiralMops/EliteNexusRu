@@ -1038,6 +1038,8 @@ pub fn legend(ui: &mut Ui, items: &[(usize, &str)], mark: Mark) {
 
 /// A [`legend`] of colours from `pal::data` other than the series', such as in and out.
 fn legend_of(ui: &mut Ui, items: &[(Color32, &str)], mark: Mark) {
+    let translated: Vec<(Color32, &str)> = items.iter().map(|(c, n)| (*c, crate::i18n::td(n))).collect();
+    let items: &[(Color32, &str)] = &translated;
     let mark_w = if mark == Mark::Line { 14.0 } else { 12.0 };
     ui.scope(|ui| {
         // Rows as tall as the names rather than a control's 28 points, so a legend that wraps stays one block.
