@@ -343,7 +343,7 @@ fn ships_tab(ui: &mut Ui, gs: &GameState, st: &mut FleetUi) -> Option<u64> {
 /// at most `height` tall (None: [`SHIP_ROWS_NARROW`] ships high), its rows scrolling inside it with the scroll bar
 /// showing, as `widgets::capped_list` shows it.
 fn ship_list(ui: &mut Ui, gs: &GameState, ships: &[&Ship], selected: Option<u64>, pick: &mut Option<u64>, height: Option<f32>) {
-    let count = if ships.len() == 1 { "1 ship".to_string() } else { format!("{} ships", ships.len()) };
+    let count = tr!("{} ships", ships.len() as i64);
     let note = tr!("{count} · {} with their modules", short_credits(gs.fleet.total_value()));
     let top = ui.cursor().top();
     widgets::panel(ui, "Your ships", &note, |_| {}, |ui| {
