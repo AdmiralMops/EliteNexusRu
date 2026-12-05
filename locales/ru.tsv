@@ -1694,6 +1694,21 @@ Skip secondary stars	Пропускать вторые звёзды
 All essentials bound.	Всё основное назначено.
 Decommission pending.	Вывод из эксплуатации ожидается.
 Find it automatically	Найти автоматически
+
+# --- Исследование: остатки ---
+You're here	Вы здесь
+Biological	Биологические
+Geological	Геологические
+Non-body signals	Сигналы без тел
+Planets mapped	Планет нанесено
+If all mapped	Если всё нанесено
+Not sold yet	Ещё не продано
+Planets at what they pay once mapped	Планеты и сколько платят после нанесения
+System Map	Карта системы
+Newest First	Сначала новые
+Landable	Для посадки
+First footfall possible	Возможен первый след
+Earthlike body	Землеподобное тело
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
