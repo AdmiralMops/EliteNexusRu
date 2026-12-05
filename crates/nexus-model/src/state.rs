@@ -185,6 +185,7 @@ impl GameState {
     }
 
     fn feed(&mut self, ts: Timestamp, event: &str, text: String) {
+        let text = crate::state::locale::line(&text, "", "").unwrap_or(text);
         self.push_feed(FeedItem { ts, event: event.to_string(), text, system: None, system_at: 0 });
     }
 

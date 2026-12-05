@@ -107,6 +107,20 @@ fn install_phrases() {
         if before == "Carrier jumped to " {
             return Some(format!("Авианосец прыгнул в {system}"));
         }
+        if let Some(rest) = before.strip_prefix("Docking granted: ") {
+            return Some(format!("Стыковка разрешена: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Docking denied at ") {
+            return Some(format!("Стыковка отклонена: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Jumped ") {
+            if let Some((dist, _)) = rest.split_once(" ly to ") {
+                return Some(format!("Прыжок {dist} св. лет в {system}{after}"));
+            }
+        }
+        if before == "Game closed" {
+            return Some("Игра закрыта".to_string());
+        }
         if before == "In " {
             return Some(format!("В {system}{after}"));
         }
