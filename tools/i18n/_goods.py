@@ -1,0 +1,86 @@
+# -*- coding: utf-8 -*-
+"""One-off: commodities, economies and services into locales/items-ru.tsv."""
+import io
+
+ROWS = [
+    # Commodities (the names the Russian game client shows).
+    ("Agronomic Treatment", "Агрономическая обработка"),
+    ("Explosives", "Взрывчатка"),
+    ("Hydrogen Fuel", "Водородное топливо"),
+    ("Water", "Вода"),
+    ("Coffee", "Кофе"),
+    ("Fish", "Рыба"),
+    ("Tea", "Чай"),
+    ("Beer", "Пиво"),
+    ("Bootleg Liquor", "Палёный алкоголь"),
+    ("Clothing", "Одежда"),
+    ("Consumer Technology", "Потребительские технологии"),
+    ("Domestic Appliances", "Бытовая техника"),
+    ("Evacuation Shelter", "Эвакуационное убежище"),
+    ("Survival Equipment", "Снаряжение для выживания"),
+    ("Animal Meat", "Мясо животных"),
+    ("Food Cartridges", "Пищевые брикеты"),
+    ("Fruit and Vegetables", "Фрукты и овощи"),
+    ("Grain", "Зерно"),
+    ("Synthetic Meat", "Синтетическое мясо"),
+    ("Nerve Agents", "Нервно-паралитические вещества"),
+    ("Pesticides", "Пестициды"),
+    ("Rockforth Fertiliser", "Удобрение Rockforth"),
+    ("Surface Stabilisers", "Стабилизаторы поверхности"),
+    ("Synthetic Reagents", "Синтетические реагенты"),
+    ("Consumer Items", "Потребительские товары"),
+    ("Low Temperature Diamonds", "Низкотемпературные алмазы"),
+    ("Monazite", "Монацит"),
+    ("Iridium", "Иридий"),
+    ("Rhodplumsite", "Родпламзит"),
+    ("Void Opal", "Пустотный опал"),
+    ("Benitoite", "Бенитоит"),
+    ("Diamond", "Алмаз"),
+    ("Thortveitite", "Тортвейтит"),
+    ("Musgravite", "Мусгравит"),
+    ("Periclase Dunite", "Периклазовый дунит"),
+    ("Gold", "Золото"),
+    ("Silver", "Серебро"),
+    ("Palladium", "Палладий"),
+    ("Platinum", "Платина"),
+    ("Bertrandite", "Бертрандит"),
+    ("Indite", "Индит"),
+    ("Gallite", "Галлит"),
+    ("Coltan", "Колтан"),
+    ("Uraninite", "Уранинит"),
+    ("Lepidolite", "Лепидолит"),
+    ("Cobalt", "Кобальт"),
+    ("Lithium Hydroxide", "Гидроксид лития"),
+    ("Methane Clathrate", "Клатрат метана"),
+    ("Water Purifiers", "Водоочистители"),
+    ("Hydrogen Peroxide", "Перекись водорода"),
+    ("Liquid Oxygen", "Жидкий кислород"),
+    # Economies.
+    ("Agriculture", "Сельское хозяйство"),
+    ("Extraction", "Добыча"),
+    ("High Tech", "Высокие технологии"),
+    ("Industrial", "Промышленность"),
+    ("Military", "Военные"),
+    ("Refinery", "Переработка"),
+    ("Service", "Услуги"),
+    ("Terraforming", "Терраформирование"),
+    ("Tourism", "Туризм"),
+    ("Colony", "Колония"),
+    ("Engineer", "Инженеры"),
+    ("Carrier", "Авианосец"),
+    # Station services.
+    ("Raw material trader", "Торговец сырьём"),
+    ("Manufactured material trader", "Торговец произведёнными материалами"),
+    ("Encoded material trader", "Торговец зашифрованными материалами"),
+    ("Human technology broker", "Брокер человеческих технологий"),
+    ("Guardian technology broker", "Брокер технологий Стражей"),
+    ("Carrier Fuel", "Топливо авианосца"),
+    ("Apex Interstellar Transport", "Apex Interstellar Transport"),
+]
+
+path = "locales/items-ru.tsv"
+lines = io.open(path, encoding="utf-8").read().splitlines()
+have = {l.split("\t", 1)[0] for l in lines if "\t" in l and not l.startswith("#")}
+add = [en + "\t" + ru for en, ru in ROWS if en not in have and en != ru]
+io.open(path, "w", encoding="utf-8", newline="\n").write("\n".join(lines + add) + "\n")
+print("added", len(add), "of", len(ROWS))
