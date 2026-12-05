@@ -244,8 +244,8 @@ fn activity(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
                         ui.add_space(space::S12);
                     }
                     let name = match today - day {
-                        0 => "Today".to_string(),
-                        1 => "Yesterday".to_string(),
+                        0 => crate::i18n::t("Today").to_string(),
+                        1 => crate::i18n::t("Yesterday").to_string(),
                         _ if LocalDays::label(day, "%Y") == year => LocalDays::label(day, crate::i18n::t("%A %-d %B")),
                         _ => LocalDays::label(day, crate::i18n::t("%A %-d %B %Y")),
                     };

@@ -111,6 +111,9 @@ fn install_phrases() {
             return Some(format!("Стыковка разрешена: {rest}"));
         }
         if let Some(rest) = before.strip_prefix("Docking denied at ") {
+            if let Some((station, reason)) = rest.split_once(": ") {
+                return Some(format!("Стыковка отклонена: {station}: {}", td(reason)));
+            }
             return Some(format!("Стыковка отклонена: {rest}"));
         }
         if let Some(rest) = before.strip_prefix("Jumped ")
