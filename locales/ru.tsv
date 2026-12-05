@@ -2534,3 +2534,16 @@ Throttle 25	25 % тяги
 Throttle 50	50 % тяги
 Throttle 75	75 % тяги
 Throttle 100	Полная тяга
+No jump scheduled	Прыжок не запланирован
+Schedule a jump in the carrier management screen: the countdown, and the cooldown after the jump, show here.	Запланируйте прыжок в экране управления авианосцем: здесь появятся отсчёт и перезарядка после прыжка.
+Docking: everyone	Стыковка: всем
+Jump range now	Дальность прыжка сейчас
+Spanh plans the route, on Navigation.	Маршрут планируется на странице «Навигация».
+Plan jumps	Планировать прыжки
+Available	Доступно
+Reserved	Зарезервировано
+Reserve	Зарезервировать
+Free	Свободно
+Market orders	Торговые ордера
+None in your journal	В журнале нет
+No orders recorded.	Ордера не записаны.
