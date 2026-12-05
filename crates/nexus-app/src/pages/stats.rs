@@ -236,7 +236,12 @@ fn compared(now: f64, before: f64, period: &str) -> Option<(String, Option<bool>
 }
 
 pub(super) fn plural(n: usize, one: &str, many: &str) -> String {
-    format!("{} {}", group_digits(n as i64), if n == 1 { one } else { many })
+    let num = group_digits(n as i64);
+    let t = format!("{{}} {many}");
+    if let Some(f) = crate::i18n::counted(&t, n as i64) {
+        return f.replace("{}", &num);
+    }
+    format!("{num} {}", if n == 1 { one } else { many })
 }
 
 // ---------------------------------------------------------------------------------------------
