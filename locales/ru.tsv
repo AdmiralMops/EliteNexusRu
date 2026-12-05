@@ -2559,3 +2559,7 @@ Black Market	Чёрный рынок
 You're in {sys} too.{known}{others}	Вы тоже в {sys}.{known}{others}
 In a system you claimed	В системе, которую вы заявили
 Paid / t	Цена, т
+#plural	{} depots	{} стройка	{} стройки	{} строек
+#plural	{} out of date	{} устаревшая	{} устаревшие	{} устаревших
+#plural	{} finished	{} завершённая	{} завершённые	{} завершённых
+{}, each as of your last visit	{}, каждая по данным последнего визита

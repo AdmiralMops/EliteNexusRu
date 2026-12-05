@@ -134,14 +134,14 @@ fn constructions_note(yours: &[(&Depot, Involvement)], now: Timestamp) -> String
     let n = yours.len();
     let stale = yours.iter().filter(|(d, _)| !d.finished() && d.is_stale(now)).count();
     let done = yours.iter().filter(|(d, _)| d.finished()).count();
-    let mut parts = vec![if n == 1 { "1 depot".to_string() } else { format!("{n} depots") }];
+    let mut parts = vec![tr!("{} depots", n as i64)];
     if stale > 0 {
-        parts.push(format!("{stale} out of date"));
+        parts.push(tr!("{} out of date", stale as i64));
     }
     if done > 0 {
-        parts.push(format!("{done} finished"));
+        parts.push(tr!("{} finished", done as i64));
     }
-    format!("{}, each as of your last visit", parts.join(", "))
+    tr!("{}, each as of your last visit", parts.join(", "))
 }
 
 fn depot_name(d: &Depot) -> String {
