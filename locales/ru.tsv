@@ -1507,8 +1507,6 @@ the last 7 days	за последние 7 дней
 Wars and civil wars	Войны и гражданские войны
 Wars, civil wars and elections	Войны, гражданские войны и выборы
 The {} nearest of {} conflicts	Ближайшие {} из {} конфликтов
-{} fights	{} боёв
-{} systems	{} систем
 Anywhere	Везде
 24 h	24 ч
 3 days	3 дня
@@ -1533,6 +1531,38 @@ Find valuable bodies	Найти ценные тела
 Sessions and sites	Сессии и места
 Travel	Поездки
 Where to mine	Где добывать
+
+# --- Заголовки таблиц и метки ---
+Ended	Завершена
+Outcome	Итог
+Mission	Миссия
+Paid	Оплата
+no reward	без награды
+Active missions	Активные миссии
+Recent mission history	Недавние миссии
+Find	Поиск
+Avg	Сред.
+Buy	Покупка
+Sell	Продажа
+Crew	Экипаж
+Data	Данные
+Give	Отдать
+Have	Есть
+Heat	Нагрев
+Need	Нужно
+Note	Заметка
+Only	Только
+Pips	Пипсы
+Ring	Кольцо
+When	Когда
+Alert	Оповещение
+Mark	Отметить
+Set	Задать
+Hop	Переход
+You	Вы
+Buys	Покупает
+Get	Получить
+On	Вкл.
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
