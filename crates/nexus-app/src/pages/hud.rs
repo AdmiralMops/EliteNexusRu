@@ -511,8 +511,8 @@ fn in_the_game(ui: &mut Ui, st: &mut HudUi, themes: &[HudTheme], playing: bool, 
     match &st.current {
         Ok(current) => {
             let (m, name) = match current {
-                None => (HudMatrix::IDENTITY, "Standard orange"),
-                Some(m) => (*m, presets::ALL.iter().find(|p| p.matrix.approx_eq(m)).map(|p| p.name).or_else(|| themes.iter().find(|t| t.matrix.approx_eq(m)).map(|t| t.name.as_str())).unwrap_or("Your own colours")),
+                None => (HudMatrix::IDENTITY, crate::i18n::t("Standard orange")),
+                Some(m) => (*m, presets::ALL.iter().find(|p| p.matrix.approx_eq(m)).map(|p| crate::i18n::td(p.name)).or_else(|| themes.iter().find(|t| t.matrix.approx_eq(m)).map(|t| crate::i18n::td(t.name.as_str()))).unwrap_or(crate::i18n::t("Your own colours"))),
             };
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S12;
@@ -547,7 +547,7 @@ fn in_the_game(ui: &mut Ui, st: &mut HudUi, themes: &[HudTheme], playing: bool, 
                     widgets::badge(ui, crate::i18n::t("Not applied yet"), pal::WARN);
                 }
             } else {
-                ui.label(role::SECONDARY.text("Pick a theme or adjust the colours, then apply them here."));
+                ui.label(role::SECONDARY.text(crate::i18n::t("Pick a theme or adjust the colours, then apply them here.")));
             }
         });
     }
@@ -569,7 +569,7 @@ fn in_the_game(ui: &mut Ui, st: &mut HudUi, themes: &[HudTheme], playing: bool, 
 
 /// Hue, saturation and brightness on top of the theme picked under "Start from".
 fn simple(ui: &mut Ui, st: &mut HudUi) {
-    widgets::labelled(ui, "Colour", |ui| hue_strip(ui, st));
+    widgets::labelled(ui, crate::i18n::t("Colour"), |ui| hue_strip(ui, st));
     ui.add_space(space::S16);
     let right = ui.max_rect().right();
     ui.horizontal_wrapped(|ui| {
@@ -704,6 +704,7 @@ pub(super) fn outcome(ui: &mut Ui, ok: bool, msg: &str) {
 /// matters most, `role::SECONDARY` for what's elsewhere).
 pub(super) fn points(ui: &mut Ui, look: crate::theme::Role, lines: &[&str]) {
     for (i, l) in lines.iter().enumerate() {
+        let l = &crate::i18n::td(l);
         if i > 0 {
             ui.add_space(space::S8);
             widgets::hairline(ui);
@@ -826,7 +827,7 @@ fn swatches(ui: &mut Ui, m: &HudMatrix, protect: Option<&Protect>) {
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = vec2(space::S8, space::S8);
         for s in palette::ALL {
-            let label = ui.painter().layout_no_wrap(s.name.to_string(), role::LABEL.font(), pal::TEXT);
+            let label = ui.painter().layout_no_wrap(crate::i18n::td(s.name).to_string(), role::LABEL.font(), pal::TEXT);
             let size = vec2(10.0 + 14.0 + 18.0 + 14.0 + 8.0 + label.size().x + 12.0, 28.0);
             let (rect, resp) = ui.allocate_exact_size(size, Sense::hover());
             let p = ui.painter();
@@ -837,7 +838,7 @@ fn swatches(ui: &mut Ui, m: &HudMatrix, protect: Option<&Protect>) {
             p.text(pos2(x + 14.0 + 9.0, y), Align2::CENTER_CENTER, icon::ARROW_RIGHT, role::LABEL.font(), pal::DIM);
             p.circle_filled(pos2(x + 14.0 + 18.0 + 7.0, y), 7.0, rgb(m.apply_srgb_protected(s.rgb, protect)));
             p.galley(pos2(x + 46.0 + 8.0, y - label.size().y / 2.0), label, pal::TEXT);
-            resp.on_hover_text(s.used_for);
+            resp.on_hover_text(crate::i18n::td(s.used_for));
         }
     });
 }

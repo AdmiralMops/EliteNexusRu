@@ -65,6 +65,49 @@ def rust_files(root=ROOT):
     return sorted(out)
 
 
+def unescape(text):
+    """A literal's value, as Rust reads it: escaped quotes become quotes, escaped newlines newlines.
+
+    The catalog is keyed by the value the program sees at run time, not by the source text.
+    """
+    if chr(92) not in text:
+        return text
+    out = []
+    i = 0
+    n = len(text)
+    while i < n:
+        c = text[i]
+        if c != chr(92) or i + 1 >= n:
+            out.append(c)
+            i += 1
+            continue
+        nxt = text[i + 1]
+        simple = {'n': chr(10), 't': chr(9), 'r': chr(13), '0': chr(0), chr(92): chr(92), '"': '"', "'": "'"}
+        if nxt in simple:
+            out.append(simple[nxt])
+            i += 2
+            continue
+        if nxt == 'u' and i + 2 < n and text[i + 2] == '{':
+            end = text.find('}', i + 3)
+            if end != -1:
+                try:
+                    out.append(chr(int(text[i + 3:end], 16)))
+                except ValueError:
+                    out.append(text[i:end + 1])
+                i = end + 1
+                continue
+        if nxt == 'x' and i + 3 < n:
+            try:
+                out.append(chr(int(text[i + 2:i + 4], 16)))
+                i += 4
+                continue
+            except ValueError:
+                pass
+        out.append(nxt)
+        i += 2
+    return "".join(out)
+
+
 def literals(source):
     """Every string literal as `(text, start, end, line)`, skipping comments and character literals.
 
@@ -124,7 +167,7 @@ def literals(source):
                     line += 1
                 buf.append(ch)
                 i += 1
-            out.append(("".join(buf), offset, i, line))
+            out.append((unescape("".join(buf)), offset, i, line))
             continue
         if c == "r" and i + 1 < n and source[i + 1] in '#"':
             j = i + 1

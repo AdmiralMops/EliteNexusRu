@@ -4649,6 +4649,7 @@ impl Filters<'_> {
 /// A control under its label (`role::LABEL`, 8 above it), for a form outside a [`filter_card`] (which lines its
 /// controls up this way itself, and wraps them).
 pub fn labelled<R>(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let label = crate::i18n::td(label);
     ui.vertical(|ui| {
         ui.spacing_mut().item_spacing.y = space::S8;
         ui.add(egui::Label::new(role::LABEL.text(label)).selectable(false));
