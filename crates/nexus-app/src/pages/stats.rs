@@ -311,12 +311,12 @@ fn career_money(ui: &mut Ui, c: &Career) {
     cards(ui, 2, 340.0, |cs| {
         cs.add(|ui| {
             let none = "The game hasn't counted any earnings yet.";
-            let foot = "The game doesn't total mission rewards or what ships and modules sold for, so they aren't here.";
+            let foot = crate::i18n::t("The game doesn't total mission rewards or what ships and modules sold for, so they aren't here.");
             money_side(ui, "Where your credits came from", "What your career earned, biggest first", "Earned in all", &earned, "career-earned", none, foot);
         });
         cs.add(|ui| {
             let none = "The game hasn't counted any spending yet.";
-            let foot = "Fines aren't here (the game counts them received, not paid), nor your fleet carrier's upkeep.";
+            let foot = crate::i18n::t("Fines aren't here (the game counts them received, not paid), nor your fleet carrier's upkeep.");
             money_side(ui, "Where they went", "What your career spent, biggest first", "Spent in all", &spent, "career-spent", none, foot);
         });
     });
