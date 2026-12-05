@@ -282,7 +282,9 @@ fn grade_options(grades: std::ops::RangeInclusive<u8>) -> Vec<(u8, &'static str)
 
 /// English name of a material, micro-resource or commodity symbol.
 fn item_name(symbol: &str) -> String {
-    Ingredient { symbol: symbol.to_string(), count: 0 }.name()
+    // The game's own wording for the commodity, material or micro-resource; English while the table has no row.
+    let english = Ingredient { symbol: symbol.to_string(), count: 0 }.name();
+    crate::i18n::item(&english).to_string()
 }
 
 /// What a material, micro-resource or commodity is, under its name: "Raw · G3", "Goods", "Commodity".
@@ -1184,7 +1186,7 @@ fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
         .iter()
         .map(|(cat, kind)| {
             let mut items: Vec<(String, u8, i64)> =
-                nexus_data::materials::all().iter().filter(|mat| mat.kind == *kind).map(|mat| (mat.name.clone(), mat.grade, *m.map(*cat).get(&mat.symbol).unwrap_or(&0))).collect();
+                nexus_data::materials::all().iter().filter(|mat| mat.kind == *kind).map(|mat| (crate::i18n::item(&mat.name).to_string(), mat.grade, *m.map(*cat).get(&mat.symbol).unwrap_or(&0))).collect();
             if items.is_empty() {
                 items = m.map(*cat).iter().map(|(k, v)| (m.display_name(k), 0, *v)).collect();
             }

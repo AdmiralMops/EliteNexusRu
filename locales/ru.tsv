@@ -284,4 +284,24 @@ Yellow: older than 12 h, check before you fly	Жёлтый: старше 12 ч, 
 No market in range trades {}	В радиусе нет рынка, который торгует {}
 trades	торгует
 What you can buy at {} that sells for more within {} ly, for a {} t hold, the most a trip earns first.	Что можно купить в {} и выгоднее продать в радиусе {} св. лет, для трюма {} т, сначала самое прибыльное.
+
+# --- Инженерия ---
+Blueprint planner	Планировщик чертежей
+Materials	Материалы
+Engineers	Инженеры
+Suits & weapons	Скафандры и оружие
+Synthesis	Синтез
+Module	Модуль
+Blueprint	Чертёж
+Pick a blueprint	Выберите чертёж
+No blueprint picked	Чертёж не выбран
+From your ship	С вашего корабля
+Wishlist	Список желаемого
+Nothing planned yet	Пока ничего не запланировано
+{} engineers unlocked	Разблокировано инженеров: {}
+Pick a blueprint to see what it needs and who can do it.	Выберите чертёж, чтобы увидеть, что нужно и кто это делает.
+Pick a module and a blueprint above: what it needs, who can do it and the recipe at each grade show here.	Выберите модуль и чертёж выше: здесь появятся материалы, исполнители и рецепт по уровням.
+Engineered modules on your ship below their blueprint's top grade	Улучшенные модули на корабле ниже максимального уровня своего чертежа
+Every engineered module on this ship is at its top grade.	Все улучшенные модули на корабле на максимальном уровне.
+Add a blueprint, and everything your plan needs adds up here.	Добавьте чертёж — и всё, что нужно плану, соберётся здесь.
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

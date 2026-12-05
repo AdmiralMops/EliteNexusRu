@@ -810,23 +810,35 @@ pub fn rank_commodities<'a>(all: impl IntoIterator<Item = &'a CommodityInfo>, ty
     let mut scored: Vec<(u8, &CommodityInfo)> = all
         .into_iter()
         .filter_map(|c| {
-            let name = c.name.to_lowercase();
-            let words = words_of(&name);
-            let initials: String = words.iter().filter_map(|w| w.chars().next()).collect();
-            let score = if name == q {
-                0
-            } else if name.starts_with(&q) || (q_key.len() >= 2 && initials == q_key) {
-                1
-            } else if !q_words.is_empty() && q_words.iter().all(|qw| words.iter().any(|w| w.starts_with(qw.as_str()))) {
-                2
-            } else if name.contains(&q) {
-                3
-            } else if q_key.len() >= 3 && c.symbol.contains(&q_key) {
-                4
-            } else if c.category.to_lowercase().contains(&q) {
-                5
-            } else {
-                return None;
+            // A commander types in the language they read: the game's Russian name ranks as its own.
+            let rank = |text: &str| -> Option<u8> {
+                let name = text.to_lowercase();
+                let words = words_of(&name);
+                let initials: String = words.iter().filter_map(|w| w.chars().next()).collect();
+                if name == q {
+                    Some(0)
+                } else if name.starts_with(&q) || (q_key.len() >= 2 && initials == q_key) {
+                    Some(1)
+                } else if !q_words.is_empty() && q_words.iter().all(|qw| words.iter().any(|w| w.starts_with(qw.as_str()))) {
+                    Some(2)
+                } else if name.contains(&q) {
+                    Some(3)
+                } else {
+                    None
+                }
+            };
+            let score = match (rank(&c.name), rank(crate::i18n::item(&c.name))) {
+                (Some(a), Some(b)) => a.min(b),
+                (Some(a), None) | (None, Some(a)) => a,
+                (None, None) => {
+                    if q_key.len() >= 3 && c.symbol.contains(&q_key) {
+                        4
+                    } else if c.category.to_lowercase().contains(&q) || crate::i18n::item(&c.category).to_lowercase().contains(&q) {
+                        5
+                    } else {
+                        return None;
+                    }
+                }
             };
             Some((score, c))
         })

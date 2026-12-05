@@ -4,6 +4,120 @@
 # с другой языковой версией игры будут свои значения.
 #
 # Формат: английский<TAB>русский.
+Hardened Surface Fragments	Затвердевшие фрагменты поверхности
+Tactical Core Chip	Тактический чип ядра
+Phasing Membrane Residue	Остатки фазирующей мембраны
+Corrosive Mechanisms	Коррозийные механизмы
+Caustic Shard	Едкий осколок
+Caustic Crystal	Едкий кристалл
+Heat Exposure Specimen	Образец теплового воздействия
+Thargoid Interdiction Telemetry	Телеметрия перехвата таргоидов
+Massive Energy Surge Analytics	Анализ мощного выброса энергии
+Thargoid Capital Ship Data	Данные корабля-носителя таргоидов
+Grid Resistors	Решёточные резисторы
+Crystal Shards	Кристаллические осколки
+Tempered Alloys	Отпущенные сплавы
+Basic Conductors	Базовые проводники
+Mechanical Scrap	Механический лом
+Heat Conduction Wiring	Теплопроводная проводка
+Worn Shield Emitters	Изношенные эмиттеры щита
+Compact Composites	Компактные композиты
+Salvaged Alloys	Спасённые сплавы
+Chemical Storage Units	Химические накопители
+Hybrid Capacitors	Гибридные конденсаторы
+Flawed Focus Crystals	Дефектные фокусирующие кристаллы
+Heat Resistant Ceramics	Термостойкая керамика
+Conductive Components	Проводящие компоненты
+Mechanical Equipment	Механическое оборудование
+Heat Dispersion Plate	Пластина рассеивания тепла
+Shield Emitters	Эмиттеры щита
+Filament Composites	Нитьевые композиты
+Galvanising Alloys	Гальванизированные сплавы
+Chemical Processors	Химические процессоры
+Electrochemical Arrays	Электрохимические матрицы
+Focus Crystals	Фокусирующие кристаллы
+Precipitated Alloys	Осаждённые сплавы
+Conductive Ceramics	Проводящая керамика
+Mechanical Components	Механические компоненты
+Heat Exchangers	Теплообменники
+Shielding Sensors	Экранирующие сенсоры
+High Density Composites	Высокоплотные композиты
+Phase Alloys	Фазовые сплавы
+Chemical Distillery	Химический дистиллятор
+Polymer Capacitors	Полимерные конденсаторы
+Refined Focus Crystals	Очищенные фокусирующие кристаллы
+Thermic Alloys	Термические сплавы
+Conductive Polymers	Проводящие полимеры
+Configurable Components	Настраиваемые компоненты
+Heat Vanes	Тепловые лопатки
+Compound Shielding	Составное экранирование
+Proprietary Composites	Фирменные композиты
+Proto Light Alloys	Прото-лёгкие сплавы
+Chemical Manipulators	Химические манипуляторы
+Military Supercapacitors	Военные суперконденсаторы
+Exquisite Focus Crystals	Изысканные фокусирующие кристаллы
+Military Grade Alloys	Сплавы военного класса
+Biotech Conductors	Биотехнологические проводники
+Improvised Components	Импровизированные компоненты
+Proto Heat Radiators	Прото-радиаторы
+Imperial Shielding	Имперское экранирование
+Core Dynamics Composites	Композиты Core Dynamics
+Proto Radiolic Alloys	Прото-радиолические сплавы
+Pharmaceutical Isolators	Фармацевтические изоляторы
+Specialised Legacy Firmware	Специализированная устаревшая прошивка
+Unusual Encrypted Files	Необычные зашифрованные файлы
+Anomalous Bulk Scan Data	Аномальные данные массового сканирования
+Atypical Disrupted Wake Echoes	Атипичные эхо возмущённого следа
+Exceptional Scrambled Emission Data	Исключительные зашифрованные данные излучения
+Distorted Shield Cycle Recordings	Искажённые записи цикла щита
+Modified Consumer Firmware	Модифицированная потребительская прошивка
+Tagged Encryption Codes	Помеченные шифровальные коды
+Unidentified Scan Archives	Неопознанные архивы сканирования
+Anomalous FSD Telemetry	Аномальная телеметрия FSD
+Irregular Emission Data	Нерегулярные данные излучения
+Cracked Industrial Firmware	Взломанная промышленная прошивка
+Open Symmetric Keys	Открытые симметричные ключи
+Classified Scan Databanks	Засекреченные банки данных сканирования
+Strange Wake Solutions	Странные решения следа
+Security Firmware Patch	Патч прошивки безопасности
+Atypical Encryption Archives	Атипичные архивы шифрования
+Divergent Scan Data	Расходящиеся данные сканирования
+Eccentric Hyperspace Trajectories	Эксцентричные гиперпространственные траектории
+Modified Embedded Firmware	Модифицированная встроенная прошивка
+Adaptive Encryptors Capture	Захват адаптивных шифраторов
+Classified Scan Fragment	Фрагмент засекреченного сканирования
+Datamined Wake Exceptions	Исключения следа из добытых данных
+Sensor Fragment	Фрагмент сенсора
+Thargoid Ship Signature	Сигнатура корабля таргоидов
+Thargoid Wake Data	Данные следа таргоидов
+Pattern Delta Obelisk Data	Данные обелиска: дельта
+Pattern Alpha Obelisk Data	Данные обелиска: альфа
+Pattern Beta Obelisk Data	Данные обелиска: бета
+Pattern Gamma Obelisk Data	Данные обелиска: гамма
+Pattern Epsilon Obelisk Data	Данные обелиска: эпсилон
+Thargoid Material Composition Data	Данные состава материалов таргоидов
+Thargoid Residue Data	Данные остатков таргоидов
+Thargoid Structural Data	Структурные данные таргоидов
+Thargoid Carapace	Панцирь таргоида
+Thargoid Energy Cell	Энергоячейка таргоида
+Thargoid Organic Circuitry	Органическая схемотехника таргоидов
+Thargoid Technological Components	Технологические компоненты таргоидов
+Bio-Mechanical Conduits	Биомеханические каналы
+Propulsion Elements	Элементы двигателя
+Weapon Parts	Части оружия
+Wreckage Components	Компоненты обломков
+Ship Flight Data	Данные полёта корабля
+Ship Systems Data	Данные систем корабля
+Guardian Power Cell	Энергоячейка Стражей
+Guardian Power Conduit	Энергоканал Стражей
+Guardian Technology Component	Технологический компонент Стражей
+Guardian Sentinel Weapon Parts	Части оружия Стража-часового
+Guardian Sentinel Wreckage Components	Компоненты обломков Стража-часового
+Guardian Weapon Blueprint Segment	Сегмент чертежа оружия Стражей
+Guardian Module Blueprint Segment	Сегмент чертежа модуля Стражей
+Guardian Vessel Blueprint Segment	Сегмент чертежа корабля Стражей
+Rhenium	Рений
+Boron	Бор
 Chemicals	Химикаты
 Consumer Items	Потребительские товары
 Foods	Продукты
