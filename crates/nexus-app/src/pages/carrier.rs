@@ -435,7 +435,7 @@ fn whereabouts(gs: &GameState, kind: CarrierKind, c: &Carrier, sys: &str) -> Str
     let others = if kind == CarrierKind::Squadron { " Other members may have moved it since: its place updates when the game next reports it." } else { "" };
     let you = &gs.location.system;
     let line = match (here, away) {
-        (true, _) => format!("You're in {sys} too.{known}{others}"),
+        (true, _) => tr!("You're in {sys} too.{known}{others}", sys = sys),
         (false, Some(d)) if !you.is_empty() => format!("{} ly from you (you're in {you}).{known}{others}", widgets::grouped(d, 1)),
         (false, _) if !you.is_empty() => format!("You're in {you}.{known}{others}"),
         (false, _) => format!("{known}{others}"),
