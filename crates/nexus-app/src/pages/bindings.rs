@@ -245,10 +245,10 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     widgets::filter_card(ui, |f| {
         f.field(crate::i18n::t("Search"), "", |ui| widgets::search_field(ui, &mut st.filter, "Search actions or keys", 280.0));
         f.field(crate::i18n::t("Context"), "", |ui| {
-            widgets::select(ui, "bindctx", st.context.map(|c| c.label()).unwrap_or("All contexts"), 200.0, |ui| {
+            widgets::select(ui, "bindctx", st.context.map(|c| crate::i18n::td(c.label())).unwrap_or(crate::i18n::t("All contexts")), 200.0, |ui| {
                 ui.selectable_value(&mut st.context, None, crate::i18n::t("All contexts"));
                 for c in CONTEXTS {
-                    ui.selectable_value(&mut st.context, Some(c), c.label());
+                    ui.selectable_value(&mut st.context, Some(c), crate::i18n::td(c.label()));
                 }
             });
         });
