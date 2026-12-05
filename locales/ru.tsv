@@ -2043,3 +2043,7 @@ Flight rotation	Вращение
 Flight thrust	Тяга
 Flight throttle	Ход
 Flight miscellaneous	Прочее
+#plural	{} jumps	{} прыжок	{} прыжка	{} прыжков
+#plural	{} events	{} событие	{} события	{} событий
+#plural	{} entries	{} запись	{} записи	{} записей
+#plural	{} docks	{} стыковка	{} стыковки	{} стыковок

@@ -1323,7 +1323,7 @@ pub fn kit(ui: &mut Ui) {
             widgets::panel(ui, "Columns", "Jumps a day. The highest column is labelled; each has its own tooltip.", |_| {}, |ui| {
                 let label = |i: usize| date(jump_day(i));
                 let mark = |i: usize| count(jumps[i]);
-                let tip = |i: usize| (long(jump_day(i)), vec![if jumps[i] == 1.0 { "1 jump".to_string() } else { format!("{} jumps", jumps[i]) }]);
+                let tip = |i: usize| (long(jump_day(i)), vec![tr!("{} jumps", jumps[i] as i64)]);
                 let y = Y { log: false, unit: 1.0, reach: None, label: &count };
                 columns(ui, "kit-columns", &Columns { name: "Jumps by day", values: &jumps, label: &label, mark: &mark, tip: &tip, y, height: 216.0, color: 0, pinned: Some(3) });
             });

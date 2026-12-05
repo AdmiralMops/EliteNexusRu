@@ -233,7 +233,7 @@ fn location(ui: &mut Ui, gs: &GameState, now: Timestamp) {
                 ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Target: {}{class}{left}", icon::CROSSHAIR, t.name))).wrap());
             }
             if let Some(dest) = route.last() {
-                let jumps = if route.len() == 1 { "1 jump".to_string() } else { format!("{} jumps", route.len()) };
+                let jumps = tr!("{} jumps", route.len());
                 ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Route: {jumps} to {}", icon::PATH, dest.star_system))).wrap());
             }
             if let Some(st) = l.station.as_ref().filter(|_| l.docked) {
