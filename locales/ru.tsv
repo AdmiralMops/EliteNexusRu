@@ -2714,3 +2714,10 @@ Get your Inara API key	Получить ключ API Inara
 Inara API key	Ключ API Inara
 Fleet-carrier market, crew and remote shipyard data. Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Данные рынка авианосца, экипажа и удалённой верфи. Нужен клиентский ID, одобренный Frontier для этого приложения (Developer Zone на user.frontierstore.net). Журнал уже покрывает почти всё.
 The agent starts Elite Nexus' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Elite Nexus and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData)."	Агент запускает собственную программу Elite Nexus с ключом --mcp: каждое обращение идёт через канал на этом компьютере, в сеть ничего не уходит. Агент читает то, что читает «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынка и Spansh. В игре и в Elite Nexus он ничего не меняет и маршруты не прокладывает. Один вызов за раз, не чаще 30 раз в минуту (10 из них — из Spansh или EDGalaxyData).
+Without a known market	Без известного рынка
+{unknown} more without a known market	Ещё {unknown} без известного рынка
+Open a station or carrier ID…	Идентификатор станции или авианосца…
+Docked here · {}	Пристыкован здесь · {}
+No prices yet	Цен пока нет
+The database has no prices for this market. They arrive when a commander who shares data opens it, or when you do.	В базе нет цен для этого рынка. Они появятся, когда его откроет командир, делящийся данными, или вы сами.
+{n} of {MAX_TILES} open	{n} из {MAX_TILES} открыто

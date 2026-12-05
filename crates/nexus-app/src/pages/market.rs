@@ -5155,7 +5155,7 @@ fn market_list(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi) {
     let mut open_here: Option<Vec<u64>> = None;
     let card_dump = widgets::card_frame().inner_margin(egui::Margin { left: space::S12 as i8, right: space::S12 as i8, top: space::S16 as i8, bottom: space::S12 as i8 }).show(ui, |ui| {
         ui.set_min_size(ui.available_size());
-        ui.label(role::PANEL_TITLE.text("Markets"));
+        ui.label(role::PANEL_TITLE.text(crate::i18n::t("Markets")));
         ui.add_space(space::S8);
         if let Some(id) = station_search(ui, db, st) {
             open.push(id);
@@ -5169,7 +5169,7 @@ fn market_list(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi) {
             match (docked, &gs.market) {
                 (Some(s), _) => {
                     let carrier = s.station_type.eq_ignore_ascii_case("FleetCarrier");
-                    let line = plain(&format!("Docked here · {}", gs.location.system));
+                    let line = plain(&tr!("Docked here · {}", gs.location.system));
                     if list_row(ui, &s.name, list_icon(carrier, Some(&s.station_type)), None, &line, tiles.contains(&s.market_id), true).clicked() {
                         open.push(s.market_id);
                     }
@@ -5185,7 +5185,7 @@ fn market_list(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi) {
             }
             here_list(ui, gs, db, st, docked.map(|s| s.market_id), &mut open, &mut open_here);
             if !st.prefs.recent_markets.is_empty() {
-                list_heading(ui, "Opened lately", |_| {});
+                list_heading(ui, crate::i18n::t("Opened lately"), |_| {});
                 for r in &st.prefs.recent_markets {
                     let kind = if r.carrier { icon::ANCHOR } else { icon::HEXAGON };
                     if list_row(ui, &r.name, kind, None, &plain(&r.system), st.prefs.tiles.contains(&r.market_id), true).clicked() {
@@ -5233,7 +5233,7 @@ fn station_search(ui: &mut Ui, db: &GalaxyDb, st: &mut MarketUi) -> Option<u64> 
     let width = ui.available_width();
     // Names repeat across systems: each suggestion carries its system, so the one picked is the one opened.
     let label = |s: &StationInfo| format!("{} ({})", s.name, s.system);
-    let c = widgets::autocomplete(ui, "station-find", &mut st.station_find, "Open a station or carrier ID…", width, |t| {
+    let c = widgets::autocomplete(ui, "station-find", &mut st.station_find, crate::i18n::t("Open a station or carrier ID…"), width, |t| {
         let q = t.trim().to_lowercase();
         if q.chars().count() < 2 {
             return Vec::new();
@@ -5364,7 +5364,7 @@ fn here_list(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, dock
     if unknown > 0 {
         ui.add_space(space::S8);
         let mut shown = all;
-        let what = if all { "Without a known market".to_string() } else { format!("{unknown} more without a known market") };
+        let what = if all { crate::i18n::t("Without a known market").to_string() } else { tr!("{unknown} more without a known market", unknown = unknown) };
         let r = ui.scope(|ui| widgets::disclosure(ui, &mut shown, &what));
         r.response.on_hover_text("Elite Nexus knows a market once a commander who shares data, or you, opened it (or the Spansh import had it). Without one there's nothing to open yet.");
         if r.inner {
@@ -5539,7 +5539,7 @@ fn market_tiles(ui: &mut Ui, gs: &GameState, st: &mut MarketUi) -> Option<Nav> {
     } else {
         "The market, read again every ten seconds. Open more beside it to compare their prices: the cheapest and the best are marked."
     };
-    let count = format!("{n} of {MAX_TILES} open");
+    let count = tr!("{n} of {MAX_TILES} open", n = n);
     let mut close_all = false;
     // What sits above the markets ends where they do (they keep the page's gutter for their scroll bar), with the
     // header bar.
@@ -5936,7 +5936,7 @@ fn goods_widths(ui: &Ui, rows: &[&nexus_galaxy::MarketRow], best: &FxHashMap<Str
         stock: qty_w(|i| trades(i).0.then_some(i.stock), "Stock"),
         demand: qty_w(|i| trades(i).1.then_some(i.demand), "Demand"),
         avg: text_width(ui, "+999%", NUM).ceil().max(heading_w("Avg")),
-        name: rows.iter().map(|i| text_width(ui, &i.name, NAME).ceil()).fold(0.0, f32::max),
+        name: rows.iter().map(|i| text_width(ui, crate::i18n::item(&i.name), NAME).ceil()).fold(0.0, f32::max),
         // A hyphen may end a line too, but a whole word, hyphens and all, is the safe width.
         word: rows.iter().flat_map(|i| i.name.split_whitespace()).map(|w| text_width(ui, w, NAME).ceil() + 1.0).fold(0.0, f32::max),
         gap: ui.spacing().item_spacing.x,
@@ -5984,7 +5984,7 @@ fn tile_table(ui: &mut Ui, m: &StationMarket, cx: &TileCtx, sort: &mut TableSort
         } else if !m.items.is_empty() {
             ("Nothing for sale or wanted", "Its latest report lists goods, but none in stock and none wanted: a fleet carrier often has no orders set.")
         } else {
-            ("No prices yet", "The database has no prices for this market. They arrive when a commander who shares data opens it, or when you do.")
+            (crate::i18n::t("No prices yet"), crate::i18n::t("The database has no prices for this market. They arrive when a commander who shares data opens it, or when you do."))
         };
         tile_note(ui, title, hint);
         return;
@@ -6090,14 +6090,14 @@ fn tile_table(ui: &mut Ui, m: &StationMarket, cx: &TileCtx, sort: &mut TableSort
                         }
                     }
                     let clicked = if c.two_line {
-                        let r = ui.add(egui::Label::new(NAME.text(&i.name)).wrap().sense(egui::Sense::click()));
+                        let r = ui.add(egui::Label::new(NAME.text(crate::i18n::item(&i.name))).wrap().sense(egui::Sense::click()));
                         let r = r.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(tip);
                         if r.hovered() {
                             ui.painter().hline(r.rect.x_range(), r.rect.bottom() - 1.0, egui::Stroke::new(1.0, pal::TEXT));
                         }
                         r.clicked()
                     } else {
-                        nav_label(ui, NAME.text(&i.name), &tip)
+                        nav_label(ui, NAME.text(crate::i18n::item(&i.name)), &tip)
                     };
                     if clicked {
                         *action = Some(TileAction::Nav(Nav::Commodity { name: i.symbol.clone(), side: None }));
