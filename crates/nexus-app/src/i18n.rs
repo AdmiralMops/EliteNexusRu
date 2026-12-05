@@ -88,6 +88,45 @@ pub fn current() -> Language {
 }
 
 /// Draws the interface in `language` from the next frame on, unless `--language` overrode it.
+const WEEKDAYS: [(&str, &str); 7] = [
+    ("Monday", "понедельник"),
+    ("Tuesday", "вторник"),
+    ("Wednesday", "среда"),
+    ("Thursday", "четверг"),
+    ("Friday", "пятница"),
+    ("Saturday", "суббота"),
+    ("Sunday", "воскресенье"),
+];
+
+const MONTHS: [(&str, &str); 12] = [
+    ("January", "января"),
+    ("February", "февраля"),
+    ("March", "марта"),
+    ("April", "апреля"),
+    ("May", "мая"),
+    ("June", "июня"),
+    ("July", "июля"),
+    ("August", "августа"),
+    ("September", "сентября"),
+    ("October", "октября"),
+    ("November", "ноября"),
+    ("December", "декабря"),
+];
+
+/// A chrono date written in English ("Thursday 3 December") in the interface's language.
+pub fn date_words(english: &str) -> String {
+    let mut out = english.to_string();
+    if !is_russian() {
+        return out;
+    }
+    for (en, ru) in WEEKDAYS.iter().chain(MONTHS.iter()) {
+        if out.contains(en) {
+            out = out.replace(en, ru);
+        }
+    }
+    out
+}
+
 /// Teaches the journal feed the few sentences the model builds itself (docked, jumps, location).
 fn install_phrases() {
     nexus_model::state::locale::set(|before, system, after| {

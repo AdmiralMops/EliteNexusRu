@@ -2746,3 +2746,6 @@ system permit	разрешение на систему
 As the game wrote them at your last login ({when}).	По последнему входу в игру ({when}).
 #plural	{} goods	{} товар	{} товара	{} товаров
 Nothing counted yet for {}.	Пока ничего не учтено: {}.
+{d:.1} ly	{d:.1} св. лет
+{} ly	{} св. лет
+ within {} ly	 в радиусе {} св. лет

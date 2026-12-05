@@ -690,14 +690,14 @@ fn history_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
                         let label = match today - day {
                             0 => "Today".to_string(),
                             1 => "Yesterday".to_string(),
-                            _ => LocalDays::label(day, crate::i18n::t("%A %-d %B")),
+                            _ => crate::i18n::date_words(&LocalDays::label(day, "%A %-d %B")),
                         };
                         ui.label(role::LABEL.text(label));
                         ui.add_space(space::S8);
                     }
                     last = Some(day);
                     let time = j.ts.to_local_string("%H:%M");
-                    let tip = j.ts.to_local_string("%A %-d %B %Y, %H:%M");
+                    let tip = crate::i18n::date_words(&j.ts.to_local_string("%A %-d %B %Y, %H:%M"));
                     let body = j.body.as_deref().filter(|b| !b.eq_ignore_ascii_case(&j.system)).unwrap_or("");
                     FeedRow::new(&time, kind_icon(kind), "Jumped to").system(&j.system).meta(body).time_tip(&tip).show(ui);
                 }

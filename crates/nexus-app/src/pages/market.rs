@@ -2545,7 +2545,7 @@ fn access_tag(access: Option<&str>) -> (&'static str, Color32) {
 
 /// "4.6 ly" under 10 ly, "204 ly" and "17,272 ly" from there: how far, as a table's Distance column says it.
 fn ly(d: f64) -> String {
-    if d < 10.0 { format!("{d:.1} ly") } else { format!("{} ly", group(d.round() as i64)) }
+    if d < 10.0 { tr!("{d:.1} ly", d = d) } else { tr!("{} ly", group(d.round() as i64)) }
 }
 
 /// A table's Distance cell: how far in light years, right-aligned, and how far the station is from its arrival star
