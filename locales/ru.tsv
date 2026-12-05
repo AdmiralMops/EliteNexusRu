@@ -315,4 +315,83 @@ just now	только что
 {} min ago	{} мин назад
 {} h ago	{} ч назад
 {} d ago	{} дн назад
+
+# --- Панель и Статистика ---
+{} t	{} т
+Balance	Баланс
+{} more	ещё {}
+{} of {}	{} из {}
+{} to go	осталось {}
+Log scale	Логарифмическая шкала
+Show zeros	Показывать нули
+What it did	Что это дало
+What it cost	Сколько это стоило
+Not known yet	Пока неизвестно
+No cargo racks	Нет грузовых стоек
+Nothing to show	Нечего показать
+Find a statistic	Найти показатель
+Open the logbook	Открыть журнал
+Nothing in {span}	Ничего за {span}
+and {zero} at zero	и {zero} по нулю
+Pads L{} · M{} · S{}	Площадки L{} · M{} · S{}
+No career figures yet	Показателей карьеры пока нет
+Worth the most, mapped	Самое дорогое, на карте
+No ship flown in {span}	За {span} не летали
+{} Route: {jumps} to {}	{} Маршрут: {jumps} до {}
+{} Target: {}{class}{left}	{} Цель: {}{class}{left}
+Where its credits came from	Откуда эти кредиты
+{} {bio} biological signals	{}{bio} биологических сигналов
+Nothing paid for it in this period.	В этом периоде за него ничего не платили.
+Nothing earned in it in this period.	В этом периоде в нём ничего не заработано.
+{what} isn't counted: it stays yours.	{what} не учитывается: оно остаётся вашим.
+Matches a figure's name, or its group's	Ищет по названию показателя или его группы
+Nothing yet. Events appear here as you play.	Пока ничего. События появятся по мере игры.
+Your career counters are all at zero so far.	Показатели карьеры пока нулевые.
+Your journals hold no balance for this period.	В журналах нет баланса за этот период.
+Your legal state, as the game last reported it	Ваш правовой статус по последним данным игры
+No scan data for this system yet: it fills in as you scan.	Данных сканирования этой системы пока нет: они появятся по мере сканирования.
+No longer in your fleet, and your journals don't show it sold	Больше не во флоте, и журналы не показывают продажу
+Each step up the axis is ten times more: small and large balances both show	Каждый шаг по оси — в десять раз больше: видны и малые, и крупные балансы
+The game writes them each time you log in: start Elite Dangerous and load your commander.	Игра записывает их при каждом входе: запустите Elite Dangerous и загрузите командира.
+No ship seen yet: it shows once the game writes your loadout, which it does at every login.	Корабль ещё не виден: он появится, когда игра запишет вашу конфигурацию, а делает она это при каждом входе.
+Figures at zero are put away, and each group says how many: this lists them too (remembered)	Нулевые показатели убраны, и каждая группа говорит, сколько их: здесь они тоже показаны (запомнено)
+
+# --- Панель: подписи ---
+Max jump	Макс. прыжок
+Value	Стоимость
+Rebuy	Выкуп
+Fuel	Топливо
+Hull	Корпус
+Cargo	Груз
+Location	Местоположение
+Session	Сеанс
+Time	Время
+Jumps	Прыжки
+Travelled	Пройдено
+Bodies scanned / mapped	Тел просканировано / нанесено
+Organics analysed	Органики изучено
+Missions completed	Миссий выполнено
+Income	Доход
+Spent	Расходы
+Balance change	Изменение баланса
+Population	Население
+Allegiance	Принадлежность
+Government	Правительство
+Security	Безопасность
+From Sol	От Солнца
+Squadron	Эскадрилья
+Trade	Торговля
+Mercenary	Наёмник
+Exobiologist	Экзобиолог
+Empire	Империя
+Federation	Федерация
+
+# --- Панель: составные подписи ---
+This session	Этот сеанс
+Docked at {}	Стыковка: {}
+In {}	В {}
+In hyperspace	В гиперпространстве
+In hyperspace to {to}	В гиперпространстве: {to}
+Large pad · {} engineered module	Большая площадка · {} улучшенный модуль
+Loadout seen {}	Конфигурация от {}
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

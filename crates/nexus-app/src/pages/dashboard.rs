@@ -611,16 +611,16 @@ pub fn header_line(gs: &GameState) -> String {
     let l = &gs.location;
     if l.hyperspace {
         return match gs.jumping_to() {
-            Some((to, _)) => format!("In hyperspace to {to}"),
-            None => "In hyperspace".to_string(),
+            Some((to, _)) => tr!("In hyperspace to {to}"),
+            None => crate::i18n::t("In hyperspace").to_string(),
         };
     }
     let what = match l.station.as_ref().filter(|_| l.docked) {
         Some(st) => match docked_carrier(gs, st, Timestamp::now()) {
-            Some((kind, c)) => format!("Docked at {}", carrier_name(kind, c)),
-            None => format!("Docked at {}", st.name),
+            Some((kind, c)) => tr!("Docked at {}", carrier_name(kind, c)),
+            None => tr!("Docked at {}", st.name),
         },
-        None if !l.landed && !l.supercruise && l.body.as_deref().is_none_or(str::is_empty) => return if l.system.is_empty() { l.situation() } else { format!("In {}", l.system) },
+        None if !l.landed && !l.supercruise && l.body.as_deref().is_none_or(str::is_empty) => return if l.system.is_empty() { l.situation() } else { tr!("In {}", l.system) },
         None => l.situation(),
     };
     // A body's name starts with its system's, so "Near Orrere 2 g" needs no "in Orrere".

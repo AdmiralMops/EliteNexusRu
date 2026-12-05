@@ -1050,6 +1050,7 @@ pub fn kv_list<'a>(ui: &mut Ui, rows: impl IntoIterator<Item = (&'a str, RichTex
         // Rows as tall as their text, not a control's height.
         ui.spacing_mut().interact_size.y = 0.0;
         for (i, (key, value)) in rows.into_iter().enumerate() {
+            let key = crate::i18n::td(key);
             if i > 0 {
                 let r = ui.available_rect_before_wrap();
                 ui.painter().hline(r.x_range(), r.top(), Stroke::new(1.0, pal::CARD_HI));
@@ -4256,6 +4257,7 @@ pub fn divider(ui: &mut Ui) {
 /// value at the right as given. A [`meter`]'s head, a total under a chart; for a list of them with hairlines between,
 /// [`kv_list`].
 pub fn kv_line(ui: &mut Ui, key: &str, value: impl Into<RichText>) {
+    let key = crate::i18n::td(key);
     let value = value.into();
     ui.scope(|ui| {
         ui.spacing_mut().interact_size.y = 0.0;
@@ -4279,6 +4281,7 @@ const METER_VALUE: Role = FACT_VALUE.tabular();
 /// why ("Low · 3.1 / 16 t"); a `BAD` alarm writes the amount in `BAD_TEXT`. The canvas stacks meters 14 apart: set
 /// `item_spacing.y` to 14 around a stack.
 pub fn meter(ui: &mut Ui, label: &str, value: &str, frac: f32, alarm: Option<Color32>) {
+    let label = crate::i18n::td(label);
     let (fill, ink) = match alarm {
         Some(c) if c == pal::BAD => (pal::BAD, pal::BAD_TEXT),
         Some(c) => (c, c),
