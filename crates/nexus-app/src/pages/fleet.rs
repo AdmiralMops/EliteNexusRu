@@ -978,7 +978,7 @@ fn paste_card(ui: &mut Ui, gs: &GameState, st: &mut BuyUi) {
 fn paste_box(ui: &mut Ui, gs: &GameState, st: &mut BuyUi) {
     ui.add(Label::new(role::BODY.paragraph(crate::i18n::t("Paste a build or pick one of your ships, and this finds the nearest stations that sell all of it: starports, outposts, settlements and fleet carriers."))).wrap());
     widgets::block_gap(ui);
-    let edit = widgets::labelled(ui, "Paste a build", |ui| ui.add(TextEdit::multiline(&mut st.paste).hint_text("Paste the build here").desired_rows(4).desired_width(f32::INFINITY)));
+    let edit = widgets::labelled(ui, "Paste a build", |ui| ui.add(TextEdit::multiline(&mut st.paste).hint_text(crate::i18n::td("Paste the build here")).desired_rows(4).desired_width(f32::INFINITY)));
     // A pasted build reads at once, and a paste it can't read says why.
     if edit.changed() {
         match shopping::parse_build(&st.paste) {

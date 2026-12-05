@@ -5286,7 +5286,7 @@ fn here_list(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, dock
         _ => None,
     };
     let Some((known, recorded)) = view else {
-        list_heading(ui, &format!("In {system}"), |ui| {
+        list_heading(ui, &tr!("In {}", system), |ui| {
             ui.spinner();
         });
         return;
