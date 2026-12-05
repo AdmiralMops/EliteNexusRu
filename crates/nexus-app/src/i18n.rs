@@ -118,6 +118,21 @@ fn install_phrases() {
         {
             return Some(format!("Прыжок {dist} св. лет в {system}{after}"));
         }
+        if let Some(rest) = before.strip_prefix("Undocked from ") {
+            return Some(format!("Отстыковка от {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Interdicted by ") {
+            return Some(format!("Вас перехватил {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("New codex entry: ") {
+            return Some(format!("Новая запись кодекса: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Logged in") {
+            return Some(format!("Вход в игру{rest}"));
+        }
+        if before == "Ship destroyed" {
+            return Some("Корабль уничтожен".to_string());
+        }
         if before == "Game closed" {
             return Some("Игра закрыта".to_string());
         }
