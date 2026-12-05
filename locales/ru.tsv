@@ -1563,6 +1563,137 @@ You	Вы
 Buys	Покупает
 Get	Получить
 On	Вкл.
+
+Entry	Запись
+Grade	Уровень
+Group	Группа
+Kills	Убийств
+Notes	Заметки
+Place	Место
+Ready	Готово
+Reset	Сброс
+Rolls	Прокрутки
+Short	Мало
+Speed	Скорость
+To go	Осталось
+Up to	До
+Always	Всегда
+Amount	Количество
+Armour	Броня
+Buy at	Купить в
+Damage	Урон
+Demand	Спрос
+Ground	Грунт
+Planet	Планета
+Recipe	Рецепт
+Region	Регион
+Reward	Награда
+Status	Статус
+Tonnes	Тонны
+Trader	Торговец
+Address	Адрес
+Bearing	Пеленг
+Claimed	Заявлено
+Expires	Истекает
+Paused:	Пауза:
+Refined	Переработано
+Save as	Сохранить как
+Sell at	Продать в
+Shields	Щиты
+Stopped	Остановлено
+Category	Категория
+Deployed	Развёрнуто
+Discount	Скидка
+Duration	Длительность
+Hotspots	Горячие точки
+Pays, Cr	Платит, кр.
+Progress	Прогресс
+
+Provider	Провайдер
+You have	У вас
+Delivered	Доставлено
+Firepower	Огневая мощь
+Fuel used	Топлива сожжено
+If mapped	Если нанесено
+Issued by	Выдана
+Last scan	Последний скан
+Locations	Места
+Low · 18%	Низкий · 18%
+Not known	Неизвестно
+Remaining	Осталось
+Retracted	Отозвано
+× average	× к среднему
+Efficiency	Эффективность
+Last visit	Последний визит
+On the way	По пути
+Price data	Данные о ценах
+Prospected	Разведано
+Resistance	Сопротивление
+Two stops:	Две остановки:
+Average, Cr	Среднее, кр.
+Copy {text}	Копировать {text}
+Destination	Пункт назначения
+No key yet:	Ключа пока нет:
+Short of {}	Не хватает {}
+State shown	Состояние показано
+A roll takes	Одна прокрутка даёт
+Journal file	Файл журнала
+None — nice.	Ничего — отлично.
+Sell for, Cr	Продажа, кр.
+They pay, Cr	Платят, кр.
+What you did	Что вы сделали
+What's there	Что там есть
+
+Best prospect	Лучшее месторождение
+Cargo carried	Груз на борту
+Mass and hold	Масса и трюм
+Next best:	Следующее по выгоде:
+Paste a build	Вставьте сборку
+Show the list	Показать список
+Two pips each	По два пипса
+Best price, Cr	Лучшая цена, кр.
+Bodies scanned	Тел просканировано
+Bodies to scan	Тел для сканирования
+FSD injections	Инъекции FSD
+In this system	В этой системе
+Nearest sample	Ближайший образец
+Nearest seller	Ближайший продавец
+Neutron boosts	Усиления нейтронных
+Not listed yet	Ещё не в списке
+Only conflicts	Только конфликты
+Aboard already:	Уже на борту:
+In all, at {at}	Всего, в {at}
+Trip profit, Cr	Прибыль рейса, кр.
+Against a target	Против цели
+Also selling:	Также продают:
+Contact Inara {}	Связаться с Inara {}
+Decommissioning.	Вывод из эксплуатации.
+One jump boosted	Один прыжок усилен
+Open data folder	Открыть папку данных
+Or paste a build	Или вставьте сборку
+Overlay · {name}	Оверлей · {name}
+{} is populated.	{} населена.
+Last accepted {}.	Последний принят {}.
+Weapons capacitor	Конденсатор оружия
+No weapons fitted.	Оружие не установлено.
+The import failed.	Импорт не удался.
+Worked on the body	Отработано на теле
+more than your {}.	больше вашего {}.
+Open Cockpit lights	Открыть свет кокпита
+See-through, {what}	Прозрачный, {what}
+Short of 1 material	Не хватает 1 материала
+They cost about {},	Они стоят около {},
+Tritium in the tank	Тритий в баке
+What's aboard first	Сначала то, что на борту
+Already supercharged	Уже подзаряжено
+Connected as CMDR {}	Подключено как CMDR {}
+Core modules stay on	Основные модули остаются включёнными
+Orrere is populated.	Orrere населена.
+Prices are 18 h old.	Цены 18-часовой давности.
+Skip secondary stars	Пропускать вторые звёзды
+All essentials bound.	Всё основное назначено.
+Decommission pending.	Вывод из эксплуатации ожидается.
+Find it automatically	Найти автоматически
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
