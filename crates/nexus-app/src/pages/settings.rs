@@ -437,8 +437,8 @@ fn agents(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 });
             });
         }
-        g.row(crate::i18n::t("Claude Code"), crate::i18n::t("Run this once in a terminal."), |ui| copy_button(ui, "mcp-claude-code", "Copy command", &claude_code_command(&exe)));
-        g.row(crate::i18n::t("Claude Desktop"), crate::i18n::t("Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop."), |ui| copy_button(ui, "mcp-claude-desktop", "Copy entry", &claude_desktop_entry(&exe)));
+        g.row(crate::i18n::t("Claude Code"), crate::i18n::t("Run this once in a terminal."), |ui| copy_button(ui, "mcp-claude-code", crate::i18n::t("Copy command"), &claude_code_command(&exe)));
+        g.row(crate::i18n::t("Claude Desktop"), crate::i18n::t("Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop."), |ui| copy_button(ui, "mcp-claude-desktop", crate::i18n::t("Copy entry"), &claude_desktop_entry(&exe)));
         g.content(|ui| {
             footnote(
                 ui,
