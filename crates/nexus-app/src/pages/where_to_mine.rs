@@ -372,7 +372,7 @@ fn near_you(ui: &mut Ui, gs: &GameState, st: &mut WhereUi, spansh: &nexus_spansh
         return;
     }
     let busy = st.near.busy();
-    let looking = "Asking Spansh for bodies";
+    let looking = crate::i18n::t("Asking Spansh for bodies");
     let WhereUi { near, near_query, order, shown, .. } = st;
     match &near.last {
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
@@ -689,7 +689,7 @@ fn along_route(
     }
     widgets::page_gap(ui);
     let busy = st.route.busy();
-    let looking = "Asking Spansh for the bodies along the way";
+    let looking = crate::i18n::t("Asking Spansh for the bodies along the way");
     match &st.route.last {
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
         None => {
@@ -880,7 +880,7 @@ fn stops_table(ui: &mut Ui, gs: &GameState, stops: &[RouteStop], material: Optio
 /// (or the odds of the material looked for).
 fn this_system(ui: &mut Ui, gs: &GameState, material: Option<&str>) {
     let list = sf::this_system(gs);
-    widgets::panel(ui, "In this system", "The landable planets your own scans described, most mining locations first.", |_| {}, |ui| {
+    widgets::panel(ui, crate::i18n::t("In this system"), crate::i18n::t("The landable planets your own scans described, most mining locations first."), |_| {}, |ui| {
         if list.is_empty() {
             footnote(ui, crate::i18n::t("Scan this system with the FSS: its landable planets show here with their ground and mining locations."));
             widgets::block_gap(ui);
