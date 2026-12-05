@@ -133,8 +133,8 @@ fn install_phrases() {
         if let Some(rest) = before.strip_prefix("Logged in") {
             return Some(format!("Вход в игру{rest}"));
         }
-        if before == "Ship destroyed" {
-            return Some("Корабль уничтожен".to_string());
+        if let Some(rest) = before.strip_prefix("Ship destroyed") {
+            return Some(format!("Корабль уничтожен{rest}"));
         }
         if let Some(rest) = before.strip_prefix("Honk: ")
             && let Some((bodies, signals)) = rest.split_once(", ")
