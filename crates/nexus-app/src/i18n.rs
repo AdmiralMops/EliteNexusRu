@@ -136,6 +136,19 @@ fn install_phrases() {
         if before == "Ship destroyed" {
             return Some("Корабль уничтожен".to_string());
         }
+        if let Some(rest) = before.strip_prefix("Honk: ")
+            && let Some((bodies, signals)) = rest.split_once(", ")
+        {
+            let bodies = bodies.split(' ').next().unwrap_or(bodies);
+            let signals = signals.split(' ').next().unwrap_or(signals);
+            return Some(format!("Зондирование: тел {bodies}, сигналов без тел {signals}"));
+        }
+        if let Some(rest) = before.strip_prefix("Mapped ")
+            && let Some((name, probes)) = rest.split_once(" with ")
+        {
+            let probes = probes.split(' ').next().unwrap_or(probes);
+            return Some(format!("Нанесено {name}: зондов {probes}"));
+        }
         if let Some(rest) = before.strip_prefix("Bought ") {
             return Some(format!("Куплено: {rest}"));
         }
