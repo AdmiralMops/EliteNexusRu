@@ -1744,3 +1744,52 @@ What your career spent, biggest first	Что потратила карьера, 
 #plural	{} body	{} тело	{} тела	{} тел
 #plural	{} signal	{} сигнал	{} сигнала	{} сигналов
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
+A system, a station, what happened	Система, станция, что произошло
+A system, a station, a commander...	Система, станция, командир...
+A commodity: Cobalt...	Товар: Cobalt...
+Filter goods	Фильтр товаров
+Filter materials	Фильтр материалов
+Open a station or carrier ID...	Идентификатор станции или авианосца...
+A ship or module	Корабль или модуль
+Type a ship: Python, Mandalay, Type-9...	Начните вводить: Python, Mandalay, Type-9...
+Paste the build here	Вставьте сборку сюда
+A system's name	Название системы
+A station or a system	Станция или система
+What it was for, or its category	На что потрачено, или категория
+Search actions or keys	Поиск действий или клавиш
+Plan a trip for several goods	Спланируйте рейс по нескольким товарам
+Nothing to sell	Нечего продавать
+No sellable cargo in your hold (mission cargo, stolen goods and limpets are left out).	В трюме нет груза на продажу (груз миссий, украденное и лимпеты не учитываются).
+Find trade routes	Найдите торговые маршруты
+Set the area and press Find routes. Every market in the area is loaded, so wide areas take a few seconds: this search waits for you.	Задайте область и нажмите «Найти маршруты». Загружаются все рынки области, поэтому широкие области считаются несколько секунд: поиск вас дождётся.
+Find hotspots	Найти горячие точки
+Find mining hotspots	Найти точки добычи
+Pick a commodity and press Find hotspots: the rings with hotspots of it, nearest first, and where it sells best within twice that distance, with prices up to 72 h old.	Выберите товар и нажмите «Найти горячие точки»: кольца с его горячими точками, сначала ближайшие, и где он лучше продаётся в двойном радиусе, с ценами не старше 72 ч.
+Where these hotspots come from	Откуда эти горячие точки
+No alerts yet	Оповещений пока нет
+Example: Tritium, a station pays at least 60,000 Cr, within 50 ly. Set one up in the card above.	Пример: Тритий, станция платит не менее 60 000 кр., в радиусе 50 св. лет. Настройте оповещение в карточке выше.
+How alerts fire	Как срабатывают оповещения
+Find stations	Найти станции
+Pick a ship or module first	Сначала выберите корабль или модуль
+Where these stations come from	Откуда эти станции
+A whole build	Целая сборка
+Every hull	Все корпуса
+Sort them by price, speed, shields, armour, mass or slots; click a ship to start a plan from it as a shipyard sells it.	Сортируйте по цене, скорости, щитам, броне, массе или слотам; нажмите на корабль, чтобы начать план с него, как его продаёт верфь.
+The best 200 are listed.	Показаны лучшие 200.
+How unusual prices are found	Как находятся аномальные цены
+Whole galaxy	Вся галактика
+Within 100 ly	В радиусе 100 св. лет
+Within 500 ly	В радиусе 500 св. лет
+Paying far above average	Платят намного выше среднего
+Selling far below average	Продают намного ниже среднего
+Around you	Вокруг вас
+From this station	С этой станции
+All valuable	Все ценные
+Earth-likes	Землеподобные
+Ammonia worlds	Аммиачные миры
+Rocky & metal-rich	Каменистые и богатые металлом
+If I map them	Если я их нанесу
+Scan only	Только сканировать
+Where these figures come from	Откуда эти цифры
+Where the data comes from	Откуда эти данные
+How money is counted	Как считаются деньги

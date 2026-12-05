@@ -3195,7 +3195,7 @@ fn search_capsule(ui: &mut Ui, text: &mut String, hint: &str, width: f32, id: Op
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
                 ui.label(RichText::new(egui_phosphor::regular::MAGNIFYING_GLASS).size(14.0).color(pal::DIM));
-                let mut edit = egui::TextEdit::singleline(text).frame(Frame::new().inner_margin(Margin::symmetric(0, 4))).hint_text(hint).vertical_align(Align::Center);
+                let mut edit = egui::TextEdit::singleline(text).frame(Frame::new().inner_margin(Margin::symmetric(0, 4))).hint_text(crate::i18n::td(hint)).vertical_align(Align::Center);
                 if let Some(id) = id {
                     edit = edit.id(id);
                 }
@@ -3516,7 +3516,7 @@ pub fn text_edit_field(ui: &mut Ui, edit: egui::TextEdit<'_>, hint: &str, width:
         edit.frame(Frame::NONE)
             .font(role::BODY.font())
             .text_color(pal::TEXT)
-            .hint_text(role::BODY.with_color(pal::DIM).text(hint))
+            .hint_text(role::BODY.with_color(pal::DIM).text(crate::i18n::td(hint)))
             .desired_width(inner.width())
             .vertical_align(Align::Center),
     );
