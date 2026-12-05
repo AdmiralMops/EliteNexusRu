@@ -168,6 +168,12 @@ fn install_phrases() {
         {
             return Some(format!("Продано {what} за {price}"));
         }
+        if let Some(rest) = before.strip_prefix("Accepted: ") {
+            return Some(format!("Принято: {rest}"));
+        }
+        if let Some(rest) = before.strip_prefix("Completed: ") {
+            return Some(format!("Выполнено: {rest}"));
+        }
         if let Some(rest) = before.strip_prefix("Bought ") {
             return Some(format!("Куплено: {rest}"));
         }
