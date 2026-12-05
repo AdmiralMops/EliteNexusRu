@@ -959,9 +959,10 @@ fn topic(ui: &mut Ui, t: &Topic) {
             ui.label(role::PANEL_TITLE.text(crate::i18n::td(t.title)));
         });
         ui.add_space(space::S12);
-        ui.add(Label::new(role::BODY.paragraph(t.lead)).wrap());
+        ui.add(Label::new(role::BODY.paragraph(crate::i18n::td(t.lead))).wrap());
         ui.add_space(space::S12);
-        bullets(ui, t.points);
+        let points: Vec<&str> = t.points.iter().map(|p| crate::i18n::td(p)).collect();
+        bullets(ui, &points);
     });
 }
 
