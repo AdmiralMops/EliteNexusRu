@@ -328,7 +328,7 @@ fn unsold_card(ui: &mut Ui, gs: &GameState) -> Option<Tab> {
         );
         widgets::block_gap(ui);
         to = if systems > 0 {
-            widgets::card_footer(ui, "Lost if your ship is destroyed", "Unsold data").then_some(Tab::Unsold)
+            widgets::card_footer(ui, "Lost if your ship is destroyed", crate::i18n::t("Unsold data")).then_some(Tab::Unsold)
         } else {
             let last = ex.last_sale().map(|s| format!("Last sold on {}, for {}", s.ts.to_local_string("%d %b"), short_credits(s.earnings))).unwrap_or_default();
             widgets::card_footer(ui, &last, "History").then_some(Tab::History)
@@ -962,7 +962,7 @@ fn value_card(ui: &mut Ui, gs: &GameState, sys: &SystemScan) -> Option<Tab> {
         let n = ex.unsold().count();
         to = if n > 0 {
             let note = tr!("{} unsold in {}", short_credits(ex.unsold_value()), count(n, "system", "systems"));
-            widgets::card_footer(ui, &note, "Unsold data").then_some(Tab::Unsold)
+            widgets::card_footer(ui, &note, crate::i18n::t("Unsold data")).then_some(Tab::Unsold)
         } else {
             widgets::card_footer(ui, "Nothing unsold", "History").then_some(Tab::History)
         };
@@ -1014,7 +1014,7 @@ fn worth_card(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body]) {
             }
         });
         widgets::block_gap(ui);
-        widgets::card_footer(ui, "Planets at what they pay once mapped", "");
+        widgets::card_footer(ui, crate::i18n::t("Planets at what they pay once mapped"), "");
     });
 }
 
