@@ -271,9 +271,9 @@ fn career_tab(ui: &mut Ui, gs: &GameState) {
     let ly = get("Exploration", "Total_Hyperspace_Distance");
     let when = as_of(gs);
     let source = if when.is_empty() {
-        "Your whole career, as the game counts it in its own statistics".to_string()
+        crate::i18n::t("Your whole career, as the game counts it in its own statistics").to_string()
     } else {
-        format!("Your whole career, as the game counts it: from its own statistics, written when you last logged in ({when})")
+        tr!("Your whole career, as the game counts it: from its own statistics, written when you last logged in ({when})", when = when)
     };
     let line = ui.add(egui::Label::new(role::SECONDARY.paragraph(source)).wrap());
     crate::layout_dump::mark(ui, "line", line.rect);

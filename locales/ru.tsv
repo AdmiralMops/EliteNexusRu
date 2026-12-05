@@ -2391,3 +2391,5 @@ SRV: Cargo Scoop	SRV: грузовой захват
 SRV: Data Link Scanner	SRV: сканер канала данных
 The game doesn't total mission rewards or what ships and modules sold for, so they aren't here.	Игра не суммирует награды за миссии и выручку от продажи кораблей и модулей, поэтому их здесь нет.
 Fines aren't here (the game counts them received, not paid), nor your fleet carrier's upkeep.	Штрафов здесь нет (игра считает их полученными, а не оплаченными), как и содержания авианосца.
+Your whole career, as the game counts it in its own statistics	Вся ваша карьера, как её считает игра в своей статистике
+Your whole career, as the game counts it: from its own statistics, written when you last logged in ({when})	Вся ваша карьера, как её считает игра: по её собственной статистике, записанной при последнем входе ({when})
