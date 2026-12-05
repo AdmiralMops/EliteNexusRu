@@ -38,6 +38,7 @@ pub fn card<R>(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
 pub fn card_with<R>(ui: &mut Ui, title: &str, title_right: impl FnOnce(&mut Ui), add: impl FnOnce(&mut Ui) -> R) -> R {
     card_impl(ui, |ui| {
         if !title.is_empty() {
+            let title = crate::i18n::td(title);
             ui.horizontal(|ui| {
                 ui.label(role::CARD_TITLE.text(title));
                 ui.with_layout(Layout::right_to_left(Align::Center), title_right);
@@ -424,6 +425,9 @@ impl Group<'_> {
 
     /// A row: title (+ optional secondary detail underneath) on the left, `trailing` on the right.
     pub fn row<R>(&mut self, title: &str, detail: &str, trailing: impl FnOnce(&mut Ui) -> R) -> R {
+        // A row's wording can be a literal, a value built at run time or a page's `const`: ask the catalog.
+        let title = crate::i18n::td(title);
+        let detail = crate::i18n::td(detail);
         self.separator();
         let ui = &mut *self.ui;
         ui.add_space(9.0);
@@ -489,6 +493,8 @@ impl Group<'_> {
     /// the title and its `detail` over the control, which gets the row's whole width. Nothing is cut short, as it would
     /// be at the right of a [`Group::row`].
     pub fn stacked<R>(&mut self, title: &str, detail: &str, control: impl FnOnce(&mut Ui) -> R) -> R {
+        let title = crate::i18n::td(title);
+        let detail = crate::i18n::td(detail);
         self.separator();
         let ui = &mut *self.ui;
         ui.add_space(9.0);
@@ -1627,7 +1633,7 @@ fn copy_sized(ui: &mut Ui, text: &str, icon_only: bool, still: Option<bool>, sid
 
 /// A table column heading: 12 pt SemiBold in `DIM`.
 pub fn th(ui: &mut Ui, text: &str) {
-    ui.label(TH.text(text));
+    ui.label(TH.text(crate::i18n::td(text)));
 }
 
 const TH: Role = role::LABEL.semibold();
@@ -1943,6 +1949,7 @@ impl TableSort {
 /// times, so the biggest or newest comes first), the second reverses, the third goes back to the
 /// table's own order. The sorted column shows an arrow. `table` names the table, for remembering.
 pub fn th_sort(ui: &mut Ui, text: &str, column: u8, sort: &mut TableSort, table: &str, desc_first: bool) {
+    let text = crate::i18n::td(text);
     let on = sort.column == Some(column);
     let arrow = match (on, sort.descending) {
         (true, true) => format!(" {}", egui_phosphor::regular::CARET_DOWN),
@@ -2169,6 +2176,8 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T,
 /// [`segmented`]'s control. Returns the segment clicked this frame. Too narrow for one control, the options wrap as
 /// pills instead of overflowing.
 fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     const INSET: f32 = 3.0;
     const H: f32 = 26.0;
     let sel_font = role::SECONDARY.semibold().font();
@@ -2236,6 +2245,10 @@ fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
 /// On their own in a compact window ([`compact`]) they are [`tabs_compact`] instead: one row, 32 high, with the tabs
 /// that don't fit in a More menu.
 pub fn tabs<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    // The labels come from the catalog: a page's tabs are a `const` table, so the translation happens here,
+    // where they are drawn (and measured, so the widths match what is painted).
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     const H: f32 = 40.0;
     let alone = !ui.layout().is_horizontal();
     if alone && compact(ui.ctx()) {
@@ -2277,6 +2290,8 @@ pub fn tabs<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
 /// The selected tab always shows: if it would be in the menu, it takes the last place in the row. Choosing a tab in the
 /// menu returns it as a click would. The Kit calls this directly to show the compact state in any window.
 pub fn tabs_compact<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     let id = ui.id().with(("tabs", ui.next_auto_id()));
     let avail = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(avail, 32.0), Sense::hover());
@@ -2504,7 +2519,9 @@ pub const BAR_TAB_ROW_GAP: f32 = 4.0;
 const BAR_TAB_GAP: f32 = 0.0;
 
 fn bar_options<'a>(labels: &[&'a str]) -> Vec<(usize, &'a str)> {
-    labels.iter().copied().enumerate().collect()
+    // A page's tabs are a `const` table, so the catalog is asked here: the widths the bar reserves and the
+    // labels it paints both come through this one place.
+    labels.iter().enumerate().map(|(i, label)| (i, crate::i18n::td(label))).collect()
 }
 
 /// The bar's tabs at their natural width: each label with [`TAB_PAD`] each side.
@@ -3868,7 +3885,8 @@ pub struct Figure<'a> {
 
 impl<'a> Figure<'a> {
     pub fn new(value: &'a str, label: &'a str) -> Self {
-        Figure { value, label, color: pal::TEXT, tip: "", key: None }
+        // The label is often put together by the page (`Cheapest{range}`), so the catalog is asked here.
+        Figure { value, label: crate::i18n::td(label), color: pal::TEXT, tip: "", key: None }
     }
 
     /// A colour key before the label in [`key_figures`]: the figure names a chart's series (In, Out), so the figures
@@ -4535,6 +4553,8 @@ impl Filters<'_> {
     /// One control under its label (`role::LABEL`); `tip`, over the label, says what it does and its limits (empty for
     /// none). A control that won't fit on the row moves to the next one whole.
     pub fn field<R>(&mut self, label: &str, tip: &str, control: impl FnOnce(&mut Ui) -> R) -> R {
+        let label = crate::i18n::td(label);
+        let tip = crate::i18n::td(tip);
         self.place(label, |ui| {
             let r = ui.add(egui::Label::new(role::LABEL.text(label)).selectable(false));
             if !tip.is_empty() {

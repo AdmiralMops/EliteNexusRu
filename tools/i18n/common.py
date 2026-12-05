@@ -106,6 +106,12 @@ def literals(source):
             buf = []
             while i < n:
                 ch = source[i]
+                if ch == "\\" and i + 1 < n and source[i + 1] == chr(10):
+                    # A line continuation: Rust drops the newline and the next line's leading space.
+                    i += 2
+                    while i < n and source[i] in " 	":
+                        i += 1
+                    continue
                 if ch == "\\" and i + 1 < n:
                     buf.append(ch)
                     buf.append(source[i + 1])

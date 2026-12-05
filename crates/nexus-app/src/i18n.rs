@@ -139,6 +139,17 @@ fn rows() -> &'static Rows {
     })
 }
 
+/// The Russian text for an English one that is not a compile-time constant: a table of labels assembled at run
+/// time, a page's `const` tabs. Returned borrowed from `english` itself when the catalog has no row.
+pub fn td(english: &str) -> &str {
+    if is_russian()
+        && let Some(row) = rows().plain.get(english).copied()
+    {
+        return row;
+    }
+    english
+}
+
 /// The Russian text for this English one, or the English text when the catalog has no row for it.
 pub fn t(english: &'static str) -> &'static str {
     if is_russian() { rows().plain.get(english).copied().unwrap_or(english) } else { english }

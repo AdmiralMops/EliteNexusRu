@@ -78,4 +78,209 @@ Landing pad	Посадочная площадка
 Undo changes	Отменить изменения
 Restart now	Перезапустить
 What's new	Что нового
+
+# --- Рынок ---
+Any	Любой
+Goods	Товары
+Price	Цена
+Unpin	Открепить
+Where	Где
+{} ly	{} св. лет
+Docked	Пристыкован
+Recent	Недавние
+Routes	Маршруты
+Within	В пределах
+Credits	Кредиты
+Include	Включить
+Markets	Рынки
+Service	Услуга
+Sort by	Сортировка
+Stop {}	Остановка {}
+At least	Не менее
+Open all	Раскрыть все
+Close all	Свернуть все
+{} Cancel	{} Отмена
+Add a good	Добавить товар
+Average {}	Среднее {}
+Plan a run	Спланировать рейс
+Rare goods	Редкие товары
+{} Copy {}	{} Копировать {}
+Cargo space	Грузовой отсек
+Hotspots of	Горячие точки:
+Longest hop	Длиннейший переход
+In your hold	В трюме
+Whole market	Весь рынок
+Buyers within	Покупатели в радиусе
+For your ship	Для вашего корабля
+Price history	История цен
+Routes within	Маршруты в радиусе
+{what} now {}	{what} сейчас {}
+Latest messages	Последние сообщения
+Pick sellers by	Выбор продавцов по
+Reported {age}.	Данные {age}.
+The scan failed	Сканирование не удалось
+{caret}  Pinned	{caret}  Закреплено
+Close this market	Закрыть этот рынок
+Delete this alert	Удалить это оповещение
+No buyer in range	Покупателей в радиусе нет
+No statistics yet	Статистики пока нет
+The search failed	Поиск не удался
+Unknown commodity	Неизвестный товар
+By kind of message	По типу сообщения
+Measure it against	Сравнить с
+You're docked here	Вы пристыкованы здесь
+{} Follow this run	{} Следить за рейсом
+Galactic average {}	Среднее по галактике {}
+Prohibited here: {}	Запрещено здесь: {}
+{} Follow this trip	{} Следить за поездкой
+Alert when a station	Оповещать, когда станция
+Prices no older than	Цены не старше
+Take {} off the list	Убрать {} из списка
+The live feed is off	Живой поток выключен
+In one ring, at least	В одном кольце, не менее
+Left out because: {}.	Не учтено, потому что {}.
+Stations and carriers	Станции и авианосцы
+Buy at {}, sell within	Купить в {}, продать в радиусе
+Buyers couldn't be found	Покупатели не найдены
+Routes couldn't be found	Маршруты не найдены
+Stock or demand at least	Запас или спрос не менее
+Sellers and buyers within	Продавцы и покупатели в радиусе
+Show {SERVICES_STEP} more	Показать ещё {SERVICES_STEP}
+Price history · {} changes	История цен · изменений: {}
+Market database unavailable	База рынков недоступна
+The run couldn't be planned	Рейс не удалось спланировать
+No commodity called "{t}".	Товара «{t}» нет.
+The markets couldn't be read	Не удалось прочитать рынки
+The trip couldn't be planned	Поездку не удалось спланировать
+This market couldn't be read	Не удалось прочитать этот рынок
+{} Cr · {} wanted{avg}{more}	{} кр. · нужно {}{avg}{more}
+Part of the run planner's run	Часть рейса планировщика
+{} Cr · {} in stock{avg}{more}	{} кр. · в наличии {}{avg}{more}
+Widen the filters to include it	Ослабьте фильтры, чтобы включить
+What was imported so far is kept	Уже импортированное сохранится
+When this market was last reported	Когда этот рынок обновляли
+The database knows no station here.	База не знает здесь станции.
+{} Download and import all stations	{} Скачать и импортировать все станции
+Its landing pads were never reported	О посадочных площадках данных нет
+{} markets kept from newer live data.	{} рынков сохранено из новых живых данных.
+Everything this station buys and sells	Всё, что станция покупает и продаёт
+Back to the hold of {ship_name} ({c} t)	Назад к трюму {ship_name} ({c} т)
+Click one to make it the alert's price.	Нажмите, чтобы взять это как цену оповещения.
+Its latest market no longer lists {name}.	В последнем рынке {name} больше нет.
+This market is no longer in the database.	Этого рынка больше нет в базе.
+Pick one from the suggestions as you type.	Выберите из подсказок при вводе.
+The price when pinned (loading the latest)	Цена на момент закрепления (загружается последняя)
+They're counted a moment after the database opens.	Они считаются через мгновение после открытия базы.
+Every ring Elite Nexus knows, up to the whole galaxy.	Все кольца, которые знает Elite Nexus, вплоть до всей галактики.
+The next nearest stations with this service, however far	Ближайшие следующие станции с этой услугой, как бы далеко они ни были
+The longest trip between buying and selling, up to 500 ly.	Самая длинная поездка между покупкой и продажей, до 500 св. лет.
+From where you are when the market report arrives, or anywhere.	От места, где вы будете при появлении данных о рынке, или где угодно.
+Leaves out prices reported longer ago than this, up to 30 days.	Исключает цены старше этого срока, до 30 дней.
+The pad the ship you fly needs: buyers without one are left out.	Площадка, нужная вашему кораблю: покупатели без неё не учитываются.
+Each route buys what these credits pay for, up to the cargo space.	Каждый маршрут покупает на эти кредиты, в пределах грузового отсека.
+Fleet carriers' orders: their owners set the prices, and they move.	Заказы авианосцев: цены задают владельцы, и авианосцы перемещаются.
+A station's name anywhere on the Market page opens its market here too.	Имя станции на странице «Рынок» открывает её рынок и здесь.
+{} goods at most, so planning stays quick: take one off to add another.	Не более {} товаров, чтобы планирование оставалось быстрым: уберите один, чтобы добавить другой.
+Pick it from the list: a rule fires only for a commodity Elite Nexus knows.	Выберите из списка: правило срабатывает только для известного Elite Nexus товара.
+Every market Elite Nexus knows within this distance, up to the whole galaxy.	Все рынки, известные Elite Nexus, в этом радиусе, вплоть до всей галактики.
+Hotspots of this commodity in the same ring: overlapping hotspots yield more.	Горячие точки этого товара в том же кольце: пересекающиеся дают больше.
+Least stock where you buy, least demand where you sell. 1 lists every market.	Наименьший запас там, где покупаете, наименьший спрос там, где продаёте. 1 — все рынки.
+The same setting as Find commodity's: prices reported longer ago are left out.	Та же настройка, что в «Найти товар»: более старые цены исключаются.
+Keep it on top of the Market page with its latest price; the run planner fills it	Держать наверху страницы «Рынок» с последней ценой; планировщик рейса её заполняет
+Prices up to 72 h old, with the alert's landing pad, quantity and fleet carriers.	Цены не старше 72 ч, с площадкой, количеством и авианосцами из оповещения.
+The galactic average the game reports for it. Click to make it the alert's price.	Среднее по галактике из игры. Нажмите, чтобы взять как цену оповещения.
+Leaves out sellers whose prices were reported longer ago than this, up to 30 days.	Исключает продавцов с ценами старше этого срока, до 30 дней.
+Around each pinned order: sellers near a pinned buyer, buyers near a pinned seller.	Вокруг каждого закреплённого заказа: продавцы рядом с закреплённым покупателем, покупатели рядом с закреплённым продавцом.
+Mission cargo, stolen goods and limpets are left out: they can't be sold at a market.	Груз миссий, краденое и лимпеты не учитываются: их нельзя продать на рынке.
+Up to 500 ly. Every market within reach is loaded, so far reaches take a few seconds.	До 500 св. лет. Загружаются все рынки в радиусе, поэтому дальние вылеты занимают несколько секунд.
+Turn on "Receive the live market feed" in Accounts & sync for prices from all over the galaxy.	Включите «Получать живой поток рынка» в «Аккаунты и синхронизация», чтобы видеть цены со всей галактики.
+The same setting as Find commodity's: markets whose prices were reported longer ago are left out.	Та же настройка, что в «Найти товар»: рынки с более старыми ценами исключаются.
+Elite Nexus's own galaxy database: every Market tab searches it, and the live feed keeps it current.	Собственная база галактики Elite Nexus: её ищут все вкладки «Рынка», а живой поток держит её свежей.
+How far from the galactic average: at 2×, a station pays twice the average, or sells for half of it.	Насколько отличается от среднего по галактике: при 2× станция платит вдвое больше среднего или продаёт вдвое дешевле.
+Pick one from the list under the Commodity field: an alert fires only for a commodity Elite Nexus knows.	Выберите из списка под полем «Товар»: оповещение срабатывает только для известного Elite Nexus товара.
+Find where to buy what the pinned buyers want (and buyers for pinned sellers), and the order to fly it in	Найти, где купить нужное закреплённым покупателям (и покупателей для закреплённых продавцов), и порядок полёта
+How far from you to look. The local database has no limit of its own: up to the whole galaxy, 100,000 ly.	Насколько далеко искать. У локальной базы своего предела нет: до всей галактики, 100 000 св. лет.
+This system's markets side by side, up to eight, in place of the ones open now (the one you're docked at stays)	Рынки этой системы рядом, до восьми, вместо открытых сейчас (тот, где вы стоите, остаётся)
+The run fits this hold and these credits, at stations with this pad, with prices up to Find commodity's age limit.	Рейс укладывается в этот трюм и эти кредиты, на станциях с этой площадкой, с ценами в пределах лимита «Найти товар».
+Rare goods are sold only at their home station, in small allocations, and are worth more the farther you carry them.	Редкие товары продаются только на домашней станции, малыми порциями, и тем дороже, чем дальше их везти.
+Fleet carriers' markets (their owners set the prices and who may dock, and they move) and ports on planets' surfaces.	Рынки авианосцев (цены и допуск задают владельцы, и они перемещаются) и порты на поверхности планет.
+Type a price, or step it with − and + by an amount that fits it: 1,000 Cr around 48,000 Cr, 100,000 Cr around 1.5 M Cr.	Введите цену или меняйте её кнопками − и + на подходящий шаг: 1 000 кр. около 48 000 кр., 100 000 кр. около 1,5 млн кр.
+Shows the stops on the Navigation page; after each jump the next stop's system goes to the clipboard (if that's on there)	Показывает остановки на странице «Навигация»; после каждого прыжка система следующей остановки копируется в буфер (если это включено там)
+Around you: routes that start and end anywhere in the area. From this station: what you can buy here that sells for more elsewhere.	Вокруг вас: маршруты, которые начинаются и заканчиваются где угодно в области. От этой станции: что здесь купить и выгоднее продать в другом месте.
+How far from you the routes may start and end, up to 1,000 ly. Every market in the area is loaded, so wide areas take a few seconds.	Насколько далеко от вас могут начинаться и заканчиваться маршруты, до 1 000 св. лет. Загружаются все рынки области, поэтому широкие области считаются несколько секунд.
+No price changes recorded here yet. History builds up from the live feed and your own visits: each price change is kept for 30 days.	Изменений цен здесь пока нет. История собирается из живого потока и ваших посещений: каждое изменение хранится 30 дней.
+Only markets you open yourself are checked. Turn on "Receive the live market feed" in Accounts & sync for alerts from all over the galaxy.	Проверяются только рынки, которые вы открываете сами. Включите «Получать живой поток рынка» в «Аккаунты и синхронизация» для оповещений со всей галактики.
+The game listed {k} fleet carriers in {} since you arrived, and not this one: it has probably jumped away. The database still places it here.	Игра показала {k} авианосцев в {} с момента прибытия, и не этот: вероятно, он улетел. База всё ещё считает его здесь.
+Elite Nexus knows a market once a commander who shares data, or you, opened it (or the Spansh import had it). Without one there's nothing to open yet.	Elite Nexus знает рынок, когда его открыл вы или командир, делящийся данными (или он был в импорте Spansh). Без этого открывать пока нечего.
+Every market update from the live feed, and every market you open, is checked against your alerts the moment it arrives, usually seconds after a commander docks.	Каждое обновление рынка из живого потока и каждый открытый вами рынок проверяются по вашим оповещениям сразу по прибытии, обычно через секунды после стыковки командира.
+The game lists a system's carriers as they show up in your navigation panel: on arrival, or when you drop out of supercruise. None has been listed yet this visit.	Игра перечисляет авианосцы системы по мере появления в навигационной панели: при прибытии или выходе из сверхкруиза. В этот визит ещё ни одного не было.
+Fleet carriers move, and their owners switch services on and off, so they're left out unless you include them. Planetary: ports and settlements on planets' surfaces.	Авианосцы перемещаются, а владельцы включают и выключают услуги, поэтому они не учитываются, пока вы их не включите. Планетарные: порты и поселения на поверхности планет.
+The game lists the carriers of a system as they show up in your navigation panel: on arrival, or when you drop out of supercruise. None has been listed since you arrived.	Игра перечисляет авианосцы системы по мере появления в навигационной панели: при прибытии или выходе из сверхкруиза. С момента прибытия ни одного не было.
+What's aboard first: cargo you already carry fills a pinned buyer before anything is bought for it. Fleet carriers: the planner may pick them as sellers or buyers (pinned carriers always count).	Сначала то, что уже на борту: груз из трюма закрывает закреплённого покупателя, прежде чем что-то докупается для него. Авианосцы: планировщик может выбирать их продавцами или покупателями (закреплённые учитываются всегда).
+Markets selling {name}{range}	Рынки, продающие {name}{range}
+Markets buying {name}{range}	Рынки, покупающие {name}{range}
+Every market trading {name}{range}, buying and selling	Все рынки, торгующие {name}{range}, на покупку и продажу
+ within {} ly	 в радиусе {} св. лет
+newest price first	сначала новые цены
+nearest first	сначала ближайшие
+cheapest first	сначала дешёвые
+buys	покупает
+sells	продаёт
+pays	платит
+sells for	продаёт за
+demand for	спрос на
+stock of	запас
+No longer buys	Больше не покупает
+Sold out	Распродано
+Find commodity	Найти товар
+Shopping trip	Закупка
+Abnormal prices	Аномальные цены
+Run planner	Планировщик рейса
+Sell my cargo	Продать груз
+Trade routes	Торговые маршруты
+Services	Услуги
+Mining hotspots	Горячие точки добычи
+Price alerts	Оповещения о ценах
+Station	Станция
+Database & feed	База и поток
+
+# --- Рынок: составные предложения ---
+The latest market no longer wants {}. It was {} when pinned.	Последний рынок больше не покупает {}. При закреплении было {}.
+The latest market is sold out of {}. It was {} when pinned.	На последнем рынке распродан товар: {}. При закреплении было {}.
+No market{range} buys it with these filters now.	Сейчас нет рынков{range}, где его покупают с этими фильтрами.
+No market{range} sells it with these filters now.	Сейчас нет рынков{range}, где его продают с этими фильтрами.
+ · {} when pinned	 · {} при закреплении
+
+# --- Рынок: подписи и легенды ---
+Landing pad · your ship's	Площадка · по вашему кораблю
+Where to buy{}	Где купить{}
+Where to sell{}	Где продать{}
+Latest prices{}	Последние цены{}
+Best price	Лучшая цена
+Nearest	Ближайшие
+Newest	Новейшие
+Fleet carriers	Авианосцы
+Planetary	Планетарные
+Cheapest{range}	Дешевле всего{range}
+Best sale{range}	Лучшая продажа{range}
+Markets selling · buying	Рынки: продажа · покупка
+Galactic average	Среднее по галактике
+Under 1 h	Меньше 1 ч
+1 to 12 h	1–12 ч
+Older: check before you fly	Старые: проверьте перед вылетом
+Where these prices come from	Откуда эти цены
+Nobody in range sells {}	В радиусе никто не продаёт {}
+Nobody in range buys {}	В радиусе никто не покупает {}
+The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.	Ближайший рынок, который {verb} его: {}{kind} в {}{dist}, {}{qty}, {} назад.
+Buy for, Cr	Покупка, кр.
+vs average	к среднему
+Stock	Запас
+Distance	Расстояние
+Pad	Пл.
+Updated	Обновлено
+Green: under 1 h old	Зелёный: младше 1 ч
+Grey: 1 to 12 h old	Серый: 1–12 ч
+Yellow: older than 12 h, check before you fly	Жёлтый: старше 12 ч, проверьте перед вылетом
+No market in range trades {}	В радиусе нет рынка, который торгует {}
+trades	торгует
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

@@ -1126,7 +1126,7 @@ fn one_line(ui: &Ui, text: &str, look: Role, width: f32) -> std::sync::Arc<egui:
 
 /// Each of the legend's entries: a dot, 6 before its words.
 fn legend_widths(ui: &Ui) -> Vec<f32> {
-    FRESHNESS.iter().map(|(_, t)| 7.0 + 6.0 + text_width(ui, t, FOOT)).collect()
+    FRESHNESS.iter().map(|(_, t)| 7.0 + 6.0 + text_width(ui, crate::i18n::td(t), FOOT)).collect()
 }
 
 /// The legend's entries on lines `width` wide, each entry whole, 14 apart.
@@ -1197,6 +1197,7 @@ fn legend_footer(ui: &mut Ui, least: f32) {
         let mut x = rect.left();
         for i in line {
             let (dot, words) = FRESHNESS[i];
+            let words = crate::i18n::td(words);
             p.circle_filled(egui::pos2(x + 3.5, y), 3.5, dot);
             x += 7.0 + 6.0;
             let g = one_line(ui, words, FOOT, f32::INFINITY);
@@ -1323,7 +1324,7 @@ const PENDING_NOTES: &str = "market-pending-notes";
 /// A tab's notes as an explanation, closed until clicked: its title says what they explain.
 fn notes_explain(ui: &mut Ui, id: &str, notes: &[String]) {
     let title = match id {
-        "commodity" => "Where these prices come from",
+        "commodity" => crate::i18n::t("Where these prices come from"),
         "abnormal" => "How unusual prices are found",
         "plan" => "How the run is planned",
         "trip" => "How the trip is planned",
@@ -1639,7 +1640,7 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
                     Some(c) => format!("  {}", c[i]),
                     None => String::new(),
                 };
-                let labels = [format!("Where to buy{}", count(0)), format!("Where to sell{}", count(1)), format!("Latest prices{}", count(2))];
+                let labels = [tr!("Where to buy{}", count(0)), tr!("Where to sell{}", count(1)), tr!("Latest prices{}", count(2))];
                 if widgets::segmented(ui, side, &[(Side::Buy, labels[0].as_str()), (Side::Sell, labels[1].as_str()), (Side::Latest, labels[2].as_str())]) {
                     p.side = *side;
                 }
@@ -1745,12 +1746,12 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
     let side = st.side;
     let p = &st.prefs;
     let name = &page.summary.name;
-    let range = if origin.is_some() { format!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
+    let range = if origin.is_some() { tr!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
     let sorted = TableSort::load(ui, if side == Side::Latest { LATEST_TABLE } else { HITS_TABLE }).column.is_some();
     let order = match (side, p.sort) {
-        (Side::Latest, _) | (_, Sort::Freshest) => "newest price first",
-        (_, Sort::Nearest) => "nearest first",
-        (Side::Buy, Sort::BestPrice) => "cheapest first",
+        (Side::Latest, _) | (_, Sort::Freshest) => crate::i18n::t("newest price first"),
+        (_, Sort::Nearest) => crate::i18n::t("nearest first"),
+        (Side::Buy, Sort::BestPrice) => crate::i18n::t("cheapest first"),
         (Side::Sell, Sort::BestPrice) => "best price first",
     };
     let n = match side {
@@ -1759,16 +1760,16 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
         Side::Latest => page.latest.len(),
     };
     let mut what = match side {
-        Side::Buy => format!("Markets selling {name}{range}"),
-        Side::Sell => format!("Markets buying {name}{range}"),
-        Side::Latest => format!("Every market trading {name}{range}, buying and selling"),
+        Side::Buy => tr!("Markets selling {name}{range}"),
+        Side::Sell => tr!("Markets buying {name}{range}"),
+        Side::Latest => tr!("Every market trading {name}{range}, buying and selling"),
     };
     if !sorted {
         what.push_str(&format!(", {order}"));
     }
     what.push('.');
     if n > 0 {
-        what.push_str(" Click a row for that market's details and price history.");
+        what.push_str(crate::i18n::t(" Click a row for that market's details and price history."));
     }
     // A cap is a fact about this result: it stays when the explanation is closed.
     let fact = match (n >= PAGE_LIMIT, sorted) {
@@ -1973,7 +1974,7 @@ fn load_page(db: &GalaxyDb, rare: bool, q: &CommodityQuery) -> nexus_galaxy::Res
 /// what the whole database knows of it as the strip's note. One slim row, so the table keeps the height.
 fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origin: bool) {
     let s = &page.summary;
-    let range = if have_origin { format!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
+    let range = if have_origin { tr!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
     let avg_tip = if s.symbol.is_empty() {
         "Rare goods taken as one: the mean of their galactic averages, each good counted once. Each rare good's own price differs widely: each row compares with its own good's average."
     } else {
@@ -1983,7 +1984,7 @@ fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origi
     let best = page.sell.iter().map(|h| h.price).max();
     let money = |v: Option<i64>| v.map_or_else(|| "—".to_string(), cr);
     let (average, cheap, sale) = (money(s.average), money(cheapest), money(best));
-    let (cheap_label, sale_label) = (format!("Cheapest{range}"), format!("Best sale{range}"));
+    let (cheap_label, sale_label) = (tr!("Cheapest{range}"), tr!("Best sale{range}"));
     let markets = format!("{} · {}", group(i64::from(s.sellers)), group(i64::from(s.buyers)));
     let markets_tip = format!(
         "Across the whole database, prices up to {:.0} h old: {} markets sell it ({} of them fleet carriers), {} buy it ({} carriers).",
@@ -1993,7 +1994,7 @@ fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origi
         widgets::Figure::new(&average, "Galactic average").zero(s.average.is_none()).tip(avg_tip),
         widgets::Figure::new(&cheap, &cheap_label).zero(cheapest.is_none()),
         widgets::Figure::new(&sale, &sale_label).zero(best.is_none()),
-        widgets::Figure::new(&markets, "Markets selling · buying").zero(s.sellers + s.buyers == 0).tip(&markets_tip),
+        widgets::Figure::new(&markets, crate::i18n::t("Markets selling · buying")).zero(s.sellers + s.buyers == 0).tip(&markets_tip),
     ];
     let mut facts = Vec::new();
     if let Some(v) = s.lowest_buy {
@@ -2078,9 +2079,9 @@ impl Relax {
 fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, have_origin: bool) -> Option<Relax> {
     let s = &page.summary;
     let (title, any, hint, verb) = match side {
-        Side::Buy => (format!("Nobody in range sells {}", s.name), s.sellers, page.buy_hint.as_ref(), "sells"),
-        Side::Sell => (format!("Nobody in range buys {}", s.name), s.buyers, page.sell_hint.as_ref(), "buys"),
-        Side::Latest => (format!("No market in range trades {}", s.name), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), "trades"),
+        Side::Buy => (tr!("Nobody in range sells {}", s.name), s.sellers, page.buy_hint.as_ref(), crate::i18n::t("sells")),
+        Side::Sell => (tr!("Nobody in range buys {}", s.name), s.buyers, page.sell_hint.as_ref(), crate::i18n::t("buys")),
+        Side::Latest => (tr!("No market in range trades {}", s.name), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), crate::i18n::t("trades")),
     };
     let mut relax = None;
     ui.scope(|ui| {
@@ -2112,7 +2113,7 @@ fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, ha
                 let qty = if h.quantity > 0 { format!(", {} {}", group(h.quantity), if side == Side::Sell { "wanted" } else { "in stock" }) } else { String::new() };
                 let dist = h.distance_ly.map(|d| format!(", {d:.0} ly away")).unwrap_or_default();
                 let kind = if h.is_carrier { " (fleet carrier)" } else { "" };
-                let nearest = format!("The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.", h.station, h.system, cr(h.price), age(h.updated_unix).0);
+                let nearest = tr!("The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.", h.station, h.system, cr(h.price), age(h.updated_unix).0);
                 ui.add(egui::Label::new(role::BODY.paragraph(nearest)).wrap().halign(egui::Align::Center));
                 let why = r.reasons(p);
                 if !why.is_empty() {
@@ -3199,15 +3200,19 @@ fn pins_panel(ui: &mut Ui, gs: &GameState, st: &mut MarketUi) -> Option<Nav> {
                                             tip += &format!(" · {} when pinned", cr(p.price));
                                         }
                                         ui.label(FIGURE.text(cr(x.price))).on_hover_text(&tip);
-                                        ui.label(role::SECONDARY.text(if p.sell_here { "pays" } else { "sells for" })).on_hover_text(&tip);
+                                        ui.label(role::SECONDARY.text(if p.sell_here { crate::i18n::t("pays") } else { crate::i18n::t("sells for") })).on_hover_text(&tip);
                                     }
                                     Some(None) => {
-                                        ui.label(role::BODY.semibold().with_color(pal::BAD_TEXT).text(if p.sell_here { "No longer buys" } else { "Sold out" }))
-                                            .on_hover_text(tr!("Its latest market has no {} {} it. It was {} when pinned.", if p.sell_here { "demand for" } else { "stock of" }, p.name, cr(p.price)));
+                                        ui.label(role::BODY.semibold().with_color(pal::BAD_TEXT).text(if p.sell_here { crate::i18n::t("No longer buys") } else { crate::i18n::t("Sold out") }))
+                                            .on_hover_text(if p.sell_here {
+                    tr!("The latest market no longer wants {}. It was {} when pinned.", p.name, cr(p.price))
+                } else {
+                    tr!("The latest market is sold out of {}. It was {} when pinned.", p.name, cr(p.price))
+                });
                                     }
                                     None => {
                                         ui.label(NUM_DIM.text(cr(p.price))).on_hover_text("The price when pinned (loading the latest)");
-                                        ui.label(role::SECONDARY.text(if p.sell_here { "pays" } else { "sells for" }));
+                                        ui.label(role::SECONDARY.text(if p.sell_here { crate::i18n::t("pays") } else { crate::i18n::t("sells for") }));
                                     }
                                 });
                             });
@@ -6725,8 +6730,12 @@ fn alert_reference_buttons(ui: &mut Ui, w: &PriceWatch, r: &AlertRef) -> Option<
                 }
             }
             None => {
-                let side = if w.sell { "buys" } else { "sells" };
-                ui.add_sized(egui::vec2(0.0, 32.0), egui::Label::new(role::SECONDARY.text(tr!("No market{range} {side} it with these filters now."))))
+                let line = if w.sell {
+                    tr!("No market{range} buys it with these filters now.")
+                } else {
+                    tr!("No market{range} sells it with these filters now.")
+                };
+                ui.add_sized(egui::vec2(0.0, 32.0), egui::Label::new(role::SECONDARY.text(line)))
                     .on_hover_text("Prices up to 72 h old, with the alert's landing pad, quantity and fleet carriers.");
             }
         }
