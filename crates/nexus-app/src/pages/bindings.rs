@@ -179,7 +179,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         ui.horizontal_top(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
                             widgets::badge(ui, &cf.input.display(), pal::BAD);
-                            let names: Vec<String> = cf.actions.iter().map(|a| format!("{} ({})", a.name, a.context.label())).collect();
+                            let names: Vec<String> = cf.actions.iter().map(|a| format!("{} ({})", crate::i18n::td(&a.name), crate::i18n::td(a.context.label()))).collect();
                             ui.vertical(|ui| widgets::badge_wrap(ui, names.iter().map(|n| (n.as_str(), pal::TEXT))));
                         });
                     }
