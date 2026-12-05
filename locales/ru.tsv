@@ -2742,3 +2742,5 @@ Ship modules	Корабельные модули
 system permit	разрешение на систему
 {} jumps in your journal; the last {HISTORY} here, newest first	{} прыжков в вашем журнале; последние {HISTORY} здесь, сначала новые
 {n} jumps in your journal, newest first	{n} прыжков в вашем журнале, сначала новые
+#plural	{} figures	{} показатель	{} показателя	{} показателей
+As the game wrote them at your last login ({when}).	По последнему входу в игру ({when}).
