@@ -1470,6 +1470,31 @@ Settings saved here apply the next time the game starts; F9, F7 and F8 change th
 The same install is the graphics hook HUD colours needs to keep hostile red, friendly green and shield blue out of a theme. If you only want that, switch the dimmer off here.	Эта же установка — графический хук, нужный цветам HUD, чтобы красный «враждебный», зелёный «дружественный» и синий «щит» оставались вне темы. Если нужно только это, отключите затемнение здесь.
 It can't run alongside EDHM or another 3Dmigoto mod: they all need the game's d3d11.dll.	Он не работает вместе с EDHM или другим модом на 3Dmigoto: всем им нужен d3d11.dll игры.
 Frontier tolerates mods like this but has never approved them.	Frontier терпит такие моды, но никогда их не одобряла.
+
+# --- HUD: подписи и предупреждения ---
+Brightness	Яркость
+Saturation	Насыщенность
+Not calibrated yet:	Ещё не откалибровано:
+Glare and exposure: how bright lights glare and how the picture is exposed, in the same file as these colours.	Блики и засветка: насколько ярко блестят огни и как экспонируется картинка — в том же файле, что и эти цвета.
+Cockpit lights: the game has no setting for them, so the Cockpit lights tab dims them with Elite Nexus's own dimmer.	Свет кокпита: у игры нет для него настройки, поэтому вкладка «Свет кокпита» приглушает его собственным затемнением Elite Nexus.
+until the Cockpit lights tab has calibrated the graphics hook, the game has no HUD fix to load and your theme still colours every HUD colour.	пока вкладка «Свет кокпита» не откалибрует графический хук, игре нечего загружать для HUD, и ваша тема по-прежнему окрашивает все цвета HUD.
+Colours for single HUD elements: the game's setting can't do them. Elite Nexus's graphics hook can keep hostile red, friendly green and shield blue out of a theme (the switch under In the game), but can't yet give one element, such as the scanner, a colour of its own.	Цвета отдельных элементов HUD: настройка игры так не умеет. Графический хук Elite Nexus может оставить красный «враждебный», зелёный «дружественный» и синий «щит» вне темы (переключатель в «В игре»), но пока не может дать отдельному элементу, например сканеру, свой цвет.
+
+# --- Свет кокпита: состояния ---
+{key} is also {game},	{key} также {game},
+These are an earlier version's keys:	Это ключи более ранней версии:
+so the game runs without the hook: no dimmer.	поэтому игра работает без хука: затемнения нет.
+{key} is bound in your game controls too: {}.	{key} привязан и в управлении игры: {}.
+The game has been updated since ({version}, {}).	Игра обновилась после этого ({version}, {}).
+which isn't among its controls: pressing it does both.	которого нет среди её элементов управления: нажатие сработает дважды.
+3Dmigoto's d3d11.dll isn't in the game folder (renamed or deleted),	d3d11.dll от 3Dmigoto нет в папке игры (переименован или удалён),
+Couldn't check these keys against the control presets the game uses ({e}).	Не удалось сверить эти клавиши с пресетами управления игры ({e}).
+Pressing it does both, so give the game's action another key (Options › Controls in the game).	Нажатие сработает дважды, так что задайте действию игры другую клавишу («Параметры › Управление» в игре).
+the dimmer (and the HUD colour protection) stay off until Elite Nexus has found your game's shaders.	затемнение (и защита цветов HUD) не работают, пока Elite Nexus не найдёт шейдеры вашей игры.
+This install still uses the patterns of Elite Nexus 0.3.0, which the game runs on every shader it loads.	Эта установка всё ещё использует шаблоны Elite Nexus 0.3.0, которые игра применяет к каждому загружаемому шейдеру.
+If the update changed the light shader, the dimmer is off until you calibrate again; the game itself is fine either way.	Если обновление изменило шейдер света, затемнение не работает, пока вы не откалибруете снова; с самой игрой всё в порядке в любом случае.
+They crash the game when it loads the newer fleet carriers. The update replaces them with fixes for exactly the shaders the dimmer needs, found in one calibration.	Они роняют игру при загрузке новых авианосцев. Обновление заменяет их исправлениями именно для шейдеров, нужных затемнению, найденными за одну калибровку.
+the light kept was on F10, the game's screenshot key, so every screenshot changed it too. Save to move the keys to {}: F7 steps the light kept, F8 the reach, F9 switches it on and off.	сохраняемый свет был на F10, клавише скриншота игры, поэтому каждый скриншот его менял. «Сохранить» перенесёт клавиши на {}: F7 меняет сохраняемый свет, F8 — дальность, F9 включает и выключает.
 #plural	{} results	{} результат	{} результата	{} результатов
 #plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
 #plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
