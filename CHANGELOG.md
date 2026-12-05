@@ -8,6 +8,10 @@ the summary it opens with (the lines before its first group), with a link to the
 
 ### Added
 
+- **Russian game vocabulary**: item and material names come from the journals' own `*_Localised` fields, so a
+  commodity reads as the game names it (Тритий, Фосфор); systems, stations, ships and modules stay as the game writes
+  them. System states, economies, allegiances, ranks, blueprints, station types and career categories are named in
+  Russian too, and counted nouns take the right Russian form (1 прыжок, 3 прыжка, 11 прыжков).
 - **Russian interface**: **Settings › Language** switches the interface between English and Russian, and a machine
   whose system language is Russian opens in Russian by then. English stays the fallback: a string with no Russian
   row is drawn in English, so the translation lands page by page. Every page is translated — Dashboard, Market,
