@@ -2511,3 +2511,26 @@ Galaxy Map: Previous	Карта: назад
 Galaxy Map: Zoom	Карта: масштаб
 #plural	{} engineered	{} инж.	{} инж.	{} инж.
 #plural	{} ships	{} корабль	{} корабля	{} кораблей
+Hire Crew	Нанять экипаж
+Fire Crew	Уволить экипаж
+Assign Crew	Назначить экипаж
+Fighter Attack	Истребитель: атака
+Fighter Defend	Истребитель: защита
+Fighter Hold	Истребитель: удерживать
+Fighter Follow	Истребитель: следовать
+Cancel Docking	Отменить стыковку
+Toggle Landing Gear	Шасси
+Cargo Scoop Toggle	Грузовой захват
+Lights Toggle	Освещение
+Silent Running Toggle	Тихий режим
+Flight Assist Off	Ассистент полёта выкл.
+Interface Mode	Режим интерфейса
+Combat Mode	Боевой режим
+Deploy Weapons	Выпустить оружие
+Retract Weapons	Убрать оружие
+Fire Weapon	Огонь
+Throttle 0	Стоп
+Throttle 25	25 % тяги
+Throttle 50	50 % тяги
+Throttle 75	75 % тяги
+Throttle 100	Полная тяга
