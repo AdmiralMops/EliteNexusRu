@@ -81,14 +81,14 @@ fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
         let picked = tone::PRESETS.iter().position(|p| st.edit.normalized(&d) == p.tone.normalized(&d)).unwrap_or(usize::MAX);
         let icons = [icon::MONITOR, icon::SUN_DIM, icon::SLIDERS_HORIZONTAL];
         let options: Vec<widgets::Choice<usize>> =
-            tone::PRESETS.iter().enumerate().map(|(i, p)| widgets::Choice { value: i, icon: icons.get(i).copied().unwrap_or(icon::SLIDERS_HORIZONTAL), title: p.name, detail: p.note }).collect();
+            tone::PRESETS.iter().enumerate().map(|(i, p)| widgets::Choice { value: i, icon: icons.get(i).copied().unwrap_or(icon::SLIDERS_HORIZONTAL), title: crate::i18n::td(p.name), detail: crate::i18n::td(p.note) }).collect();
         if let Some(i) = widgets::choices(ui, picked, &options, 170.0)
             && let Some(p) = tone::PRESETS.get(i) {
                 st.edit = p.tone.normalized(&d);
             }
         ui.add_space(space::S12);
         group(ui, |g| {
-            let detail = format!("The game uses {}; lower means less glare around bright lights.", trim(d.glare));
+            let detail = tr!("The game uses {}; lower means less glare around bright lights.", trim(d.glare));
             g.row(crate::i18n::t("Glare from lights"), &detail, |ui| {
                 let mut v = f64::from(eff.glare);
                 if widgets::number_field(ui, &mut v, 0.0..=2.0, Steps::By(0.1), 2, "").on_hover_text("Frontier publishes no range for this value; players use 1.0.").changed() {
@@ -103,7 +103,7 @@ fn controls(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFile
             });
         });
         ui.add_space(space::S8);
-        widgets::disclosure(ui, &mut st.more, "Auto-exposure targets");
+        widgets::disclosure(ui, &mut st.more, crate::i18n::t("Auto-exposure targets"));
         if st.more {
             ui.add(egui::Label::new(role::SECONDARY.paragraph(tr!("The three points of the picture's brightness the auto-exposure is set from. What each one means isn't documented; the game uses {}.", list(&d.percentiles)))).wrap());
             ui.add_space(space::S8);
@@ -134,7 +134,7 @@ fn apply_bar(ui: &mut Ui, st: &mut GlareUi, file: &mut Option<Result<OverrideFil
     let d = st.defaults;
     // A file that can't be read is said at the top of the tab, and nothing is applied over it.
     let Ok(cur) = &st.current else { return };
-    ui.label(role::LABEL.text("In the game"));
+    ui.label(role::LABEL.text(crate::i18n::t("In the game")));
     ui.add_space(space::S8 - ui.spacing().item_spacing.y);
     let parts = if cur.is_default() { vec!["Its own values".to_string()] } else { describe(cur, &d) };
     widgets::badge_wrap(ui, parts.iter().map(|p| (p.as_str(), pal::TEXT)));
@@ -190,7 +190,7 @@ fn explain(ui: &mut Ui, defaults_from: Option<&str>) {
         );
     });
     let from = match defaults_from {
-        Some(p) => format!("The game's own values are read from {p}."),
+        Some(p) => tr!("The game's own values are read from {p}."),
         None => "The game's install wasn't found, so the values the game shipped with in 4.4 are shown as its own.".to_string(),
     };
     footnote(ui, &from);
@@ -218,7 +218,7 @@ fn curve_detail(d: &Defaults) -> String {
     if (dark - 1.0).abs() < 0.05 && (mid - 1.0).abs() < 0.05 {
         return "The game already uses this curve.".into();
     }
-    format!("Darks about {dark:.1}× and mid-tones {mid:.1}× as bright as with the game's curve; highlights the same.")
+    tr!("Darks about {dark:.1}× and mid-tones {mid:.1}× as bright as with the game's curve; highlights the same.")
 }
 
 fn near(a: &[f32; 3], b: &[f32; 3]) -> bool {

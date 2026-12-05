@@ -716,6 +716,7 @@ pub(super) fn points(ui: &mut Ui, look: crate::theme::Role, lines: &[&str]) {
 
 /// A heading inside a card, over a block of [`points`].
 pub(super) fn subhead(ui: &mut Ui, title: &str) {
+    let title = crate::i18n::td(title);
     widgets::block_gap(ui);
     ui.label(role::LABEL.text(title));
     ui.add_space(space::S8 - ui.spacing().item_spacing.y);

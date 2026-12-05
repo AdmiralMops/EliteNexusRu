@@ -36,6 +36,8 @@ TEXT_FNS = {
     "note", "warning", "header", "subhead", "chip", "pill", "link", "segmented", "tabs", "discardable",
     "settings_card", "row", "stacked", "switch", "figure_row", "figure", "field", "kv", "value",
     "caption", "title", "subtitle", "combo", "combo_row", "text_button", "icon_button", "paragraph",
+    # the app's own text helpers that take a list or a label and draw it
+    "points", "subhead", "labelled", "callout", "kv_line", "meter", "status_dot", "figure", "figure_row",
 }
 
 # `Label::new`, `RichText::new`: the owner decides, because `String::new` draws nothing.

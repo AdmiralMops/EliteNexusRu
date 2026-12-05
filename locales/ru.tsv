@@ -1437,6 +1437,39 @@ Highlight blue	Синий «выделение»
 White	Белый
 The HUD's orange, and every other colour the matrix moves with it.	Оранжевый HUD и все остальные цвета, которые двигаются вместе с ним.
 Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. "Keep hostile red, friendly green and shield blue" changes that, with Elite Nexus's graphics hook.	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. Это меняет «Сохранять красный враждебный, зелёный дружественный и синий щит» вместе с графическим хуком Elite Nexus.
+
+# --- Блики и засветка ---
+Bloom, in the game's Graphics options, sets how much bright lights glow; Off removes that glow altogether.	Bloom в настройках графики игры задаёт, насколько ярко светятся огни; «Выкл.» убирает свечение совсем.
+Glare compensation: lower values reduce the peak brightness of glare from lights (CMDR Morbad, Frontier forums).	Компенсация бликов: меньшие значения снижают пиковую яркость бликов от света (CMDR Morbad, форумы Frontier).
+The cockpit lamps keep their own brightness here: the game has no setting for them. The Cockpit lights tab dims them.	Лампы кокпита сохраняют свою яркость: у игры нет для них настройки. Их приглушает вкладка «Свет кокпита».
+It can't be switched off. What players change instead is how much glare bright lights produce and the shape of the tone curve, with the values on the left.	Отключить это нельзя. Игроки меняют вместо этого силу бликов от ярких огней и форму тоновой кривой — значения слева.
+Odyssey's auto-exposure (brightness adaptation) reacts to the cockpit's own lights: with a bright dashboard in view, everything outside is drawn darker. Commanders have reported it on Frontier's feedback thread since 2021.	Автоэкспозиция Odyssey (адаптация яркости) реагирует на свет самого кокпита: при яркой панели в поле зрения всё снаружи рисуется темнее. Командиры сообщают об этом в теме отзывов Frontier с 2021 года.
+Game default	Как в игре
+The values the game ships with.	Значения, с которыми поставляется игра.
+Less glare	Меньше бликов
+Glare compensation down to 1.0. CMDR Morbad, Frontier forums, Feb 2022: the brightness adaptation can't be switched off, but turning this down reduces the peak brightness of glare from lights.	Компенсация бликов до 1.0. CMDR Morbad, форумы Frontier, февраль 2022: адаптацию яркости отключить нельзя, но меньшее значение снижает пиковую яркость бликов от света.
+Morbad's Odyssey tweak	Настройка Odyssey от Morbad
+Posted by CMDR Morbad on the Frontier forums in May 2021 for commanders who found Odyssey too bright and washed out: less glare, different auto-exposure targets and the standard ACES curve.	Опубликовано CMDR Morbad на форумах Frontier в мае 2021 для командиров, которым Odyssey казалась слишком яркой и блёклой: меньше бликов, другие цели автоэкспозиции и стандартная кривая ACES.
+Its own values	Свои значения
+
+Auto-exposure targets	Цели автоэкспозиции
+The game uses {}; lower means less glare around bright lights.	Игра использует {}; меньше — значит меньше бликов вокруг ярких огней.
+Darks about {dark:.1}× and mid-tones {mid:.1}× as bright as with the game's curve; highlights the same.	Тёмные участки примерно в {dark:.1}× и средние тона в {mid:.1}× ярче, чем с кривой игры; светлые — так же.
+Standard ACES curve: the widely used filmic curve. Compared with the game's own it draws darks and mid-tones brighter and leaves highlights alone, which offsets some of the darkening.	Стандартная кривая ACES: широко используемая плёночная кривая. По сравнению с игровой она рисует тёмные и средние тона ярче, а светлые не трогает, что отчасти компенсирует затемнение.
+These are the game's own tone-mapping values (HDRNode_Reference). Frontier doesn't document them, so treat them as an experiment: if you don't like the result, pick Game default and apply.	Это собственные значения тональной компрессии игры (HDRNode_Reference). Frontier их не документирует, так что считайте это экспериментом: если результат не нравится, выберите «Как в игре» и примените.
+
+The game's own values are read from {p}.	Собственные значения игры читаются из {p}.
+
+# --- Свет кокпита: пояснения ---
+The game has no setting for its cockpit lights. 3Dmigoto, a Direct3D 11 hook that sits next to the game, lets Elite Nexus change one step of how the game lights the cockpit: lights within the reach of your eyes keep only part of their light.	У игры нет настройки для света кокпита. 3Dmigoto — хук Direct3D 11, который ставится рядом с игрой, — позволяет Elite Nexus изменить один шаг того, как игра освещает кокпит: свет в пределах досягаемости ваших глаз сохраняет лишь часть яркости.
+Only the cockpit's own lights change. Stations, carriers, planets, the HUD and everything else stay exactly as the game draws them.	Меняется только свет самого кокпита. Станции, авианосцы, планеты, HUD и всё остальное остаются точно такими, как рисует игра.
+Calibration: for one session the game records the shaders it loads; Elite Nexus finds the light shader among them by what its code looks like and keeps a fix for exactly that shader, by its fingerprint. In the game, 3Dmigoto only swaps that one shader: every other shader, including ones the game adds later (new ships, new carriers), is left alone.	Калибровка: за один сеанс игра записывает загружаемые шейдеры; Elite Nexus находит среди них шейдер света по виду его кода и хранит исправление именно для него, по отпечатку. В игре 3Dmigoto подменяет только этот шейдер: все остальные, включая добавленные игрой позже (новые корабли, новые авианосцы), не трогаются.
+After a game update that changes the light shader, the fingerprint no longer matches: the dimmer simply stays off until you calibrate again, and Elite Nexus tells you when the game has been updated. The game is never affected.	После обновления игры, меняющего шейдер света, отпечаток перестаёт совпадать: затемнение просто не работает, пока вы не откалибруете снова, и Elite Nexus сообщает, что игра обновилась. Сама игра не затрагивается.
+The fixes are made on your PC from your game and never leave it.	Исправления делаются на вашем компьютере из вашей игры и никуда не уходят.
+Settings saved here apply the next time the game starts; F9, F7 and F8 change them while you play, and the game gets those presses too.	Сохранённые здесь настройки применятся при следующем запуске игры; F9, F7 и F8 меняют их во время игры, и игра тоже получает эти нажатия.
+The same install is the graphics hook HUD colours needs to keep hostile red, friendly green and shield blue out of a theme. If you only want that, switch the dimmer off here.	Эта же установка — графический хук, нужный цветам HUD, чтобы красный «враждебный», зелёный «дружественный» и синий «щит» оставались вне темы. Если нужно только это, отключите затемнение здесь.
+It can't run alongside EDHM or another 3Dmigoto mod: they all need the game's d3d11.dll.	Он не работает вместе с EDHM или другим модом на 3Dmigoto: всем им нужен d3d11.dll игры.
+Frontier tolerates mods like this but has never approved them.	Frontier терпит такие моды, но никогда их не одобряла.
 #plural	{} results	{} результат	{} результата	{} результатов
 #plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
 #plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
