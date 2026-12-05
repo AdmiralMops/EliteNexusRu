@@ -956,7 +956,7 @@ fn topic(ui: &mut Ui, t: &Topic) {
         ui.horizontal(|ui| {
             ui.spacing_mut().item_spacing.x = space::S12;
             widgets::icon_tile(ui, t.icon, 36.0, pal::TEXT);
-            ui.label(role::PANEL_TITLE.text(t.title));
+            ui.label(role::PANEL_TITLE.text(crate::i18n::td(t.title)));
         });
         ui.add_space(space::S12);
         ui.add(Label::new(role::BODY.paragraph(t.lead)).wrap());
