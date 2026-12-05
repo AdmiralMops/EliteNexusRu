@@ -2468,3 +2468,6 @@ Small	Малая
 At your carrier 	У вашего авианосца 
 At your squadron's carrier 	У авианосца вашей эскадрильи 
 At 	В 
+Engineering	Инженерия
+Fleet	Флот
+#plural	{} engineers unlocked	{} инженер открыт	{} инженера открыто	{} инженеров открыто

@@ -107,7 +107,7 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             }
             widgets::block_gap(ui);
             let n = c.unlocked_engineers().count();
-            let unlocked = if n == 1 { "1 engineer unlocked".to_string() } else { format!("{n} engineers unlocked") };
+            let unlocked = tr!("{} engineers unlocked", n as i64);
             if widgets::card_footer(ui, &format!("{} {unlocked}", icon::WRENCH), "Engineering") {
                 *goto = Some(Goto::Engineers);
             }
