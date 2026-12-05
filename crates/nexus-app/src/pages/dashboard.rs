@@ -549,7 +549,7 @@ fn ranks(ui: &mut Ui, c: &Commander) {
                     None => (0.0, "—".to_string(), "Promoted since the game last reported your progress: it does again when you next log in.".to_string()),
                 }
             };
-            rank_row(ui, k.label(), c.rank_name(k), frac, &pct, &tip, with_bar);
+            rank_row(ui, crate::i18n::td(k.label()), crate::i18n::td(c.rank_name(k)), frac, &pct, &tip, with_bar);
         }
     });
 }
