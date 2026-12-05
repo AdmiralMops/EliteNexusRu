@@ -655,7 +655,7 @@ fn here(ui: &mut Ui, gs: &GameState) {
                 if !signals.is_empty() {
                     // Set apart from the system's own facts by a wider gap.
                     ui.add_space(space::S8);
-                    ui.label(role::LABEL.text("Seen in your scans here"));
+                    ui.label(role::LABEL.text(crate::i18n::t("Seen in your scans here")));
                     for s in &signals {
                         widgets::badge(ui, s, pal::TEXT);
                     }
