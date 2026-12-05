@@ -5133,7 +5133,7 @@ fn market_line(lead: &str, s: &StationInfo) -> ListLine {
     if s.market_updated_unix <= 0 {
         return ListLine { text: format!("{lead}no market in the database"), dot: None };
     }
-    ListLine { text: format!("{lead}{} goods · {}", s.commodity_count, widgets::age_text(age_secs(s.market_updated_unix))), dot: Some(age(s.market_updated_unix).1) }
+    ListLine { text: format!("{lead}{} · {}", tr!("{} goods", s.commodity_count as i64), widgets::age_text(age_secs(s.market_updated_unix))), dot: Some(age(s.market_updated_unix).1) }
 }
 
 /// A plain line under a name in the list.
@@ -5242,7 +5242,7 @@ fn station_search(ui: &mut Ui, db: &GalaxyDb, st: &mut MarketUi) -> Option<u64> 
             .iter()
             .filter(|s| s.name.to_lowercase().starts_with(&q))
             .map(|s| {
-                let what = if s.market_updated_unix > 0 { format!("{} goods", s.commodity_count) } else { "no market".to_string() };
+                let what = if s.market_updated_unix > 0 { tr!("{} goods", s.commodity_count as i64) } else { "no market".to_string() };
                 Suggestion { text: label(s), detail: what, starred: false }
             })
             .collect()

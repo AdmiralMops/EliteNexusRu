@@ -570,7 +570,7 @@ fn career_activities(ui: &mut Ui, gs: &GameState, c: &Career) {
     // What has nothing yet, above the cards rather than loose under them.
     if !quiet.is_empty() {
         let names: Vec<&str> = quiet.iter().map(|a| a.title).collect();
-        quiet_line(ui, &format!("Nothing counted yet for {}.", names.join(", ")));
+        quiet_line(ui, &tr!("Nothing counted yet for {}.", names.join(", ")));
     }
     widgets::masonry(ui, 3, 290.0, &shown, |ui, a| activity_card(ui, gs, a));
 }
