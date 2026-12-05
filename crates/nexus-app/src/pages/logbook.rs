@@ -220,7 +220,7 @@ fn activity(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     find(ui, &mut st.filter, "Find", "Matches a line's words (a system, a station, a ship, what happened) and the journal event behind it (FSDJump, Docked, MarketSell…)", "A system, a station, what happened");
     let needle = Needle::new(&st.filter);
     let rows: Vec<&FeedItem> = gs.feed.iter().rev().filter(|x| needle.finds(&x.text) || needle.finds(&x.event)).collect();
-    let fact = format!("The latest {}, back to {}.", plural(gs.feed.len(), "line", "lines"), date(oldest.ts));
+    let fact = tr!("The latest {}, back to {}.", plural(gs.feed.len(), "line", "lines"), date(oldest.ts));
     let what = crate::i18n::t("What happened in the game, newest first, as the Dashboard's Activity tells it. Every event has the whole of your journals.");
     results(ui, "logbook.activity", what, &fact, &plural(rows.len(), "line", "lines"));
     if rows.is_empty() {
@@ -558,7 +558,7 @@ fn travel(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let needle = Needle::new(&st.filter);
     let rows: Vec<_> = h.jumps.iter().rev().filter(|j| needle.finds(&j.system)).collect();
     let what = "Every jump in your journals, newest first: your ship's, with how far it went and the fuel it used, and a fleet carrier's while you were docked on it.";
-    results(ui, "logbook.travel", what, &format!("Back to {}.", date(first.ts)), &plural(rows.len(), "jump", "jumps"));
+    results(ui, "logbook.travel", what, &tr!("Back to {}.", date(first.ts)), &plural(rows.len(), "jump", "jumps"));
     if rows.is_empty() {
         nothing_matches(ui, &format!("You haven't jumped to a system with {} in its name.", quoted(&st.filter)));
         return;
@@ -620,7 +620,7 @@ fn docking(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let needle = Needle::new(&st.filter);
     let rows: Vec<_> = docks.iter().rev().filter(|d| needle.finds(&d.station) || needle.finds(&d.system)).collect();
     let what = "Every time you docked, newest first: stations, outposts, settlements and fleet carriers.";
-    results(ui, "logbook.docking", what, &format!("Back to {}.", date(first.ts)), &plural(rows.len(), "dock", "docks"));
+    results(ui, "logbook.docking", what, &tr!("Back to {}.", date(first.ts)), &plural(rows.len(), "dock", "docks"));
     if rows.is_empty() {
         nothing_matches(ui, &format!("You haven't docked at a station, or in a system, with {} in its name.", quoted(&st.filter)));
         return;
@@ -710,7 +710,7 @@ fn ledger(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     }
     let side = |v: i64, way: &str| if v == 0 { format!("nothing {way}") } else { format!("{} {way}", signed_credits(v)) };
     // How far back, and what those listed come to, are facts that stay when the explanation is closed.
-    let mut fact = format!("Back to {}. Those listed come to {} and {}", date(first.ts), side(earned, "in"), side(spent, "out"));
+    let mut fact = tr!("Back to {}. Those listed come to {} and {}", date(first.ts), side(earned, "in"), side(spent, "out"));
     if moved > 0 {
         fact.push_str(&format!(", besides {} moved between you and your carrier", widgets::short_credits(moved)));
     }
