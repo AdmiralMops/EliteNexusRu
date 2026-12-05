@@ -88,6 +88,32 @@ pub fn current() -> Language {
 }
 
 /// Draws the interface in `language` from the next frame on, unless `--language` overrode it.
+/// Teaches the journal feed the few sentences the model builds itself (docked, jumps, location).
+fn install_phrases() {
+    let _ = nexus_model::state::locale::set(|before, system, after| {
+        if !is_russian() {
+            return None;
+        }
+        if let Some(rest) = before.strip_prefix("Docked at ") {
+            if let Some(station) = rest.strip_suffix(" in ") {
+                return Some(format!("Стыковка: {station} · {system}"));
+            }
+        }
+        if let Some(rest) = before.strip_prefix("Undocked from ") {
+            if let Some(station) = rest.strip_suffix(" in ") {
+                return Some(format!("Отстыковка от {station} · {system}"));
+            }
+        }
+        if before == "Carrier jumped to " {
+            return Some(format!("Авианосец прыгнул в {system}"));
+        }
+        if before == "In " {
+            return Some(format!("В {system}{after}"));
+        }
+        None
+    });
+}
+
 pub fn set(language: Language) {
     let language = OVERRIDE.get().copied().unwrap_or(language);
     store(language);
@@ -95,6 +121,7 @@ pub fn set(language: Language) {
 
 /// The one place the language is written down: the flag, and the number format that goes with it.
 fn store(language: Language) {
+    install_phrases();
     CURRENT.store(u8::from(language == Language::Russian), Ordering::Relaxed);
     // Russian groups thousands with a space: 51 294, not 51,294.
     nexus_data::names::set_group_separator(if language == Language::Russian { ' ' } else { ',' });

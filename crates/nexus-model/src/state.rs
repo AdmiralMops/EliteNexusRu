@@ -190,7 +190,7 @@ impl GameState {
 
     /// A feed line about a system: `before`, the system's name, then `after`.
     fn feed_in(&mut self, ts: Timestamp, event: &str, before: &str, system: &str, after: &str) {
-        let text = format!("{before}{system}{after}");
+        let text = crate::state::locale::line(before, system, after).unwrap_or_else(|| format!("{before}{system}{after}"));
         let system = (!system.is_empty()).then(|| system.to_string());
         self.push_feed(FeedItem { ts, event: event.to_string(), text, system_at: if system.is_some() { before.len() } else { 0 }, system });
     }
@@ -1648,5 +1648,26 @@ impl Model {
         if let Some(gs) = self.active_mut() {
             gs.apply_companion(c, live, alerts);
         }
+    }
+}
+
+/// How the app turns a feed line into another language: `before`, the system's name and `after`, back as one line.
+pub mod locale {
+    use std::sync::RwLock;
+
+    type Line = fn(&str, &str, &str) -> Option<String>;
+
+    static HOOK: RwLock<Option<Line>> = RwLock::new(None);
+
+    /// Installs the translator (the app's interface language decides it).
+    pub fn set(hook: Line) {
+        if let Ok(mut held) = HOOK.write() {
+            *held = Some(hook);
+        }
+    }
+
+    /// The line in the interface's language, or none when it has no row for it.
+    pub fn line(before: &str, system: &str, after: &str) -> Option<String> {
+        HOOK.read().ok().and_then(|held| *held).and_then(|f| f(before, system, after))
     }
 }
