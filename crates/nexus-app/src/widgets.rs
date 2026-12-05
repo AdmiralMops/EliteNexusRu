@@ -4126,7 +4126,7 @@ fn stat_strip(ui: &mut Ui, s: &StatStrip<'_>) {
     let shown = card_frame().inner_margin(pad).show(ui, |ui| {
         ui.set_width(ui.available_width());
         let width = ui.available_width();
-        let title = ui.painter().layout_no_wrap(s.title.to_owned(), role::HEADING.font(), pal::TEXT);
+        let title = ui.painter().layout_no_wrap(crate::i18n::td(s.title).to_owned(), role::HEADING.font(), pal::TEXT);
         let chip_sizes: Vec<Vec2> = s.chips.iter().map(|(t, _)| badge_size(ui, t)).collect();
         let lead_w = title.size().x + chip_sizes.iter().map(|c| space::S8 + c.x).sum::<f32>();
         let lead_h = chip_sizes.iter().map(|c| c.y).fold(title.size().y, f32::max);
@@ -4170,7 +4170,7 @@ fn stat_strip(ui: &mut Ui, s: &StatStrip<'_>) {
         // The title and its chips, centred on the first row.
         let mut lead_ui = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_size(row1.min, Vec2::new(lead_w + 1.0, row1_h))).layout(Layout::left_to_right(Align::Center)));
         lead_ui.spacing_mut().item_spacing.x = space::S8;
-        lead_ui.add(egui::Label::new(role::HEADING.text(s.title)).selectable(false));
+        lead_ui.add(egui::Label::new(role::HEADING.text(crate::i18n::td(s.title))).selectable(false));
         for (text, tip) in &s.chips {
             let r = badge(&mut lead_ui, text, pal::TEXT);
             if !tip.is_empty() {
