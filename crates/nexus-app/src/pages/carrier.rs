@@ -89,9 +89,9 @@ fn kind_icon(kind: CarrierKind) -> &'static str {
 /// What the jump card says while no jump is scheduled: its heading, and what shows there and where it comes from.
 pub fn jump_idle(kind: CarrierKind) -> (&'static str, &'static str) {
     if kind == CarrierKind::Squadron {
-        ("No jump you scheduled", SQUADRON_JUMPS)
+        (crate::i18n::t("No jump you scheduled"), SQUADRON_JUMPS)
     } else {
-        ("No jump scheduled", "Schedule a jump in the carrier management screen: the countdown, and the cooldown after the jump, show here.")
+        (crate::i18n::t("No jump scheduled"), crate::i18n::t("Schedule a jump in the carrier management screen: the countdown, and the cooldown after the jump, show here."))
     }
 }
 
@@ -103,7 +103,7 @@ pub fn jump_timer(ui: &mut Ui, kind: CarrierKind, c: &Carrier) {
     let squadron = kind == CarrierKind::Squadron;
     let Some(t) = c.jump_timer(now) else {
         let (heading, text) = jump_idle(kind);
-        widgets::badge_dot(ui, "Ready", pal::GOOD);
+        widgets::badge_dot(ui, crate::i18n::t("Ready"), pal::GOOD);
         ui.add_space(space::S12 - ui.spacing().item_spacing.y);
         ui.add(Label::new(role::HEADING.text(heading)).wrap());
         para(ui, text);
@@ -549,7 +549,7 @@ fn orders_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier) {
     };
     widgets::panel(ui, "Market orders", &note, |_| {}, |ui| {
         if n == 0 {
-            ui.label(role::SECONDARY.text(if squadron { "No orders you set." } else { "No orders recorded." }));
+            ui.label(role::SECONDARY.text(if squadron { crate::i18n::t("No orders you set.") } else { crate::i18n::t("No orders recorded.") }));
         } else {
             widgets::table(ui, "carrier-orders", |t| {
                 t.vscroll(false)
