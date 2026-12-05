@@ -157,7 +157,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                 widgets::figure_row(ui, &[widgets::Figure::new(&r.totals.bound_actions.to_string(), "Actions bound"), widgets::Figure::new(&r.totals.bindings.to_string(), "Bindings")]);
                 widgets::card_bottom(ui, |ui| {
                     widgets::block_gap(ui);
-                    ui.scope(|ui| footnote(ui, READ_ONLY)).response.on_hover_text(loaded.dir.dir.display().to_string());
+                    ui.scope(|ui| footnote(ui, crate::i18n::td(READ_ONLY))).response.on_hover_text(loaded.dir.dir.display().to_string());
                 });
             });
         });
