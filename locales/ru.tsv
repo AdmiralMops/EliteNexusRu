@@ -2721,3 +2721,13 @@ Docked here · {}	Пристыкован здесь · {}
 No prices yet	Цен пока нет
 The database has no prices for this market. They arrive when a commander who shares data opens it, or when you do.	В базе нет цен для этого рынка. Они появятся, когда его откроет командир, делящийся данными, или вы сами.
 {n} of {MAX_TILES} open	{n} из {MAX_TILES} открыто
+{}, estimated from your scans	{}, оценка по вашим сканам
+{} unsold in {}	{} непродано в {}
+{} · {} first logged	{} · {} за первое открытие
+{} planets · {species} · up to {} if first logged	{} планет · {species} · до {} за первое открытие
+Distance	Расстояние
+From star	От звезды
+Gravity	Гравитация
+Chance	Шанс
+If first logged	За первое открытие
+Last data	Последние данные

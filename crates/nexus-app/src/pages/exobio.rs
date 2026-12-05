@@ -243,7 +243,7 @@ fn bonus_hunt(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_spa
     widgets::filter_card(ui, |f| {
         f.field(crate::i18n::t("Species"), crate::i18n::t("Species worth 10 M Cr or more, the most valuable first, with what each pays the first to log it"), |ui| {
             if let Some(cur) = cur {
-                let picked = format!("{} · {} first logged", cur.name, short_credits(nexus_data::bio_predict::payout(cur.value, true)));
+                let picked = tr!("{} · {} first logged", cur.name, short_credits(nexus_data::bio_predict::payout(cur.value, true)));
                 widgets::select(ui, "untouched-species", &picked, 300.0, |ui| {
                     for (i, s) in targets.iter().enumerate() {
                         ui.selectable_value(&mut st.target, i, tr!("{} · {} ({} first logged)", s.name, short_credits(s.value), short_credits(nexus_data::bio_predict::payout(s.value, true))));
@@ -549,7 +549,7 @@ fn bonus_tour(gs: &GameState, species: &str, list: &[&Candidate]) -> PlannedRout
             value: c.value_first_logged.max(0) as u64,
         })
         .collect();
-    let summary = format!("{} planets · {species} · up to {} if first logged", list.len(), short_credits(total));
+    let summary = tr!("{} planets · {species} · up to {} if first logged", list.len(), short_credits(total));
     tours::tour_through("Bonus hunt", summary, gs.location.star_pos, tours::jump_range(gs), stops)
 }
 

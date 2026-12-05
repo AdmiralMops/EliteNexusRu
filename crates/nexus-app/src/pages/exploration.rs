@@ -253,7 +253,7 @@ fn heading_name(ui: &mut Ui, name: &str) {
 /// "You're here", or when you last were.
 fn where_line(sys: Option<&SystemScan>, here: bool) -> String {
     match sys {
-        _ if here => "You're here".to_string(),
+        _ if here => crate::i18n::t("You're here").to_string(),
         Some(s) => format!("Last visit {}", s.last_visit.to_local_string("%d %b %H:%M")),
         None => String::new(),
     }
@@ -941,7 +941,7 @@ fn value_card(ui: &mut Ui, gs: &GameState, sys: &SystemScan) -> Option<Tab> {
     let mut to = None;
     widgets::card(ui, crate::i18n::t("Value"), |ui| {
         let v = sys.value();
-        widgets::hero(ui, &short_credits(v), &format!("{}, estimated from your scans", widgets::credits(v)), None);
+        widgets::hero(ui, &short_credits(v), &tr!("{}, estimated from your scans", widgets::credits(v)), None);
         widgets::block_gap(ui);
         let potential = short_credits(sys.potential_value());
         let planets = sys.bodies.values().filter(|b| b.kind == BodyKind::Planet && b.has_scan).count();
@@ -961,7 +961,7 @@ fn value_card(ui: &mut Ui, gs: &GameState, sys: &SystemScan) -> Option<Tab> {
         let ex = &gs.exploration;
         let n = ex.unsold().count();
         to = if n > 0 {
-            let note = format!("{} unsold in {}", short_credits(ex.unsold_value()), count(n, "system", "systems"));
+            let note = tr!("{} unsold in {}", short_credits(ex.unsold_value()), count(n, "system", "systems"));
             widgets::card_footer(ui, &note, "Unsold data").then_some(Tab::Unsold)
         } else {
             widgets::card_footer(ui, "Nothing unsold", "History").then_some(Tab::History)
@@ -1003,7 +1003,7 @@ fn worth_card(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body]) {
                         ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                             let state = match (b.kind, b.mapped) {
                                 (BodyKind::Planet, true) => " · mapped",
-                                (BodyKind::Planet, false) => " · if mapped",
+                                (BodyKind::Planet, false) => " · если нанесено",
                                 _ => "",
                             };
                             two_lines(ui, b.short_name(&sys.name), &format!("{}{state}", type_label(b)));
