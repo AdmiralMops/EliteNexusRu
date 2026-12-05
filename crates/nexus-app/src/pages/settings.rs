@@ -356,7 +356,7 @@ fn journal(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let (dot, phase) = match &st.phase {
         Phase::Starting => (pal::GRAY, "Starting".to_string()),
         Phase::Loading { done, total } => (pal::BLUE, format!("Loading {done} of {total}")),
-        Phase::Live => (pal::GOOD, "Live".to_string()),
+        Phase::Live => (pal::GOOD, crate::i18n::t("Live").to_string()),
         Phase::Error(_) => (pal::BAD, "Error".to_string()),
     };
     widgets::settings_card(
@@ -390,9 +390,9 @@ fn journal(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
                 note(g, Tone::Danger, e);
             }
             let folder = st.journal_dir.as_ref().map(|p| p.display().to_string()).unwrap_or_else(|| "Not found".into());
-            path_row(g, "Folder", &folder);
+            path_row(g, crate::i18n::t("Folder"), &folder);
             if let Some(file) = &st.current_file {
-                path_row(g, "Following", file);
+                path_row(g, crate::i18n::t("Following"), file);
             }
             g.stacked(crate::i18n::t("Custom journal folder"), crate::i18n::t("Empty: Elite Nexus finds the folder by itself."), |ui| journal_setup(ui, cx));
             if !st.errors.is_empty() {
@@ -722,7 +722,7 @@ fn game_folder(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let found = st.game_found.as_ref().map(|(_, f)| f.as_slice()).unwrap_or_default();
     let in_use = folders::game_folder_text(found);
     let mut entered = None;
-    let (dot, state) = if in_use.is_some() { (pal::GOOD, "Found") } else { (pal::WARN, "Not found") };
+    let (dot, state) = if in_use.is_some() { (pal::GOOD, crate::i18n::t("Found")) } else { (pal::WARN, "Not found") };
     widgets::settings_card(
         ui,
         crate::i18n::t("Game"),
@@ -730,7 +730,7 @@ fn game_folder(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             widgets::title_state(ui, dot, state);
         },
         |g| {
-            path_row(g, "Game folder", in_use.as_deref().unwrap_or("Not found"));
+            path_row(g, crate::i18n::t("Game folder"), in_use.as_deref().unwrap_or(crate::i18n::t("Not found")));
             let current = cx.settings.game_dir.clone();
             g.stacked(crate::i18n::t("Custom game folder"), crate::i18n::t("HUD & cockpit and the game's built-in control presets (Bindings) need it."), |ui| {
                 entered = st.game.line(ui, "game", &current, "Found automatically", "Elite Dangerous's folder");
