@@ -2480,3 +2480,32 @@ this session	за этот сеанс
 large	большая
 medium	средняя
 small	малая
+Select Target's Modules	Модули цели
+Target Next Module	Следующий модуль цели
+Target Previous Module	Предыдущий модуль цели
+Subsystem: Power Plant	Подсистема: энергоустановка
+Subsystem: Drives	Подсистема: двигатели
+Subsystem: FSD	Подсистема: ПСД
+Subsystem: Life Support	Подсистема: жизнеобеспечение
+Subsystem: Power Distributor	Подсистема: распределитель
+Subsystem: Sensors	Подсистема: сенсоры
+Subsystem: Weapons	Подсистема: оружие
+Cycle Next Hostile	Следующий враг
+Cycle Previous Hostile	Предыдущий враг
+Target Wingman 1	Ведомый 1
+Wing: Nav Lock	Крыло: захват курса
+Wing: Invite	Крыло: пригласить
+Wing: Leave	Крыло: покинуть
+Crew: Invite	Экипаж: пригласить
+Crew: Remove	Экипаж: убрать
+Crew: SRV	Экипаж: SRV
+Crew: Fighter	Экипаж: истребитель
+Open Comms	Открыть связь
+Quick Comms Wheel	Колесо быстрых сообщений
+Emote Wheel	Колесо эмоций
+Interact With Panel	Взаимодействие с панелью
+Holo-Me	Голо-Я
+Social Menu	Меню общения
+Galaxy Map: Next	Карта: далее
+Galaxy Map: Previous	Карта: назад
+Galaxy Map: Zoom	Карта: масштаб
