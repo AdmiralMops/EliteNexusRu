@@ -1221,6 +1221,120 @@ Frontier publishes no range for this value; players use 1.0.	Frontier не пу�
 Changes the whole picture, not only the cockpit: space, stations and planets too.	Меняет всю картинку, а не только кокпит: космос, станции и планеты тоже.
 it reads these values only when it starts, so quit to the desktop and start it again.	она читает эти значения только при запуске, поэтому выйдите в рабочий стол и запустите снова.
 The three points of the picture's brightness the auto-exposure is set from. What each one means isn't documented; the game uses {}.	Три точки яркости картинки, по которым настраивается автоэкспозиция. Что каждая значит — не документировано; игра использует {}.
+
+# --- Набор UI: компоненты ---
+Busy	Занято
+Kinds	Виды
+Roles	Роли
+Space	Пространство
+Badges	Значки
+Charts	Графики
+Fields	Поля
+Meters	Индикаторы
+States	Состояния
+Wanted	В розыске
+Buttons	Кнопки
+Corners	Углы
+Loading	Загрузка
+Meaning	Значение
+Choosing	Выбор
+Patterns	Шаблоны
+Surfaces	Поверхности
+Reconnect	Переподключиться
+Plot route	Проложить маршрут
+A short one	Короткая
+Copy Orrere	Копировать Orrere
+Figure rows	Ряды показателей
+Hull at 18%.	Корпус на 18 %.
+Showing data	Данные показаны
+{} Copy build	{} Копировать сборку
+Colour choices	Выбор цвета
+Upload to EDDN	Отправлять в EDDN
+A settings card	Карточка настроек
+Docking unknown	Стыковка неизвестна
+First logged ×5	Первое открытие ×5
+Monospaced well	Моноширинный блок
+Space and shape	Пространство и форма
+Tabular figures	Табличные цифры
+Text and accent	Текст и акцент
+Tables and lists	Таблицы и списки
+Pads L8 · M4 · S4	Площадки L8 · M4 · S4
+Segmented control	Сегментированный переключатель
+Figures and badges	Показатели и значки
+Telling you things	Сообщения
+at rest and copied	в покое и скопировано
+Filters and results	Фильтры и результаты
+on a board of names	на доске имён
+A long list in a card	Длинный список в карточке
+EDDN isn't connected.	EDDN не подключён.
+Hero figure and footer	Главный показатель и подвал
+Names, freshness, rows	Имена, свежесть, строки
+Summary beside a table	Сводка рядом с таблицей
+With its amount beside it	С суммой рядом
+Data colours (charts only)	Цвета данных (только графики)
+Callouts, links, icon tiles	Выноски, ссылки, плитки значков
+Toast, tooltip, source note	Тост, подсказка, пометка об источнике
+Sold, cashed in or handed in	Продано, обналиченo или сдано
+
+# --- Набор UI: описания ---
+Include mapped, never sampled	Включить нанесённые, но не отобранные
+The smallest pad your ship fits	Наименьшая площадка, подходящая кораблю
+3 systems: only the room it needs	3 системы: только нужное место
+Facts, meters, chips at the bottom	Факты, индикаторы, метки внизу
+The same, closed while the work runs	То же, закрыто, пока идёт работа
+Amount, none to most (pal::data::HEAT)	Количество, от нуля до максимума (pal::data::HEAT)
+Series, in this order (pal::data::SERIES)	Ряды, в этом порядке (pal::data::SERIES)
+24 systems: 200 pt at most, it scrolls inside	24 системы: не более 200 пт, прокрутка внутри
+A control under its label, outside a filter card	Элемент под подписью, вне карточки фильтров
+A change in the colour that says which way it went	Изменение цветом, показывающее направление
+In a grid (widgets::kv): no hairlines, values left	Сеткой (widgets::kv): без линий, значения слева
+Bars use a log scale: 10× is halfway, 100× is full.	Полосы в логарифмической шкале: 10× — половина, 100× — вся.
+The closed note's icon on its own, for a compact row	Значок закрытой пометки отдельно, для плотной строки
+A link goes to another page or tab; an action is a button	Ссылка ведёт на другую страницу или вкладку; действие — кнопка
+One hero figure a view at most; the change says over when	Не больше одного главного показателя на экран; изменение говорит, за что
+Searches the local database: the whole galaxy if you like	Ищет в локальной базе: всю галактику, если хотите
+In and out either side of the baseline (IN, OUT, BASELINE)	Приход и расход по обе стороны базовой линии (IN, OUT, BASELINE)
+Icon tiles: 28 in a table, 30 in a feed, 36 beside two lines	Плитки значков: 28 в таблице, 30 в ленте, 36 рядом с двумя строками
+Plot one above, or in the game's galaxy map: either shows here.	Проложите выше или в карте галактики игры: любой появится здесь.
+A system name. Suggestions come from systems you and EDDN have seen.	Имя системы. Подсказки берутся из систем, которые видели вы и EDDN.
+From 980 pt of card the table sits beside the summary; below, under it	От 980 пт карточки таблица стоит рядом со сводкой; ниже — под ней
+Prices stop updating until it reconnects; what you see is from 18 h ago.	Цены не обновляются до переподключения; видите данные 18-часовой давности.
+theme::space, on a 4-pt base. Cards pad CARD_PAD and sit CARD_GAP apart.	theme::space, шаг 4 пт. Карточки с отступом CARD_PAD и промежутком CARD_GAP.
+A small island at the top of the game's screen that says what's going on.	Небольшой островок вверху экрана игры, который говорит, что происходит.
+A tooltip as egui draws one today: the canvas's is 12 pt on CARD_HI, 240 wide	Подсказка, как её рисует egui: на холсте 12 пт на CARD_HI, шириной 240
+theme::corner: smaller things get smaller corners, so nested shapes stay concentric.	theme::corner: мелкие элементы получают меньшие радиусы, чтобы вложенные фигуры оставались концентричными.
+Stepper: the one number field, here stepping a count by 1 (number_field, whole_field)	Счётчик: единственное числовое поле, здесь шаг на 1 (number_field, whole_field)
+A form's row (Navigation's planners): fields 36 high, numbers you can type, drag or step	Строка формы (планировщики «Навигации»): поля высотой 36, числа можно вводить, тянуть или шагать
+Rows straight on the card: title, one line saying what it does, the control at the right.	Строки прямо на карточке: заголовок, одна строка о назначении, элемент справа.
+Spacing on a 4-pt base, and corners that nest: the smaller a thing, the smaller its corner.	Отступы шагом 4 пт и вложенные радиусы: чем меньше элемент, тем меньше радиус.
+Tabs, compact (a small window): one row, the rest under More; the selected one always shows	Вкладки, компактно (малое окно): одна строка, остальные под «Ещё»; выбранная видна всегда
+One more hard landing could destroy the ship; your rebuy is 1.8 M Cr. Repair before you jump.	Ещё одна жёсткая посадка может уничтожить корабль; выкуп — 1,8 млн кр. Отремонтируйтесь перед прыжком.
+An explanation, at the end of the card it explains: closed until clicked, remembered (explain)	Пояснение внизу карточки, которую объясняет: закрыто до нажатия, запоминается (explain)
+Every chart form in charts.rs with sample data: hover one, or Tab to it and use the arrow keys.	Все формы графиков из charts.rs с примерными данными: наведите или дойдите Tab и используйте стрелки.
+A control too wide for the row's right goes under its title, across the card: here a masked field.	Элемент, не влезающий справа, уходит под заголовок на всю карточку: здесь маскированное поле.
+Say what happened, what it means and what to do; name where data comes from and what it can't show.	Скажите, что произошло, что это значит и что делать; укажите источник данных и чего он не показывает.
+A value and its unit: the number reads first, the unit smaller and DIM (Role::format in a LayoutJob)	Значение и единица: число читается первым, единица мельче и тусклее (Role::format в LayoutJob)
+Whole database: cheapest anywhere 2,565 Cr · best price anywhere 128,606 Cr · newest price 2 min ago.	Вся база: дешевле всего 2 565 кр. · лучшая цена 128 606 кр. · последняя цена 2 мин назад.
+One orange action per view. Everything else is secondary or ghost; a destructive action says so in red.	Одно оранжевое действие на экран. Остальное — второстепенное или призрачное; разрушающее действие говорит об этом красным.
+Tabs: a page's own tabs under the Roomy header, and tabs lower in a page; they wrap when they don't fit	Вкладки: собственные вкладки страницы под «Просторным» заголовком и ниже по странице; переносятся, если не влезают
+Meters stay neutral until they need you. Names you might paste into the game carry a visible copy button.	Индикаторы остаются нейтральными, пока не нужны. У имён, которые можно вставить в игру, есть видимая кнопка копирования.
+Columns of numbers line up with tabular digits (role.tabular()); a big figure on its own keeps Inter's own.	Колонки чисел выравниваются табличными цифрами (role.tabular()); крупный одиночный показатель сохраняет цифры Inter.
+Sends market, outfitting and exploration events as they happen. Never your history. Off until you switch it on.	Отправляет события рынка, оснащения и исследований по мере появления. Никогда историю. Выключено, пока не включите.
+theme::pal. A colour always means something; surfaces are neutral charcoal and only floating things get a shadow.	theme::pal. Цвет всегда что-то значит; поверхности нейтрально-угольные, тень только у плавающих элементов.
+A stat strip heads a list with a few figures in one slim row; its note goes behind an info icon when the row is full	Полоса показателей открывает список несколькими цифрами в одной тонкой строке; пометка уходит под значок информации, когда строка полна
+
+# --- Набор UI: последние описания ---
+Done: the results as they are	Готово: результаты как есть
+Labels sit above, help and errors below. A search is one box with its results grouped under it, never a picker in front of it.	Подписи сверху, подсказки и ошибки снизу. Поиск — одно поле с результатами, сгруппированными под ним, а не выбор из списка перед ним.
+A view's filters in one card above what they scope, each under its label; a line saying what the view shows; names over their systems.	Фильтры экрана — в одной карточке над тем, что они ограничивают, каждый под своей подписью; строка о том, что показывает экран; имена над их системами.
+theme::role: Inter in its static weights; Hack for identifiers and times. Nothing is smaller than 12 pt; letter spacing only from 20 pt up.	theme::role: Inter в статических начертаниях; Hack для идентификаторов и времени. Ничего мельче 12 пт; разрядка только с 20 пт.
+Checked on Spansh against everything commanders have shared. No record isn't proof: someone who doesn't share data may have been there first.	Проверено на Spansh по всему, чем делились командиры. Отсутствие записи — не доказательство: кто-то, не делящийся данными, мог побывать там раньше.
+A page's own tabs in its header bar (Compact, the default): pills on the sidebar's material, the current one marked as the sidebar marks its page	Собственные вкладки страницы в её полосе («Компактный», по умолчанию): пилюли на материале боковой панели, текущая отмечена так же, как панель отмечает страницу
+Segments for a few exclusive options, tabs for sections of a page, switches for settings that act at once, checkboxes and chips for options inside a form.	Сегменты для нескольких взаимоисключающих опций, вкладки для разделов страницы, переключатели для настроек, действующих сразу, флажки и метки для опций внутри формы.
+Hairlines between rows instead of stripes; headings 12 pt DIM with the sort arrow; numbers right-aligned with tabular figures; a name over its system in a two-line cell.	Волосные линии между строками вместо полос; заголовки 12 пт DIM со стрелкой сортировки; числа выровнены вправо табличными цифрами; имя над своей системой в двухстрочной ячейке.
+Closed right under a filter card, a fact and all: the icon and the count move to the right end of its last row, and the row goes	Закрыто прямо под карточкой фильтров, вместе с фактом: значок и счётчик уходят к правому краю последней строки, а строка уходит
+Closed with no room in a card right above: the icon and the count, their tooltip the note and the fact; a line that says what to do keeps its row; a closed note with no count	Закрыто без места в карточке прямо над ним: значок и счётчик, их подсказка — пометка и факт; строка с указанием, что делать, сохраняет свою позицию; закрытая пометка без счётчика
+The blocks pages are built from: a hero figure, figure rows and facts; what closes a card sits at its bottom, level with the cards beside it; a callout explains, a link goes somewhere; the feed says what happened.	Блоки, из которых строятся страницы: главный показатель, ряды показателей и факты; то, что закрывает карточку, стоит внизу, вровень с соседними карточками; выноска объясняет, ссылка куда-то ведёт; лента говорит, что произошло.
 #plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
 #plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
 #plural	{} system	{} система	{} системы	{} систем
