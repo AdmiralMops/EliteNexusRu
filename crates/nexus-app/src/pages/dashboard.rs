@@ -137,7 +137,7 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                 sub.push(s.type_name.clone());
             }
             if let Some(pad) = nexus_data::ships::known_pad_size(&s.ship_type) {
-                sub.push(format!("{} pad", pad_name(pad)));
+                sub.push(format!("{} площадка", crate::i18n::td(pad_name(pad))));
             }
             sub.push(tr!("{} engineered modules", s.engineered_modules() as i64));
             ui.scope(|ui| {
