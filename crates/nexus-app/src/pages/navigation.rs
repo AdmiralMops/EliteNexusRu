@@ -557,7 +557,7 @@ fn page(ui: &mut Ui, gs: &GameState, st: &mut NavUi, auto_copy: &mut bool, carri
 fn tours_line(ui: &mut Ui, st: &mut NavUi) {
     let line = ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing.x = space::S4;
-        ui.label(role::SECONDARY.text("Looking for something to scan? Plan a tour in"));
+        ui.label(role::SECONDARY.text(crate::i18n::t("Looking for something to scan? Plan a tour in")));
         if widgets::link(ui, crate::i18n::t("Exploration › Find valuable bodies")).clicked() {
             st.goto = Some(Goto::Exploration);
         }
