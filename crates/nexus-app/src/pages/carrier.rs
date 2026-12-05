@@ -479,7 +479,7 @@ fn finance_card(ui: &mut Ui, c: &Carrier) {
         );
         if let Some(p) = f.reserve_percent {
             widgets::block_gap(ui);
-            widgets::kv_list(ui, [("Reserve", RichText::new(format!("{p:.0}% of the balance")))]);
+            widgets::kv_list(ui, [("Reserve", RichText::new(tr!("{p:.0}% of the balance")))]);
         }
         let rates = tariffs(c);
         if !rates.is_empty() {
@@ -513,7 +513,7 @@ fn tariffs(c: &Carrier) -> Vec<(&'static str, String)> {
 fn space_panel(ui: &mut Ui, c: &Carrier) {
     let s = &c.space;
     let total = s.total_capacity.max(1) as f64;
-    let note = format!("{} t in all", group_digits(s.total_capacity));
+    let note = tr!("{} t in all", group_digits(s.total_capacity));
     widgets::panel(ui, "Space", &note, |_| {}, |ui| {
         let rows: Vec<charts::ShareRow> = [
             ("Cargo", s.cargo),
@@ -619,7 +619,7 @@ fn orders_panel(ui: &mut Ui, kind: CarrierKind, c: &Carrier) {
 /// The services the carrier runs, their state and their crew, as a table.
 fn services_panel(ui: &mut Ui, c: &Carrier) {
     let running = c.crew.iter().filter(|m| m.activated && m.enabled != Some(false)).count();
-    let note = if c.crew.is_empty() { "None in carrier management's data".to_string() } else { format!("{running} of {} running", c.crew.len()) };
+    let note = if c.crew.is_empty() { crate::i18n::t("None in carrier management's data").to_string() } else { tr!("{running} of {} running", c.crew.len()) };
     widgets::panel(ui, "Services", &note, |_| {}, |ui| {
         if c.crew.is_empty() {
             ui.label(role::SECONDARY.text("No services recorded."));
