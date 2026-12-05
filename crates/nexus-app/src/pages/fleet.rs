@@ -724,12 +724,12 @@ fn buy_tab(ui: &mut Ui, gs: &GameState, st: &mut BuyUi, spansh: &Spansh, rt: &to
     widgets::page_scroll(ui, "buy", |ui| {
         // What to look for, each way saying what it does.
         let modes = [
-            widgets::Choice { value: Mode::One, icon: icon::MAGNIFYING_GLASS, title: "A ship or module", detail: "The nearest stations that sell one ship or module: type it and pick it from the list." },
+            widgets::Choice { value: Mode::One, icon: icon::MAGNIFYING_GLASS, title: crate::i18n::t("A ship or module"), detail: crate::i18n::t("The nearest stations that sell one ship or module: type it and pick it from the list.") },
             widgets::Choice {
                 value: Mode::Build,
                 icon: icon::LIST_CHECKS,
-                title: "A whole build",
-                detail: "A build you paste or one of your ships, as a shopping list: the stations that sell all of it, or the stops that cover it between them.",
+                title: crate::i18n::t("A whole build"),
+                detail: crate::i18n::t("A build you paste or one of your ships, as a shopping list: the stations that sell all of it, or the stops that cover it between them."),
             },
         ];
         if let Some(m) = widgets::choices(ui, st.mode, &modes, 280.0) {
