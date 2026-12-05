@@ -53,10 +53,10 @@ fn state_tag(ui: &mut Ui, enabled: bool, paused: bool, s: &ServiceStatus, on: &s
 fn sends(g: &mut Group, what: &[&str], never: &[&str]) {
     g.content(|ui| {
         ui.spacing_mut().item_spacing.y = space::S8;
-        ui.label(role::LABEL.text("Sends"));
+        ui.label(role::LABEL.text(crate::i18n::t("Sends")));
         widgets::badge_wrap(ui, what.iter().map(|t| (*t, pal::GRAY)));
         ui.add_space(space::S4);
-        ui.label(role::LABEL.text("Never sends"));
+        ui.label(role::LABEL.text(crate::i18n::t("Never sends")));
         widgets::badge_wrap(ui, never.iter().map(|t| (*t, pal::GRAY)));
     });
 }

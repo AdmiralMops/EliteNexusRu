@@ -621,4 +621,115 @@ Credits you earn and spend show here, and those in your journals once Elite Nexu
 Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder).	Все события появятся здесь, когда Elite Nexus прочитает папку журналов («Настройки › Папка журналов»).
 What happens in the game shows here as you play, and from your journals once Elite Nexus has read them.	Что происходит в игре, появится здесь по ходу, а из журналов — когда Elite Nexus их прочитает.
 Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment.	Ищет слова в любом месте строки события во всех файлах журналов: систему, станцию, командира, материал. Нажмите «Поиск» или Enter; чтение всех файлов может занять время.
+
+# --- Аккаунты и HUD ---
+Sends	Отправки
+API key	Ключ API
+Test mode	Тестовый режим
+Pause sync	Пауза синхронизации
+Check again	Проверить снова
+Never sends	Ничего не отправляет
+Pause sharing	Пауза отправки
+Commander name	Имя командира
+Not configured	Не настроено
+Sync my journal to EDSM	Синхронизировать журнал с EDSM
+Inara · commander profile	Inara · профиль командира
+Checking the key with Inara…	Проверяю ключ в Inara…
+Receive the live market feed	Получать живой поток рынка
+EDSM · flight log and star map	EDSM · журнал полётов и карта звёзд
+Send the events EDAstro asks for	Отправлять события, которые просит EDAstro
+Send to EDDN's test schemas only.	Отправлять только в тестовые схемы EDDN.
+Sync my commander profile to Inara	Синхронизировать профиль командира с Inara
+Every commander's station data, in real time.	Данные станций от всех командиров, в реальном времени.
+Connect your commander to the community services.	Подключите командира к сервисам сообщества.
+Fleet-carrier market, crew and remote shipyard data	Рынок авианосцев, экипаж и удалённая верфь
+Feeds EDAstro's galaxy maps and statistics. No key needed.	Питает карты галактики и статистику EDAstro. Ключ не нужен.
+Share my market, outfitting, shipyard and exploration data	Делиться данными рынка, оснащения, верфи и исследований
+Your profile is sent when sync starts, then updated live as you play.	Профиль отправляется при старте синхронизации, затем обновляется по ходу игры.
+Asks Inara who this key belongs to (counts towards its limit of about 2 requests a minute)	Спрашивает Inara, чей это ключ (учитывается в лимите около 2 запросов в минуту)
+The same data EDMC and EDDiscovery send. It keeps Inara, Spansh, EDSM and everyone else up to date.	Те же данные, что отправляют EDMC и EDDiscovery. Держит Inara, Spansh, EDSM и остальных в курсе.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже.
+Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Elite Nexus is running.	Всё выключено, пока вы не включите; ключи {}, а история никогда не загружается: только то, что происходит при работающем Elite Nexus.
+Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Нужен client ID, одобренный Frontier для этого приложения (зона разработчика на user.frontierstore.net). Журнал уже покрывает почти всё.
+Use it	Использовать
+{ly} ly	{ly} св. лет
+Start from	Начать с
+Share and keep	Поделиться и сохранить
+{} Copy as XML	{} Копировать как XML
+Not applied yet	Ещё не применено
+<{}> in the file	<{}> в файле
+Read the file again	Прочитать файл снова
+Back to the defaults	Вернуть значения по умолчанию
+The game is running:	Игра запущена:
+Elsewhere on this page	В другом месте страницы
+{} Apply to Elite Dangerous	{} Применить к Elite Dangerous
+EDHM is installed ({} game folder).	EDHM установлен (папка игры {}).
+Brightness below 100 % dims the whole HUD.	Яркость ниже 100 % затемняет весь HUD.
+The game reads these colours when it starts.	Игра читает эти цвета при запуске.
+What this setting changes, and what it can't	Что меняет эта настройка и что не может
+Your theme then colours only the HUD's orange.	Тогда тема окрашивает только оранжевый HUD.
+The three <Matrix…> lines commanders share on forums	Три строки <Matrix…>, которыми делятся на форумах
+Pick a theme or adjust the colours, then apply them here.	Выберите тему или настройте цвета и примените их здесь.
+Your file as it was before Elite Nexus first changed it is kept next to it.	Ваш файл до первого изменения Elite Nexus сохранён рядом.
+Each row says where one colour of the standard HUD goes: how much of it is shown as red, green and blue.	Каждая строка говорит, куда идёт один цвет стандартного HUD: сколько его показывается как красный, зелёный и синий.
+An impression, not a screenshot: the game draws its HUD with glow and transparency, and Odyssey renders some colours (reds especially) a little differently.	Впечатление, а не скриншот: игра рисует HUD со свечением и прозрачностью, а Odyssey передаёт некоторые цвета (особенно красные) немного иначе.
+
+# --- Авианосец ---
+Jump	Прыжок
+Finance	Финансы
+Tariffs	Тарифы
+Lockdown	Блокировка
+Black market	Чёрный рынок
+Decommissioning	Вывод из эксплуатации
+No fleet carrier	Авианосца нет
+Notorious allowed	Разрешено «печально известным»
+No services recorded.	Услуги не записаны.
+No jumps recorded yet.	Прыжки ещё не записаны.
+Fleet carrier decommissioned	Авианосец выведен из эксплуатации
+Fleet carrier decommissioned.	Авианосец выведен из эксплуатации.
+No carrier management data yet	Данных управления авианосцем пока нет
+{} Nearest carrier administration	{} Ближайшее управление авианосцами
+Who may dock, as set in carrier management	Кому можно стыковаться, по настройкам авианосца
+Carrier management reported no space in use.	Управление авианосцем сообщило, что место не занято.
+Commanders with a notorious reputation may dock	Командиры с «печально известной» репутацией могут стыковаться
+Only orders you set are in your journal; other members' aren't.	В журнале только ваши заказы; заказов других участников — нет.
+Jumps seen in your journal: ones you scheduled or rode along, and moves the game reported.	Прыжки из журнала: запланированные вами, совместные и те, что сообщила игра.
+The journal doesn't record the carrier's upkeep: carrier management's finance screen shows it.	Журнал не записывает содержание авианосца: его показывает экран финансов в управлении.
+{text} If your squadron has a carrier, it shows here once the game writes its data: open its carrier management screen.	{text} Если у эскадрильи есть авианосец, он появится здесь, когда игра запишет данные: откройте его экран управления.
+Navigation › Fleet carrier lists the stations with Fleet Carrier Administration nearest the carrier or you, with a route there.	«Навигация › Авианосец» перечисляет станции с управлением авианосцами рядом с авианосцем или вами, с маршрутом туда.
+Orders as you set them. The journal doesn't record what other commanders buy or sell, so what's already filled doesn't show here.	Заказы, как вы их задали. Журнал не пишет, что покупают и продают другие командиры, поэтому уже выполненное здесь не видно.
+Tritium, finances, capacity and services come from CarrierStats, which the game writes when you open the carrier management screen.	Тритий, финансы, вместимость и услуги берутся из CarrierStats, которые игра пишет при открытии экрана управления авианосцем.
+Carrier data appears when the game writes CarrierStats: open the carrier management screen. That goes for your squadron's carrier too.	Данные авианосца появятся, когда игра запишет CarrierStats: откройте экран управления. Это касается и авианосца эскадрильи.
+Navigation plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	«Навигация» прокладывает маршрут из {} в {sys} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+
+Not set	Не задан
+Get your EDSM API key	Получить ключ API EDSM
+
+# --- Аккаунты: метки сервисов ---
+Station prices	Цены станций
+Outfitting	Оснащение
+Shipyards	Верфи
+Station services	Услуги станций
+Docking replies	Ответы стыковки
+System and body scans	Сканы систем и тел
+Signals	Сигналы
+Codex entries	Записи кодекса
+Settlements	Поселения
+Carrier bartender materials	Материалы бармена авианосца
+Personal data	Личные данные
+Your name	Ваше имя
+History	История
+Your journal's events as they happen	События журнала по мере появления
+Cargo and materials	Груз и материалы
+Events EDSM doesn't want	События, не нужные EDSM
+Play as crew in another ship	Полёт экипажем на другом корабле
+Beta and Legacy play	Бета и Legacy
+Ranks	Ранги
+Reputation	Репутация
+Ships and loadouts	Корабли и конфигурации
+Stored modules	Складированные модули
+Ship locker	Корабельный шкафчик
+Suit loadouts	Снаряжение скафандра
+Game statistics	Игровая статистика
+encrypted on this PC	зашифрованы на этом компьютере
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

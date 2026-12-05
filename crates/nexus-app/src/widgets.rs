@@ -2119,7 +2119,9 @@ const TAG_GAP: f32 = 6.0;
 /// (docs/DESIGN.md: tags on a body, say). Each is a badge's text and colour, as [`badge`] takes them. In a table, size
 /// the row with [`badge_wrap_height`].
 pub fn badge_wrap<'a>(ui: &mut Ui, tags: impl IntoIterator<Item = (&'a str, Color32)>) {
-    let tags: Vec<(&str, Color32)> = tags.into_iter().collect();
+    // A list of service names, each a label the catalog may know.
+
+    let tags: Vec<(&str, Color32)> = tags.into_iter().map(|(label, colour)| (crate::i18n::td(label), colour)).collect();
     let sizes: Vec<Vec2> = tags.iter().map(|(t, _)| badge_size(ui, t)).collect();
     let widths: Vec<f32> = sizes.iter().map(|s| s.x).collect();
     let width = ui.available_width();
