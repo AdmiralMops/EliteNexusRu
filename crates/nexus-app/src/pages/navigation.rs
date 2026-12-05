@@ -946,7 +946,7 @@ fn in_game_card(ui: &mut Ui, gs: &GameState, st: &NavUi, auto_copy: &mut bool) -
             "Following {}: its stops tick off as you arrive, in the order planned, and the next one is what the switch copies. Once you've reached them all, the route plotted in the game's galaxy map takes over.",
             tour_name(p)
         ),
-        None => "The route plotted in the game's galaxy map: plot or clear one there and this follows at once. A tour you start in Exploration, Exobiology, Mining or Market shows here instead, until you've reached its last stop.".to_string(),
+        None => crate::i18n::t("The route plotted in the game's galaxy map: plot or clear one there and this follows at once. A tour you start in Exploration, Exobiology, Mining or Market shows here instead, until you've reached its last stop.").to_string(),
     };
     let source = match tour {
         Some(p) if !p.web_url.is_empty() => "Route data © Spansh (spansh.co.uk)".to_string(),
@@ -1503,7 +1503,7 @@ fn route_card(ui: &mut Ui, gs: &GameState, st: &mut NavUi, auto_copy: bool) {
                 back = widgets::empty_with(ui, icon::FLAG_CHECKERED, crate::i18n::t("Route complete"), crate::i18n::t("You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above."), Some("Back to the in-game route"));
             } else {
                 let hint = match st.planner {
-                    Planner::InGame => "This shows the route plotted in the game's galaxy map, and nothing is plotted there now. Plot one in the galaxy map and it appears here at once, or let a planner above plan one.",
+                    Planner::InGame => crate::i18n::t("This shows the route plotted in the game's galaxy map, and nothing is plotted there now. Plot one in the galaxy map and it appears here at once, or let a planner above plan one."),
                     _ => "Plot one above, or in the game's galaxy map: either shows here.",
                 };
                 widgets::empty(ui, icon::NAVIGATION_ARROW, crate::i18n::t("No route plotted"), hint);
