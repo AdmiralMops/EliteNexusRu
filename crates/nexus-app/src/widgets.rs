@@ -933,7 +933,7 @@ const TILE_UNIT: Role = Role { weight: Weight::Medium, color: pal::DIM, ..role::
 impl<'a> StatTile<'a> {
     /// `value` as [`stat`] takes it (`27.63 B Cr`): a unit after the figure is set smaller, in `DIM`.
     pub fn new(label: &'a str, value: &'a str) -> Self {
-        StatTile { label, value, sub: None, trend: &[], detail: None, trend_at_bottom: false }
+        StatTile { label: crate::i18n::td(label), value, sub: None, trend: &[], detail: None, trend_at_bottom: false }
     }
 
     /// A second line in `DIM` under the first, for a tile that has a note as well as its change ("18 sessions over 19
