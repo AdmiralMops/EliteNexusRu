@@ -233,7 +233,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                     }
                     ui.scope(|ui| {
                         ui.spacing_mut().item_spacing.y = 2.0;
-                        ui.add(egui::Label::new(role::BODY.text(d.name.to_string())).wrap());
+                        ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(&d.name.to_string()).to_string())).wrap());
                         ui.add(egui::Label::new(role::SECONDARY.with_color(if d.conflicts > 0 { pal::WARN } else { pal::DIM }).text(v)).wrap());
                     });
                 }
@@ -325,7 +325,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         row.col(|ui| {
                             ui.vertical(|ui| {
                                 ui.spacing_mut().item_spacing.y = 2.0;
-                                ui.add(egui::Label::new(role::BODY.text(info.name.as_ref())).truncate());
+                                ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(info.name.as_ref()))).truncate());
                                 ui.add(egui::Label::new(role::SECONDARY.text(info.category.label())).truncate());
                             });
                         });
