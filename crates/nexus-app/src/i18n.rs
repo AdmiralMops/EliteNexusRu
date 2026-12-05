@@ -113,7 +113,19 @@ const MONTHS: [(&str, &str); 12] = [
     ("December", "декабря"),
 ];
 
-const MODULE_WORDS: [(&str, &str); 26] = [
+const MODULE_WORDS: [(&str, &str); 38] = [
+    ("Advanced Planetary Approach Suite", "Продвинутый планетарный посадочный комплекс"),
+    ("Planetary Approach Suite", "Планетарный посадочный комплекс"),
+    ("Guardian Hybrid Power Plant", "Гибридная энергоустановка Стражей"),
+    ("Guardian FSD Booster", "Усилитель ПСД Стражей"),
+    ("Mk II Vessel Hangar", "Ангар корабля Mk II"),
+    ("Vessel Hangar", "Ангар корабля"),
+    ("Fighter Hangar", "Ангар истребителей"),
+    ("Cargo Hatch", "Грузовой люк"),
+    ("Cargo slot", "Грузовой слот"),
+    ("Sensors", "Сенсоры"),
+    ("Optional", "Опциональный"),
+    ("(size", "(размер"),
     ("Frame Shift Drive Interdictor", "Перехватчик ПСД"),
     ("Frame Shift Wake Scanner", "Сканер следа прыжка"),
     ("Frame Shift Drive", "Прыжковый двигатель"),
