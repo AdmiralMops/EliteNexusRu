@@ -350,7 +350,7 @@ fn scanned(ui: &mut Ui, sys: &SystemScan) {
         return;
     }
     widgets::block_gap(ui);
-    ui.label(role::LABEL.text("Worth the most, mapped"));
+    ui.label(role::LABEL.text(crate::i18n::t("Worth the most, mapped")));
     for (b, tags) in worth {
         widgets::kv_line(ui, b.short_name(&sys.name), VALUE.text(widgets::short_credits(b.value.mapped)));
         if !tags.is_empty() {
