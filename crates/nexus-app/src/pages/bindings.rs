@@ -167,7 +167,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                 widgets::figure_row(ui, &[widgets::Figure::new(&n, "Conflicts").color(if r.conflicts.is_empty() { pal::DIM } else { pal::BAD_TEXT })]);
                 widgets::block_gap(ui);
                 if r.conflicts.is_empty() {
-                    widgets::status_dot(ui, pal::GOOD, "None — nice.");
+                    widgets::status_dot(ui, pal::GOOD, crate::i18n::t("None — nice."));
                 }
                 widgets::capped_list(ui, "bindings-conflicts", 180.0, |ui| {
                     for (i, cf) in r.conflicts.iter().enumerate() {
