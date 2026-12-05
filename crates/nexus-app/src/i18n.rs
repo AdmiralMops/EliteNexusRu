@@ -149,6 +149,9 @@ fn install_phrases() {
             let probes = probes.split(' ').next().unwrap_or(probes);
             return Some(format!("Нанесено {name}: зондов {probes}"));
         }
+        if let Some((kind, name)) = before.split_once(" rank: ") {
+            return Some(format!("{}: {}", td(kind), td(name)));
+        }
         if let Some(rest) = before.strip_prefix("Bought ") {
             return Some(format!("Куплено: {rest}"));
         }
