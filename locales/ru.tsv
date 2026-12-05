@@ -537,4 +537,88 @@ Missions you complete, fail or abandon from now on show here.	Миссии, ко
 Missions you accept show here, with their time left and how far along they are.	Принятые миссии появятся здесь с оставшимся временем и прогрессом.
 What your missions ask you to source, mine or donate. A delivery's cargo is handed to you with the mission, so it isn't here.	Что миссии просят добыть, найти или пожертвовать. Груз доставки выдаётся вместе с миссией, поэтому его здесь нет.
 Each kill counts once for every issuing faction (its oldest open mission). The stack is done after the largest per-faction requirement.	Каждое убийство идёт в зачёт каждой выдавшей фракции (её старейшая открытая миссия). Набор закрывается по наибольшему требованию среди фракций.
+
+# --- Карта, BGS, Привязки, Спросить ---
+Names	Названия
+Landmarks	Ориентиры
+{} Plot route	{} Проложить маршрут
+Show on the map	Показать на карте
+Travels and route	Поездки и маршрут
+Carriers and ships	Авианосцы и корабли
+Search your galaxy	Поиск по галактике
+Nothing on the map by that name	На карте нет ничего с таким названием
+Opens Navigation with {} as the destination	Открывает «Навигацию» с целью {}
+Period	Период
+Tick at	Тик в
+{} {} merits	{} {} заслуг
+Unknown system	Неизвестная система
+Not pledged to a power.	Не присягнули державе.
+No BGS activity in this period	За этот период активности BGS нет
+No faction activity recorded here in this period.	Активности фракций за этот период здесь не записано.
+The hour (UTC) your group sees the BGS tick: Since last tick counts from it.	Час (UTC), когда ваша группа видит тик BGS: «С последнего тика» считается от него.
+Missions, bounties, bonds, trade and data sales are attributed to the factions they affect, and Powerplay merits to the system you were in.	Миссии, награды, облигации, торговля и продажа данных относятся к затронутым фракциям, а заслуги Powerplay — к системе, где вы были.
+Powerplay merits the game awarded while you were in this system. The journal doesn't say which system an award counts for, so Elite Nexus places it where you were.	Заслуги Powerplay, выданные игрой, пока вы были в этой системе. Журнал не говорит, к какой системе относится награда, поэтому Elite Nexus относит её к текущей.
+Each system below shows the merits you earned there. The journal doesn't say which system a merit award counts for, so it's placed in the system you were in when the game awarded it.	Для каждой системы ниже — заслуги, заработанные там. Журнал не говорит, к какой системе относится награда, поэтому она относится к системе, где вы были в момент выдачи.
+Context	Контекст
+Devices	Устройства
+Conflicts	Конфликты
+All contexts	Все контексты
+Active presets	Активные пресеты
+Missing essentials	Не хватает основного
+Couldn't read your bindings	Не удалось прочитать ваши привязки
+{} Printable reference card	{} Печатная шпаргалка
+These aren't the bindings your game uses.	Это не те привязки, что использует ваша игра.
+Writes an HTML card and opens it in your browser	Создаёт HTML-шпаргалку и открывает её в браузере
+Send	Отправить
+Stop	Остановить
+Model	Модель
+Connect	Подключить
+Ask anything	Спросите что угодно
+Paste it here	Вставьте сюда
+New conversation	Новый разговор
+Assistant settings	Настройки ассистента
+Get a free {} key {}	Получить бесплатный ключ {} {}
+What Ask can see and do	Что «Спросить» видит и может
+{} What I can see and do	{} Что я вижу и могу
+AI agents (Settings › AI agents) may also read {}. They can't change anything.	ИИ-агенты («Настройки › ИИ-агенты») тоже могут читать {}. Менять они ничего не могут.
+
+# --- Статистика, Колонизация, Дневник ---
+Uses a model running on this computer: start Ollama or LM Studio with a model that supports tools.	Использует модель на этом компьютере: запустите Ollama или LM Studio с моделью, поддерживающей инструменты.
+No purchase in your journals: bought before them, or a ship you didn't buy (the one you started with, a free one after a rebuy you couldn't pay)	Покупки нет в журналах: куплен раньше них или это корабль, который вы не покупали (стартовый или бесплатный после выкупа, который вы не смогли оплатить)
+The game writes your statistics each time you log in, and they show here: start Elite Dangerous and load your commander. The Activity tab already counts what your journals hold.	Игра записывает статистику при каждом входе, и она появится здесь: запустите Elite Dangerous и загрузите командира. Вкладка «Активность» уже считает то, что есть в журналах.
+Failed	Провалено
+Complete	Завершено
+Paid / t	Оплата / т
+Show again	Показать снова
+Out of date	Устарело
+{} Where to buy	{} Где купить
+Your constructions	Ваши постройки
+{whose}. Updated {}.	{whose}. Обновлено {}.
+No colonisation activity	Активности колонизации нет
+No known seller with enough stock	Нет известного продавца с достаточным запасом
+What the depot pays you per tonne delivered	Сколько склад платит за доставленную тонну
+Hide this depot (Hidden, at the bottom of the page, brings it back)	Скрыть этот склад (вернуть можно через «Скрытые» внизу страницы)
+Dock at a construction site and its shopping list appears here automatically.	Пристыкуйтесь к стройплощадке, и её список покупок появится здесь автоматически.
+None in your journals. A construction counts as yours once you've claimed its system or delivered to it.	В журналах ничего. Постройка считается вашей, когда вы заявили права на её систему или что-то доставили.
+The nearest sellers with stock, for a {pad_size} pad and a {hold} t hold, from the local market database	Ближайшие продавцы с запасом, для площадки {pad_size} и трюма {hold} т, из локальной базы рынков
+You docked at these, but your journals show no claim of their system and no delivery from you, so they're most likely other commanders' projects. Deliver to one and it moves up to your constructions.	Вы стыковались к ним, но в журналах нет ни заявки на их систему, ни вашей доставки, так что это, скорее всего, чужие проекты. Доставьте что-нибудь — и он перейдёт в ваши постройки.
+Event	Событие
+Copy JSON	Копировать JSON
+Nothing yet	Пока ничего
+No docks yet	Стыковок пока нет
+No jumps yet	Прыжков пока нет
+No event open	Событие не открыто
+All events ({})	Все события ({})
+Nothing matches	Ничего не найдено
+Search every line	Искать во всех строках
+No journals read yet	Журналы ещё не прочитаны
+Nothing in or out yet	Пока ничего не приходило и не уходило
+Click an event for all it says: every field the game wrote, as JSON.	Нажмите на событие, чтобы увидеть всё: каждое поле, записанное игрой, в JSON.
+Each time you dock shows here, and those in your journals once Elite Nexus has read them.	Каждая стыковка появится здесь, а из журналов — когда Elite Nexus их прочитает.
+Only events of one kind, by the journal's own name; beside each, how many your journals hold	Только события одного типа, по имени из журнала; рядом — сколько их в ваших журналах
+Each jump shows here as you make it, and those in your journals once Elite Nexus has read them.	Каждый прыжок появится здесь сразу, а из журналов — когда Elite Nexus их прочитает.
+Credits you earn and spend show here, and those in your journals once Elite Nexus has read them.	Заработанные и потраченные кредиты появятся здесь, а из журналов — когда Elite Nexus их прочитает.
+Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder).	Все события появятся здесь, когда Elite Nexus прочитает папку журналов («Настройки › Папка журналов»).
+What happens in the game shows here as you play, and from your journals once Elite Nexus has read them.	Что происходит в игре, появится здесь по ходу, а из журналов — когда Elite Nexus их прочитает.
+Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment.	Ищет слова в любом месте строки события во всех файлах журналов: систему, станцию, командира, материал. Нажмите «Поиск» или Enter; чтение всех файлов может занять время.
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

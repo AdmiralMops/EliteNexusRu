@@ -209,7 +209,13 @@ fn main() -> eframe::Result {
             .iter()
             .flat_map(|(_, ps)| ps.iter())
             .chain(pages::Page::HIDDEN)
-            .find(|pg| pg.label().replace(' ', "").eq_ignore_ascii_case(&p.replace(' ', "")) || format!("{pg:?}").eq_ignore_ascii_case(&p))
+            // The labels are drawn in the interface's language, so a screenshot run may name a page the way
+            // the sidebar does now or by its own name (`GalaxyMap`), spaces and case aside.
+            .find(|pg| {
+                let key = |s: &str| s.replace(' ', "").to_lowercase();
+                let wanted = key(&p);
+                key(&format!("{pg:?}")) == wanted || key(pg.label()) == wanted
+            })
             .copied()
     });
     let delay = std::time::Duration::from_secs_f64(arg("--shot-delay").and_then(|s| s.parse().ok()).unwrap_or(0.0));
