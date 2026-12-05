@@ -202,6 +202,17 @@ Language). English is the default and the fallback, so nothing breaks while a tr
 * Game *categories* — faction states, economies, governments, security levels, ranks, blueprints and experimental
   effects — are not names: they are translated at the point of drawing from `locales/terms-ru.tsv`, keyed by the
   English display name the database stores (`nexus-galaxy::names`), never in the data or in a comparison.
+* **Item names are the game's own.** `locales/items-ru.tsv` maps the English display name the database and EDDN
+  use to the wording the game prints (harvested from the journal's `*_Localised` fields by
+  `tools/i18n/harvest_items.py`, plus hand-written rows). `i18n::item` is asked where an item is drawn; a name is
+  a label, never a key, so comparisons, search and uploads keep the English one. Game categories — BGS states,
+  economies, governments, ranks, blueprints — live in the same table.
+* **Search reads both languages:** `rank_commodities` ranks a commodity by its Russian name as well as its own, so
+  «тритий» finds Tritium.
+* **Formatting follows the language:** thousands are grouped with a space in Russian (`group_digits` takes its
+  separator from a global the app sets), compact credits read «1,87 млрд», dates are handed to a localiser that
+  `nexus-journal` keeps (month and day names), and counted words use `tr!`'s `#plural` rows for Russian's three
+  forms.
 * Tests assert English, which is the default language in `cargo test`: a page's own assertions keep working
   whoever translates it. `tools/dev/shot.ps1 -Lang ru` draws a screenshot in Russian (`--language ru` on the
   command line overrides settings, so screenshot runs never touch `settings.json`).

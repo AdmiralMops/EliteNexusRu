@@ -10,8 +10,13 @@ the summary it opens with (the lines before its first group), with a link to the
 
 - **Russian interface**: **Settings › Language** switches the interface between English and Russian, and a machine
   whose system language is Russian opens in Russian by then. English stays the fallback: a string with no Russian
-  row is drawn in English, so the translation lands page by page — the sidebar, the page titles, Settings and Market
-  are Russian first, the other pages as their wording arrives. The game's own names and words stay as the game writes them.
+  row is drawn in English, so the translation lands page by page. Every page is translated — Dashboard, Market,
+  Fleet, Navigation, Combat, Mining, Missions, Carrier, Colonisation, Logbook, Statistics, Exobiology, Exploration,
+  Galaxy map, BGS, Accounts, Bindings, HUD, Ask, Engineering, Settings — and the game's own wording is used for
+  commodities, materials, modules and categories (harvested from the journal's `*_Localised` fields), for the BGS
+  states, economies, governments, ranks and blueprints. Numbers are grouped Russian-style («72 622 707 кр.»),
+  dates read «04 дек 2026», counted words take the right form of Russian's three («1 тело», «3 сигнала»).
+  Searching a commodity accepts the Russian name too. The game's own names and words stay as the game writes them.
 
 ### Changed
 
