@@ -3961,7 +3961,7 @@ pub fn figure_row(ui: &mut Ui, figures: &[Figure<'_>]) {
     let laid: Vec<_> = figures
         .iter()
         .map(|f| {
-            let (v, c) = stat_galleys(ui, f.label, f.value, f.color);
+            let (v, c) = stat_galleys(ui, crate::i18n::td(f.label), f.value, f.color);
             let size = stat_size(&v, &c);
             (v, c, size, f)
         })
@@ -4003,7 +4003,7 @@ pub fn key_figures(ui: &mut Ui, figures: &[Figure<'_>]) {
     let laid: Vec<_> = figures
         .iter()
         .map(|f| {
-            let (v, c) = stat_galleys(ui, f.label, f.value, f.color);
+            let (v, c) = stat_galleys(ui, crate::i18n::td(f.label), f.value, f.color);
             let key = if f.key.is_some() { KEY + KEY_GAP } else { 0.0 };
             let size = Vec2::new(v.size().x.max(key + c.size().x), c.size().y + 2.0 + v.size().y);
             (v, c, size, f)
