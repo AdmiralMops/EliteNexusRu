@@ -420,7 +420,7 @@ fn materials(ui: &mut Ui, gs: &GameState) {
         .map(|(n, v)| charts::Share { name: (*n).into(), value: *v as f64, detail: format!("{} · {}", group_digits(*v), charts::share_text(*v as f64, total as f64)) })
         .collect();
     charts::share_bar(ui, "dashboard-materials", &shares, false);
-    let names: Vec<String> = parts.iter().map(|(n, v)| format!("{} {}", group_digits(*v), n.to_lowercase())).collect();
+    let names: Vec<String> = parts.iter().map(|(n, v)| format!("{} {}", group_digits(*v), crate::i18n::td(&n.to_lowercase()))).collect();
     charts::legend(ui, &names.iter().enumerate().map(|(i, n)| (i, n.as_str())).collect::<Vec<_>>(), charts::Mark::Square);
 }
 
