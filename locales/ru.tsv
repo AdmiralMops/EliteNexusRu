@@ -732,4 +732,126 @@ Ship locker	Корабельный шкафчик
 Suit loadouts	Снаряжение скафандра
 Game statistics	Игровая статистика
 encrypted on this PC	зашифрованы на этом компьютере
+
+# --- Инженерия: продолжение ---
+Add	Добавить
+At G{}	На G{}
+Enough	Достаточно
+Filter	Фильтр
+Leads to	Ведёт к
+Start at	Начать с
+Up to {}	До {}
+Works on	Работает с
+Modules {}	Модулей {}
+Upgrade to	Улучшить до
+Higher grades	Высшие уровни
+Still to find	Ещё найти
+No Odyssey data	Данных Odyssey нет
+The way to them	Как до них добраться
+Top rank's counts	Значения высшего ранга
+{done} of {} steps	{done} из {} шагов
+Experimental effect	Экспериментальный эффект
+Nothing needed yet.	Пока ничего не нужно.
+{ready} of {} ready	{ready} из {} готово
+For rank {r} with {}	Для ранга {r} у {}
+No ship loadout yet.	Конфигурации корабля пока нет.
+Every grade they offer	Все уровни, что они дают
+None match the filter.	Ничего не подходит под фильтр.
+Rolls at each grade {}	Прокруток на уровень {}
+Trade at a material trader	Обмен у торговца материалами
+{} at G{g}: click to change	{} на G{g}: нажмите, чтобы изменить
+{n} of the {cap} you can hold	{n} из {cap}, что вы можете держать
+Your journal says they've barred you.	Журнал говорит, что они вас заблокировали.
+Trade across categories (costs 6× more)	Обмен между категориями (стоит в 6 раз дороже)
+Merc Coins blueprints are marked with a coin	Чертежи Merc Coins помечены монетой
+No engineer offers G{grade} of this blueprint.	Ни один инженер не даёт G{grade} этого чертежа.
+Your journal hasn't listed your engineers yet.	Журнал ещё не перечислил ваших инженеров.
+Add it to the wishlist, on every module counted	Добавить в список желаемого, по всем модулям
+Your journal says this engineer has barred you.	Журнал говорит, что этот инженер вас заблокировал.
+1 roll at G1 up to 5 at G5, as at an engineer's rank 5	1 прокрутка на G1 и до 5 на G5, как у инженера ранга 5
+For a module that already has some grades of this blueprint.	Для модуля, у которого уже есть уровни этого чертежа.
+The steps you've done show once your journal lists your engineers (at your next login).	Сделанные шаги появятся, когда журнал перечислит инженеров (при следующем входе).
+From your journal. Click an engineer for the whole way to them, how to rank up and what they work on.	Из журнала. Нажмите на инженера, чтобы увидеть путь к нему, как поднять ранг и с чем он работает.
+How many modules get this blueprint, on one ship or several. Each is rolled on its own, so four hull reinforcement packages take four times the rolls and materials.	Сколько модулей получат этот чертёж, на одном корабле или нескольких. Каждый прокручивается отдельно, поэтому четыре пакета усиления корпуса требуют вчетверо больше прокруток и материалов.
+
+# --- Настройки: подписи ---
+Game	Игра
+Size	Размер
+State	Состояние
+Voice	Голос
+Locked	Заблокирован
+Volume	Громкость
+Default	По умолчанию
+Sidebar	Боковая панель
+VR mode	Режим VR
+Version	Версия
+App menu	Меню приложения
+Data folder	Папка данных
+See-through	Прозрачность
+Speech rate	Скорость речи
+Closed texts	Закрытые тексты
+Speak alerts	Озвучивать оповещения
+Speech engine	Речевой движок
+{} Sponsor {}	{} Спонсировать {}
+{} Test voice	{} Проверить голос
+Journal folder	Папка журналов
+Header and tabs	Заголовок и вкладки
+High-value body	Ценное тело
+Banners stay for	Баннеры держатся
+Follow my flight	Следовать за полётом
+Save the PNGs in	Сохранять PNG в
+Show the overlay	Показывать оверлей
+Hide explanations	Скрыть пояснения
+Keep it when idle	Оставлять в простое
+Planet view below	Вид планет ниже
+Custom game folder	Своя папка игры
+Game's screenshots	Скриншоты игры
+{} Reload journals	{} Перечитать журналы
+Alerts in XSOverlay	Оповещения в XSOverlay
+Speak from priority	Озвучивать с приоритета
+Support Elite Nexus	Поддержать Elite Nexus
+Custom journal folder	Своя папка журналов
+Show the PNG's folder	Открыть папку PNG
+Text and controls size	Размер текста и элементов
+Save screenshots as PNG	Сохранять скриншоты как PNG
+Show closed texts again	Показать закрытые тексты снова
+Delete the BMP afterwards	Удалять BMP после этого
+Visible over every window	Виден поверх всех окон
+
+# --- Настройки: пояснения ---
+Run this once in a terminal.	Выполните это один раз в терминале.
+Let AI agents read Elite Nexus	Разрешить ИИ-агентам читать Elite Nexus
+Empty: next to the game's BMPs.	Пусто: рядом с BMP игры.
+Where you dragged it is forgotten	Куда вы его перетащили, забывается
+Back to the top of the game's screen	Обратно наверх экрана игры
+Looking for journals in that folder…	Ищу журналы в этой папке…
+Restart Elite Nexus for this to take effect.	Перезапустите Elite Nexus, чтобы это применилось.
+Empty: Elite Nexus finds the folder by itself.	Пусто: Elite Nexus найдёт папку сам.
+Reads every journal again, from the folder set here	Перечитывает все журналы из указанной здесь папки
+SAPI also has the voices other programs install for it.	В SAPI есть и голоса, которые ставят другие программы.
+Text-to-speech for jumps, scans, missions and price alerts.	Озвучка прыжков, сканов, миссий и оповещений о ценах.
+Bodies worth at least this much are highlighted and announced.	Тела дороже этой суммы подсвечиваются и объявляются.
+Once its PNG is saved. It's deleted for good, not moved to {bin}.	Как только PNG сохранён. Удаляется навсегда, а не переносится в {bin}.
+Ctrl + and Ctrl − also change the size; Ctrl 0 goes back to 100 %.	Ctrl + и Ctrl − тоже меняют размер; Ctrl 0 возвращает 100 %.
+It's free, with no ads. If it helps you, GitHub Sponsors keeps it going.	Бесплатно, без рекламы. Если помогает — GitHub Sponsors поддерживает проект.
+HUD & cockpit and the game's built-in control presets (Bindings) need it.	Нужна для HUD и кокпита и встроенных пресетов управления (Привязки).
+Settings, the market database, nexus.log and, after a crash, crash.log: {d}	Настройки, база рынков, nexus.log и после сбоя crash.log: {d}
+Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop.	Добавьте в mcpServers в claude_desktop_config.json, затем перезапустите Claude Desktop.
+Explanations and blue banners you closed with their X stay closed, also after a restart.	Пояснения и синие баннеры, закрытые крестиком, остаются закрытыми и после перезапуска.
+A small empty island stays at the top instead of fading away when there's nothing to say.	Небольшой пустой островок остаётся наверху вместо исчезновения, когда сказать нечего.
+Only the island is drawn, and the game shows all around it. {opaque} Applies after a restart.	Рисуется только островок, а игра видна вокруг. {opaque} Применяется после перезапуска.
+The lines under a page's filters start closed; the info icon beside the results still has them.	Строки под фильтрами страницы закрыты по умолчанию; значок информации рядом с результатами их сохраняет.
+Claude Code, Claude Desktop and other MCP clients on this computer can use the tools Ask uses, to read only.	Claude Code, Claude Desktop и другие MCP-клиенты на этом компьютере могут пользоваться инструментами «Спросить», только для чтения.
+The game hides every overlay in exclusive fullscreen: set Options › Graphics › Display to Borderless or Windowed.	В эксклюзивном полноэкранном режиме игра скрывает любые оверлеи: поставьте «Параметры › Графика › Экран» в «Без рамки» или «В окне».
+The journal folder in use isn't inside a Windows user folder, so the game's Pictures folder can't be told from it.	Папка журналов не внутри папки пользователя Windows, поэтому папку «Изображения» игры из неё не определить.
+An opaque panel of fixed size that never hides, with larger text, to mirror into a headset (the user guide says how).	Непрозрачная панель фиксированного размера, которая не скрывается, с крупным текстом для зеркала в шлем (как — в руководстве).
+Clicks go through to the game, which keeps the focus. Unlock it to drag it elsewhere; a click on it then opens its page here.	Щелчки проходят в игру, которая сохраняет фокус. Разблокируйте, чтобы перетащить; тогда щелчок по нему открывает его страницу здесь.
+Closer than this to a planet with biology left to analyse, Exobiology opens instead of Exploration, until you climb a tenth higher.	Ближе этого к планете с непроанализированной биологией открывается «Экзобиология» вместо «Исследования», пока не подниметесь на десятую выше.
+Important alerts also appear as XSOverlay notifications in your headset. They're sent only to XSOverlay on this computer (port 42069).	Важные оповещения также показываются в XSOverlay в шлеме. Они отправляются только XSOverlay на этом компьютере (порт 42069).
+Off, it shows only while Elite Dangerous or Elite Nexus is the window in front. Wayland and macOS don't say which window that is, so there it always shows.	Выключено — показывается, только когда впереди окно Elite Dangerous или Elite Nexus. Wayland и macOS не сообщают, какое окно впереди, поэтому там он виден всегда.
+A small black island at the top of the game's screen: it says what's going on in a word or two, opens up for the moments that need you and fades away when nothing does.	Небольшой чёрный островок вверху экрана игры: говорит, что происходит, парой слов, раскрывается в моменты, когда нужен, и исчезает, когда нечего сказать.
+Only screenshots taken while Elite Nexus is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png.	Как PNG сохраняются только скриншоты, сделанные при работающем Elite Nexus; уже лежащие в папке остаются как есть. Имя PNG — как «Sol (Earth) 2026-11-04 14-32-05.png».
+Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages.	«Исследование», пока летите по системе; «Экзобиология» рядом с планетой с жизнью; «Навигация» в карте галактики или когда заряжается прыжок либо система завершена. Только когда вы на одной из этих страниц.
+The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.	Игра сохраняет каждый скриншот (F10 или Alt+F10 в высоком разрешении) как несжатый BMP на несколько мегабайт. Elite Nexus сохраняет каждый новый ещё и как PNG, все пиксели сохранены, имя — по системе, ближайшему телу и времени.
+Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool.	Elite Nexus — свободное ПО под GNU GPL версии 3 или новее, без гарантий. Изменённая версия обязана это указывать и не может выдаваться за Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Исходники: github.com/uruskan/EliteNexus. Elite Dangerous — торговая марка Frontier Developments plc; Elite Nexus — неофициальный инструмент сообщества.
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков
