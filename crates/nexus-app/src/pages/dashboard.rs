@@ -181,7 +181,7 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                 }
             });
             widgets::block_gap(ui);
-            let seen = if s.loadout_ts.is_zero() { "No loadout seen yet".to_string() } else { format!("Loadout seen {}", s.loadout_ts.to_local_string("%-d %b %Y")) };
+            let seen = if s.loadout_ts.is_zero() { "No loadout seen yet".to_string() } else { tr!("Loadout seen {}", s.loadout_ts.to_local_string("%-d %b %Y")) };
             if widgets::card_footer(ui, &seen, "Fleet") {
                 *goto = Some(Goto::Fleet);
             }
