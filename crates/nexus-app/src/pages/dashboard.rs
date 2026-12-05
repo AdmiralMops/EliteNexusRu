@@ -373,7 +373,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
                 ui,
                 [
                     (crate::i18n::t("Ships owned"), RichText::new(format!("{ships} · {}", widgets::short_credits(gs.fleet.total_value())))),
-                    ("Ship locker", quiet(if locker == 1 { "1 item".to_string() } else { format!("{} items", group_digits(locker)) }, locker == 0)),
+                    ("Ship locker", quiet(tr!("{} items", locker as i64), locker == 0)),
                     ("Active missions", quiet(missions.to_string(), missions == 0)),
                 ],
             );
@@ -382,7 +382,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
             for d in gs.colonisation.active_depots(now).filter(|d| !hidden_depots.contains(&d.market_id)).take(2) {
                 widgets::block_gap(ui);
                 let name = d.station.clone().unwrap_or_else(|| d.system.clone());
-                widgets::meter(ui, &format!("{} {name}", icon::BUILDINGS), &format!("{:.0}% built", d.progress * 100.0), d.progress as f32, None);
+                widgets::meter(ui, &format!("{} {name}", icon::BUILDINGS), &tr!("{:.0}% built", d.progress * 100.0), d.progress as f32, None);
             }
             // The commander's own carrier and their squadron's; a scrapped one isn't a holding any more.
             let carriers = gs.carriers(now);

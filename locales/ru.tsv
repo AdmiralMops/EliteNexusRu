@@ -2475,3 +2475,5 @@ Loadout seen {}	Сборка от {}
 Worth the most, mapped	Самое ценное, нанесённое
 Value now	Стоимость сейчас
 this session	за этот сеанс
+#plural	{} items	{} предмет	{} предмета	{} предметов
+{:.0}% built	Построено {:.0}%
