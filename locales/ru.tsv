@@ -1522,6 +1522,17 @@ Elite Nexus has only the factions' states for this system (a report stored by an
 
 Low security	Низкая безопасность
 War	Война
+
+# --- Вкладки страниц ---
+Activity	Активность
+Codex	Кодекс
+Credits ledger	Журнал кредитов
+Current system	Текущая система
+Every event	Все события
+Find valuable bodies	Найти ценные тела
+Sessions and sites	Сессии и места
+Travel	Поездки
+Where to mine	Где добывать
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
