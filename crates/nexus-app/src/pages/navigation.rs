@@ -824,7 +824,7 @@ fn planner_form(ui: &mut Ui, gs: &GameState, st: &mut NavUi, carrier: Option<Car
         // The exact plotter's switches, as options inside a form are: chips, each saying what it does when hovered.
         if planner == Planner::Exact {
             ui.add_space(GAP - ui.spacing().item_spacing.y);
-            ui.add(egui::Label::new(role::LABEL.text("Options")).selectable(false));
+            ui.add(egui::Label::new(role::LABEL.text(crate::i18n::t("Options"))).selectable(false));
             ui.add_space(LABEL_GAP - ui.spacing().item_spacing.y);
             let o = &mut st.exact;
             ui.horizontal_wrapped(|ui| {
@@ -839,7 +839,7 @@ fn planner_form(ui: &mut Ui, gs: &GameState, st: &mut NavUi, carrier: Option<Car
         // When to use this planner, and what it plans with.
         let hint = match planner {
             Planner::Exact => match &ship {
-                Some(n) if loadout => format!("Plans every jump for {n} from its loadout: FSD, mass, fuel and cargo, with scooping stops and neutron boosts. Very long trips can take Spansh a while: Neutron is quicker for those."),
+                Some(n) if loadout => tr!("Plans every jump for {n} from its loadout: FSD, mass, fuel and cargo, with scooping stops and neutron boosts. Very long trips can take Spansh a while: Neutron is quicker for those.", n = n),
                 _ => "Plans every jump from your ship's loadout, which the game writes to its journal when you fly the ship; it hasn't yet. Until then, use Neutron.".into(),
             },
             Planner::Neutron => {
@@ -863,7 +863,7 @@ fn planner_form(ui: &mut Ui, gs: &GameState, st: &mut NavUi, carrier: Option<Car
             ui.add_space(space::S12 - ui.spacing().item_spacing.y);
             error_line(ui, e);
         }
-        changed = form_footer(ui, auto_copy, "Route data © Spansh (spansh.co.uk)");
+        changed = form_footer(ui, auto_copy, crate::i18n::t("Route data © Spansh (spansh.co.uk)"));
     });
     // A one-click route from further down the page: the form comes into view, with what it plots under it.
     if std::mem::take(&mut st.reveal) {
@@ -949,7 +949,7 @@ fn in_game_card(ui: &mut Ui, gs: &GameState, st: &NavUi, auto_copy: &mut bool) -
         None => crate::i18n::t("The route plotted in the game's galaxy map: plot or clear one there and this follows at once. A tour you start in Exploration, Exobiology, Mining or Market shows here instead, until you've reached its last stop.").to_string(),
     };
     let source = match tour {
-        Some(p) if !p.web_url.is_empty() => "Route data © Spansh (spansh.co.uk)".to_string(),
+        Some(p) if !p.web_url.is_empty() => crate::i18n::t("Route data © Spansh (spansh.co.uk)").to_string(),
         Some(_) => String::new(),
         None if gs.route_remaining().is_empty() => String::new(),
         None => "From the route file the game writes as you plot (NavRoute.json)".to_string(),
