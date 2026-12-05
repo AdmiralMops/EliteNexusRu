@@ -2913,6 +2913,7 @@ pub fn count_chip(ui: &mut Ui, caption: &str, count: &str) -> Response {
 /// A filter chip that switches something on and off: "✓ Fleet carriers" in the accent's tint when on, "+ Fleet
 /// carriers" on grey when off. The response reports `changed()` when flipped.
 pub fn chip_toggle(ui: &mut Ui, on: &mut bool, label: &str) -> Response {
+    let label = crate::i18n::td(label);
     let (glyph, fill, col, stroke) = if *on {
         (egui_phosphor::regular::CHECK, pal::ACCENT_BG, pal::ACCENT, pal::ACCENT.gamma_multiply(0.5))
     } else {
