@@ -3118,6 +3118,12 @@ pub struct ColourChoice<'a> {
 /// one picked is ringed in the accent colour, as [`choices`] rings its card. Returns each chip's response, in the
 /// options' order, for its click and its context menu.
 pub fn colour_choices(ui: &mut Ui, options: &[ColourChoice<'_>], min_width: f32) -> Vec<Response> {
+    // A theme's name is a label like any other: the presets ship with English names.
+    let options: Vec<ColourChoice<'_>> = options
+        .iter()
+        .map(|o| ColourChoice { title: crate::i18n::td(o.title), ..*o })
+        .collect();
+    let options = &options[..];
     const H: f32 = CONTROL_H + 4.0;
     const PAD: f32 = space::S12;
     const DOT: f32 = 6.0;
@@ -4326,6 +4332,9 @@ pub fn meter(ui: &mut Ui, label: &str, value: &str, frac: f32, alarm: Option<Col
 /// isn't empty. True when the link is clicked. For what a card's figures mean here; news about the whole page is a
 /// [`banner`].
 pub fn callout(ui: &mut Ui, tone: Tone, lead: &str, detail: &str, link_text: &str) -> bool {
+    let lead = crate::i18n::td(lead);
+    let detail = crate::i18n::td(detail);
+    let link_text = crate::i18n::td(link_text);
     use egui_phosphor::regular as icon;
     let (glyph, ink) = match tone {
         Tone::Info => (icon::INFO, pal::BLUE),
