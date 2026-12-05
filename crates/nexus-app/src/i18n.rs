@@ -216,8 +216,14 @@ mod tests {
     use super::*;
     use nexus_i18n_macros::tr;
 
-    /// The tests share one global language: Russian while a test asks for it, English after, which is what
-    /// every other test (and every page's own assertions) expects.
+    /// The tests share one global language, so the ones that change it take this lock for their whole body:
+    /// a language is a process-wide setting, and switching it twice under one lock would deadlock.
+    static LANGUAGE: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+    fn lock() -> std::sync::MutexGuard<'static, ()> {
+        LANGUAGE.lock().unwrap_or_else(|poisoned| poisoned.into_inner())
+    }
+
     fn russian() {
         force(Language::Russian);
     }
@@ -228,6 +234,7 @@ mod tests {
 
     #[test]
     fn a_missing_row_falls_back_to_english() {
+        let _language = lock();
         russian();
         assert_eq!(t("A string the catalog cannot have"), "A string the catalog cannot have");
         english();
@@ -236,12 +243,14 @@ mod tests {
     #[test]
     fn english_never_reads_the_catalog() {
         // Whatever the catalog holds, English is what the code says: the pages' own tests rely on it.
+        let _language = lock();
         english();
         assert_eq!(t("Language"), "Language");
     }
 
     #[test]
     fn the_catalog_translates_its_rows() {
+        let _language = lock();
         russian();
         assert_eq!(t("Language"), "Язык");
         english();
@@ -250,6 +259,8 @@ mod tests {
 
     #[test]
     fn a_template_takes_its_numbers_in_both_languages() {
+        let _language = lock();
+        english();
         assert_eq!(tr!("{} jumps flown", 5), "5 jumps flown", "English until Russian is asked for");
         russian();
         assert_eq!(tr!("{} jumps flown", 5), "5 прыжков пройдено");
@@ -264,6 +275,7 @@ mod tests {
 
     #[test]
     fn a_template_keeps_its_format_specs() {
+        let _language = lock();
         russian();
         assert_eq!(tr!("{:.1} ly", 12.34), "12.3 св. лет");
         english();
@@ -333,6 +345,13 @@ mod tests {
                 assert_ne!(english, russian, "a row that changes nothing is noise, not a translation");
             }
         }
+    }
+
+    #[test]
+    fn the_items_catalog_is_loaded() {
+        // The items table ships with the app; a commodity the game prints in Russian has its row.
+        assert_eq!(items().get("Tritium").copied(), Some("Тритий"));
+        assert!(items().len() > 250, "commodities, materials and modules: {}", items().len());
     }
 
     #[test]
