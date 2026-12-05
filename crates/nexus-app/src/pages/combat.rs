@@ -306,13 +306,13 @@ fn kind_tip(k: ConflictKind) -> &'static str {
 /// A conflict's state: its dot's colour, the word, and what it means.
 fn status_dot(status: ConflictStatus) -> (Color32, &'static str, &'static str) {
     match status {
-        ConflictStatus::Active => (pal::GOOD, "Active", "Being fought now: each day goes to the side that did more for itself."),
+        ConflictStatus::Active => (pal::GOOD, crate::i18n::t("Active"), "Being fought now: each day goes to the side that did more for itself."),
         ConflictStatus::Pending => (
             pal::WARN,
-            "Pending",
+            crate::i18n::t("Pending"),
             "Declared, not started: the fighting begins after a short wait. Frontier doesn't say how long; players report one to three days.",
         ),
-        ConflictStatus::Ended => (pal::GRAY, "Ended", "Over: the factions are recovering from it, and its conflict zones are gone."),
+        ConflictStatus::Ended => (pal::GRAY, crate::i18n::t("Ended"), "Over: the factions are recovering from it, and its conflict zones are gone."),
     }
 }
 
