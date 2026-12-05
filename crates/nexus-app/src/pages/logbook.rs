@@ -221,7 +221,7 @@ fn activity(ui: &mut Ui, gs: &GameState, st: &mut LogbookUi) {
     let needle = Needle::new(&st.filter);
     let rows: Vec<&FeedItem> = gs.feed.iter().rev().filter(|x| needle.finds(&x.text) || needle.finds(&x.event)).collect();
     let fact = format!("The latest {}, back to {}.", plural(gs.feed.len(), "line", "lines"), date(oldest.ts));
-    let what = "What happened in the game, newest first, as the Dashboard's Activity tells it. Every event has the whole of your journals.";
+    let what = crate::i18n::t("What happened in the game, newest first, as the Dashboard's Activity tells it. Every event has the whole of your journals.");
     results(ui, "logbook.activity", what, &fact, &plural(rows.len(), "line", "lines"));
     if rows.is_empty() {
         nothing_matches(ui, &format!("No line of the Activity has {}. Every event searches the whole of your journals.", quoted(&st.filter)));

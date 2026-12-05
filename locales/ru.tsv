@@ -2053,3 +2053,6 @@ Flight miscellaneous	Прочее
 #plural	{} modules	{} модуль	{} модуля	{} модулей
 {explored} · {} with unsold data, {}	{explored} · {} с непроданными данными, {}
 #plural	{} engineered modules	{} инженерный модуль	{} инженерных модуля	{} инженерных модулей
+What happened in the game, newest first, as the Dashboard's Activity tells it. Every event has the whole of your journals.	Что произошло в игре, сначала новое, как это показывает «Активность» на «Панели». Каждое событие берётся из всех ваших журналов.
+Every time you docked, newest first: stations, outposts, settlements and fleet carriers.	Каждая ваша стыковка, сначала новые: станции, аванпосты, поселения и авианосцы.
+Credits in and out as your journals record them, newest first.	Приход и расход кредитов по вашим журналам, сначала новое.
