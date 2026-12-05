@@ -1088,6 +1088,108 @@ With the engineering on its modules, and the engineering planned here at the rol
 Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage	Найти ближайшие станции, где продаётся нужное для этой сборки: то, чего у вас нет — на вашем корабле этого типа или в хранилище
 Plan a ship's modules and see what they come to as you change them: jump range, speed, shields, armour, power, mass and cost. Then find the stations that sell what you'd buy.	Планируйте модули корабля и смотрите, что получается по мере изменений: дальность прыжка, скорость, щиты, броня, мощность, масса и стоимость. Затем найдите станции, где продаётся нужное.
 As rolled. Type a module's real values, as the game shows them, to plan from it: a value typed replaces what the roll works out, until the blueprint, grade, roll or effect changes.	Как прокручено. Введите реальные значения модуля, как их показывает игра, чтобы планировать от них: введённое значение заменяет результат прокрутки, пока чертёж, уровень, прокрутка или эффект не изменятся.
+
+# --- Добыча: где добывать ---
+To	До
+Sort	Сортировка
+Class	Класс
+Material	Материал
+{:.0} ly	{:.0} св. лет
+Any class	Любой класс
+Volcanism	Вулканизм
+Any material	Любой материал
+Off the line	От линии
+Any volcanism	Любой вулканизм
+{likely} of {}	{likely} из {}
+and {more} more	и ещё {more}
+Mining locations	Места добычи
+{m} turned up on	{m} обнаружено на
+No stops on this route	На этом маршруте нет остановок
+Nothing within {:.0} ly	В радиусе {:.0} св. лет ничего
+{} Tour {systems} systems	{} Тур по {systems} системам
+Your position isn't known yet.	Ваше положение пока неизвестно.
+Body data © Spansh (spansh.co.uk)	Данные о телах © Spansh (spansh.co.uk)
+Up to 2,000, as Spansh's own planners.	До 2 000, как у собственных планировщиков Spansh.
+Up to 1,000 ly, as Spansh's own planners.	До 1 000 св. лет, как у собственных планировщиков Spansh.
+Its surveyed locations listed most: {line}	Больше всего дали его обследованные места: {line}
+The survey read no locations on its ground	Обследование не прочитало мест на его грунте
+None of the {} locations read on {} listed it.	Ни одно из {} мест, прочитанных на {}, его не показало.
+Jump or relog and Elite Nexus reads it from the journal.	Прыгните или перезайдите — и Elite Nexus прочитает это из журнала.
+None of the {} locations read on its ground listed {material}	Ни одно из {} мест на его грунте не дало {material}
+Bodies with no class on record: your journal has no scan of them	Тела без класса в записях: в журнале нет их сканов
+When a commander's scan last reported this body's signals to Spansh	Когда скан командира последний раз сообщал сигналы этого тела в Spansh
+Refine with the Rhino and the grounds you mined show here, with what came out on each.	Перерабатывайте Rhino — и отработанные грунты появятся здесь вместе с добычей.
+None in your scans. The FSS and the DSS report them, and scans from before September 2026 don't.	В ваших сканах ничего. Их сообщают FSS и DSS, а сканы до сентября 2026 их не содержат.
+Scan this system with the FSS: its landable planets show here with their ground and mining locations.	Просканируйте систему FSS: её планеты для посадки появятся здесь с грунтом и местами добычи.
+A route through the first systems in this list, each leg to the nearest one left, on the Navigation page	Маршрут по первым системам списка, каждый переход к ближайшей оставшейся, на странице «Навигация»
+Type a destination, or plot a route in the game's galaxy map or on the Navigation page: its end is used.	Введите пункт назначения или проложите маршрут в карте галактики либо на «Навигации»: берётся его конец.
+The body's class, as the game reports it. Your grounds shows what your own runs gave on each class and volcanism.	Класс тела по данным игры. «Ваши грунты» показывают, что дали ваши вылеты на каждом классе и вулканизме.
+{} of the {} locations read on its ground listed {material}; of this body's {}, {likely} would if they're like those	{} из {} мест на его грунте дали {material}; из {} мест этого тела {likely} дали бы, если они похожи
+The stops in order, then your destination, on the Navigation page; the next system goes to the clipboard after every jump	Остановки по порядку и пункт назначения на странице «Навигация»; следующая система копируется в буфер после каждого прыжка
+What the body's volcanism erupts, as the game reports it, minor or major alike. Silicate magma isn't offered: no body Spansh knows has it.	Что извергает вулканизм тела по данным игры, малый или крупный. Силикатной магмы нет: ни одно известное Spansh тело её не имеет.
+No landable body there has as many mining locations on record. Search further, or ask for fewer locations or any class, volcanism or material.	Ни у одного тела для посадки там нет столько мест добычи в записях. Ищите дальше или запросите меньше мест либо любой класс, вулканизм или материал.
+A material the Rhino mines. The grounds where it turned up show below, each body gets its odds of it, and with no class picked only the classes where it turned up are searched.	Материал, который добывает Rhino. Ниже — грунты, где он встречался; каждому телу считается его шанс, а без выбранного класса ищутся только классы, где он встречался.
+From your own scans; the odds come from the survey (Where these figures come from, below). To mine one, target the body and pick a Planetary Mining Location in the navigation panel.	По вашим сканам; шансы — из обследования («Откуда эти цифры» ниже). Чтобы добыть, нацельтесь на тело и выберите в навигационной панели планетарное место добычи.
+
+# --- HUD и кокпит ---
+Reach	Дальность
+Installed	Установлен
+Light kept	Свет сохранён
+Calibration	Калибровка
+Not installed	Не установлен
+Not saved yet	Ещё не сохранено
+{} Delete them	{} Удалить их
+Keys in the game	Клавиши в игре
+Before you install	Перед установкой
+Cockpit-light dimmer	Затемнение света кокпита
+{} 3Dmigoto on GitHub	{} 3Dmigoto на GitHub
+{} Finish calibration	{} Завершить калибровку
+{} Install the dimmer	{} Установить затемнение
+Dim the cockpit lights	Затемнять свет кокпита
+{} Download and install	{} Скачать и установить
+Deleting the capture files…	Удаляю файлы захвата…
+{} Let Elite Nexus manage it	{} Пусть Elite Nexus управляет
+Downloading and checking 3Dmigoto…	Скачиваю и проверяю 3Dmigoto…
+0 % switches the cockpit lights off.	0 % выключает свет кокпита.
+The dimmer is off while calibrating.	На время калибровки затемнение отключено.
+What the dimmer does, and what it can't	Что делает затемнение и что не может
+The dimmer goes into Elite Dangerous's folder.	Затемнение ставится в папку Elite Dangerous.
+Off keeps 3Dmigoto installed but changes nothing.	Выключено — 3Dmigoto остаётся, но ничего не меняет.
+The test version you put in by hand is installed.	Установлена тестовая версия, которую вы поставили вручную.
+Stop calibrating; the previous fixes (if any) come back	Прекратить калибровку; прежние исправления (если были) вернутся
+Capture files from the setup are still in the game folder ({}).	Файлы захвата от настройки всё ещё в папке игры ({}).
+calibrating starts with its next start, so quit it after installing.	калибровка начнётся при следующем запуске, поэтому выйдите из игры после установки.
+For one game session the game records the shaders it loads; Elite Nexus then finds the ones it needs	За один сеанс игра записывает загружаемые шейдеры; затем Elite Nexus находит нужные
+Lights closer to your eyes than this are dimmed. About 5 m covers most cockpits; big ships need more.	Свет ближе этого к глазам затемняется. Около 5 м покрывает большинство кокпитов; большим кораблям нужно больше.
+Elite Nexus leaves it alone: two mods can't share the game's d3d11.dll. To use Elite Nexus's dimmer instead, remove that mod first.	Elite Nexus его не трогает: два мода не могут делить d3d11.dll игры. Чтобы использовать затемнение Elite Nexus, сначала уберите тот мод.
+Dims your cockpit's own lights (lamps, panel glow, indicator lights) and nothing else: stations, carriers, planets and the HUD stay as they are.	Затемняет только свет вашего кокпита (лампы, свечение панелей, индикаторы), и ничего больше: станции, авианосцы, планеты и HUD остаются как есть.
+Let Elite Nexus manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded.	Пусть Elite Nexus управляет: он заменяет тестовую копию шейдера игры калиброванным исправлением, сохраняет настройки и может убрать его снова. Ничего не скачивается.
+The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Elite Nexus can't keep a key from the game: the game gets every press too. It never changes your controls.	Клавиши работают, когда окно игры впереди, без Shift, Ctrl и Alt; установленное действует до закрытия игры. Elite Nexus не может отнять клавишу у игры: игра получает каждое нажатие. Ваши привязки он не меняет.
+
+# --- HUD: темы ---
+HUD colours	Цвета HUD
+Glare and exposure	Блики и засветка
+Cockpit lights	Свет кокпита
+Preview	Предпросмотр
+Your colours	Ваши цвета
+Standard	Стандарт
+In the game	В игре
+Standard orange	Стандартный оранжевый
+Mocha	Мокко
+Lemon	Лимон
+Empire blue	Имперский синий
+Alliance green	Зелёный Альянса
+Royal purple	Королевский пурпур
+Blue and red	Синий и красный
+VR yellow	VR-жёлтый
+Grey	Серый
+Adjust	Настройка
+Simple	Простая
+Matrix	Матрица
+Colour	Цвет
+Go to Cockpit lights	Перейти к свету кокпита
+#plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
+#plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
 #plural	{} system	{} система	{} системы	{} систем
 #plural	{} faction	{} фракция	{} фракции	{} фракций
 #plural	{} body	{} тело	{} тела	{} тел

@@ -672,7 +672,7 @@ fn worked_of(gs: &GameState, site: &SurfaceSite) -> Option<(u32, String)> {
 /// "13 mining locations on this body; you've worked 2", from the commander's own scans of it.
 fn locations_line(gs: &GameState, site: &SurfaceSite) -> Option<String> {
     let (total, worked) = worked_of(gs, site)?;
-    Some(format!("{total} mining location{} on this body; you've worked {worked}", if total == 1 { "" } else { "s" }))
+        Some(tr!("{} mining locations on this body; you've worked {worked}", total))
 }
 
 // ---------------------------------------------------------------------------------------------

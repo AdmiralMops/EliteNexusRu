@@ -597,7 +597,7 @@ fn bodies_table(ui: &mut Ui, gs: &GameState, list: &[&Candidate], material: Opti
                             c.class,
                             c.volcanism.as_deref().filter(|v| !v.is_empty() && !v.eq_ignore_ascii_case("No volcanism")).map(|v| format!(", {}", v.to_lowercase())).unwrap_or_default(),
                             c.atmosphere.as_deref().unwrap_or("atmosphere not on record"),
-                            if worked > 0 { format!("\nYou've worked {worked} mining location{} here: see Sessions and sites.", if worked == 1 { "" } else { "s" }) } else { String::new() },
+        if worked > 0 { tr!("\nYou've worked {} mining locations here: see Sessions and sites.", worked) } else { String::new() },
                         );
                         cell.show(ui).on_hover_text(tip);
                     });
