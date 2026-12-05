@@ -192,11 +192,11 @@ fn option_text(label: &str, worked: usize) -> String {
 /// The filters both searches share: the ground, the material and how many locations.
 fn ground_fields(f: &mut widgets::Filters, st: &mut WhereUi, own: &[sf::GroundYield]) {
     f.field(crate::i18n::t("Class"), crate::i18n::t("The body's class, as the game reports it. Your grounds shows what your own runs gave on each class and volcanism."), |ui| {
-        widgets::select(ui, "where-class", st.class.map_or("Any class", Class::label), 200.0, |ui| {
+        widgets::select(ui, "where-class", st.class.map_or(crate::i18n::t("Any class"), |c| crate::i18n::td(c.label())), 200.0, |ui| {
             ui.selectable_value(&mut st.class, None, crate::i18n::t("Any class"));
             for c in Class::ALL {
                 let worked = own.iter().filter(|y| y.ground.is_some_and(|g| g.class == c)).map(|y| y.locations).sum();
-                ui.selectable_value(&mut st.class, Some(c), option_text(c.label(), worked));
+                ui.selectable_value(&mut st.class, Some(c), option_text(crate::i18n::td(c.label()), worked));
             }
         });
     });
@@ -204,11 +204,11 @@ fn ground_fields(f: &mut widgets::Filters, st: &mut WhereUi, own: &[sf::GroundYi
         crate::i18n::t("Volcanism"),
         crate::i18n::t("What the body's volcanism erupts, as the game reports it, minor or major alike. Silicate magma isn't offered: no body Spansh knows has it."),
         |ui| {
-            widgets::select(ui, "where-volcanism", st.volcanism.map_or("Any volcanism", |v| v.label()), 230.0, |ui| {
+            widgets::select(ui, "where-volcanism", st.volcanism.map_or(crate::i18n::t("Any volcanism"), |v| crate::i18n::td(v.label())), 230.0, |ui| {
                 ui.selectable_value(&mut st.volcanism, None, crate::i18n::t("Any volcanism"));
                 for v in sf::searchable_volcanism() {
                     let worked = own.iter().filter(|y| y.ground.is_some_and(|g| g.volcanism == v)).map(|y| y.locations).sum();
-                    ui.selectable_value(&mut st.volcanism, Some(v), option_text(v.label(), worked));
+                    ui.selectable_value(&mut st.volcanism, Some(v), option_text(crate::i18n::td(v.label()), worked));
                 }
             });
         },
@@ -516,8 +516,8 @@ fn stacked(ui: &mut Ui, top: RichText, under: Option<RichText>, right: bool) -> 
 fn ground_cell(ui: &mut Ui, g: Option<Ground>, locations: u32) {
     let cell = match g {
         Some(g) => {
-            let under = (g.volcanism != Volcanism::Inactive).then(|| role::SECONDARY.text(g.volcanism.label()));
-            stacked(ui, role::BODY.text(g.class.label()), under, false)
+            let under = (g.volcanism != Volcanism::Inactive).then(|| role::SECONDARY.text(crate::i18n::td(g.volcanism.label())));
+            stacked(ui, role::BODY.text(crate::i18n::td(g.class.label())), under, false)
         }
         None => stacked(ui, role::BODY.with_color(pal::DIM).text("?"), None, false),
     };
