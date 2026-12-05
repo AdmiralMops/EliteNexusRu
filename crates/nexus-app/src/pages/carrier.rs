@@ -417,9 +417,9 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, act
             let seen = if c.stats_updated.is_zero() {
                 String::new()
             } else if squadron {
-                format!("From carrier management, {}. Changes other members make show the next time you open it.", ago(c.stats_updated))
+                tr!("From carrier management, {}. Changes other members make show the next time you open it.", ago(c.stats_updated))
             } else {
-                format!("From carrier management, {}.", ago(c.stats_updated))
+                tr!("From carrier management, {}.", ago(c.stats_updated))
             };
             widgets::card_bottom(ui, |ui| ui.add(Label::new(role::SECONDARY.paragraph(&seen)).wrap()));
         },
@@ -431,7 +431,7 @@ fn carrier_card(ui: &mut Ui, gs: &GameState, kind: CarrierKind, c: &Carrier, act
 fn whereabouts(gs: &GameState, kind: CarrierKind, c: &Carrier, sys: &str) -> String {
     let here = c.system_address.map_or(sys.eq_ignore_ascii_case(&gs.location.system), |a| a == gs.location.system_address);
     let away = c.system_address.and_then(|a| system_pos(gs, a)).zip(gs.location.star_pos).map(|(a, b)| distance(a, b));
-    let known = if c.located.is_zero() { String::new() } else { format!(" Last known position, {}.", ago(c.located)) };
+    let known = if c.located.is_zero() { String::new() } else { tr!(" Last known position, {}.", ago(c.located)) };
     let others = if kind == CarrierKind::Squadron { " Other members may have moved it since: its place updates when the game next reports it." } else { "" };
     let you = &gs.location.system;
     let line = match (here, away) {
