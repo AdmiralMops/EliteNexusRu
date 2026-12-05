@@ -3,7 +3,8 @@
 import io
 
 src = io.open("crates/nexus-app/src/pages/combat.rs", encoding="utf-8").read()
-start = src.find("const WHERE")
+for name in ("const TROUBLE",):
+    start = src.find(name)
 block = src[start : src.find("const ", start + 10)]
 
 strings, buf, inside, i = [], [], False, 0
