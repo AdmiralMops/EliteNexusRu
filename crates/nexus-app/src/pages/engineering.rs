@@ -1319,19 +1319,19 @@ fn standing_order(progress: Option<&str>) -> u8 {
 fn standing(gs: &GameState, e: &Engineer) -> (String, Color32) {
     match progress(gs, e) {
         Some("Unlocked") => match gs.cmdr.engineers.get(&e.id).and_then(|s| s.rank) {
-            Some(r) if e.kind == EngineerKind::Ship => (format!("Unlocked · G{r}"), pal::GOOD),
-            _ => ("Unlocked".into(), pal::GOOD),
+            Some(r) if e.kind == EngineerKind::Ship => (tr!("Unlocked · G{r}", r = r), pal::GOOD),
+            _ => (crate::i18n::t("Unlocked").into(), pal::GOOD),
         },
-        Some("Barred") => ("Barred".into(), pal::BAD),
-        Some(p) => (p.to_string(), if p == "Known" { pal::WARN } else { pal::ACCENT }),
+        Some("Barred") => (crate::i18n::t("Barred").into(), pal::BAD),
+        Some(p) => (crate::i18n::td(p).to_string(), if p == "Known" { pal::WARN } else { pal::ACCENT }),
         None if gs.cmdr.engineers.is_empty() => ("—".into(), pal::FAINT),
-        None => ("Not known yet".into(), pal::FAINT),
+        None => (crate::i18n::t("Not known yet").into(), pal::FAINT),
     }
 }
 
 /// What an engineer works on, and where: "Ship modules · Colonia · system permit".
 fn engineer_kind(e: &Engineer) -> String {
-    let mut s = String::from(if e.kind == EngineerKind::OnFoot { "Suits & weapons" } else { "Ship modules" });
+    let mut s = String::from(if e.kind == EngineerKind::OnFoot { crate::i18n::t("Suits & weapons") } else { crate::i18n::t("Ship modules") });
     if e.region == Region::Colonia {
         s.push_str(" · Colonia");
     }
