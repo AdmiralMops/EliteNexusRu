@@ -211,7 +211,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         ui.horizontal(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
                             widgets::badge(ui, m.context.label(), pal::WARN);
-                            ui.add(egui::Label::new(role::BODY.text(m.label)).wrap());
+                            ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(m.label))).wrap());
                         });
                     }
                 });
