@@ -999,6 +999,45 @@ Last 24 h	Последние 24 ч
 All time	Всё время
 Counting from {}	Считая с {}
 {} system, {} faction	{} система, {} фракция
+
+# --- Обновления ---
+Skip {}	Пропустить {}
+Updates	Обновления
+Try again	Попробовать снова
+Download {}	Скачать {}
+Release page {}	Страница выпуска {}
+Check for updates	Проверить обновления
+Elite Nexus {} is out.	Вышла версия Elite Nexus {}.
+Show the update banner	Показывать баннер обновления
+The update didn't work.	Обновление не удалось.
+Downloading Elite Nexus {}…	Скачиваю Elite Nexus {}…
+Updated to Elite Nexus {cur}.	Обновлено до Elite Nexus {cur}.
+Elite Nexus {version} is ready.	Elite Nexus {version} готов.
+Close: it shows again at the next start	Закройте: он появится снова при следующем запуске
+From {from}. Your settings and data are as they were.	Из {from}. Настройки и данные остались прежними.
+No banner for this version; a newer one shows again. Settings › About can still update to it.	Для этой версии баннера нет; более новая появится снова. Обновиться всё равно можно в «Настройки › О программе».
+A minute after start and every 12 hours, Elite Nexus asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click.	Через минуту после запуска и каждые 12 часов Elite Nexus спрашивает у GitHub, какая версия новее: это загрузка, как открыть страницу выпуска. Ничего о вас, командире или игре не отправляется. Обновление всегда требует нажатия.
+
+Counting all your journals (first activity {})	Считаем по всем журналам (первая активность {})
+Counting all your journals	Считаем по всем журналам
+Faction	Фракция
+Exploration data	Данные исследований
+
+# --- Настройки: переключатели ---
+Compact	Компактный
+Roomy	Просторный
+Automatic	Автоматически
+Page names	Названия страниц
+Icons only	Только значки
+Copy command	Копировать команду
+Copy entry	Копировать запись
+Compact: one bar holds the title and the page's tabs, tighter with the rest of the tabs under More in a window narrower than {} pt or lower than {} pt. Roomy: a large title with its line under it, and every tab under that on as many rows as it needs.	Компактный: одна полоса с заголовком и вкладками страницы, остальные вкладки уходят под «Ещё», если окно уже {} пт или ниже {} пт. Просторный: крупный заголовок с подписью под ним и все вкладки ниже, на стольких строках, сколько нужно.
+The arrow on the sidebar's edge switches between page names and icons only, and the choice stays. Automatic, icons only in a window narrower than {} pt, comes back only here.	Стрелка на краю боковой панели переключает названия страниц и значки, и выбор сохраняется. «Автоматически» (значки в окне уже {} пт) возвращается только здесь.
+
+Check now	Проверить
+A build from source doesn't check by itself: Check now asks once.	Сборка из исходников не проверяется сама: «Проверить» спросит один раз.
+#plural	{} system	{} система	{} системы	{} систем
+#plural	{} faction	{} фракция	{} фракции	{} фракций
 #plural	{} body	{} тело	{} тела	{} тел
 #plural	{} signal	{} сигнал	{} сигнала	{} сигналов
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

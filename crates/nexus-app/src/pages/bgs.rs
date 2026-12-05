@@ -83,7 +83,7 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut BgsPrefs) -> bool {
     let factions: usize = summary.iter().map(|s| s.factions.len()).sum();
     let count = match (summary.len(), factions) {
         (0, _) => String::new(),
-        (s, f) => format!("{s} {}, {f} {}", if s == 1 { "system" } else { "systems" }, if f == 1 { "faction" } else { "factions" }),
+        (s, f) => format!("{}, {}", tr!("{} system", s), tr!("{} faction", f)),
     };
     widgets::page_gap(ui);
     widgets::results_line(ui, "bgs.counting", &format!("{}.", counting(st.period, since, first)), &count);
@@ -223,9 +223,9 @@ fn cell(f: &FactionSummary, k: BgsKind) -> Option<(String, Color32)> {
 /// "01 Jan 02:00"): it counts every journal, and `first` is the oldest activity in them.
 fn counting(period: Period, since: Timestamp, first: Option<Timestamp>) -> String {
     match (period, first) {
-        (Period::All, Some(first)) => format!("Counting all your journals (first activity {})", first.to_local_string("%d %b %Y")),
-        (Period::All, None) => "Counting all your journals".into(),
-        _ => format!("Counting from {}", since.to_local_string("%d %b %H:%M")),
+        (Period::All, Some(first)) => tr!("Counting all your journals (first activity {})", first.to_local_string("%d %b %Y")),
+        (Period::All, None) => crate::i18n::t("Counting all your journals").to_string(),
+        _ => tr!("Counting from {}", since.to_local_string("%d %b %H:%M")),
     }
 }
 
@@ -243,7 +243,7 @@ fn merits_here(ui: &mut Ui, merits: i64) {
 fn powerplay(ui: &mut Ui, gs: &GameState, since: Timestamp) {
     let Some(pp) = &gs.cmdr.powerplay else {
         widgets::card(ui, crate::i18n::t("Powerplay"), |ui| {
-            ui.label(role::SECONDARY.text("Not pledged to a power."));
+            ui.label(role::SECONDARY.text(crate::i18n::t("Not pledged to a power.")));
         });
         return;
     };

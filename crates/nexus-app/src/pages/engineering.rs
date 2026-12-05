@@ -492,7 +492,8 @@ fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp
 
 /// A blueprint in a list: a Merc Coins one after a coin.
 fn blueprint_label(b: &&'static Blueprint) -> String {
-    if b.is_merc() { format!("{} {}", icon::COINS, b.name) } else { b.name.clone() }
+    let name = crate::i18n::item(&b.name);
+    if b.is_merc() { format!("{} {name}", icon::COINS) } else { name.to_string() }
 }
 
 /// The blueprint's pane: what it does at the grade planned and its rolls, what it needs against what you hold, who can

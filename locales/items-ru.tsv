@@ -4,6 +4,83 @@
 # с другой языковой версией игры будут свои значения.
 #
 # Формат: английский<TAB>русский.
+Ammo Capacity	Боекомплект
+Armoured	Бронированный
+Balanced	Сбалансированный
+Blast Resistant	Взрывостойкий
+Blast Resistant Hull Reinforcement	Взрывостойкое усиление корпуса
+Charge Enhanced	Ускоренная зарядка
+Clean Drive Tuning	Чистая настройка двигателя
+Dirty Drive Tuning	Грязная настройка двигателя
+Double Shot	Двойной выстрел
+Double screaming (1E)	Двойной визг (1E)
+Double screaming (3C)	Двойной визг (3C)
+Drag	Драг
+Drive Strengthening	Усиление двигателя
+Efficient Weapon	Эффективное оружие
+Enduring feedback	Длительная обратная связь
+Engine Focused	Фокус на двигателе
+Enhanced, Low Power Shields	Улучшенные щиты малой мощности
+Expanded FSD Interdictor Capture Arc	Расширенная дуга захвата FSD-перехватчика
+Expanded Probe Scanning Radius	Увеличенный радиус сканирования зонда
+Exposing	Экспонирование
+Extended (5E)	Расширенный (5E)
+Extended (6E)	Расширенный (6E)
+Far-reaching	Дальнобойный
+Fast Scanner	Быстрый сканер
+Faster FSD Boot Sequence	Ускоренная загрузка FSD
+Focused Weapon	Сфокусированное оружие
+Force impact	Силовой удар
+Heavy Duty	Усиленный
+Heavy Duty Hull Reinforcement	Усиленное усиление корпуса
+Heavy duty	Усиленный
+High Capacity Magazine	Магазин повышенной ёмкости
+High Charge Capacity	Повышенная ёмкость заряда
+High-yield	Высокая отдача
+Increased FSD Range	Увеличенная дальность FSD
+Kinetic Resistant	Кинетически стойкий
+Kinetic Resistant Hull Reinforcement	Кинетически стойкое усиление корпуса
+Kinetic Resistant Shields	Кинетически стойкие щиты
+Light Weight Scanner	Лёгкий сканер
+Lightweight	Лёгкий
+Lightweight Hull Reinforcement	Лёгкое усиление корпуса
+Lightweight Mount	Лёгкое крепление
+Lightweight thermal	Лёгкий термический
+Lockdown (2B)	Блокировка (2B)
+Lockdown (3A)	Блокировка (3A)
+Long Range FSD Interdictor	Дальний FSD-перехватчик
+Long Range Scanner	Дальний сканер
+Long Range Weapon	Дальнее оружие
+Long range	Дальний
+Low Emissions	Низкие выбросы
+Overcharged	Перезаряженный
+Overcharged Weapon	Перезаряженное оружие
+Overloaded	Перегруженный
+Plasma conversion	Плазменное преобразование
+Rapid Charge	Быстрая зарядка
+Rapid Fire Modification	Скорострельная модификация
+Rapid phase	Быстрая фаза
+Regenerative	Регенеративный
+Reinforced	Усиленный
+Reinforced Shields	Усиленные щиты
+Resistance Augmented	Усиленное сопротивление
+Scoop rate enhanced	Ускоренный сбор
+Shielded	Экранированный
+Shielded FSD	Экранированный FSD
+Short Range Blaster	Ближний бластер
+Specialised	Специализированный
+Sturdy Mount	Прочное крепление
+Support focused (3A)	Поддержка (3A)
+Support focused (3D)	Поддержка (3D)
+Support focused (4A)	Поддержка (4A)
+Support focused (4D)	Поддержка (4D)
+Support focused (6A)	Поддержка (6A)
+System Focused	Фокус на системе
+Thermal Resistant	Термостойкий
+Thermal Resistant Hull Reinforcement	Термостойкое усиление корпуса
+Thermal Resistant Shields	Термостойкие щиты
+Weapon Focused	Фокус на оружии
+Wide Angle Scanner	Широкоугольный сканер
 None	Нет
 Boom	Бум
 Bust	Спад

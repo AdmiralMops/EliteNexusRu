@@ -320,7 +320,7 @@ fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             }
         });
         use crate::settings::HeaderSize as H;
-        let detail = format!(
+        let detail = tr!(
             "Compact: one bar holds the title and the page's tabs, tighter with the rest of the tabs under More in a window narrower than {} pt or lower than {} pt. Roomy: a large title with its line under it, and every tab under that on as many rows as it needs.",
             H::COMPACT_BELOW_WIDTH, H::COMPACT_BELOW_HEIGHT
         );
@@ -328,7 +328,7 @@ fn display(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             changed |= widgets::segmented(ui, &mut s.header, &[(H::Compact, "Compact"), (H::Roomy, "Roomy")]);
         });
         use crate::settings::SidebarSize as Sb;
-        let detail = format!(
+        let detail = tr!(
             "The arrow on the sidebar's edge switches between page names and icons only, and the choice stays. Automatic, icons only in a window narrower than {} pt, comes back only here.",
             Sb::ICONS_BELOW_WIDTH
         );
