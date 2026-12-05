@@ -695,12 +695,12 @@ fn system_facts(l: &Location) -> Vec<(&'static str, String)> {
         f.push(("Population", compact_credits(i.population as i64)));
         for (k, v) in [("Allegiance", &i.allegiance), ("Government", &i.government), ("Security", &i.security)] {
             if !v.is_empty() {
-                f.push((k, v.clone()));
+                f.push((k, crate::i18n::td(v).to_string()));
             }
         }
         let economy = if i.second_economy.is_empty() || i.second_economy == "None" { i.economy.clone() } else { format!("{}, {}", i.economy, i.second_economy) };
         if !economy.is_empty() {
-            f.push(("Economy", economy));
+            f.push(("Economy", crate::i18n::td(&economy).to_string()));
         }
     } else {
         f.push(("Population", "Unpopulated".to_string()));
