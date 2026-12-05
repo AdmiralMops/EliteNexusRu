@@ -2725,10 +2725,7 @@ The database has no prices for this market. They arrive when a commander who sha
 {} unsold in {}	{} непродано в {}
 {} · {} first logged	{} · {} за первое открытие
 {} planets · {species} · up to {} if first logged	{} планет · {species} · до {} за первое открытие
-Distance	Расстояние
 From star	От звезды
-Gravity	Гравитация
-Chance	Шанс
 If first logged	За первое открытие
 Last data	Последние данные
 #plural	{} materials	{} материал	{} материала	{} материалов
@@ -2736,8 +2733,6 @@ Every material of each kind by grade, against the most you can hold of it: 300 a
 {} held · {n} near or at the cap	{} в запасе · {n} у предела
 Unlocked · G{r}	Открыт · G{r}
 Barred	Заблокирован
-Not known yet	Пока неизвестен
-Suits & weapons	Скафандры и оружие
 Ship modules	Корабельные модули
 system permit	разрешение на систему
 {} jumps in your journal; the last {HISTORY} here, newest first	{} прыжков в вашем журнале; последние {HISTORY} здесь, сначала новые
@@ -2747,8 +2742,6 @@ As the game wrote them at your last login ({when}).	По последнему в
 #plural	{} goods	{} товар	{} товара	{} товаров
 Nothing counted yet for {}.	Пока ничего не учтено: {}.
 {d:.1} ly	{d:.1} св. лет
-{} ly	{} св. лет
- within {} ly	 в радиусе {} св. лет
 Planetary Outpost	Планетарный аванпост
 Landing pads	Посадочные площадки
 Where to buy and sell it, latest prices	Где купить и продать, последние цены
