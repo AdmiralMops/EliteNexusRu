@@ -3549,6 +3549,7 @@ pub fn limit_field(ui: &mut Ui, value: &mut f64, widest: f64, steps: Steps, deci
 
 /// `any_at_zero`: a [`limit_field`], sized for that range instead of `range`.
 fn number_field_impl(ui: &mut Ui, value: &mut f64, range: std::ops::RangeInclusive<f64>, steps: Steps, decimals: usize, suffix: &str, any_at_zero: Option<std::ops::RangeInclusive<f64>>) -> Response {
+    let suffix = crate::i18n::td(suffix);
     const PAD: f32 = NUMBER_FIELD_PAD;
     const BUTTON: f32 = NUMBER_FIELD_BUTTON;
     let (lo, hi) = (*range.start(), *range.end());
