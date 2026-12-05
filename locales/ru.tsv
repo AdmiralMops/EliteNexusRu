@@ -1713,6 +1713,27 @@ Earthlike body	Землеподобное тело
  · all found	 · всё найдено
 The newest {} of {}, newest first	Новейшие {} из {}, сначала новые
 {} missions completed, failed or abandoned, newest first	{} миссий завершено, провалено или брошено, сначала новые
+
+# --- Статистика: карточки ---
+Career	Карьера
+All statistics	Вся статистика
+Time in the game	Время в игре
+Wealth	Богатство
+Distance jumped	Пройдено расстояния
+Systems visited	Систем посещено
+Where your credits came from	Откуда пришли кредиты
+Where they went	Куда они ушли
+Earned in all	Заработано всего
+Spent in all	Потрачено всего
+Activities	Активности
+Exobiology data	Данные экзобиологии
+Combat bonds	Боевые облигации
+Bounties	Награды за голову
+Rebuys	Выкупы
+Crew wages	Жалованье экипажа
+Repairs	Ремонт
+What your career earned, biggest first	Что заработала карьера, сначала крупное
+What your career spent, biggest first	Что потратила карьера, сначала крупное
 #plural	{} fights	{} бой	{} боя	{} боёв
 #plural	{} systems	{} система	{} системы	{} систем
 #plural	{} results	{} результат	{} результата	{} результатов
