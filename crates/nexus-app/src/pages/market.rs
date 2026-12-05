@@ -2889,8 +2889,8 @@ fn abnormal_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, h
         _ => &[],
     };
     let mut what = match p.abn_mode {
-        TradeMode::SellToStation => "Stations and carriers buying a commodity for far more than its galactic average: sell there. Click a commodity for where to buy it, or a station for its whole market.".to_string(),
-        TradeMode::BuyFromStation => "Stations and carriers selling a commodity for far less than its galactic average: buy there. Click a commodity for where to sell it, or a station for its whole market.".to_string(),
+        TradeMode::SellToStation => crate::i18n::t("Stations and carriers buying a commodity for far more than its galactic average: sell there. Click a commodity for where to buy it, or a station for its whole market.").to_string(),
+        TradeMode::BuyFromStation => crate::i18n::t("Stations and carriers selling a commodity for far less than its galactic average: buy there. Click a commodity for where to sell it, or a station for its whole market.").to_string(),
     };
     // The scan's own order, until a heading sorts the table: what the price is worth to one hold.
     let capped = deals.len() >= ABN_LIMIT;
@@ -3055,7 +3055,7 @@ fn abnormal_table(ui: &mut Ui, deals: &[Deal], sell: bool, rows: Option<f32>, pr
                     });
                     row.col(|ui| {
                         let tip = if sell { "Where to buy it, where else to sell it, latest prices" } else { "Where to sell it, where else to buy it, latest prices" };
-                        if nav_label(ui, NAME.text(&d.commodity_name), tip) {
+                        if nav_label(ui, NAME.text(crate::i18n::item(&d.commodity_name)), tip) {
                             nav = Some(Nav::Commodity { name: d.commodity.clone(), side: Some(side) });
                         }
                     });
@@ -3221,7 +3221,7 @@ fn pins_panel(ui: &mut Ui, gs: &GameState, st: &mut MarketUi) -> Option<Nav> {
                                 }
                             });
                             row.col(|ui| {
-                                if nav_label(ui, NAME.text(&p.name), "Its page: where to buy, where to sell, latest prices") {
+                                if nav_label(ui, NAME.text(crate::i18n::item(&p.name)), crate::i18n::t("Its page: where to buy, where to sell, latest prices")) {
                                     nav = Some(Nav::Commodity { name: p.symbol.clone(), side: Some(if p.sell_here { Side::Sell } else { Side::Buy }) });
                                 }
                             });
@@ -4310,7 +4310,7 @@ fn routes_table(ui: &mut Ui, routes: &[TradeRoute], here: bool, prefs: &MarketPr
                     }
                 });
                 row.col(|ui| {
-                    if nav_label(ui, NAME.text(&r.commodity_name), "Where to buy and sell it, latest prices") {
+                    if nav_label(ui, NAME.text(crate::i18n::item(&r.commodity_name)), crate::i18n::t("Where to buy and sell it, latest prices")) {
                         nav = Some(Nav::Commodity { name: r.commodity.clone(), side: None });
                     }
                 });
