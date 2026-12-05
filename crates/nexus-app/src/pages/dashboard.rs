@@ -245,7 +245,7 @@ fn session(ui: &mut Ui, gs: &GameState, now: Timestamp) {
     let span = session_span(s, now);
     widgets::card_with(
         ui,
-        "This session",
+        crate::i18n::t("This session"),
         |ui| {
             if !span.is_empty() {
                 ui.label(role::LABEL.text(&span));
@@ -363,7 +363,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
     let mut fleet = false;
     widgets::card_with(
         ui,
-        "Holdings",
+        crate::i18n::t("Holdings"),
         |ui| fleet = widgets::link(ui, crate::i18n::t("Fleet")).clicked(),
         |ui| {
             let ships = gs.fleet.ships.len();
@@ -372,7 +372,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
             widgets::kv_list(
                 ui,
                 [
-                    ("Ships owned", RichText::new(format!("{ships} · {}", widgets::short_credits(gs.fleet.total_value())))),
+                    (crate::i18n::t("Ships owned"), RichText::new(format!("{ships} · {}", widgets::short_credits(gs.fleet.total_value())))),
                     ("Ship locker", quiet(if locker == 1 { "1 item".to_string() } else { format!("{} items", group_digits(locker)) }, locker == 0)),
                     ("Active missions", quiet(missions.to_string(), missions == 0)),
                 ],
@@ -592,7 +592,7 @@ fn state_chip(l: &Location) -> Option<(&'static str, &'static str)> {
     if l.hyperspace {
         Some((icon::NAVIGATION_ARROW, "Hyperspace"))
     } else if l.docked && l.station.is_some() {
-        Some((icon::ANCHOR, "Docked"))
+        Some((icon::ANCHOR, crate::i18n::t("Docked")))
     } else if l.landed {
         Some((icon::ARROW_LINE_DOWN, "Landed"))
     } else if l.supercruise {
