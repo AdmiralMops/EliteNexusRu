@@ -950,7 +950,7 @@ impl<'a> StatTile<'a> {
 
     /// A line under the figure in `DIM`: what it counts, or how it's made up.
     pub fn note(self, note: &'a str) -> Self {
-        StatTile { sub: Some((note, None)), ..self }
+        StatTile { sub: Some((crate::i18n::td(note), None)), ..self }
     }
 
     /// The change over a named period, with its sign (`+2.1 B Cr in the last 30 days`): SemiBold in `GOOD` when
