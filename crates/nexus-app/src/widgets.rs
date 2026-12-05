@@ -4,6 +4,7 @@
 
 use crate::theme::{corner, display, pal, role, size, space, Role, Weight};
 use egui::{Align, Align2, Color32, CornerRadius, FontId, Frame, Layout, Margin, Pos2, Rect, Response, RichText, Sense, Shadow, Stroke, Ui, Vec2, WidgetInfo, WidgetType};
+use nexus_i18n_macros::tr;
 
 /// A figure in a row of figures ([`stat`]): the canvas's in-card figures, a size between `HEADING` and `PAGE_TITLE`.
 const STAT_VALUE: Role = Role { size: 22.0, line: 28.0, tracking: -0.02, ..role::HEADING };
@@ -1091,11 +1092,11 @@ pub fn freshness_about(ui: &mut Ui, age_secs: i64, what: &str) -> Response {
 /// check before you fly."
 pub fn freshness_says(age_secs: i64) -> String {
     let colour = if age_secs < 3600 {
-        "Green: under 1 h old"
+        crate::i18n::t("Green: under 1 h old")
     } else if age_secs <= 43_200 {
-        "Grey: 1 to 12 h old"
+        crate::i18n::t("Grey: 1 to 12 h old")
     } else {
-        "Yellow: older than 12 h, check before you fly"
+        crate::i18n::t("Yellow: older than 12 h, check before you fly")
     };
     let age = age_text(age_secs);
     let mut age = age.chars();
@@ -1151,10 +1152,10 @@ pub fn facts_line(ui: &mut Ui, system: Option<&str>, facts: &[String], age_secs:
 /// "just now", "41 min ago", "18 h ago", "3 d ago": an age in its largest whole unit, hours up to two days.
 pub fn age_text(secs: i64) -> String {
     match secs.max(0) {
-        0..60 => "just now".into(),
-        s @ 60..3600 => format!("{} min ago", s / 60),
-        s @ 3600..172_800 => format!("{} h ago", s / 3600),
-        s => format!("{} d ago", s / 86_400),
+        0..60 => crate::i18n::t("just now").to_string(),
+        s @ 60..3600 => tr!("{} min ago", s / 60),
+        s @ 3600..172_800 => tr!("{} h ago", s / 3600),
+        s => tr!("{} d ago", s / 86_400),
     }
 }
 

@@ -90,14 +90,21 @@ pub fn current() -> Language {
 /// Draws the interface in `language` from the next frame on, unless `--language` overrode it.
 pub fn set(language: Language) {
     let language = OVERRIDE.get().copied().unwrap_or(language);
+    store(language);
+}
+
+/// The one place the language is written down: the flag, and the number format that goes with it.
+fn store(language: Language) {
     CURRENT.store(u8::from(language == Language::Russian), Ordering::Relaxed);
+    // Russian groups thousands with a space: 51 294, not 51,294.
+    nexus_data::names::set_group_separator(if language == Language::Russian { ' ' } else { ',' });
 }
 
 /// Forgets the commander's choice for this run: `--language` wins over settings, so a screenshot of the
 /// Russian interface exists whatever settings.json says.
 pub fn force(language: Language) {
     let _ = OVERRIDE.set(language);
-    CURRENT.store(u8::from(language == Language::Russian), Ordering::Relaxed);
+    store(language);
 }
 
 /// The Russian rows, compiled in: `English<TAB>Russian`, one to a line. `#` starts a comment; a

@@ -304,4 +304,15 @@ Pick a module and a blueprint above: what it needs, who can do it and the recipe
 Engineered modules on your ship below their blueprint's top grade	Улучшенные модули на корабле ниже максимального уровня своего чертежа
 Every engineered module on this ship is at its top grade.	Все улучшенные модули на корабле на максимальном уровне.
 Add a blueprint, and everything your plan needs adds up here.	Добавьте чертёж — и всё, что нужно плану, соберётся здесь.
+
+# --- Единицы и время ---
+{}s	{} с
+{}m	{} мин
+{}h	{} ч
+{}d	{} д
+{} Cr	{} кр.
+just now	только что
+{} min ago	{} мин назад
+{} h ago	{} ч назад
+{} d ago	{} дн назад
 #plural	{} jump	{} прыжок	{} прыжка	{} прыжков

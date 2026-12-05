@@ -1042,18 +1042,18 @@ fn age_secs(updated_unix: i64) -> i64 {
 fn span(secs: i64) -> String {
     let s = secs.max(0);
     if s < 60 {
-        format!("{s}s")
+        tr!("{}s", s)
     } else if s < 3600 {
-        format!("{}m", s / 60)
+        tr!("{}m", s / 60)
     } else if s < 86_400 {
-        format!("{}h", s / 3600)
+        tr!("{}h", s / 3600)
     } else {
-        format!("{}d", s / 86_400)
+        tr!("{}d", s / 86_400)
     }
 }
 
 fn cr(v: i64) -> String {
-    format!("{} Cr", nexus_data::names::group_digits(v))
+    tr!("{} Cr", nexus_data::names::group_digits(v))
 }
 
 /// A whole number with its thousands grouped: 19,457,200.
