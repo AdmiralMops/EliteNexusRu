@@ -987,7 +987,7 @@ pub struct ShareRow {
 /// A part of a whole with its figures: a thin [`share_bar`], then a line a part, its colour, name, amount and share.
 /// Six parts at most: fold the rest into one ("3 more") first.
 pub fn share_list(ui: &mut Ui, id: impl Hash + Debug, rows: &[ShareRow]) {
-    let parts: Vec<Share> = rows.iter().map(|r| Share { name: r.name.clone(), value: r.value, detail: r.detail.clone() }).collect();
+    let parts: Vec<Share> = rows.iter().map(|r| Share { name: crate::i18n::td(&r.name).to_string(), value: r.value, detail: r.detail.clone() }).collect();
     share_bar(ui, id, &parts, false);
     ui.add_space(6.0);
     for (i, r) in rows.iter().enumerate() {
@@ -1032,7 +1032,7 @@ fn paint_mark(p: &egui::Painter, at: Pos2, mark: Mark, c: Color32) {
 /// A legend, for a chart of two series or more: each series' mark in its colour (`items`: its colour index and name),
 /// the names `DIM`, in a row that wraps.
 pub fn legend(ui: &mut Ui, items: &[(usize, &str)], mark: Mark) {
-    let items: Vec<(Color32, &str)> = items.iter().map(|(i, name)| (series_color(*i), *name)).collect();
+    let items: Vec<(Color32, &str)> = items.iter().map(|(i, name)| (series_color(*i), crate::i18n::td(name))).collect();
     legend_of(ui, &items, mark);
 }
 
