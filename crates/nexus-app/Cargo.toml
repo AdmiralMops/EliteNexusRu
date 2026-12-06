@@ -23,6 +23,7 @@ nexus-galaxy.workspace = true
 nexus-eddn.workspace = true
 nexus-ai.workspace = true
 nexus-update.workspace = true
+nexus-i18n-macros = { path = "../nexus-i18n-macros" }
 eframe.workspace = true
 egui.workspace = true
 egui_extras.workspace = true

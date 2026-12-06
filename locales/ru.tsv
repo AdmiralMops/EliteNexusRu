@@ -1,0 +1,2841 @@
+# Русский интерфейс Elite Nexus.
+#
+# Ключ — английский текст ровно так, как он написан в коде; значение — русский.
+# Строка без перевода остаётся английской, поэтому каталог можно пополнять постранично:
+# экран собран из многих строк, и каждая переводится сама по себе.
+#
+# Формат: английский<TAB>русский, по одной строке. Строки, начинающиеся с #, — комментарии.
+# Счётные слова: #plural<TAB>шаблон<TAB>одна форма<TAB>две-четыре<TAB>много — форма
+# выбирается по числу (1 прыжок, 2 прыжка, 11 прыжков).
+
+Language	Язык
+Interface language	Язык интерфейса
+The Russian interface is a work in progress: strings without a translation stay English.	Русский интерфейс в работе: строки без перевода остаются на английском.
+Display	Отображение
+
+{} jumps flown	{} прыжков пройдено
+{:.1} ly	{:.1} св. лет
+
+# --- Страницы и группы сайдбара ---
+Ask	Спросить
+Dashboard	Панель
+Navigation	Навигация
+Exploration	Исследование
+Exobiology	Экзобиология
+Galaxy map	Карта галактики
+Market	Рынок
+Mining	Добыча
+Colonisation	Колонизация
+Fleet carrier	Авианосец
+Engineering	Инженерия
+Fleet	Флот
+Missions	Миссии
+Combat	Бой
+BGS & Powerplay	BGS и Powerplay
+Logbook	Журнал
+Statistics	Статистика
+Bindings	Привязки
+HUD & cockpit	HUD и кокпит
+Accounts & sync	Аккаунты и синхронизация
+Settings	Настройки
+UI kit	Набор UI
+
+# --- Группы сайдбара ---
+Cockpit	Кабина
+Economy	Экономика
+Commander	Командир
+Records	Записи
+System	Система
+
+# --- Карточки настроек ---
+Journal	Журнал
+Voice and alerts	Голос и оповещения
+Game folder	Папка игры
+Overlay	Оверлей
+Screenshots	Скриншоты
+AI agents	ИИ-агенты
+About	О программе
+
+# --- Общие действия и слова ---
+Close	Закрыть
+Cancel	Отмена
+Open	Открыть
+Copy	Копировать
+Save	Сохранить
+Delete	Удалить
+Clear	Очистить
+Done	Готово
+Search	Поиск
+Update	Обновление
+Rename	Переименовать
+Remove	Убрать
+None	Нет
+Show	Показать
+Ship	Корабль
+Modules	Модули
+Commodity	Товар
+Landing pad	Посадочная площадка
+Undo changes	Отменить изменения
+Restart now	Перезапустить
+What's new	Что нового
+
+# --- Рынок ---
+Any	Любой
+Goods	Товары
+Price	Цена
+Unpin	Открепить
+Where	Где
+{} ly	{} св. лет
+Docked	Пристыкован
+Recent	Недавние
+Routes	Маршруты
+Within	В пределах
+Credits	Кредиты
+Include	Включить
+Markets	Рынки
+Service	Услуга
+Sort by	Сортировка
+Stop {}	Остановка {}
+At least	Не менее
+Open all	Раскрыть все
+Close all	Свернуть все
+{} Cancel	{} Отмена
+Add a good	Добавить товар
+Average {}	Среднее {}
+Plan a run	Спланировать рейс
+Rare goods	Редкие товары
+{} Copy {}	{} Копировать {}
+Cargo space	Грузовой отсек
+Hotspots of	Горячие точки:
+Longest hop	Длиннейший переход
+In your hold	В трюме
+Whole market	Весь рынок
+Buyers within	Покупатели в радиусе
+For your ship	Для вашего корабля
+Price history	История цен
+Routes within	Маршруты в радиусе
+{what} now {}	{what} сейчас {}
+Latest messages	Последние сообщения
+Pick sellers by	Выбор продавцов по
+Reported {age}.	Данные {age}.
+The scan failed	Сканирование не удалось
+{caret}  Pinned	{caret}  Закреплено
+Close this market	Закрыть этот рынок
+Delete this alert	Удалить это оповещение
+No buyer in range	Покупателей в радиусе нет
+No statistics yet	Статистики пока нет
+The search failed	Поиск не удался
+Unknown commodity	Неизвестный товар
+By kind of message	По типу сообщения
+Measure it against	Сравнить с
+You're docked here	Вы пристыкованы здесь
+{} Follow this run	{} Следить за рейсом
+Galactic average {}	Среднее по галактике {}
+Prohibited here: {}	Запрещено здесь: {}
+{} Follow this trip	{} Следить за поездкой
+Alert when a station	Оповещать, когда станция
+Prices no older than	Цены не старше
+Take {} off the list	Убрать {} из списка
+The live feed is off	Живой поток выключен
+In one ring, at least	В одном кольце, не менее
+Left out because: {}.	Не учтено, потому что {}.
+Stations and carriers	Станции и авианосцы
+Buy at {}, sell within	Купить в {}, продать в радиусе
+Buyers couldn't be found	Покупатели не найдены
+Routes couldn't be found	Маршруты не найдены
+Stock or demand at least	Запас или спрос не менее
+Sellers and buyers within	Продавцы и покупатели в радиусе
+Show {SERVICES_STEP} more	Показать ещё {SERVICES_STEP}
+Price history · {} changes	История цен · изменений: {}
+Market database unavailable	База рынков недоступна
+The run couldn't be planned	Рейс не удалось спланировать
+No commodity called "{t}".	Товара «{t}» нет.
+The markets couldn't be read	Не удалось прочитать рынки
+The trip couldn't be planned	Поездку не удалось спланировать
+This market couldn't be read	Не удалось прочитать этот рынок
+{} Cr · {} wanted{avg}{more}	{} кр. · нужно {}{avg}{more}
+Part of the run planner's run	Часть рейса планировщика
+{} Cr · {} in stock{avg}{more}	{} кр. · в наличии {}{avg}{more}
+Widen the filters to include it	Ослабьте фильтры, чтобы включить
+What was imported so far is kept	Уже импортированное сохранится
+When this market was last reported	Когда этот рынок обновляли
+The database knows no station here.	База не знает здесь станции.
+{} Download and import all stations	{} Скачать и импортировать все станции
+Its landing pads were never reported	О посадочных площадках данных нет
+{} markets kept from newer live data.	{} рынков сохранено из новых живых данных.
+Everything this station buys and sells	Всё, что станция покупает и продаёт
+Back to the hold of {ship_name} ({c} t)	Назад к трюму {ship_name} ({c} т)
+Click one to make it the alert's price.	Нажмите, чтобы взять это как цену оповещения.
+Its latest market no longer lists {name}.	В последнем рынке {name} больше нет.
+This market is no longer in the database.	Этого рынка больше нет в базе.
+Pick one from the suggestions as you type.	Выберите из подсказок при вводе.
+The price when pinned (loading the latest)	Цена на момент закрепления (загружается последняя)
+They're counted a moment after the database opens.	Они считаются через мгновение после открытия базы.
+Every ring Elite Nexus knows, up to the whole galaxy.	Все кольца, которые знает Elite Nexus, вплоть до всей галактики.
+The next nearest stations with this service, however far	Ближайшие следующие станции с этой услугой, как бы далеко они ни были
+The longest trip between buying and selling, up to 500 ly.	Самая длинная поездка между покупкой и продажей, до 500 св. лет.
+From where you are when the market report arrives, or anywhere.	От места, где вы будете при появлении данных о рынке, или где угодно.
+Leaves out prices reported longer ago than this, up to 30 days.	Исключает цены старше этого срока, до 30 дней.
+The pad the ship you fly needs: buyers without one are left out.	Площадка, нужная вашему кораблю: покупатели без неё не учитываются.
+Each route buys what these credits pay for, up to the cargo space.	Каждый маршрут покупает на эти кредиты, в пределах грузового отсека.
+Fleet carriers' orders: their owners set the prices, and they move.	Заказы авианосцев: цены задают владельцы, и авианосцы перемещаются.
+A station's name anywhere on the Market page opens its market here too.	Имя станции на странице «Рынок» открывает её рынок и здесь.
+{} goods at most, so planning stays quick: take one off to add another.	Не более {} товаров, чтобы планирование оставалось быстрым: уберите один, чтобы добавить другой.
+Pick it from the list: a rule fires only for a commodity Elite Nexus knows.	Выберите из списка: правило срабатывает только для известного Elite Nexus товара.
+Every market Elite Nexus knows within this distance, up to the whole galaxy.	Все рынки, известные Elite Nexus, в этом радиусе, вплоть до всей галактики.
+Hotspots of this commodity in the same ring: overlapping hotspots yield more.	Горячие точки этого товара в том же кольце: пересекающиеся дают больше.
+Least stock where you buy, least demand where you sell. 1 lists every market.	Наименьший запас там, где покупаете, наименьший спрос там, где продаёте. 1 — все рынки.
+The same setting as Find commodity's: prices reported longer ago are left out.	Та же настройка, что в «Найти товар»: более старые цены исключаются.
+Keep it on top of the Market page with its latest price; the run planner fills it	Держать наверху страницы «Рынок» с последней ценой; планировщик рейса её заполняет
+Prices up to 72 h old, with the alert's landing pad, quantity and fleet carriers.	Цены не старше 72 ч, с площадкой, количеством и авианосцами из оповещения.
+The galactic average the game reports for it. Click to make it the alert's price.	Среднее по галактике из игры. Нажмите, чтобы взять как цену оповещения.
+Leaves out sellers whose prices were reported longer ago than this, up to 30 days.	Исключает продавцов с ценами старше этого срока, до 30 дней.
+Around each pinned order: sellers near a pinned buyer, buyers near a pinned seller.	Вокруг каждого закреплённого заказа: продавцы рядом с закреплённым покупателем, покупатели рядом с закреплённым продавцом.
+Mission cargo, stolen goods and limpets are left out: they can't be sold at a market.	Груз миссий, краденое и лимпеты не учитываются: их нельзя продать на рынке.
+Up to 500 ly. Every market within reach is loaded, so far reaches take a few seconds.	До 500 св. лет. Загружаются все рынки в радиусе, поэтому дальние вылеты занимают несколько секунд.
+Turn on "Receive the live market feed" in Accounts & sync for prices from all over the galaxy.	Включите «Получать живой поток рынка» в «Аккаунты и синхронизация», чтобы видеть цены со всей галактики.
+The same setting as Find commodity's: markets whose prices were reported longer ago are left out.	Та же настройка, что в «Найти товар»: рынки с более старыми ценами исключаются.
+Elite Nexus's own galaxy database: every Market tab searches it, and the live feed keeps it current.	Собственная база галактики Elite Nexus: её ищут все вкладки «Рынка», а живой поток держит её свежей.
+How far from the galactic average: at 2×, a station pays twice the average, or sells for half of it.	Насколько отличается от среднего по галактике: при 2× станция платит вдвое больше среднего или продаёт вдвое дешевле.
+Pick one from the list under the Commodity field: an alert fires only for a commodity Elite Nexus knows.	Выберите из списка под полем «Товар»: оповещение срабатывает только для известного Elite Nexus товара.
+Find where to buy what the pinned buyers want (and buyers for pinned sellers), and the order to fly it in	Найти, где купить нужное закреплённым покупателям (и покупателей для закреплённых продавцов), и порядок полёта
+How far from you to look. The local database has no limit of its own: up to the whole galaxy, 100,000 ly.	Насколько далеко искать. У локальной базы своего предела нет: до всей галактики, 100 000 св. лет.
+This system's markets side by side, up to eight, in place of the ones open now (the one you're docked at stays)	Рынки этой системы рядом, до восьми, вместо открытых сейчас (тот, где вы стоите, остаётся)
+The run fits this hold and these credits, at stations with this pad, with prices up to Find commodity's age limit.	Рейс укладывается в этот трюм и эти кредиты, на станциях с этой площадкой, с ценами в пределах лимита «Найти товар».
+Rare goods are sold only at their home station, in small allocations, and are worth more the farther you carry them.	Редкие товары продаются только на домашней станции, малыми порциями, и тем дороже, чем дальше их везти.
+Fleet carriers' markets (their owners set the prices and who may dock, and they move) and ports on planets' surfaces.	Рынки авианосцев (цены и допуск задают владельцы, и они перемещаются) и порты на поверхности планет.
+Type a price, or step it with − and + by an amount that fits it: 1,000 Cr around 48,000 Cr, 100,000 Cr around 1.5 M Cr.	Введите цену или меняйте её кнопками − и + на подходящий шаг: 1 000 кр. около 48 000 кр., 100 000 кр. около 1,5 млн кр.
+Shows the stops on the Navigation page; after each jump the next stop's system goes to the clipboard (if that's on there)	Показывает остановки на странице «Навигация»; после каждого прыжка система следующей остановки копируется в буфер (если это включено там)
+Around you: routes that start and end anywhere in the area. From this station: what you can buy here that sells for more elsewhere.	Вокруг вас: маршруты, которые начинаются и заканчиваются где угодно в области. От этой станции: что здесь купить и выгоднее продать в другом месте.
+How far from you the routes may start and end, up to 1,000 ly. Every market in the area is loaded, so wide areas take a few seconds.	Насколько далеко от вас могут начинаться и заканчиваться маршруты, до 1 000 св. лет. Загружаются все рынки области, поэтому широкие области считаются несколько секунд.
+No price changes recorded here yet. History builds up from the live feed and your own visits: each price change is kept for 30 days.	Изменений цен здесь пока нет. История собирается из живого потока и ваших посещений: каждое изменение хранится 30 дней.
+Only markets you open yourself are checked. Turn on "Receive the live market feed" in Accounts & sync for alerts from all over the galaxy.	Проверяются только рынки, которые вы открываете сами. Включите «Получать живой поток рынка» в «Аккаунты и синхронизация» для оповещений со всей галактики.
+The game listed {k} fleet carriers in {} since you arrived, and not this one: it has probably jumped away. The database still places it here.	Игра показала {k} авианосцев в {} с момента прибытия, и не этот: вероятно, он улетел. База всё ещё считает его здесь.
+Elite Nexus knows a market once a commander who shares data, or you, opened it (or the Spansh import had it). Without one there's nothing to open yet.	Elite Nexus знает рынок, когда его открыл вы или командир, делящийся данными (или он был в импорте Spansh). Без этого открывать пока нечего.
+Every market update from the live feed, and every market you open, is checked against your alerts the moment it arrives, usually seconds after a commander docks.	Каждое обновление рынка из живого потока и каждый открытый вами рынок проверяются по вашим оповещениям сразу по прибытии, обычно через секунды после стыковки командира.
+The game lists a system's carriers as they show up in your navigation panel: on arrival, or when you drop out of supercruise. None has been listed yet this visit.	Игра перечисляет авианосцы системы по мере появления в навигационной панели: при прибытии или выходе из сверхкруиза. В этот визит ещё ни одного не было.
+Fleet carriers move, and their owners switch services on and off, so they're left out unless you include them. Planetary: ports and settlements on planets' surfaces.	Авианосцы перемещаются, а владельцы включают и выключают услуги, поэтому они не учитываются, пока вы их не включите. Планетарные: порты и поселения на поверхности планет.
+The game lists the carriers of a system as they show up in your navigation panel: on arrival, or when you drop out of supercruise. None has been listed since you arrived.	Игра перечисляет авианосцы системы по мере появления в навигационной панели: при прибытии или выходе из сверхкруиза. С момента прибытия ни одного не было.
+What's aboard first: cargo you already carry fills a pinned buyer before anything is bought for it. Fleet carriers: the planner may pick them as sellers or buyers (pinned carriers always count).	Сначала то, что уже на борту: груз из трюма закрывает закреплённого покупателя, прежде чем что-то докупается для него. Авианосцы: планировщик может выбирать их продавцами или покупателями (закреплённые учитываются всегда).
+Markets selling {name}{range}	Рынки, продающие {name}{range}
+Markets buying {name}{range}	Рынки, покупающие {name}{range}
+Every market trading {name}{range}, buying and selling	Все рынки, торгующие {name}{range}, на покупку и продажу
+ within {} ly	 в радиусе {} св. лет
+newest price first	сначала новые цены
+nearest first	сначала ближайшие
+cheapest first	сначала дешёвые
+buys	покупает
+sells	продаёт
+pays	платит
+sells for	продаёт за
+demand for	спрос на
+stock of	запас
+No longer buys	Больше не покупает
+Sold out	Распродано
+Find commodity	Найти товар
+Shopping trip	Закупка
+Abnormal prices	Аномальные цены
+Run planner	Планировщик рейса
+Sell my cargo	Продать груз
+Trade routes	Торговые маршруты
+Services	Услуги
+Mining hotspots	Горячие точки добычи
+Price alerts	Оповещения о ценах
+Station	Станция
+Database & feed	База и поток
+
+# --- Рынок: составные предложения ---
+The latest market no longer wants {}. It was {} when pinned.	Последний рынок больше не покупает {}. При закреплении было {}.
+The latest market is sold out of {}. It was {} when pinned.	На последнем рынке распродан товар: {}. При закреплении было {}.
+No market{range} buys it with these filters now.	Сейчас нет рынков{range}, где его покупают с этими фильтрами.
+No market{range} sells it with these filters now.	Сейчас нет рынков{range}, где его продают с этими фильтрами.
+ · {} when pinned	 · {} при закреплении
+
+# --- Рынок: подписи и легенды ---
+Landing pad · your ship's	Площадка · по вашему кораблю
+Where to buy{}	Где купить{}
+Where to sell{}	Где продать{}
+Latest prices{}	Последние цены{}
+Best price	Лучшая цена
+Nearest	Ближайшие
+Newest	Новейшие
+Fleet carriers	Авианосцы
+Planetary	Планетарные
+Cheapest{range}	Дешевле всего{range}
+Best sale{range}	Лучшая продажа{range}
+Markets selling · buying	Рынки: продажа · покупка
+Galactic average	Среднее по галактике
+Under 1 h	Меньше 1 ч
+1 to 12 h	1–12 ч
+Older: check before you fly	Старые: проверьте перед вылетом
+Where these prices come from	Откуда эти цены
+Nobody in range sells {}	В радиусе никто не продаёт {}
+Nobody in range buys {}	В радиусе никто не покупает {}
+The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.	Ближайший рынок, который {verb} его: {}{kind} в {}{dist}, {}{qty}, {} назад.
+Buy for, Cr	Покупка, кр.
+vs average	к среднему
+Stock	Запас
+Distance	Расстояние
+Pad	Пл.
+Updated	Обновлено
+Green: under 1 h old	Зелёный: младше 1 ч
+Grey: 1 to 12 h old	Серый: 1–12 ч
+Yellow: older than 12 h, check before you fly	Жёлтый: старше 12 ч, проверьте перед вылетом
+No market in range trades {}	В радиусе нет рынка, который торгует {}
+trades	торгует
+What you can buy at {} that sells for more within {} ly, for a {} t hold, the most a trip earns first.	Что можно купить в {} и выгоднее продать в радиусе {} св. лет, для трюма {} т, сначала самое прибыльное.
+
+# --- Инженерия ---
+Blueprint planner	Планировщик чертежей
+Materials	Материалы
+Engineers	Инженеры
+Suits & weapons	Скафандры и оружие
+Synthesis	Синтез
+Module	Модуль
+Blueprint	Чертёж
+Pick a blueprint	Выберите чертёж
+No blueprint picked	Чертёж не выбран
+From your ship	С вашего корабля
+Wishlist	Список желаемого
+Nothing planned yet	Пока ничего не запланировано
+Pick a blueprint to see what it needs and who can do it.	Выберите чертёж, чтобы увидеть, что нужно и кто это делает.
+Pick a module and a blueprint above: what it needs, who can do it and the recipe at each grade show here.	Выберите модуль и чертёж выше: здесь появятся материалы, исполнители и рецепт по уровням.
+Engineered modules on your ship below their blueprint's top grade	Улучшенные модули на корабле ниже максимального уровня своего чертежа
+Every engineered module on this ship is at its top grade.	Все улучшенные модули на корабле на максимальном уровне.
+Add a blueprint, and everything your plan needs adds up here.	Добавьте чертёж — и всё, что нужно плану, соберётся здесь.
+
+# --- Единицы и время ---
+{}s	{} с
+{}m	{} мин
+{}h	{} ч
+{}d	{} д
+{} Cr	{} кр.
+just now	только что
+{} min ago	{} мин назад
+{} h ago	{} ч назад
+{} d ago	{} дн назад
+
+# --- Панель и Статистика ---
+{} t	{} т
+Balance	Баланс
+{} more	ещё {}
+{} of {}	{} из {}
+{} to go	осталось {}
+Log scale	Логарифмическая шкала
+Show zeros	Показывать нули
+What it did	Что это дало
+What it cost	Сколько это стоило
+Not known yet	Пока неизвестно
+No cargo racks	Нет грузовых стоек
+Nothing to show	Нечего показать
+Find a statistic	Найти показатель
+Open the logbook	Открыть журнал
+Nothing in {span}	Ничего за {span}
+and {zero} at zero	и {zero} по нулю
+Pads L{} · M{} · S{}	Площадки L{} · M{} · S{}
+No career figures yet	Показателей карьеры пока нет
+Worth the most, mapped	Самое дорогое, на карте
+No ship flown in {span}	За {span} не летали
+{} Route: {jumps} to {}	{} Маршрут: {jumps} до {}
+{} Target: {}{class}{left}	{} Цель: {}{class}{left}
+Where its credits came from	Откуда эти кредиты
+{} {bio} biological signals	{}{bio} биологических сигналов
+Nothing paid for it in this period.	В этом периоде за него ничего не платили.
+Nothing earned in it in this period.	В этом периоде в нём ничего не заработано.
+{what} isn't counted: it stays yours.	{what} не учитывается: оно остаётся вашим.
+Matches a figure's name, or its group's	Ищет по названию показателя или его группы
+Nothing yet. Events appear here as you play.	Пока ничего. События появятся по мере игры.
+Your career counters are all at zero so far.	Показатели карьеры пока нулевые.
+Your journals hold no balance for this period.	В журналах нет баланса за этот период.
+Your legal state, as the game last reported it	Ваш правовой статус по последним данным игры
+No scan data for this system yet: it fills in as you scan.	Данных сканирования этой системы пока нет: они появятся по мере сканирования.
+No longer in your fleet, and your journals don't show it sold	Больше не во флоте, и журналы не показывают продажу
+Each step up the axis is ten times more: small and large balances both show	Каждый шаг по оси — в десять раз больше: видны и малые, и крупные балансы
+The game writes them each time you log in: start Elite Dangerous and load your commander.	Игра записывает их при каждом входе: запустите Elite Dangerous и загрузите командира.
+No ship seen yet: it shows once the game writes your loadout, which it does at every login.	Корабль ещё не виден: он появится, когда игра запишет вашу конфигурацию, а делает она это при каждом входе.
+Figures at zero are put away, and each group says how many: this lists them too (remembered)	Нулевые показатели убраны, и каждая группа говорит, сколько их: здесь они тоже показаны (запомнено)
+
+# --- Панель: подписи ---
+Max jump	Макс. прыжок
+Value	Стоимость
+Rebuy	Выкуп
+Fuel	Топливо
+Hull	Корпус
+Cargo	Груз
+Location	Местоположение
+Session	Сеанс
+Time	Время
+Jumps	Прыжки
+Travelled	Пройдено
+Bodies scanned / mapped	Тел просканировано / нанесено
+Organics analysed	Органики изучено
+Missions completed	Миссий выполнено
+Income	Доход
+Spent	Расходы
+Balance change	Изменение баланса
+Population	Население
+Allegiance	Принадлежность
+Government	Правительство
+Security	Безопасность
+From Sol	От Солнца
+Squadron	Эскадрилья
+Trade	Торговля
+Mercenary	Наёмник
+Exobiologist	Экзобиолог
+Empire	Империя
+Federation	Федерация
+
+# --- Панель: составные подписи ---
+This session	Этот сеанс
+Docked at {}	Стыковка: {}
+In {}	В {}
+In hyperspace	В гиперпространстве
+In hyperspace to {to}	В гиперпространстве: {to}
+Large pad · {} engineered module	Большая площадка · {} улучшенный модуль
+Loadout seen {}	Конфигурация от {}
+
+# --- Флот ---
+Hot	Горячее
+Near	Рядом
+Build	Сборка
+Active	Активная
+Change	Изменить
+Read build	Прочитать сборку
+Buy {} here	Купить {} здесь
+No ships yet	Кораблей пока нет
+Plan changes	Планировать изменения
+Ship or module	Корабль или модуль
+No station found	Станция не найдена
+The ship you fly	Корабль, на котором вы летите
+Outfitting data no older than	Данные оснащения не старше
+Open this exact build in edsy.org	Открыть эту сборку в edsy.org
+Open this exact build in coriolis.io	Открыть эту сборку в coriolis.io
+Paste another build or pick another ship	Вставьте другую сборку или выберите другой корабль
+Plot a route there on the Navigation page	Проложить туда маршрут на странице «Навигация»
+Open on Spansh: everything this station sells	Открыть на Spansh: всё, что продаёт эта станция
+Type what you want to buy and pick it from the list	Введите, что хотите купить, и выберите из списка
+{} more weren't looked up one by one (at most {} are).	Ещё {} не просматривались по одному (не более {}).
+Open this build in edsy.org: power, shields, jump range	Открыть эту сборку в edsy.org: мощность, щиты, дальность прыжка
+Open this build in coriolis.io: power, shields, jump range	Открыть эту сборку в coriolis.io: мощность, щиты, дальность прыжка
+Spansh has no price for {} at these stations, so the totals leave {them} out.	У Spansh нет цены на {} на этих станциях, поэтому итоги без {them}.
+{unpriced} of these have no price on Spansh, so the total leaves them out.{why}	{unpriced} из них без цены на Spansh, поэтому итог их не учитывает.{why}
+Engineered in the build: stations sell the plain module, and engineers do the rest	Улучшено в сборке: станции продают обычный модуль, остальное делают инженеры
+When Spansh last had this station's outfitting list (the shipyard too, for a hull)	Когда Spansh последний раз видел оснащение этой станции (и верфь, если это корпус)
+Copy the build as the game records it, to paste into EDSY, Coriolis or Where to buy	Скопировать сборку как её пишет игра, чтобы вставить в EDSY, Coriolis или «Где купить»
+Untick what you don't need to buy. Stations sell modules plain: engineer them afterwards.	Снимите галочки с того, что покупать не нужно. Станции продают модули обычными: улучшайте их потом.
+No loadout recorded for this ship yet — fly it once and Elite Nexus captures the full build.	Конфигурация этого корабля ещё не записана — полетайте на нём, и Elite Nexus запишет сборку целиком.
+The system to search from; left empty, where you are. Press Enter to search from a system typed here.	Система, откуда искать; пусто — от текущей. Нажмите Enter, чтобы искать из введённой системы.
+Your ships appear once the game records them: the one you fly when you start the game, the others when you open a shipyard.	Корабли появятся, когда игра их запишет: тот, на котором летаете при запуске, остальные — когда откроете верфь.
+Carriers sell what their owner stocks, and they move. Those that let only the owner's friends or squadron dock are left out.	Авианосцы продают то, что завёз владелец, и они перемещаются. Те, что пускают только друзей или эскадрилью владельца, не учитываются.
+Spansh knows no station near {from} that sells {what}{}. Try without the data-age limit, with fleet carriers, or from another system.	Spansh не знает станций рядом с {from}, где продаётся {what}{}. Попробуйте без лимита возраста данных, с авианосцами или из другой системы.
+
+# --- Флот: подписи ---
+{} active	Активных: {}
+Combat rank: {}	Боевой ранг: {}
+Exobiologist: {}	Экзобиолог: {}
+Ships	Корабли
+Plan a loadout	Планировать сборку
+Where to buy	Где купить
+Your ships	Ваши корабли
+Hull value	Стоимость корпуса
+Unladen mass	Масса без груза
+Fuel tank	Топливный бак
+Loadout seen	Конфигурация от
+
+# --- Навигация ---
+Options	Параметры
+Route complete	Маршрут пройден
+No route plotted	Маршрут не проложен
+Open on Spansh {}	Открыть на Spansh {}
+{} Route to {next}	{} Маршрут до {next}
+{} Try Spansh again	{} Попробовать Spansh снова
+and it shows up here.	и он появится здесь.
+{} Route my ship here	{} Маршрут для корабля сюда
+{} Route my ship there	{} Маршрут для корабля туда
+Exobiology › Find planets	Экзобиология › Найти планеты
+A neutron star: supercharge here	Нейтронная звезда: подзарядка здесь
+No fleet carrier in your journal	В журнале нет авианосца
+Where the carrier is jumping to.	Куда прыгает авианосец.
+{} Plan the carrier's jumps there	{} Спланировать прыжки авианосца там
+Exploration › Find valuable bodies	Исследование › Найти ценные тела
+Looking for something to scan? Plan a tour in	Ищете, что просканировать? Спланируйте тур в
+Supercharge the FSD at neutron stars on the way.	Подзаряжайте FSD у нейтронных звёзд по пути.
+Use FSD injections (synthesis) for longer jumps.	Используйте инъекции FSD (синтез) для длинных прыжков.
+Asking Spansh for the stations nearest {reference}…	Запрашиваю у Spansh станции рядом с {reference}…
+Click to copy {next}, to paste into the galaxy map.{after}	Нажмите, чтобы скопировать {next} и вставить в карту галактики.{after}
+Top up at every scoopable star, not only when the tank runs low.	Заправляйтесь у каждой заправочной звезды, не только когда бак почти пуст.
+Your FSD is supercharged now: you've just boosted at a neutron star.	FSD уже подзаряжен: вы только что ускорились у нейтронной звезды.
+Drops this route: the route plotted in the game's galaxy map shows here again.	Сбрасывает маршрут: снова показывается маршрут из карты галактики игры.
+Don't plan stops at a system's secondary stars, which can be far from where you arrive.	Не планируйте остановки у вторых звёзд системы: они могут быть далеко от точки прибытия.
+
+# --- Навигация и Бой: продолжение ---
+Plots the carrier's jumps to {} with its tritium and cargo, in the form at the top of the tab.	Планирует прыжки авианосца до {} с его тритием и грузом, по форме вверху вкладки.
+You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above.	Вы прошли все остановки. Проложите маршрут в карте галактики — он появится здесь, или спланируйте новый выше.
+Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.	Elite Nexus копирует следующую систему маршрута в буфер при прибытии: вставьте её в карту галактики.
+Plots a route to {} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут до {} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+Plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут из {} в {sys} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+{next} is the last thing Elite Nexus copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}	{next} — последнее, что скопировал Elite Nexus: вставьте в карту галактики. Скопированное потом в другой программе здесь не видно. Нажмите, чтобы скопировать снова.{after}
+Elections	Выборы
+Reported in	Сообщено в
+Step {} of {}	Шаг {} из {}
+Where you are	Где вы
+Where are you?	Где вы?
+{}  Plot route	{}  Проложить маршрут
+The short version	Кратко
+Score not reported	Счёт не сообщён
+Sides and days won	Стороны и дни побед
+No fighting here now.	Боёв здесь сейчас нет.
+stands to lose {stake}	может потерять {stake}
+Couldn't look for wars.	Не удалось найти войны.
+Seen in your scans here	Видно в ваших сканах здесь
+{what} reported {within}	{what} сообщено {within}
+{won} {} won. {DAYS_TIP}	{won} {} побед. {DAYS_TIP}
+Looking for wars near you…	Ищу войны рядом…
+Your status where you are:	Ваш статус на текущем месте:
+The galaxy database isn't open	База галактики не открыта
+Conflicts as of your arrival, {}	Конфликты на момент прибытия, {}
+These rules change in December 2026.	Эти правила меняются в декабре 2026.
+Plan the route on the Navigation page	Проложить маршрут на странице «Навигация»
+{kinds} {within} reported in {}, nearest first.	{kinds} {within} — сообщено {}, сначала ближайшие.
+Plot route: plan the route on the Navigation page	Проложить маршрут: спланируйте на странице «Навигация»
+Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why.	Войны ищутся в базе галактики Elite Nexus, а её не удалось открыть. Причина — в «Рынок › База».
+Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once.	Elite Nexus найдёт ближайшие бои, как только игра сообщит, где вы: запустите игру или прыгните.
+
+# --- Добыча и Миссии ---
+0 t	0 т
+All	Все
+Gave	Дал
+{t} t	{t} т
+{total} t	{total} т
+Live session	Текущая сессия
+Placing rigs	Расстановка вышек
+What came out	Что получилось
+{:.1} t per hour	{:.1} т в час
+Plot a route there	Проложить туда маршрут
+{worked} of {total}	{worked} из {total}
+{} · rings every {}	{} · кольца через {}
+Not mining right now	Добычи сейчас нет
+Nothing refined or prospected yet.	Пока ничего не переработано и не разведано.
+Only the locations that gave this commodity	Только места, где давали этот товар
+North up · a ring is the ground the Rhino refined on	Север сверху · кольцо — это грунт, на котором работал Rhino
+Asteroids prospected, and of those how many were of high, medium and low material content	Разведано астероидов и сколько из них с высоким, средним и низким содержанием
+Rigs need about {spacing} between them, and commanders report up to {MAX_RIGS} working at once. A round deposit takes:	Вышкам нужно около {spacing} между собой, и командиры сообщают до {MAX_RIGS} работающих одновременно. Круглое месторождение занимает:
+Fire a prospector limpet, or refine with the Rhino on a planet, and a live session starts: tonnes/hour, prospect quality, motherlodes.	Запустите лимпет-разведчик или перерабатывайте Rhino на планете — и начнётся сессия: тонны в час, качество разведки, самородки.
+Undo	Отменить
+Wing	Крыло
+Expires {}	Истекает {}
+Massacre stack	Набор на массовое уничтожение
+None recorded.	Ничего не записано.
+History cleared	История очищена
+Show them again	Показать снова
+No active missions	Нет активных миссий
+Bring back the missions you just cleared	Вернуть только что очищенные миссии
+A wing mission: you can share it with your wing	Миссия крыла: ею можно поделиться с крылом
+Missions you complete, fail or abandon from now on show here.	Миссии, которые вы завершите, провалите или бросите, появятся здесь.
+Missions you accept show here, with their time left and how far along they are.	Принятые миссии появятся здесь с оставшимся временем и прогрессом.
+What your missions ask you to source, mine or donate. A delivery's cargo is handed to you with the mission, so it isn't here.	Что миссии просят добыть, найти или пожертвовать. Груз доставки выдаётся вместе с миссией, поэтому его здесь нет.
+Each kill counts once for every issuing faction (its oldest open mission). The stack is done after the largest per-faction requirement.	Каждое убийство идёт в зачёт каждой выдавшей фракции (её старейшая открытая миссия). Набор закрывается по наибольшему требованию среди фракций.
+
+# --- Карта, BGS, Привязки, Спросить ---
+Names	Названия
+Landmarks	Ориентиры
+{} Plot route	{} Проложить маршрут
+Show on the map	Показать на карте
+Travels and route	Поездки и маршрут
+Carriers and ships	Авианосцы и корабли
+Search your galaxy	Поиск по галактике
+Nothing on the map by that name	На карте нет ничего с таким названием
+Opens Navigation with {} as the destination	Открывает «Навигацию» с целью {}
+Period	Период
+Tick at	Тик в
+{} {} merits	{} {} заслуг
+Unknown system	Неизвестная система
+Not pledged to a power.	Не присягнули державе.
+No BGS activity in this period	За этот период активности BGS нет
+No faction activity recorded here in this period.	Активности фракций за этот период здесь не записано.
+The hour (UTC) your group sees the BGS tick: Since last tick counts from it.	Час (UTC), когда ваша группа видит тик BGS: «С последнего тика» считается от него.
+Missions, bounties, bonds, trade and data sales are attributed to the factions they affect, and Powerplay merits to the system you were in.	Миссии, награды, облигации, торговля и продажа данных относятся к затронутым фракциям, а заслуги Powerplay — к системе, где вы были.
+Powerplay merits the game awarded while you were in this system. The journal doesn't say which system an award counts for, so Elite Nexus places it where you were.	Заслуги Powerplay, выданные игрой, пока вы были в этой системе. Журнал не говорит, к какой системе относится награда, поэтому Elite Nexus относит её к текущей.
+Each system below shows the merits you earned there. The journal doesn't say which system a merit award counts for, so it's placed in the system you were in when the game awarded it.	Для каждой системы ниже — заслуги, заработанные там. Журнал не говорит, к какой системе относится награда, поэтому она относится к системе, где вы были в момент выдачи.
+Context	Контекст
+Devices	Устройства
+Conflicts	Конфликты
+All contexts	Все контексты
+Active presets	Активные пресеты
+Missing essentials	Не хватает основного
+Couldn't read your bindings	Не удалось прочитать ваши привязки
+{} Printable reference card	{} Печатная шпаргалка
+These aren't the bindings your game uses.	Это не те привязки, что использует ваша игра.
+Writes an HTML card and opens it in your browser	Создаёт HTML-шпаргалку и открывает её в браузере
+Send	Отправить
+Stop	Остановить
+Model	Модель
+Connect	Подключить
+Ask anything	Спросите что угодно
+Paste it here	Вставьте сюда
+New conversation	Новый разговор
+Assistant settings	Настройки ассистента
+Get a free {} key {}	Получить бесплатный ключ {} {}
+What Ask can see and do	Что «Спросить» видит и может
+{} What I can see and do	{} Что я вижу и могу
+AI agents (Settings › AI agents) may also read {}. They can't change anything.	ИИ-агенты («Настройки › ИИ-агенты») тоже могут читать {}. Менять они ничего не могут.
+
+# --- Статистика, Колонизация, Дневник ---
+Uses a model running on this computer: start Ollama or LM Studio with a model that supports tools.	Использует модель на этом компьютере: запустите Ollama или LM Studio с моделью, поддерживающей инструменты.
+No purchase in your journals: bought before them, or a ship you didn't buy (the one you started with, a free one after a rebuy you couldn't pay)	Покупки нет в журналах: куплен раньше них или это корабль, который вы не покупали (стартовый или бесплатный после выкупа, который вы не смогли оплатить)
+The game writes your statistics each time you log in, and they show here: start Elite Dangerous and load your commander. The Activity tab already counts what your journals hold.	Игра записывает статистику при каждом входе, и она появится здесь: запустите Elite Dangerous и загрузите командира. Вкладка «Активность» уже считает то, что есть в журналах.
+Failed	Провалено
+Complete	Завершено
+Paid / t	Оплата / т
+Show again	Показать снова
+Out of date	Устарело
+{} Where to buy	{} Где купить
+Your constructions	Ваши постройки
+{whose}. Updated {}.	{whose}. Обновлено {}.
+No colonisation activity	Активности колонизации нет
+No known seller with enough stock	Нет известного продавца с достаточным запасом
+What the depot pays you per tonne delivered	Сколько склад платит за доставленную тонну
+Hide this depot (Hidden, at the bottom of the page, brings it back)	Скрыть этот склад (вернуть можно через «Скрытые» внизу страницы)
+Dock at a construction site and its shopping list appears here automatically.	Пристыкуйтесь к стройплощадке, и её список покупок появится здесь автоматически.
+None in your journals. A construction counts as yours once you've claimed its system or delivered to it.	В журналах ничего. Постройка считается вашей, когда вы заявили права на её систему или что-то доставили.
+The nearest sellers with stock, for a {pad_size} pad and a {hold} t hold, from the local market database	Ближайшие продавцы с запасом, для площадки {pad_size} и трюма {hold} т, из локальной базы рынков
+You docked at these, but your journals show no claim of their system and no delivery from you, so they're most likely other commanders' projects. Deliver to one and it moves up to your constructions.	Вы стыковались к ним, но в журналах нет ни заявки на их систему, ни вашей доставки, так что это, скорее всего, чужие проекты. Доставьте что-нибудь — и он перейдёт в ваши постройки.
+Event	Событие
+Copy JSON	Копировать JSON
+Nothing yet	Пока ничего
+No docks yet	Стыковок пока нет
+No jumps yet	Прыжков пока нет
+No event open	Событие не открыто
+All events ({})	Все события ({})
+Nothing matches	Ничего не найдено
+Search every line	Искать во всех строках
+No journals read yet	Журналы ещё не прочитаны
+Nothing in or out yet	Пока ничего не приходило и не уходило
+Click an event for all it says: every field the game wrote, as JSON.	Нажмите на событие, чтобы увидеть всё: каждое поле, записанное игрой, в JSON.
+Each time you dock shows here, and those in your journals once Elite Nexus has read them.	Каждая стыковка появится здесь, а из журналов — когда Elite Nexus их прочитает.
+Only events of one kind, by the journal's own name; beside each, how many your journals hold	Только события одного типа, по имени из журнала; рядом — сколько их в ваших журналах
+Each jump shows here as you make it, and those in your journals once Elite Nexus has read them.	Каждый прыжок появится здесь сразу, а из журналов — когда Elite Nexus их прочитает.
+Credits you earn and spend show here, and those in your journals once Elite Nexus has read them.	Заработанные и потраченные кредиты появятся здесь, а из журналов — когда Elite Nexus их прочитает.
+Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder).	Все события появятся здесь, когда Elite Nexus прочитает папку журналов («Настройки › Папка журналов»).
+What happens in the game shows here as you play, and from your journals once Elite Nexus has read them.	Что происходит в игре, появится здесь по ходу, а из журналов — когда Elite Nexus их прочитает.
+Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment.	Ищет слова в любом месте строки события во всех файлах журналов: систему, станцию, командира, материал. Нажмите «Поиск» или Enter; чтение всех файлов может занять время.
+
+# --- Аккаунты и HUD ---
+Sends	Отправки
+API key	Ключ API
+Test mode	Тестовый режим
+Pause sync	Пауза синхронизации
+Check again	Проверить снова
+Never sends	Ничего не отправляет
+Pause sharing	Пауза отправки
+Commander name	Имя командира
+Not configured	Не настроено
+Sync my journal to EDSM	Синхронизировать журнал с EDSM
+Inara · commander profile	Inara · профиль командира
+Checking the key with Inara…	Проверяю ключ в Inara…
+Receive the live market feed	Получать живой поток рынка
+EDSM · flight log and star map	EDSM · журнал полётов и карта звёзд
+Send the events EDAstro asks for	Отправлять события, которые просит EDAstro
+Send to EDDN's test schemas only.	Отправлять только в тестовые схемы EDDN.
+Sync my commander profile to Inara	Синхронизировать профиль командира с Inara
+Every commander's station data, in real time.	Данные станций от всех командиров, в реальном времени.
+Connect your commander to the community services.	Подключите командира к сервисам сообщества.
+Fleet-carrier market, crew and remote shipyard data	Рынок авианосцев, экипаж и удалённая верфь
+Feeds EDAstro's galaxy maps and statistics. No key needed.	Питает карты галактики и статистику EDAstro. Ключ не нужен.
+Share my market, outfitting, shipyard and exploration data	Делиться данными рынка, оснащения, верфи и исследований
+Your profile is sent when sync starts, then updated live as you play.	Профиль отправляется при старте синхронизации, затем обновляется по ходу игры.
+Asks Inara who this key belongs to (counts towards its limit of about 2 requests a minute)	Спрашивает Inara, чей это ключ (учитывается в лимите около 2 запросов в минуту)
+The same data EDMC and EDDiscovery send. It keeps Inara, Spansh, EDSM and everyone else up to date.	Те же данные, что отправляют EDMC и EDDiscovery. Держит Inara, Spansh, EDSM и остальных в курсе.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже.
+Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Elite Nexus is running.	Всё выключено, пока вы не включите; ключи {}, а история никогда не загружается: только то, что происходит при работающем Elite Nexus.
+Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Нужен client ID, одобренный Frontier для этого приложения (зона разработчика на user.frontierstore.net). Журнал уже покрывает почти всё.
+Use it	Использовать
+{ly} ly	{ly} св. лет
+Start from	Начать с
+Share and keep	Поделиться и сохранить
+{} Copy as XML	{} Копировать как XML
+Not applied yet	Ещё не применено
+<{}> in the file	<{}> в файле
+Read the file again	Прочитать файл снова
+Back to the defaults	Вернуть значения по умолчанию
+The game is running:	Игра запущена:
+Elsewhere on this page	В другом месте страницы
+{} Apply to Elite Dangerous	{} Применить к Elite Dangerous
+EDHM is installed ({} game folder).	EDHM установлен (папка игры {}).
+Brightness below 100 % dims the whole HUD.	Яркость ниже 100 % затемняет весь HUD.
+The game reads these colours when it starts.	Игра читает эти цвета при запуске.
+What this setting changes, and what it can't	Что меняет эта настройка и что не может
+Your theme then colours only the HUD's orange.	Тогда тема окрашивает только оранжевый HUD.
+The three <Matrix…> lines commanders share on forums	Три строки <Matrix…>, которыми делятся на форумах
+Pick a theme or adjust the colours, then apply them here.	Выберите тему или настройте цвета и примените их здесь.
+Your file as it was before Elite Nexus first changed it is kept next to it.	Ваш файл до первого изменения Elite Nexus сохранён рядом.
+Each row says where one colour of the standard HUD goes: how much of it is shown as red, green and blue.	Каждая строка говорит, куда идёт один цвет стандартного HUD: сколько его показывается как красный, зелёный и синий.
+An impression, not a screenshot: the game draws its HUD with glow and transparency, and Odyssey renders some colours (reds especially) a little differently.	Впечатление, а не скриншот: игра рисует HUD со свечением и прозрачностью, а Odyssey передаёт некоторые цвета (особенно красные) немного иначе.
+
+# --- Авианосец ---
+Jump	Прыжок
+Finance	Финансы
+Tariffs	Тарифы
+Lockdown	Блокировка
+Black market	Чёрный рынок
+Decommissioning	Вывод из эксплуатации
+No fleet carrier	Авианосца нет
+Notorious allowed	Разрешено «печально известным»
+No services recorded.	Услуги не записаны.
+No jumps recorded yet.	Прыжки ещё не записаны.
+Fleet carrier decommissioned	Авианосец выведен из эксплуатации
+Fleet carrier decommissioned.	Авианосец выведен из эксплуатации.
+No carrier management data yet	Данных управления авианосцем пока нет
+{} Nearest carrier administration	{} Ближайшее управление авианосцами
+Who may dock, as set in carrier management	Кому можно стыковаться, по настройкам авианосца
+Carrier management reported no space in use.	Управление авианосцем сообщило, что место не занято.
+Commanders with a notorious reputation may dock	Командиры с «печально известной» репутацией могут стыковаться
+Only orders you set are in your journal; other members' aren't.	В журнале только ваши заказы; заказов других участников — нет.
+Jumps seen in your journal: ones you scheduled or rode along, and moves the game reported.	Прыжки из журнала: запланированные вами, совместные и те, что сообщила игра.
+The journal doesn't record the carrier's upkeep: carrier management's finance screen shows it.	Журнал не записывает содержание авианосца: его показывает экран финансов в управлении.
+{text} If your squadron has a carrier, it shows here once the game writes its data: open its carrier management screen.	{text} Если у эскадрильи есть авианосец, он появится здесь, когда игра запишет данные: откройте его экран управления.
+Navigation › Fleet carrier lists the stations with Fleet Carrier Administration nearest the carrier or you, with a route there.	«Навигация › Авианосец» перечисляет станции с управлением авианосцами рядом с авианосцем или вами, с маршрутом туда.
+Orders as you set them. The journal doesn't record what other commanders buy or sell, so what's already filled doesn't show here.	Заказы, как вы их задали. Журнал не пишет, что покупают и продают другие командиры, поэтому уже выполненное здесь не видно.
+Tritium, finances, capacity and services come from CarrierStats, which the game writes when you open the carrier management screen.	Тритий, финансы, вместимость и услуги берутся из CarrierStats, которые игра пишет при открытии экрана управления авианосцем.
+Carrier data appears when the game writes CarrierStats: open the carrier management screen. That goes for your squadron's carrier too.	Данные авианосца появятся, когда игра запишет CarrierStats: откройте экран управления. Это касается и авианосца эскадрильи.
+Navigation plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	«Навигация» прокладывает маршрут из {} в {sys} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
+
+Not set	Не задан
+Get your EDSM API key	Получить ключ API EDSM
+
+# --- Аккаунты: метки сервисов ---
+Station prices	Цены станций
+Outfitting	Оснащение
+Shipyards	Верфи
+Station services	Услуги станций
+Docking replies	Ответы стыковки
+System and body scans	Сканы систем и тел
+Signals	Сигналы
+Codex entries	Записи кодекса
+Settlements	Поселения
+Carrier bartender materials	Материалы бармена авианосца
+Personal data	Личные данные
+Your name	Ваше имя
+History	История
+Your journal's events as they happen	События журнала по мере появления
+Cargo and materials	Груз и материалы
+Events EDSM doesn't want	События, не нужные EDSM
+Play as crew in another ship	Полёт экипажем на другом корабле
+Beta and Legacy play	Бета и Legacy
+Ranks	Ранги
+Reputation	Репутация
+Ships and loadouts	Корабли и конфигурации
+Stored modules	Складированные модули
+Ship locker	Корабельный шкафчик
+Suit loadouts	Снаряжение скафандра
+Game statistics	Игровая статистика
+encrypted on this PC	зашифрованы на этом компьютере
+
+# --- Инженерия: продолжение ---
+Add	Добавить
+At G{}	На G{}
+Enough	Достаточно
+Filter	Фильтр
+Leads to	Ведёт к
+Start at	Начать с
+Up to {}	До {}
+Works on	Работает с
+Modules {}	Модулей {}
+Upgrade to	Улучшить до
+Higher grades	Высшие уровни
+Still to find	Ещё найти
+No Odyssey data	Данных Odyssey нет
+The way to them	Как до них добраться
+Top rank's counts	Значения высшего ранга
+{done} of {} steps	{done} из {} шагов
+Experimental effect	Экспериментальный эффект
+Nothing needed yet.	Пока ничего не нужно.
+{ready} of {} ready	{ready} из {} готово
+For rank {r} with {}	Для ранга {r} у {}
+No ship loadout yet.	Конфигурации корабля пока нет.
+Every grade they offer	Все уровни, что они дают
+None match the filter.	Ничего не подходит под фильтр.
+Rolls at each grade {}	Прокруток на уровень {}
+Trade at a material trader	Обмен у торговца материалами
+{} at G{g}: click to change	{} на G{g}: нажмите, чтобы изменить
+{n} of the {cap} you can hold	{n} из {cap}, что вы можете держать
+Your journal says they've barred you.	Журнал говорит, что они вас заблокировали.
+Trade across categories (costs 6× more)	Обмен между категориями (стоит в 6 раз дороже)
+Merc Coins blueprints are marked with a coin	Чертежи Merc Coins помечены монетой
+No engineer offers G{grade} of this blueprint.	Ни один инженер не даёт G{grade} этого чертежа.
+Your journal hasn't listed your engineers yet.	Журнал ещё не перечислил ваших инженеров.
+Add it to the wishlist, on every module counted	Добавить в список желаемого, по всем модулям
+Your journal says this engineer has barred you.	Журнал говорит, что этот инженер вас заблокировал.
+1 roll at G1 up to 5 at G5, as at an engineer's rank 5	1 прокрутка на G1 и до 5 на G5, как у инженера ранга 5
+For a module that already has some grades of this blueprint.	Для модуля, у которого уже есть уровни этого чертежа.
+The steps you've done show once your journal lists your engineers (at your next login).	Сделанные шаги появятся, когда журнал перечислит инженеров (при следующем входе).
+From your journal. Click an engineer for the whole way to them, how to rank up and what they work on.	Из журнала. Нажмите на инженера, чтобы увидеть путь к нему, как поднять ранг и с чем он работает.
+How many modules get this blueprint, on one ship or several. Each is rolled on its own, so four hull reinforcement packages take four times the rolls and materials.	Сколько модулей получат этот чертёж, на одном корабле или нескольких. Каждый прокручивается отдельно, поэтому четыре пакета усиления корпуса требуют вчетверо больше прокруток и материалов.
+
+# --- Настройки: подписи ---
+Game	Игра
+Size	Размер
+State	Состояние
+Voice	Голос
+Locked	Заблокирован
+Volume	Громкость
+Default	По умолчанию
+Sidebar	Боковая панель
+VR mode	Режим VR
+Version	Версия
+App menu	Меню приложения
+Data folder	Папка данных
+See-through	Прозрачность
+Speech rate	Скорость речи
+Closed texts	Закрытые тексты
+Speak alerts	Озвучивать оповещения
+Speech engine	Речевой движок
+{} Sponsor {}	{} Спонсировать {}
+{} Test voice	{} Проверить голос
+Journal folder	Папка журналов
+Header and tabs	Заголовок и вкладки
+High-value body	Ценное тело
+Banners stay for	Баннеры держатся
+Follow my flight	Следовать за полётом
+Save the PNGs in	Сохранять PNG в
+Show the overlay	Показывать оверлей
+Hide explanations	Скрыть пояснения
+Keep it when idle	Оставлять в простое
+Planet view below	Вид планет ниже
+Custom game folder	Своя папка игры
+Game's screenshots	Скриншоты игры
+{} Reload journals	{} Перечитать журналы
+Alerts in XSOverlay	Оповещения в XSOverlay
+Speak from priority	Озвучивать с приоритета
+Support Elite Nexus	Поддержать Elite Nexus
+Custom journal folder	Своя папка журналов
+Show the PNG's folder	Открыть папку PNG
+Text and controls size	Размер текста и элементов
+Save screenshots as PNG	Сохранять скриншоты как PNG
+Show closed texts again	Показать закрытые тексты снова
+Delete the BMP afterwards	Удалять BMP после этого
+Visible over every window	Виден поверх всех окон
+
+# --- Настройки: пояснения ---
+Run this once in a terminal.	Выполните это один раз в терминале.
+Let AI agents read Elite Nexus	Разрешить ИИ-агентам читать Elite Nexus
+Empty: next to the game's BMPs.	Пусто: рядом с BMP игры.
+Where you dragged it is forgotten	Куда вы его перетащили, забывается
+Back to the top of the game's screen	Обратно наверх экрана игры
+Looking for journals in that folder…	Ищу журналы в этой папке…
+Restart Elite Nexus for this to take effect.	Перезапустите Elite Nexus, чтобы это применилось.
+Empty: Elite Nexus finds the folder by itself.	Пусто: Elite Nexus найдёт папку сам.
+Reads every journal again, from the folder set here	Перечитывает все журналы из указанной здесь папки
+SAPI also has the voices other programs install for it.	В SAPI есть и голоса, которые ставят другие программы.
+Text-to-speech for jumps, scans, missions and price alerts.	Озвучка прыжков, сканов, миссий и оповещений о ценах.
+Bodies worth at least this much are highlighted and announced.	Тела дороже этой суммы подсвечиваются и объявляются.
+Once its PNG is saved. It's deleted for good, not moved to {bin}.	Как только PNG сохранён. Удаляется навсегда, а не переносится в {bin}.
+Ctrl + and Ctrl − also change the size; Ctrl 0 goes back to 100 %.	Ctrl + и Ctrl − тоже меняют размер; Ctrl 0 возвращает 100 %.
+It's free, with no ads. If it helps you, GitHub Sponsors keeps it going.	Бесплатно, без рекламы. Если помогает — GitHub Sponsors поддерживает проект.
+HUD & cockpit and the game's built-in control presets (Bindings) need it.	Нужна для HUD и кокпита и встроенных пресетов управления (Привязки).
+Settings, the market database, nexus.log and, after a crash, crash.log: {d}	Настройки, база рынков, nexus.log и после сбоя crash.log: {d}
+Add it under mcpServers in claude_desktop_config.json, then restart Claude Desktop.	Добавьте в mcpServers в claude_desktop_config.json, затем перезапустите Claude Desktop.
+Explanations and blue banners you closed with their X stay closed, also after a restart.	Пояснения и синие баннеры, закрытые крестиком, остаются закрытыми и после перезапуска.
+A small empty island stays at the top instead of fading away when there's nothing to say.	Небольшой пустой островок остаётся наверху вместо исчезновения, когда сказать нечего.
+Only the island is drawn, and the game shows all around it. {opaque} Applies after a restart.	Рисуется только островок, а игра видна вокруг. {opaque} Применяется после перезапуска.
+The lines under a page's filters start closed; the info icon beside the results still has them.	Строки под фильтрами страницы закрыты по умолчанию; значок информации рядом с результатами их сохраняет.
+Claude Code, Claude Desktop and other MCP clients on this computer can use the tools Ask uses, to read only.	Claude Code, Claude Desktop и другие MCP-клиенты на этом компьютере могут пользоваться инструментами «Спросить», только для чтения.
+The game hides every overlay in exclusive fullscreen: set Options › Graphics › Display to Borderless or Windowed.	В эксклюзивном полноэкранном режиме игра скрывает любые оверлеи: поставьте «Параметры › Графика › Экран» в «Без рамки» или «В окне».
+The journal folder in use isn't inside a Windows user folder, so the game's Pictures folder can't be told from it.	Папка журналов не внутри папки пользователя Windows, поэтому папку «Изображения» игры из неё не определить.
+An opaque panel of fixed size that never hides, with larger text, to mirror into a headset (the user guide says how).	Непрозрачная панель фиксированного размера, которая не скрывается, с крупным текстом для зеркала в шлем (как — в руководстве).
+Clicks go through to the game, which keeps the focus. Unlock it to drag it elsewhere; a click on it then opens its page here.	Щелчки проходят в игру, которая сохраняет фокус. Разблокируйте, чтобы перетащить; тогда щелчок по нему открывает его страницу здесь.
+Closer than this to a planet with biology left to analyse, Exobiology opens instead of Exploration, until you climb a tenth higher.	Ближе этого к планете с непроанализированной биологией открывается «Экзобиология» вместо «Исследования», пока не подниметесь на десятую выше.
+Important alerts also appear as XSOverlay notifications in your headset. They're sent only to XSOverlay on this computer (port 42069).	Важные оповещения также показываются в XSOverlay в шлеме. Они отправляются только XSOverlay на этом компьютере (порт 42069).
+Off, it shows only while Elite Dangerous or Elite Nexus is the window in front. Wayland and macOS don't say which window that is, so there it always shows.	Выключено — показывается, только когда впереди окно Elite Dangerous или Elite Nexus. Wayland и macOS не сообщают, какое окно впереди, поэтому там он виден всегда.
+A small black island at the top of the game's screen: it says what's going on in a word or two, opens up for the moments that need you and fades away when nothing does.	Небольшой чёрный островок вверху экрана игры: говорит, что происходит, парой слов, раскрывается в моменты, когда нужен, и исчезает, когда нечего сказать.
+Only screenshots taken while Elite Nexus is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png.	Как PNG сохраняются только скриншоты, сделанные при работающем Elite Nexus; уже лежащие в папке остаются как есть. Имя PNG — как «Sol (Earth) 2026-11-04 14-32-05.png».
+Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages.	«Исследование», пока летите по системе; «Экзобиология» рядом с планетой с жизнью; «Навигация» в карте галактики или когда заряжается прыжок либо система завершена. Только когда вы на одной из этих страниц.
+The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.	Игра сохраняет каждый скриншот (F10 или Alt+F10 в высоком разрешении) как несжатый BMP на несколько мегабайт. Elite Nexus сохраняет каждый новый ещё и как PNG, все пиксели сохранены, имя — по системе, ближайшему телу и времени.
+Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool.	Elite Nexus — свободное ПО под GNU GPL версии 3 или новее, без гарантий. Изменённая версия обязана это указывать и не может выдаваться за Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Исходники: github.com/uruskan/EliteNexus. Elite Dangerous — торговая марка Frontier Developments plc; Elite Nexus — неофициальный инструмент сообщества.
+
+# --- Исследование ---
+From	От
+Lost	Потеряно
+Sold	Продано
+Type	Тип
+Order	Порядок
+Stops	Остановки
+{} ls	{} св. с
+Bodies	Тела
+Unsold	Не продано
+Values	Значения
+Copy {}	Копировать {}
+Sold {}	Продано {}
+All types	Все типы
+{} Mapped	{} нанесено
+Jump range	Дальность прыжка
+Partly sold	Частично продано
+Unsold data	Непроданные данные
+No scans yet	Сканов пока нет
+Not sellable	Не продаётся
+Nothing here	Здесь ничего
+Gravity up to	Гравитация до
+Distance up to	Расстояние до
+Value at least	Стоимость не менее
+Worth the most	Самое ценное
+Any for no limit	«Любой» — без предела
+Temperature up to	Температура до
+{n} × {k} hotspot	{n} × {k} горячих точек
+If mapped at least	Если нанесено, не менее
+No matching bodies	Нет подходящих тел
+The search failed.	Поиск не удался.
+No codex entries yet	Записей кодекса пока нет
+{} Follow this route	{} Следовать этим маршрутом
+Bodies worth at least	Тела стоимостью не менее
+Furthest from the star	Дальше всех от звезды
+Nothing scanned here yet.	Здесь пока ничего не просканировано.
+No unsold cartographic data	Нет непроданных картографических данных
+Which bodies the tour looks for	Какие тела ищет тур
+What became of each system's data	Что стало с данными каждой системы
+Route data © Spansh (spansh.co.uk)	Данные маршрута © Spansh (spansh.co.uk)
+Nothing worth scanning within {} ly	В радиусе {} св. лет сканировать нечего
+Unsold when the ship was destroyed.	Не продано: корабль был уничтожен.
+From the arrival star; Any for no limit	От звезды прибытия; «Любой» — без предела
+Scan anything new and it shows up here.	Просканируйте что-то новое — и оно появится здесь.
+What the body is, as the table names it	Что это за тело, по названию в таблице
+Show All for every system you've scanned.	«Все» — для каждой просканированной системы.
+What your codex logged, the latest first.	Что записал ваш кодекс, сначала новое.
+What it's worth as scanned; Any for no limit	Сколько стоит просканированным; «Любой» — без предела
+Systems in the tour: Spansh plans up to 2,000.	Систем в туре: Spansh планирует до 2 000.
+Change or reset the filters to see more bodies.	Измените или сбросьте фильтры, чтобы увидеть больше тел.
+Every system you scan is listed here, sold or not.	Каждая просканированная система есть здесь, продана или нет.
+Values include the likely first-logged bonus (5×).	Значения включают вероятный бонус за первое открытие (5×).
+Where the tour starts: empty for where you are now.	Откуда начинать тур: пусто — от текущего места.
+Bodies further out take long to reach in supercruise.	До дальних тел долго лететь в сверхкруизе.
+Bodies worth less than this are left out of the tour.	Тела дешевле этого в тур не попадают.
+Planets only: what it pays once mapped; Any for no limit	Только планеты: сколько платят после нанесения; «Любой» — без предела
+Systems within {} ly with bodies worth scanning, in the order to fly them.	Системы в радиусе {} св. лет с телами, стоящими сканирования, в порядке полёта.
+Shows it on the Navigation page and copies the next system after every jump	Показывает на странице «Навигация» и копирует следующую систему после каждого прыжка
+
+# --- Экзобиология ---
+Chance	Шанс
+Gravity	Грав.
+Species	Виды
+{:.0} m	{:.0} м
+Sampling	Сбор образцов
+Base value	Базовая стоимость
+Clear list	Очистить список
+Show {} more	Показать ещё {}
+From the star	От звезды
+Sample {} of 3	Образец {} из 3
+{nearest:.0} m	{nearest:.0} м
+No system data.	Нет данных системы.
+No planets to show	Нет планет для показа
+{} Tour the best {n}	{} Тур по лучшим {n}
+No sample in progress	Образец не отбирается
+Planets worth at least	Планеты стоимостью не менее
+{} · {} ({} first logged)	{} · {} ({} открыто первым)
+Unsold Vista Genomics data	Непроданные данные Vista Genomics
+The planet's gravity, at most	Гравитация планеты, не более
+No biological signals detected	Биологических сигналов не обнаружено
+No species on record within {} ly	В радиусе {} св. лет видов не записано
+Spansh plans up to 2,000 systems.	Spansh планирует до 2 000 систем.
+Three samples complete the analysis	Три образца завершают анализ
+Newest data Spansh has about this planet	Свежие данные Spansh об этой планете
+Spansh searches up to 1,000 ly around you.	Spansh ищет в радиусе до 1 000 св. лет.
+Position appears once you're on the surface.	Позиция появится, когда вы будете на поверхности.
+Move another {:.0} m away from the nearest sample	Отойдите ещё на {:.0} м от ближайшего образца
+How far the planet is from the arrival star, at most	Насколько планета далека от звезды прибытия, не более
+It fills in once you arrive in a system and scan it.	Заполнится, когда вы прибудете в систему и просканируете её.
+Which planets to list, by what's on record about them	Какие планеты показывать, по записям о них
+Organic data is lost if you die. Sell it at Vista Genomics.	Органические данные теряются при смерти. Продавайте их в Vista Genomics.
+Nothing within {asked} ly, so the search was widened to {} ly.	В радиусе {asked} св. лет ничего, поэтому поиск расширен до {} св. лет.
+Sample positions are only recorded while Elite Nexus is running.	Позиции образцов записываются только при работающем Elite Nexus.
+A route through the best of these, nearest first, on the Navigation page	Маршрут по лучшим из них, сначала ближние, на странице «Навигация»
+FSS-scan the system; bodies with life appear here, DSS-map them to reveal the genera.	Просканируйте систему FSS; тела с жизнью появятся здесь, нанесите их DSS, чтобы увидеть роды.
+Systems within {} ly with planets where commanders logged species, in the order to fly them.	Системы в радиусе {} св. лет с планетами, где командиры записали виды, в порядке полёта.
+Species worth 10 M Cr or more, the most valuable first, with what each pays the first to log it	Виды от 10 млн кр., сначала самые дорогие, с ценой за первое открытие
+Each species you analyse waits here, with what it should pay, until you sell it at Vista Genomics.	Каждый проанализированный вид ждёт здесь со своей ценой, пока вы не продадите его в Vista Genomics.
+How likely the species is there, at least: the genus's odds on such a planet, times the species' share of it	Насколько вид вероятен там, минимум: шанс рода на такой планете, умноженный на долю вида
+Use the genetic sampler on a plant: progress, the distance to the next valid sample and the colony range appear here live.	Возьмите генетический пробоотборник на растении: прогресс, расстояние до следующего образца и радиус колонии появятся здесь вживую.
+Pick a species and a range, then Search. Every planet that suits it is checked against everything commanders have shared through EDDN.	Выберите вид и радиус, затем «Поиск». Каждая подходящая планета сверяется со всем, чем командиры делились через EDDN.
+Spansh found no planets with logged species worth this much, even with the search widened. Lower the value, or search from somewhere else.	Spansh не нашёл планет с записанными видами такой стоимости даже при расширенном поиске. Уменьшите стоимость или ищите из другого места.
+
+# --- Исследование: длинные подсказки ---
+What you scanned or mapped here after that sale was lost when the ship was destroyed.	Просканированное или нанесённое после продажи потеряно при уничтожении корабля.
+Cartographic data is lost if your ship is destroyed. Sell it at Universal Cartographics.	Картографические данные теряются при уничтожении корабля. Продавайте их в Universal Cartographics.
+Nothing within {asked} ly (Spansh skips populated systems), so the search was widened to {} ly.	В радиусе {asked} св. лет ничего (Spansh пропускает населённые системы), поэтому поиск расширен до {} св. лет.
+Values are estimated from your scans. Those worth at least {} (Settings › High-value body) are in bold.	Значения оценены по вашим сканам. Те, что не менее {} («Настройки › Ценное тело»), выделены жирным.
+Each system you scan waits here, with what its data should pay, until you sell it at Universal Cartographics.	Каждая просканированная система ждёт здесь со своей ценой, пока вы не продадите её в Universal Cartographics.
+Each body by its latest scan or mapping, from this visit and earlier ones; mapping a body brings it back to the top.	Каждое тело по последнему скану или нанесению, из этого и прошлых визитов; нанесение поднимает тело наверх.
+System Map lists moons under their planet; Newest First puts the latest scan or mapping first, with what it was and when	«Карта системы» показывает луны под планетой; «Сначала новые» ставит последний скан или нанесение вперёд, с типом и временем
+How far from the start Spansh looks, up to 1,000 ly. When it finds nothing (it skips populated systems), the search widens by itself.	Насколько далеко от старта ищет Spansh, до 1 000 св. лет. Если ничего не найдено (он пропускает населённые системы), поиск расширяется сам.
+Sold on {}. What you scanned or mapped here since isn't sold yet: about {}, and only that counts as unsold. Value is the whole system's.	Продано {}. Просканированное или нанесённое после этого ещё не продано: около {}, и только это считается непроданным. Стоимость — всей системы.
+What a body is worth to you: once mapped with the Detailed Surface Scanner, or from the FSS scan alone (quicker, but it pays much less).	Сколько тело стоит для вас: после нанесения подробным сканером поверхности или только по скану FSS (быстрее, но платят гораздо меньше).
+Spansh skips populated systems and found no bodies that match, even with the search widened. Lower "Bodies worth at least", or start from somewhere further out.	Spansh пропускает населённые системы и не нашёл подходящих тел даже при расширенном поиске. Уменьшите «Тела стоимостью не менее» или начните из другого места.
+From your journal: the game lists a system's signal sources as you enter or drop out of supercruise there, and the Full Spectrum Scanner (FSS) adds what it finds.{older}	Из журнала: игра перечисляет источники сигналов системы при входе или выходе из сверхкруиза, а полноспектральный сканер (FSS) добавляет найденное.{older}
+Where you sold data before, only what you scanned or mapped since counts. A planet mapped after you sold its scan counts at its full mapped value: what Universal Cartographics pays for it then isn't known.	Если вы уже продавали данные, считается только просканированное или нанесённое после. Планета, нанесённая после продажи скана, считается по полной стоимости нанесения: сколько заплатит Universal Cartographics, неизвестно.
+From {from}, Spansh plans a route through the planets where commanders logged species worth this much. Choose how far, how many stops and how much, then Search.	Из {from} Spansh планирует маршрут по планетам, где командиры записали виды такой стоимости. Выберите дальность, число остановок и стоимость, затем «Поиск».
+How far from you to look. The search reads the nearest planets first, up to 2,000 of them (or until 200 are worth trying), which keeps it quick: what it found says how far out it got.	Насколько далеко искать. Поиск читает ближайшие планеты, до 2 000 (или пока 200 не окажутся стоящими), чтобы оставаться быстрым: что найдено — покажет, как далеко он добрался.
+This is only what commanders share through EDDN (EDMC, EDDiscovery…), collected by Spansh. Anyone who sampled without such a tool, or who already had the species in their codex for this region, left no record, so nothing here is guaranteed.	Это только то, чем командиры делятся через EDDN (EDMC, EDDiscovery…), собранное Spansh. Те, кто собирал образцы без такого инструмента или уже имел вид в кодексе региона, не оставили записи, так что здесь ничего не гарантировано.
+{} marks a species you analysed, 2/3 the samples of one you're taking. For a genus you haven't sampled: its most likely species, what that pays and how far apart its samples must be; before a DSS map, the species likely there. Those are predictions from the body's conditions, not certain.	{} отмечает проанализированный вид, 2/3 — образцы того, что вы берёте. Для рода, который вы не отбирали: вероятный вид, сколько он платит и как далеко должны быть образцы; до карты DSS — вероятный там вид. Это предсказания по условиям тела, а не гарантия.
+
+# --- Экзобиология: таблица ---
+Body	Тело
+Atmosphere	Атмосфера
+Temp	Темп.
+Genera and species	Роды и виды
+This system	Эта система
+Find planets	Найти планеты
+Species analysed	Видов изучено
+Exobiologist rank	Ранг экзобиолога
+Everything sold.	Всё продано.
+Sold so far	Продано всего
+Nothing unsold since you cleared this list.	С момента очистки списка непроданного нет.
+{} in {}: signals in all {}	{} в {}: всего {}
+Biological signals	Биологические сигналы
+
+# --- BGS: периоды ---
+Since last tick	С последнего тика
+Last 24 h	Последние 24 ч
+7 days	7 дней
+All time	Всё время
+Counting from {}	Считая с {}
+{} system, {} faction	{} система, {} фракция
+
+# --- Обновления ---
+Skip {}	Пропустить {}
+Updates	Обновления
+Try again	Попробовать снова
+Download {}	Скачать {}
+Release page {}	Страница выпуска {}
+Check for updates	Проверить обновления
+Elite Nexus {} is out.	Вышла версия Elite Nexus {}.
+Show the update banner	Показывать баннер обновления
+The update didn't work.	Обновление не удалось.
+Downloading Elite Nexus {}…	Скачиваю Elite Nexus {}…
+Updated to Elite Nexus {cur}.	Обновлено до Elite Nexus {cur}.
+Elite Nexus {version} is ready.	Elite Nexus {version} готов.
+Close: it shows again at the next start	Закройте: он появится снова при следующем запуске
+From {from}. Your settings and data are as they were.	Из {from}. Настройки и данные остались прежними.
+No banner for this version; a newer one shows again. Settings › About can still update to it.	Для этой версии баннера нет; более новая появится снова. Обновиться всё равно можно в «Настройки › О программе».
+A minute after start and every 12 hours, Elite Nexus asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click.	Через минуту после запуска и каждые 12 часов Elite Nexus спрашивает у GitHub, какая версия новее: это загрузка, как открыть страницу выпуска. Ничего о вас, командире или игре не отправляется. Обновление всегда требует нажатия.
+
+Counting all your journals (first activity {})	Считаем по всем журналам (первая активность {})
+Counting all your journals	Считаем по всем журналам
+Faction	Фракция
+Exploration data	Данные исследований
+
+# --- Настройки: переключатели ---
+Compact	Компактный
+Roomy	Просторный
+Automatic	Автоматически
+Page names	Названия страниц
+Icons only	Только значки
+Copy command	Копировать команду
+Copy entry	Копировать запись
+Compact: one bar holds the title and the page's tabs, tighter with the rest of the tabs under More in a window narrower than {} pt or lower than {} pt. Roomy: a large title with its line under it, and every tab under that on as many rows as it needs.	Компактный: одна полоса с заголовком и вкладками страницы, остальные вкладки уходят под «Ещё», если окно уже {} пт или ниже {} пт. Просторный: крупный заголовок с подписью под ним и все вкладки ниже, на стольких строках, сколько нужно.
+The arrow on the sidebar's edge switches between page names and icons only, and the choice stays. Automatic, icons only in a window narrower than {} pt, comes back only here.	Стрелка на краю боковой панели переключает названия страниц и значки, и выбор сохраняется. «Автоматически» (значки в окне уже {} пт) возвращается только здесь.
+
+Check now	Проверить
+A build from source doesn't check by itself: Check now asks once.	Сборка из исходников не проверяется сама: «Проверить» спросит один раз.
+
+# --- Планировщик сборки ---
+New	Новый
+Keep	Сохранить
+Empty	Пусто
+Rolled	Прокручено
+{} pad	{} площадка
+{} Save	{} Сохранить
+To grade	До уровня
+Bulkheads	Переборки
+{} Delete	{} Удалить
+Back to {}	Назад к {}
+No figures	Нет данных
+Start over	Начать заново
+Its figures	Его данные
+{} Share {}	{} Поделиться {}
+Compare with	Сравнить с
+Experimental	Экспериментальный
+Plan: G{} {}	План: G{} {}
+Side by side	Рядом
+G{grade} from	G{grade} от
+· switched off	· выключено
+Empty this slot	Очистить слот
+{} Undo changes	{} Отменить изменения
+{} Find stations	{} Найти станции
+No figures for {}:	Нет данных для {}:
+{} Where to buy it	{} Где купить
+Plan from this build	Планировать из этой сборки
+Back to the roll's value	Вернуться к значению прокрутки
+Nothing that fits here matches.	Ничего подходящего не найдено.
+The landing pad this hull needs	Площадка, нужная этому корпусу
+Delete this saved build for good	Удалить эту сохранённую сборку навсегда
+Pick another hull, ship or saved build	Выберите другой корпус, корабль или сборку
+Search Where to buy for stations that sell it	Искать в «Где купить» станции, где это продаётся
+No other modules yet: open a slot and pick one.	Других модулей пока нет: откройте слот и выберите.
+Open this build in EDSY or Coriolis, or copy it	Открыть сборку в EDSY или Coriolis либо скопировать
+{} Saving replaces your saved build “{}”.	{} Сохранение заменит вашу сохранённую сборку «{}».
+This version of Elite Nexus has no figures for that hull.	В этой версии Elite Nexus нет данных для этого корпуса.
+Find the nearest stations that sell the module in this slot	Найти ближайшие станции, где продаётся модуль из этого слота
+newer than this version's data, so their mass, power and the rest aren't counted.	новее данных этой версии, поэтому их масса, мощность и остальное не учитываются.
+Your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships	Ваш корабль как есть, корпус как продаёт верфь, сохранённая сборка или другой ваш корабль
+How far through the grade's range its rolls get: 100 % is a full roll, the most the grade gives	Насколько прокрутки проходят диапазон уровня: 100 % — полная прокрутка, максимум уровня
+Keep this build on this computer, with the engineering planned for it, to open, compare or share later	Сохранить сборку на этом компьютере вместе с запланированной инженерией, чтобы открыть, сравнить или поделиться позже
+Saved on this computer, in Elite Nexus's data folder (builds.json), with the engineering planned for each.	Сохранено на этом компьютере, в папке данных Elite Nexus (builds.json), с запланированной инженерией для каждой.
+Green where this plan does better, red where it does worse. Both at the same pips, cargo, fuel and discount.	Зелёным — где план лучше, красным — где хуже. Оба при одинаковых пипсах, грузе, топливе и скидке.
+Put the plan beside your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships.	Поставить план рядом с вашим кораблём как есть, корпусом с верфи, сохранённой сборкой или другим вашим кораблём.
+This module is newer than the figures in this version of Elite Nexus: its mass, power and the rest aren't counted.	Этот модуль новее данных этой версии Elite Nexus: его масса, мощность и остальное не учитываются.
+Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.	Улучшен, как сообщила игра: данные берут его улучшенные значения. Другой модуль здесь был бы обычным.
+With the engineering on its modules, and the engineering planned here at the rolls you set, as the game writes engineering.	С инженерией на модулях и с запланированной здесь инженерией при заданных прокрутках, как её пишет игра.
+Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage	Найти ближайшие станции, где продаётся нужное для этой сборки: то, чего у вас нет — на вашем корабле этого типа или в хранилище
+Plan a ship's modules and see what they come to as you change them: jump range, speed, shields, armour, power, mass and cost. Then find the stations that sell what you'd buy.	Планируйте модули корабля и смотрите, что получается по мере изменений: дальность прыжка, скорость, щиты, броня, мощность, масса и стоимость. Затем найдите станции, где продаётся нужное.
+As rolled. Type a module's real values, as the game shows them, to plan from it: a value typed replaces what the roll works out, until the blueprint, grade, roll or effect changes.	Как прокручено. Введите реальные значения модуля, как их показывает игра, чтобы планировать от них: введённое значение заменяет результат прокрутки, пока чертёж, уровень, прокрутка или эффект не изменятся.
+
+# --- Добыча: где добывать ---
+To	До
+Sort	Сортировка
+Class	Класс
+Material	Материал
+{:.0} ly	{:.0} св. лет
+Any class	Любой класс
+Volcanism	Вулканизм
+Any material	Любой материал
+Off the line	От линии
+Any volcanism	Любой вулканизм
+{likely} of {}	{likely} из {}
+and {more} more	и ещё {more}
+Mining locations	Места добычи
+{m} turned up on	{m} обнаружено на
+No stops on this route	На этом маршруте нет остановок
+Nothing within {:.0} ly	В радиусе {:.0} св. лет ничего
+{} Tour {systems} systems	{} Тур по {systems} системам
+Your position isn't known yet.	Ваше положение пока неизвестно.
+Body data © Spansh (spansh.co.uk)	Данные о телах © Spansh (spansh.co.uk)
+Up to 2,000, as Spansh's own planners.	До 2 000, как у собственных планировщиков Spansh.
+Up to 1,000 ly, as Spansh's own planners.	До 1 000 св. лет, как у собственных планировщиков Spansh.
+Its surveyed locations listed most: {line}	Больше всего дали его обследованные места: {line}
+The survey read no locations on its ground	Обследование не прочитало мест на его грунте
+None of the {} locations read on {} listed it.	Ни одно из {} мест, прочитанных на {}, его не показало.
+Jump or relog and Elite Nexus reads it from the journal.	Прыгните или перезайдите — и Elite Nexus прочитает это из журнала.
+None of the {} locations read on its ground listed {material}	Ни одно из {} мест на его грунте не дало {material}
+Bodies with no class on record: your journal has no scan of them	Тела без класса в записях: в журнале нет их сканов
+When a commander's scan last reported this body's signals to Spansh	Когда скан командира последний раз сообщал сигналы этого тела в Spansh
+Refine with the Rhino and the grounds you mined show here, with what came out on each.	Перерабатывайте Rhino — и отработанные грунты появятся здесь вместе с добычей.
+None in your scans. The FSS and the DSS report them, and scans from before September 2026 don't.	В ваших сканах ничего. Их сообщают FSS и DSS, а сканы до сентября 2026 их не содержат.
+Scan this system with the FSS: its landable planets show here with their ground and mining locations.	Просканируйте систему FSS: её планеты для посадки появятся здесь с грунтом и местами добычи.
+A route through the first systems in this list, each leg to the nearest one left, on the Navigation page	Маршрут по первым системам списка, каждый переход к ближайшей оставшейся, на странице «Навигация»
+Type a destination, or plot a route in the game's galaxy map or on the Navigation page: its end is used.	Введите пункт назначения или проложите маршрут в карте галактики либо на «Навигации»: берётся его конец.
+The body's class, as the game reports it. Your grounds shows what your own runs gave on each class and volcanism.	Класс тела по данным игры. «Ваши грунты» показывают, что дали ваши вылеты на каждом классе и вулканизме.
+{} of the {} locations read on its ground listed {material}; of this body's {}, {likely} would if they're like those	{} из {} мест на его грунте дали {material}; из {} мест этого тела {likely} дали бы, если они похожи
+The stops in order, then your destination, on the Navigation page; the next system goes to the clipboard after every jump	Остановки по порядку и пункт назначения на странице «Навигация»; следующая система копируется в буфер после каждого прыжка
+What the body's volcanism erupts, as the game reports it, minor or major alike. Silicate magma isn't offered: no body Spansh knows has it.	Что извергает вулканизм тела по данным игры, малый или крупный. Силикатной магмы нет: ни одно известное Spansh тело её не имеет.
+No landable body there has as many mining locations on record. Search further, or ask for fewer locations or any class, volcanism or material.	Ни у одного тела для посадки там нет столько мест добычи в записях. Ищите дальше или запросите меньше мест либо любой класс, вулканизм или материал.
+A material the Rhino mines. The grounds where it turned up show below, each body gets its odds of it, and with no class picked only the classes where it turned up are searched.	Материал, который добывает Rhino. Ниже — грунты, где он встречался; каждому телу считается его шанс, а без выбранного класса ищутся только классы, где он встречался.
+From your own scans; the odds come from the survey (Where these figures come from, below). To mine one, target the body and pick a Planetary Mining Location in the navigation panel.	По вашим сканам; шансы — из обследования («Откуда эти цифры» ниже). Чтобы добыть, нацельтесь на тело и выберите в навигационной панели планетарное место добычи.
+
+# --- HUD и кокпит ---
+Reach	Дальность
+Installed	Установлен
+Light kept	Свет сохранён
+Calibration	Калибровка
+Not installed	Не установлен
+Not saved yet	Ещё не сохранено
+{} Delete them	{} Удалить их
+Keys in the game	Клавиши в игре
+Before you install	Перед установкой
+Cockpit-light dimmer	Затемнение света кокпита
+{} 3Dmigoto on GitHub	{} 3Dmigoto на GitHub
+{} Finish calibration	{} Завершить калибровку
+{} Install the dimmer	{} Установить затемнение
+Dim the cockpit lights	Затемнять свет кокпита
+{} Download and install	{} Скачать и установить
+Deleting the capture files…	Удаляю файлы захвата…
+{} Let Elite Nexus manage it	{} Пусть Elite Nexus управляет
+Downloading and checking 3Dmigoto…	Скачиваю и проверяю 3Dmigoto…
+0 % switches the cockpit lights off.	0 % выключает свет кокпита.
+The dimmer is off while calibrating.	На время калибровки затемнение отключено.
+What the dimmer does, and what it can't	Что делает затемнение и что не может
+The dimmer goes into Elite Dangerous's folder.	Затемнение ставится в папку Elite Dangerous.
+Off keeps 3Dmigoto installed but changes nothing.	Выключено — 3Dmigoto остаётся, но ничего не меняет.
+The test version you put in by hand is installed.	Установлена тестовая версия, которую вы поставили вручную.
+Stop calibrating; the previous fixes (if any) come back	Прекратить калибровку; прежние исправления (если были) вернутся
+Capture files from the setup are still in the game folder ({}).	Файлы захвата от настройки всё ещё в папке игры ({}).
+calibrating starts with its next start, so quit it after installing.	калибровка начнётся при следующем запуске, поэтому выйдите из игры после установки.
+For one game session the game records the shaders it loads; Elite Nexus then finds the ones it needs	За один сеанс игра записывает загружаемые шейдеры; затем Elite Nexus находит нужные
+Lights closer to your eyes than this are dimmed. About 5 m covers most cockpits; big ships need more.	Свет ближе этого к глазам затемняется. Около 5 м покрывает большинство кокпитов; большим кораблям нужно больше.
+Elite Nexus leaves it alone: two mods can't share the game's d3d11.dll. To use Elite Nexus's dimmer instead, remove that mod first.	Elite Nexus его не трогает: два мода не могут делить d3d11.dll игры. Чтобы использовать затемнение Elite Nexus, сначала уберите тот мод.
+Dims your cockpit's own lights (lamps, panel glow, indicator lights) and nothing else: stations, carriers, planets and the HUD stay as they are.	Затемняет только свет вашего кокпита (лампы, свечение панелей, индикаторы), и ничего больше: станции, авианосцы, планеты и HUD остаются как есть.
+Let Elite Nexus manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded.	Пусть Elite Nexus управляет: он заменяет тестовую копию шейдера игры калиброванным исправлением, сохраняет настройки и может убрать его снова. Ничего не скачивается.
+The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Elite Nexus can't keep a key from the game: the game gets every press too. It never changes your controls.	Клавиши работают, когда окно игры впереди, без Shift, Ctrl и Alt; установленное действует до закрытия игры. Elite Nexus не может отнять клавишу у игры: игра получает каждое нажатие. Ваши привязки он не меняет.
+
+# --- HUD: темы ---
+HUD colours	Цвета HUD
+Glare and exposure	Блики и засветка
+Cockpit lights	Свет кокпита
+Preview	Предпросмотр
+Your colours	Ваши цвета
+Standard	Стандарт
+In the game	В игре
+Standard orange	Стандартный оранжевый
+Mocha	Мокко
+Lemon	Лимон
+Empire blue	Имперский синий
+Alliance green	Зелёный Альянса
+Royal purple	Королевский пурпур
+Blue and red	Синий и красный
+VR yellow	VR-жёлтый
+Grey	Серый
+Adjust	Настройка
+Simple	Простая
+Matrix	Матрица
+Colour	Цвет
+Go to Cockpit lights	Перейти к свету кокпита
+
+# --- Прочее: приветствие, материалы, блики ---
+Let's fly	Полетели
+And your carrier	И ваш авианосец
+Speak important alerts	Озвучивать важные оповещения
+Welcome to Elite Nexus	Добро пожаловать в Elite Nexus
+{} Connect EDSM or Inara	{} Подключить EDSM или Inara
+A few choices to start with	Несколько настроек для начала
+Copy the next system after each jump	Копировать следующую систему после каждого прыжка
+Share my station and exploration data	Делиться данными станций и исследований
+Paste it straight into the galaxy map.	Вставьте прямо в карту галактики.
+No commander found in the journal folder yet.	В папке журналов командир ещё не найден.
+Fresh prices from every commander, in real time.	Свежие цены от всех командиров, в реальном времени.
+High-value bodies, sample spacing, fuel, interdictions…	Ценные тела, дистанции образцов, топливо, перехваты…
+Start the game and Elite Nexus picks everything up live.	Запустите игру — и Elite Nexus подхватит всё вживую.
+You can change any of this later in Settings and Accounts & sync.	Всё это можно изменить позже в «Настройках» и «Аккаунтах и синхронизации».
+Shared scans	Общие сканы
+All {} traders	Все торговцы: {}
+Where to buy it	Где это купить
+Where to get {}	Где взять {}
+The Market page's list of them	Список на странице «Рынок»
+Every market that sells it, on the Market page	Все рынки, где это продаётся, на странице «Рынок»
+Every ring with hotspots for it, on the Market page	Все кольца с горячими точками, на странице «Рынок»
+{} Elite Nexus has no list of where each material drops.	{} У Elite Nexus нет списка, где выпадает каждый материал.
+Not here	Здесь нет
+Glare from lights	Блики от света
+Standard ACES curve	Стандартная кривая ACES
+The game reads these values when it starts.	Игра читает эти значения при запуске.
+What these settings do, and what they can't	Что делают эти настройки и что не могут
+Frontier publishes no range for this value; players use 1.0.	Frontier не публикует диапазон для этого значения; игроки используют 1.0.
+Changes the whole picture, not only the cockpit: space, stations and planets too.	Меняет всю картинку, а не только кокпит: космос, станции и планеты тоже.
+it reads these values only when it starts, so quit to the desktop and start it again.	она читает эти значения только при запуске, поэтому выйдите в рабочий стол и запустите снова.
+The three points of the picture's brightness the auto-exposure is set from. What each one means isn't documented; the game uses {}.	Три точки яркости картинки, по которым настраивается автоэкспозиция. Что каждая значит — не документировано; игра использует {}.
+
+# --- Набор UI: компоненты ---
+Busy	Занято
+Kinds	Виды
+Roles	Роли
+Space	Пространство
+Badges	Значки
+Charts	Графики
+Fields	Поля
+Meters	Индикаторы
+States	Состояния
+Wanted	В розыске
+Buttons	Кнопки
+Corners	Углы
+Loading	Загрузка
+Meaning	Значение
+Choosing	Выбор
+Patterns	Шаблоны
+Surfaces	Поверхности
+Reconnect	Переподключиться
+Plot route	Маршрут
+A short one	Короткая
+Copy Orrere	Копировать Orrere
+Figure rows	Ряды показателей
+Hull at 18%.	Корпус на 18 %.
+Showing data	Данные показаны
+{} Copy build	{} Копировать сборку
+Colour choices	Выбор цвета
+Upload to EDDN	Отправлять в EDDN
+A settings card	Карточка настроек
+Docking unknown	Стыковка неизвестна
+First logged ×5	Первое открытие ×5
+Monospaced well	Моноширинный блок
+Space and shape	Пространство и форма
+Tabular figures	Табличные цифры
+Text and accent	Текст и акцент
+Tables and lists	Таблицы и списки
+Pads L8 · M4 · S4	Площадки L8 · M4 · S4
+Segmented control	Сегментированный переключатель
+Figures and badges	Показатели и значки
+Telling you things	Сообщения
+at rest and copied	в покое и скопировано
+Filters and results	Фильтры и результаты
+on a board of names	на доске имён
+A long list in a card	Длинный список в карточке
+EDDN isn't connected.	EDDN не подключён.
+Hero figure and footer	Главный показатель и подвал
+Names, freshness, rows	Имена, свежесть, строки
+Summary beside a table	Сводка рядом с таблицей
+With its amount beside it	С суммой рядом
+Data colours (charts only)	Цвета данных (только графики)
+Callouts, links, icon tiles	Выноски, ссылки, плитки значков
+Toast, tooltip, source note	Тост, подсказка, пометка об источнике
+Sold, cashed in or handed in	Продано, обналиченo или сдано
+
+# --- Набор UI: описания ---
+Include mapped, never sampled	Включить нанесённые, но не отобранные
+The smallest pad your ship fits	Наименьшая площадка, подходящая кораблю
+3 systems: only the room it needs	3 системы: только нужное место
+Facts, meters, chips at the bottom	Факты, индикаторы, метки внизу
+The same, closed while the work runs	То же, закрыто, пока идёт работа
+Amount, none to most (pal::data::HEAT)	Количество, от нуля до максимума (pal::data::HEAT)
+Series, in this order (pal::data::SERIES)	Ряды, в этом порядке (pal::data::SERIES)
+24 systems: 200 pt at most, it scrolls inside	24 системы: не более 200 пт, прокрутка внутри
+A control under its label, outside a filter card	Элемент под подписью, вне карточки фильтров
+A change in the colour that says which way it went	Изменение цветом, показывающее направление
+In a grid (widgets::kv): no hairlines, values left	Сеткой (widgets::kv): без линий, значения слева
+Bars use a log scale: 10× is halfway, 100× is full.	Полосы в логарифмической шкале: 10× — половина, 100× — вся.
+The closed note's icon on its own, for a compact row	Значок закрытой пометки отдельно, для плотной строки
+A link goes to another page or tab; an action is a button	Ссылка ведёт на другую страницу или вкладку; действие — кнопка
+One hero figure a view at most; the change says over when	Не больше одного главного показателя на экран; изменение говорит, за что
+Searches the local database: the whole galaxy if you like	Ищет в локальной базе: всю галактику, если хотите
+In and out either side of the baseline (IN, OUT, BASELINE)	Приход и расход по обе стороны базовой линии (IN, OUT, BASELINE)
+Icon tiles: 28 in a table, 30 in a feed, 36 beside two lines	Плитки значков: 28 в таблице, 30 в ленте, 36 рядом с двумя строками
+Plot one above, or in the game's galaxy map: either shows here.	Проложите выше или в карте галактики игры: любой появится здесь.
+A system name. Suggestions come from systems you and EDDN have seen.	Имя системы. Подсказки берутся из систем, которые видели вы и EDDN.
+From 980 pt of card the table sits beside the summary; below, under it	От 980 пт карточки таблица стоит рядом со сводкой; ниже — под ней
+Prices stop updating until it reconnects; what you see is from 18 h ago.	Цены не обновляются до переподключения; видите данные 18-часовой давности.
+theme::space, on a 4-pt base. Cards pad CARD_PAD and sit CARD_GAP apart.	theme::space, шаг 4 пт. Карточки с отступом CARD_PAD и промежутком CARD_GAP.
+A small island at the top of the game's screen that says what's going on.	Небольшой островок вверху экрана игры, который говорит, что происходит.
+A tooltip as egui draws one today: the canvas's is 12 pt on CARD_HI, 240 wide	Подсказка, как её рисует egui: на холсте 12 пт на CARD_HI, шириной 240
+theme::corner: smaller things get smaller corners, so nested shapes stay concentric.	theme::corner: мелкие элементы получают меньшие радиусы, чтобы вложенные фигуры оставались концентричными.
+Stepper: the one number field, here stepping a count by 1 (number_field, whole_field)	Счётчик: единственное числовое поле, здесь шаг на 1 (number_field, whole_field)
+A form's row (Navigation's planners): fields 36 high, numbers you can type, drag or step	Строка формы (планировщики «Навигации»): поля высотой 36, числа можно вводить, тянуть или шагать
+Rows straight on the card: title, one line saying what it does, the control at the right.	Строки прямо на карточке: заголовок, одна строка о назначении, элемент справа.
+Spacing on a 4-pt base, and corners that nest: the smaller a thing, the smaller its corner.	Отступы шагом 4 пт и вложенные радиусы: чем меньше элемент, тем меньше радиус.
+Tabs, compact (a small window): one row, the rest under More; the selected one always shows	Вкладки, компактно (малое окно): одна строка, остальные под «Ещё»; выбранная видна всегда
+One more hard landing could destroy the ship; your rebuy is 1.8 M Cr. Repair before you jump.	Ещё одна жёсткая посадка может уничтожить корабль; выкуп — 1,8 млн кр. Отремонтируйтесь перед прыжком.
+An explanation, at the end of the card it explains: closed until clicked, remembered (explain)	Пояснение внизу карточки, которую объясняет: закрыто до нажатия, запоминается (explain)
+Every chart form in charts.rs with sample data: hover one, or Tab to it and use the arrow keys.	Все формы графиков из charts.rs с примерными данными: наведите или дойдите Tab и используйте стрелки.
+A control too wide for the row's right goes under its title, across the card: here a masked field.	Элемент, не влезающий справа, уходит под заголовок на всю карточку: здесь маскированное поле.
+Say what happened, what it means and what to do; name where data comes from and what it can't show.	Скажите, что произошло, что это значит и что делать; укажите источник данных и чего он не показывает.
+A value and its unit: the number reads first, the unit smaller and DIM (Role::format in a LayoutJob)	Значение и единица: число читается первым, единица мельче и тусклее (Role::format в LayoutJob)
+Whole database: cheapest anywhere 2,565 Cr · best price anywhere 128,606 Cr · newest price 2 min ago.	Вся база: дешевле всего 2 565 кр. · лучшая цена 128 606 кр. · последняя цена 2 мин назад.
+One orange action per view. Everything else is secondary or ghost; a destructive action says so in red.	Одно оранжевое действие на экран. Остальное — второстепенное или призрачное; разрушающее действие говорит об этом красным.
+Tabs: a page's own tabs under the Roomy header, and tabs lower in a page; they wrap when they don't fit	Вкладки: собственные вкладки страницы под «Просторным» заголовком и ниже по странице; переносятся, если не влезают
+Meters stay neutral until they need you. Names you might paste into the game carry a visible copy button.	Индикаторы остаются нейтральными, пока не нужны. У имён, которые можно вставить в игру, есть видимая кнопка копирования.
+Columns of numbers line up with tabular digits (role.tabular()); a big figure on its own keeps Inter's own.	Колонки чисел выравниваются табличными цифрами (role.tabular()); крупный одиночный показатель сохраняет цифры Inter.
+Sends market, outfitting and exploration events as they happen. Never your history. Off until you switch it on.	Отправляет события рынка, оснащения и исследований по мере появления. Никогда историю. Выключено, пока не включите.
+theme::pal. A colour always means something; surfaces are neutral charcoal and only floating things get a shadow.	theme::pal. Цвет всегда что-то значит; поверхности нейтрально-угольные, тень только у плавающих элементов.
+A stat strip heads a list with a few figures in one slim row; its note goes behind an info icon when the row is full	Полоса показателей открывает список несколькими цифрами в одной тонкой строке; пометка уходит под значок информации, когда строка полна
+
+# --- Набор UI: последние описания ---
+Done: the results as they are	Готово: результаты как есть
+Labels sit above, help and errors below. A search is one box with its results grouped under it, never a picker in front of it.	Подписи сверху, подсказки и ошибки снизу. Поиск — одно поле с результатами, сгруппированными под ним, а не выбор из списка перед ним.
+A view's filters in one card above what they scope, each under its label; a line saying what the view shows; names over their systems.	Фильтры экрана — в одной карточке над тем, что они ограничивают, каждый под своей подписью; строка о том, что показывает экран; имена над их системами.
+theme::role: Inter in its static weights; Hack for identifiers and times. Nothing is smaller than 12 pt; letter spacing only from 20 pt up.	theme::role: Inter в статических начертаниях; Hack для идентификаторов и времени. Ничего мельче 12 пт; разрядка только с 20 пт.
+Checked on Spansh against everything commanders have shared. No record isn't proof: someone who doesn't share data may have been there first.	Проверено на Spansh по всему, чем делились командиры. Отсутствие записи — не доказательство: кто-то, не делящийся данными, мог побывать там раньше.
+A page's own tabs in its header bar (Compact, the default): pills on the sidebar's material, the current one marked as the sidebar marks its page	Собственные вкладки страницы в её полосе («Компактный», по умолчанию): пилюли на материале боковой панели, текущая отмечена так же, как панель отмечает страницу
+Segments for a few exclusive options, tabs for sections of a page, switches for settings that act at once, checkboxes and chips for options inside a form.	Сегменты для нескольких взаимоисключающих опций, вкладки для разделов страницы, переключатели для настроек, действующих сразу, флажки и метки для опций внутри формы.
+Hairlines between rows instead of stripes; headings 12 pt DIM with the sort arrow; numbers right-aligned with tabular figures; a name over its system in a two-line cell.	Волосные линии между строками вместо полос; заголовки 12 пт DIM со стрелкой сортировки; числа выровнены вправо табличными цифрами; имя над своей системой в двухстрочной ячейке.
+Closed right under a filter card, a fact and all: the icon and the count move to the right end of its last row, and the row goes	Закрыто прямо под карточкой фильтров, вместе с фактом: значок и счётчик уходят к правому краю последней строки, а строка уходит
+Closed with no room in a card right above: the icon and the count, their tooltip the note and the fact; a line that says what to do keeps its row; a closed note with no count	Закрыто без места в карточке прямо над ним: значок и счётчик, их подсказка — пометка и факт; строка с указанием, что делать, сохраняет свою позицию; закрытая пометка без счётчика
+The blocks pages are built from: a hero figure, figure rows and facts; what closes a card sits at its bottom, level with the cards beside it; a callout explains, a link goes somewhere; the feed says what happened.	Блоки, из которых строятся страницы: главный показатель, ряды показателей и факты; то, что закрывает карточку, стоит внизу, вровень с соседними карточками; выноска объясняет, ссылка куда-то ведёт; лента говорит, что произошло.
+
+# --- Оверлей ---
+Here	Здесь
+Granted	Разрешено
+Mapping	Нанесение
+{} Cr/t	{} кр./т
+Sell here	Продать здесь
+if mapped	если нанесено
+Pinned here	Закреплено здесь
+Carrier → {}	Авианосец → {}
+Bearing {:03}°	Пеленг {:03}°
+First discovery	Первое открытие
+Then {system}, {}	Затем {system}, {}
+Colony range {r} m	Радиус колонии {r} м
+Nearest sample {d} m away	Ближайший образец в {d} м
+Positions are recorded while Elite Nexus runs	Позиции записываются, пока работает Elite Nexus
+In	Приход
+Out	Расход
+More	Больше
+Most	Больше всего
+Fewer	Меньше
+
+# --- Составные фразы: счётчики и причины ---
+{} in {:.1} ms	{} за {:.1} мс
+no market in the database sells it	в базе нет рынка, который его продаёт
+the database doesn't know where its sellers are	база не знает, где его продавцы
+only {} t in stock	только {} т в наличии
+prices {hours:.0} h old	ценым {hours:.0} ч
+an {} pad	площадка {}
+its pads never reported	о площадках не сообщалось
+a fleet carrier, and they're left out	авианосец, а они не учитываются
+planetary, and those are left out	планетарный, а такие не учитываются
+no seller passes the filters	ни один продавец не проходит фильтры
+{} ({}, {:.0} ly), the nearest seller, is left out: {}	{} ({}, {:.0} св. лет) — ближайший продавец — не учтён: {}
+no {} pad	без площадки {}
+{} pad · {} t, {} t free · {}	площадка {} · {} т, свободно {} т · {}
+
+{} in {:.1} s	{} за {:.1} с
+
+# --- Карточка товара: сводка ---
+cheapest anywhere {}	дешевле всего {}
+best price anywhere {}	лучшая цена {}
+newest price {} ago	последняя цена {} назад
+Whole database: {}.	Вся база: {}.
+wanted	нужно
+in stock	в наличии
+
+# --- Аккаунты: пауза отправки ---
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later, so your EDSM flight log has a gap for that time.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже, поэтому в журнале полётов EDSM за это время будет пробел.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later; when you resume, your profile is brought up to date as it is then.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже; при возобновлении профиль приводится к состоянию на тот момент.
+Inara accepts uploads only from apps it has approved by name; it approved "Elite Nexus" in October 2026. Updates go in batches at least 35 seconds apart, within Inara's limit of about two requests a minute.	Inara принимает загрузки только от приложений, одобренных по имени; «Elite Nexus» одобрен в октябре 2026. Обновления идут пакетами с интервалом не менее 35 секунд, в пределах лимита Inara около двух запросов в минуту.
+Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later. Prices are only sent when you undock, so pausing while docked keeps a market you just found to yourself.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже. Цены отправляются только при отходе от станции, поэтому пауза на стоянке оставляет найденный рынок при вас.
+
+# --- Аккаунты: состояния и метки ---
+{} msgs/min · {} received · {} updates stored	{} сообщ/мин · {} получено · {} обновлений сохранено
+Off	Выкл.
+Paused	Пауза
+Error	Ошибка
+Carrier jumps	Прыжки авианосца
+Carrier stats	Данные авианосца
+Docking	Стыковка
+Organic scans	Сканы органики
+Any other event	Любое другое событие
+Fields beyond what EDAstro asks for	Поля сверх запрошенного EDAstro
+EDSM API key	Ключ API EDSM
+
+A key is saved, {}	Ключ сохранён, {}
+Your key stays {}.	Ваш ключ хранится {}.
+
+EDDN · Elite Dangerous Data Network	EDDN · Сеть данных Elite Dangerous
+
+# --- Планировщик и HUD: последние абзацы ---
+{} {name} changes what the figures here don't show (how the weapon behaves), so it adds up its materials only.	{} {name} меняет то, чего здесь не видно (поведение оружия), поэтому учитываются только материалы.
+{} This version's data has no figures for this blueprint at this grade: it adds up its materials, but the figures stay as they are.	{} В данных этой версии нет значений для этого чертежа на этом уровне: материалы учитываются, а данные остаются прежними.
+{without} more of your ships have no recorded build: the game writes a ship's modules to its journal only while you fly it. Fly one once and it appears here.	{without} других ваших кораблей не имеют записанной сборки: игра пишет модули корабля в журнал, только пока вы на нём летаете. Полетайте один раз — и он появится здесь.
+Each planned blueprint from the grade above the one the module has of it, {} rolls a grade as the Engineering page plans, and each new experimental effect. The figures include planned engineering at the roll set, and Share takes it to EDSY and Coriolis. Materials as your journal last listed them.	Каждый запланированный чертёж с уровня выше текущего у модуля, {} прокруток на уровень, как планирует страница «Инженерия», и каждый новый экспериментальный эффект. Данные включают запланированную инженерию при заданных прокрутках, а «Поделиться» переносит её в EDSY и Coriolis. Материалы — по последним данным журнала.
+Frontier documents none of this: adjust if hostile contacts still change colour or parts of the HUD stay orange.	Frontier этого не документирует: подправьте, если враждебные контакты всё ещё меняют цвет или части HUD остаются оранжевыми.
+Turning the colour moves every HUD colour round the wheel together, so hostile red and shield blue change too: check them in the preview.	Поворот цвета сдвигает все цвета HUD вместе, так что красный «враждебный» и синий «щит» тоже изменятся: проверьте их в предпросмотре.
+Turning the colour moves the HUD's orange round the wheel; hostile red, friendly green and shield blue keep their colours while "Keep hostile red…" is on.	Поворот сдвигает оранжевый HUD по кругу; красный «враждебный», зелёный «дружественный» и синий «щит» сохраняют цвет, пока включено «Сохранять красный…».
+
+One colour matrix for the whole interface: cockpit HUD, panels, scanner contacts, shields, station menus, the on-foot HUD and the portraits on mission boards (strong themes give them colour bands). It can't give one element, say the scanner, a colour of its own.	Одна цветовая матрица на весь интерфейс: HUD кокпита, панели, контакты сканера, щиты, меню станций, HUD на ногах и портреты на досках миссий (сильные темы дают им цветные полосы). Задать отдельному элементу, скажем сканеру, свой цвет она не может.
+Keep hostile red, friendly green and shield blue	Сохранять красный «враждебный», зелёный «дружественный» и синий «щит»
+Your theme. Right-click to delete it.	Ваша тема. Правый щелчок — удалить.
+Name this theme	Назовите тему
+
+Needs Elite Nexus's graphics hook, which the Cockpit lights tab installs. Its dimmer can be switched off there if you only want this.	Нужен графический хук Elite Nexus, который ставится на вкладке «Свет кокпита». Там можно отключить затемнение, если нужно только это.
+
+# --- HUD: текст с кавычками ---
+{} Delete "{}"	{} Удалить «{}»
+{}  No <MatrixRed>-style lines with three numbers found.	{}  Строк вида <MatrixRed> с тремя числами не найдено.
+Paste the <MatrixRed>, <MatrixGreen> and <MatrixBlue> lines	Вставьте строки <MatrixRed>, <MatrixGreen> и <MatrixBlue>
+it reads these colours only when it starts, so they appear after you quit to the desktop and start it again.	она читает эти цвета только при запуске, поэтому они появятся после выхода в рабочий стол и нового запуска.
+Your own colours	Ваши цвета
+
+# --- HUD: легенда ---
+HUD orange	Оранжевый HUD
+Hostile red	Красный «враждебный»
+Friendly green	Зелёный «дружественный»
+Highlight blue	Синий «выделение»
+White	Белый
+The HUD's orange, and every other colour the matrix moves with it.	Оранжевый HUD и все остальные цвета, которые двигаются вместе с ним.
+Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. "Keep hostile red, friendly green and shield blue" changes that, with Elite Nexus's graphics hook.	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. Это меняет «Сохранять красный враждебный, зелёный дружественный и синий щит» вместе с графическим хуком Elite Nexus.
+
+# --- Блики и засветка ---
+Bloom, in the game's Graphics options, sets how much bright lights glow; Off removes that glow altogether.	Bloom в настройках графики игры задаёт, насколько ярко светятся огни; «Выкл.» убирает свечение совсем.
+Glare compensation: lower values reduce the peak brightness of glare from lights (CMDR Morbad, Frontier forums).	Компенсация бликов: меньшие значения снижают пиковую яркость бликов от света (CMDR Morbad, форумы Frontier).
+The cockpit lamps keep their own brightness here: the game has no setting for them. The Cockpit lights tab dims them.	Лампы кокпита сохраняют свою яркость: у игры нет для них настройки. Их приглушает вкладка «Свет кокпита».
+It can't be switched off. What players change instead is how much glare bright lights produce and the shape of the tone curve, with the values on the left.	Отключить это нельзя. Игроки меняют вместо этого силу бликов от ярких огней и форму тоновой кривой — значения слева.
+Odyssey's auto-exposure (brightness adaptation) reacts to the cockpit's own lights: with a bright dashboard in view, everything outside is drawn darker. Commanders have reported it on Frontier's feedback thread since 2021.	Автоэкспозиция Odyssey (адаптация яркости) реагирует на свет самого кокпита: при яркой панели в поле зрения всё снаружи рисуется темнее. Командиры сообщают об этом в теме отзывов Frontier с 2021 года.
+Game default	Как в игре
+The values the game ships with.	Значения, с которыми поставляется игра.
+Less glare	Меньше бликов
+Glare compensation down to 1.0. CMDR Morbad, Frontier forums, Feb 2022: the brightness adaptation can't be switched off, but turning this down reduces the peak brightness of glare from lights.	Компенсация бликов до 1.0. CMDR Morbad, форумы Frontier, февраль 2022: адаптацию яркости отключить нельзя, но меньшее значение снижает пиковую яркость бликов от света.
+Morbad's Odyssey tweak	Настройка Odyssey от Morbad
+Posted by CMDR Morbad on the Frontier forums in May 2021 for commanders who found Odyssey too bright and washed out: less glare, different auto-exposure targets and the standard ACES curve.	Опубликовано CMDR Morbad на форумах Frontier в мае 2021 для командиров, которым Odyssey казалась слишком яркой и блёклой: меньше бликов, другие цели автоэкспозиции и стандартная кривая ACES.
+Its own values	Свои значения
+
+Auto-exposure targets	Цели автоэкспозиции
+The game uses {}; lower means less glare around bright lights.	Игра использует {}; меньше — значит меньше бликов вокруг ярких огней.
+Darks about {dark:.1}× and mid-tones {mid:.1}× as bright as with the game's curve; highlights the same.	Тёмные участки примерно в {dark:.1}× и средние тона в {mid:.1}× ярче, чем с кривой игры; светлые — так же.
+Standard ACES curve: the widely used filmic curve. Compared with the game's own it draws darks and mid-tones brighter and leaves highlights alone, which offsets some of the darkening.	Стандартная кривая ACES: широко используемая плёночная кривая. По сравнению с игровой она рисует тёмные и средние тона ярче, а светлые не трогает, что отчасти компенсирует затемнение.
+These are the game's own tone-mapping values (HDRNode_Reference). Frontier doesn't document them, so treat them as an experiment: if you don't like the result, pick Game default and apply.	Это собственные значения тональной компрессии игры (HDRNode_Reference). Frontier их не документирует, так что считайте это экспериментом: если результат не нравится, выберите «Как в игре» и примените.
+
+The game's own values are read from {p}.	Собственные значения игры читаются из {p}.
+
+# --- Свет кокпита: пояснения ---
+The game has no setting for its cockpit lights. 3Dmigoto, a Direct3D 11 hook that sits next to the game, lets Elite Nexus change one step of how the game lights the cockpit: lights within the reach of your eyes keep only part of their light.	У игры нет настройки для света кокпита. 3Dmigoto — хук Direct3D 11, который ставится рядом с игрой, — позволяет Elite Nexus изменить один шаг того, как игра освещает кокпит: свет в пределах досягаемости ваших глаз сохраняет лишь часть яркости.
+Only the cockpit's own lights change. Stations, carriers, planets, the HUD and everything else stay exactly as the game draws them.	Меняется только свет самого кокпита. Станции, авианосцы, планеты, HUD и всё остальное остаются точно такими, как рисует игра.
+Calibration: for one session the game records the shaders it loads; Elite Nexus finds the light shader among them by what its code looks like and keeps a fix for exactly that shader, by its fingerprint. In the game, 3Dmigoto only swaps that one shader: every other shader, including ones the game adds later (new ships, new carriers), is left alone.	Калибровка: за один сеанс игра записывает загружаемые шейдеры; Elite Nexus находит среди них шейдер света по виду его кода и хранит исправление именно для него, по отпечатку. В игре 3Dmigoto подменяет только этот шейдер: все остальные, включая добавленные игрой позже (новые корабли, новые авианосцы), не трогаются.
+After a game update that changes the light shader, the fingerprint no longer matches: the dimmer simply stays off until you calibrate again, and Elite Nexus tells you when the game has been updated. The game is never affected.	После обновления игры, меняющего шейдер света, отпечаток перестаёт совпадать: затемнение просто не работает, пока вы не откалибруете снова, и Elite Nexus сообщает, что игра обновилась. Сама игра не затрагивается.
+The fixes are made on your PC from your game and never leave it.	Исправления делаются на вашем компьютере из вашей игры и никуда не уходят.
+Settings saved here apply the next time the game starts; F9, F7 and F8 change them while you play, and the game gets those presses too.	Сохранённые здесь настройки применятся при следующем запуске игры; F9, F7 и F8 меняют их во время игры, и игра тоже получает эти нажатия.
+The same install is the graphics hook HUD colours needs to keep hostile red, friendly green and shield blue out of a theme. If you only want that, switch the dimmer off here.	Эта же установка — графический хук, нужный цветам HUD, чтобы красный «враждебный», зелёный «дружественный» и синий «щит» оставались вне темы. Если нужно только это, отключите затемнение здесь.
+It can't run alongside EDHM or another 3Dmigoto mod: they all need the game's d3d11.dll.	Он не работает вместе с EDHM или другим модом на 3Dmigoto: всем им нужен d3d11.dll игры.
+Frontier tolerates mods like this but has never approved them.	Frontier терпит такие моды, но никогда их не одобряла.
+
+# --- HUD: подписи и предупреждения ---
+Brightness	Яркость
+Saturation	Насыщенность
+Not calibrated yet:	Ещё не откалибровано:
+Glare and exposure: how bright lights glare and how the picture is exposed, in the same file as these colours.	Блики и засветка: насколько ярко блестят огни и как экспонируется картинка — в том же файле, что и эти цвета.
+Cockpit lights: the game has no setting for them, so the Cockpit lights tab dims them with Elite Nexus's own dimmer.	Свет кокпита: у игры нет для него настройки, поэтому вкладка «Свет кокпита» приглушает его собственным затемнением Elite Nexus.
+until the Cockpit lights tab has calibrated the graphics hook, the game has no HUD fix to load and your theme still colours every HUD colour.	пока вкладка «Свет кокпита» не откалибрует графический хук, игре нечего загружать для HUD, и ваша тема по-прежнему окрашивает все цвета HUD.
+Colours for single HUD elements: the game's setting can't do them. Elite Nexus's graphics hook can keep hostile red, friendly green and shield blue out of a theme (the switch under In the game), but can't yet give one element, such as the scanner, a colour of its own.	Цвета отдельных элементов HUD: настройка игры так не умеет. Графический хук Elite Nexus может оставить красный «враждебный», зелёный «дружественный» и синий «щит» вне темы (переключатель в «В игре»), но пока не может дать отдельному элементу, например сканеру, свой цвет.
+
+# --- Свет кокпита: состояния ---
+{key} is also {game},	{key} также {game},
+These are an earlier version's keys:	Это ключи более ранней версии:
+so the game runs without the hook: no dimmer.	поэтому игра работает без хука: затемнения нет.
+{key} is bound in your game controls too: {}.	{key} привязан и в управлении игры: {}.
+The game has been updated since ({version}, {}).	Игра обновилась после этого ({version}, {}).
+which isn't among its controls: pressing it does both.	которого нет среди её элементов управления: нажатие сработает дважды.
+3Dmigoto's d3d11.dll isn't in the game folder (renamed or deleted),	d3d11.dll от 3Dmigoto нет в папке игры (переименован или удалён),
+Couldn't check these keys against the control presets the game uses ({e}).	Не удалось сверить эти клавиши с пресетами управления игры ({e}).
+Pressing it does both, so give the game's action another key (Options › Controls in the game).	Нажатие сработает дважды, так что задайте действию игры другую клавишу («Параметры › Управление» в игре).
+the dimmer (and the HUD colour protection) stay off until Elite Nexus has found your game's shaders.	затемнение (и защита цветов HUD) не работают, пока Elite Nexus не найдёт шейдеры вашей игры.
+This install still uses the patterns of Elite Nexus 0.3.0, which the game runs on every shader it loads.	Эта установка всё ещё использует шаблоны Elite Nexus 0.3.0, которые игра применяет к каждому загружаемому шейдеру.
+If the update changed the light shader, the dimmer is off until you calibrate again; the game itself is fine either way.	Если обновление изменило шейдер света, затемнение не работает, пока вы не откалибруете снова; с самой игрой всё в порядке в любом случае.
+They crash the game when it loads the newer fleet carriers. The update replaces them with fixes for exactly the shaders the dimmer needs, found in one calibration.	Они роняют игру при загрузке новых авианосцев. Обновление заменяет их исправлениями именно для шейдеров, нужных затемнению, найденными за одну калибровку.
+the light kept was on F10, the game's screenshot key, so every screenshot changed it too. Save to move the keys to {}: F7 steps the light kept, F8 the reach, F9 switches it on and off.	сохраняемый свет был на F10, клавише скриншота игры, поэтому каждый скриншот его менял. «Сохранить» перенесёт клавиши на {}: F7 меняет сохраняемый свет, F8 — дальность, F9 включает и выключает.
+
+# --- Бой: подписи и склонения ---
+Fights near you	Бои рядом
+How to fight legally	Как воевать легально
+Where these reports come from	Откуда эти отчёты
+within {ly:.0} ly	в радиусе {ly:.0} св. лет
+the last 24 hours	за последние 24 часа
+the last 3 days	за последние 3 дня
+the last 7 days	за последние 7 дней
+Wars and civil wars	Войны и гражданские войны
+Wars, civil wars and elections	Войны, гражданские войны и выборы
+The {} nearest of {} conflicts	Ближайшие {} из {} конфликтов
+Anywhere	Везде
+24 h	24 ч
+3 days	3 дня
+Conflict	Конфликт
+Reported	Сообщено
+Nav beacon	Навигационный маяк
+Pending	Ожидается
+
+{}  Route	{}  Маршрут
+Elite Nexus has only the factions' states for this system (a report stored by an earlier version, a Spansh dump, or a sender that left the game's list of conflicts out): which factions are at war is known, not the days each has won or what's at stake. The next report from someone there fills it in.	Elite Nexus знает о этой системе только состояния фракций (отчёт старой версии, выгрузка Spansh или отправитель без списка конфликтов игры): известно, какие фракции воюют, но не сколько дней каждая выиграла и что на кону. Следующий отчёт оттуда заполнит это.
+
+Low security	Низкая безопасность
+War	Война
+
+# --- Вкладки страниц ---
+Activity	Активность
+Codex	Кодекс
+Credits ledger	Журнал кредитов
+Current system	Текущая система
+Every event	Все события
+Find valuable bodies	Найти ценные тела
+Sessions and sites	Сессии и места
+Travel	Поездки
+Where to mine	Где добывать
+
+# --- Заголовки таблиц и метки ---
+Ended	Завершена
+Outcome	Итог
+Mission	Миссия
+Paid	Оплата
+no reward	без награды
+Active missions	Активные миссии
+Recent mission history	Недавние миссии
+Find	Поиск
+Avg	Сред.
+Buy	Покупка
+Sell	Продажа
+Crew	Экипаж
+Data	Данные
+Give	Отдать
+Have	Есть
+Heat	Нагрев
+Need	Нужно
+Note	Заметка
+Only	Только
+Pips	Пипсы
+Ring	Кольцо
+When	Когда
+Alert	Оповещение
+Mark	Отметить
+Set	Задать
+Hop	Переход
+You	Вы
+Buys	Покупает
+Get	Получить
+On	Вкл.
+
+Entry	Запись
+Grade	Уровень
+Group	Группа
+Kills	Убийств
+Notes	Заметки
+Place	Место
+Ready	Готово
+Reset	Сброс
+Rolls	Прокрутки
+Short	Мало
+Speed	Скорость
+To go	Осталось
+Up to	До
+Always	Всегда
+Amount	Количество
+Armour	Броня
+Buy at	Купить в
+Damage	Урон
+Demand	Спрос
+Ground	Грунт
+Planet	Планета
+Recipe	Рецепт
+Region	Регион
+Reward	Награда
+Status	Статус
+Tonnes	Тонны
+Trader	Торговец
+Address	Адрес
+Bearing	Пеленг
+Claimed	Заявлено
+Expires	Истекает
+Paused:	Пауза:
+Refined	Переработано
+Save as	Сохранить как
+Sell at	Продать в
+Shields	Щиты
+Stopped	Остановлено
+Category	Категория
+Deployed	Развёрнуто
+Discount	Скидка
+Duration	Длительность
+Hotspots	Горячие точки
+Pays, Cr	Платит, кр.
+Progress	Прогресс
+
+Provider	Провайдер
+You have	У вас
+Delivered	Доставлено
+Firepower	Огневая мощь
+Fuel used	Топлива сожжено
+If mapped	Если нанесено
+Issued by	Выдана
+Last scan	Последний скан
+Locations	Места
+Low · 18%	Низкий · 18%
+Not known	Неизвестно
+Remaining	Осталось
+Retracted	Отозвано
+× average	× к среднему
+Efficiency	Эффективность
+Last visit	Последний визит
+On the way	По пути
+Price data	Данные о ценах
+Prospected	Разведано
+Resistance	Сопротивление
+Two stops:	Две остановки:
+Average, Cr	Среднее, кр.
+Copy {text}	Копировать {text}
+Destination	Пункт назначения
+No key yet:	Ключа пока нет:
+Short of {}	Не хватает {}
+State shown	Состояние показано
+A roll takes	Одна прокрутка даёт
+Journal file	Файл журнала
+None — nice.	Ничего — отлично.
+Sell for, Cr	Продажа, кр.
+They pay, Cr	Платят, кр.
+What you did	Что вы сделали
+What's there	Что там есть
+
+Best prospect	Лучшее месторождение
+Cargo carried	Груз на борту
+Mass and hold	Масса и трюм
+Next best:	Следующее по выгоде:
+Paste a build	Вставьте сборку
+Show the list	Показать список
+Two pips each	По два пипса
+Best price, Cr	Лучшая цена, кр.
+Bodies scanned	Тел просканировано
+Bodies to scan	Тел для сканирования
+FSD injections	Инъекции FSD
+In this system	В этой системе
+Nearest sample	Ближайший образец
+Nearest seller	Ближайший продавец
+Neutron boosts	Усиления нейтронных
+Not listed yet	Ещё не в списке
+Only conflicts	Только конфликты
+Aboard already:	Уже на борту:
+In all, at {at}	Всего, в {at}
+Trip profit, Cr	Прибыль рейса, кр.
+Against a target	Против цели
+Also selling:	Также продают:
+Contact Inara {}	Связаться с Inara {}
+Decommissioning.	Вывод из эксплуатации.
+One jump boosted	Один прыжок усилен
+Open data folder	Открыть папку данных
+Or paste a build	Или вставьте сборку
+Overlay · {name}	Оверлей · {name}
+{} is populated.	{} населена.
+Last accepted {}.	Последний принят {}.
+Weapons capacitor	Конденсатор оружия
+No weapons fitted.	Оружие не установлено.
+The import failed.	Импорт не удался.
+Worked on the body	Отработано на теле
+more than your {}.	больше вашего {}.
+Open Cockpit lights	Открыть свет кокпита
+See-through, {what}	Прозрачный, {what}
+Short of 1 material	Не хватает 1 материала
+They cost about {},	Они стоят около {},
+Tritium in the tank	Тритий в баке
+What's aboard first	Сначала то, что на борту
+Already supercharged	Уже подзаряжено
+Connected as CMDR {}	Подключено как CMDR {}
+Core modules stay on	Основные модули остаются включёнными
+Orrere is populated.	Orrere населена.
+Prices are 18 h old.	Цены 18-часовой давности.
+Skip secondary stars	Пропускать вторые звёзды
+All essentials bound.	Всё основное назначено.
+Decommission pending.	Вывод из эксплуатации ожидается.
+Find it automatically	Найти автоматически
+
+# --- Исследование: остатки ---
+You're here	Вы здесь
+Biological	Биологические
+Geological	Геологические
+Non-body signals	Сигналы без тел
+Planets mapped	Планет нанесено
+If all mapped	Если всё нанесено
+Not sold yet	Ещё не продано
+Planets at what they pay once mapped	Планеты и сколько платят после нанесения
+System Map	Карта системы
+Newest First	Сначала новые
+Landable	Для посадки
+First footfall possible	Возможен первый след
+Earthlike body	Землеподобное тело
+
+ · all found	 · всё найдено
+The newest {} of {}, newest first	Новейшие {} из {}, сначала новые
+{} missions completed, failed or abandoned, newest first	{} миссий завершено, провалено или брошено, сначала новые
+
+# --- Статистика: карточки ---
+Career	Карьера
+All statistics	Вся статистика
+Time in the game	Время в игре
+Wealth	Богатство
+Distance jumped	Пройдено расстояния
+Systems visited	Систем посещено
+Where your credits came from	Откуда пришли кредиты
+Where they went	Куда они ушли
+Earned in all	Заработано всего
+Spent in all	Потрачено всего
+Activities	Активности
+Exobiology data	Данные экзобиологии
+Combat bonds	Боевые облигации
+Bounties	Награды за голову
+Rebuys	Выкупы
+Crew wages	Жалованье экипажа
+Repairs	Ремонт
+What your career earned, biggest first	Что заработала карьера, сначала крупное
+What your career spent, biggest first	Что потратила карьера, сначала крупное
+#plural	{} fights	{} бой	{} боя	{} боёв
+#plural	{} systems	{} система	{} системы	{} систем
+#plural	{} results	{} результат	{} результата	{} результатов
+#plural	\nYou've worked {} mining locations here: see Sessions and sites.	\nВы отработали {} место добычи здесь: см. «Сессии и места».	\nВы отработали {} места добычи здесь: см. «Сессии и места».	\nВы отработали {} мест добычи здесь: см. «Сессии и места».
+#plural	{} mining locations on this body; you've worked {worked}	{} место добычи на этом теле; вы отработали {worked}	{} места добычи на этом теле; вы отработали {worked}	{} мест добычи на этом теле; вы отработали {worked}
+#plural	{} system	{} система	{} системы	{} систем
+#plural	{} faction	{} фракция	{} фракции	{} фракций
+#plural	{} body	{} тело	{} тела	{} тел
+#plural	{} signal	{} сигнал	{} сигнала	{} сигналов
+#plural	{} jump	{} прыжок	{} прыжка	{} прыжков
+A system, a station, what happened	Система, станция, что произошло
+A system, a station, a commander...	Система, станция, командир...
+A commodity: Cobalt...	Товар: Cobalt...
+Filter goods	Фильтр товаров
+Filter materials	Фильтр материалов
+Open a station or carrier ID...	Идентификатор станции или авианосца...
+A ship or module	Корабль или модуль
+Type a ship: Python, Mandalay, Type-9...	Начните вводить: Python, Mandalay, Type-9...
+Paste the build here	Вставьте сборку сюда
+A system's name	Название системы
+A station or a system	Станция или система
+What it was for, or its category	На что потрачено, или категория
+Search actions or keys	Поиск действий или клавиш
+Plan a trip for several goods	Спланируйте рейс по нескольким товарам
+Nothing to sell	Нечего продавать
+No sellable cargo in your hold (mission cargo, stolen goods and limpets are left out).	В трюме нет груза на продажу (груз миссий, украденное и лимпеты не учитываются).
+Find trade routes	Найдите торговые маршруты
+Set the area and press Find routes. Every market in the area is loaded, so wide areas take a few seconds: this search waits for you.	Задайте область и нажмите «Найти маршруты». Загружаются все рынки области, поэтому широкие области считаются несколько секунд: поиск вас дождётся.
+Find hotspots	Найти горячие точки
+Find mining hotspots	Найти точки добычи
+Pick a commodity and press Find hotspots: the rings with hotspots of it, nearest first, and where it sells best within twice that distance, with prices up to 72 h old.	Выберите товар и нажмите «Найти горячие точки»: кольца с его горячими точками, сначала ближайшие, и где он лучше продаётся в двойном радиусе, с ценами не старше 72 ч.
+Where these hotspots come from	Откуда эти горячие точки
+No alerts yet	Оповещений пока нет
+Example: Tritium, a station pays at least 60,000 Cr, within 50 ly. Set one up in the card above.	Пример: Тритий, станция платит не менее 60 000 кр., в радиусе 50 св. лет. Настройте оповещение в карточке выше.
+How alerts fire	Как срабатывают оповещения
+Find stations	Найти станции
+Pick a ship or module first	Сначала выберите корабль или модуль
+Where these stations come from	Откуда эти станции
+A whole build	Целая сборка
+Every hull	Все корпуса
+Sort them by price, speed, shields, armour, mass or slots; click a ship to start a plan from it as a shipyard sells it.	Сортируйте по цене, скорости, щитам, броне, массе или слотам; нажмите на корабль, чтобы начать план с него, как его продаёт верфь.
+The best 200 are listed.	Показаны лучшие 200.
+How unusual prices are found	Как находятся аномальные цены
+Whole galaxy	Вся галактика
+Within 100 ly	В радиусе 100 св. лет
+Within 500 ly	В радиусе 500 св. лет
+Paying far above average	Платят намного выше среднего
+Selling far below average	Продают намного ниже среднего
+Around you	Вокруг вас
+From this station	С этой станции
+All valuable	Все ценные
+Earth-likes	Землеподобные
+Ammonia worlds	Аммиачные миры
+Rocky & metal-rich	Каменистые и богатые металлом
+If I map them	Если я их нанесу
+Scan only	Только сканировать
+Where these figures come from	Откуда эти цифры
+Where the data comes from	Откуда эти данные
+How money is counted	Как считаются деньги
+Shutdown	Выключение игры
+Music	Музыка
+Undocked	Отстыковка
+DockingGranted	Стыковка разрешена
+DockingDenied	Стыковка отклонена
+DockingTimeout	Время стыковки истекло
+FSDJump	Прыжок
+SupercruiseEntry	Вход в сверхкруиз
+SupercruiseExit	Выход из сверхкруиза
+LoadGame	Загрузка игры
+Rank	Ранг
+MissionAccepted	Миссия принята
+MissionCompleted	Миссия выполнена
+MissionFailed	Миссия провалена
+MissionAbandoned	Миссия брошена
+MarketBuy	Покупка на рынке
+MarketSell	Продажа на рынке
+Scan	Сканирование
+FSSDiscoveryScan	Обзор системы
+FSSSignalDiscovered	Сигнал обнаружен
+SAAScanComplete	Поверхность просканирована
+SAASignalsFound	Сигналы найдены
+SellExplorationData	Продажа данных
+SellOrganicData	Продажа образцов
+CollectCargo	Груз собран
+EjectCargo	Груз выброшен
+MaterialCollected	Материал собран
+MaterialTrade	Обмен материалов
+EngineerProgress	Прогресс инженера
+EngineerContribution	Вклад инженеру
+EngineerCraft	Чертёж создан
+BuyAmmo	Покупка боеприпасов
+BuyDrones	Покупка дронов
+Repair	Ремонт
+RefuelAll	Полная заправка
+RefuelPartial	Дозаправка
+Resurrect	Возрождение
+Died	Смерть
+ShipyardBuy	Покупка корабля
+ShipyardSell	Продажа корабля
+ShipyardSwap	Смена корабля
+Loadout	Оснащение
+ModuleBuy	Покупка модуля
+ModuleSell	Продажа модуля
+ModuleStore	Модуль на хранении
+ModuleRetrieve	Модуль получен
+ModuleSwap	Смена модуля
+FactionKillBond	Бонд за фракцию
+Bounty	Награда за голову
+CommitCrime	Преступление
+CrewHire	Найм экипажа
+CrewFire	Увольнение экипажа
+CrewAssign	Назначение экипажа
+Interdiction	Перехват
+Interdicted	Перехват вас
+EscapeInterdiction	Уход от перехвата
+PVPKill	Убийство игрока
+WingJoin	Вступление в крыло
+WingLeave	Выход из крыла
+Friends	Друзья
+CommunityGoal	Цель сообщества
+CommunityGoalReward	Награда цели сообщества
+CarrierJump	Прыжок авианосца
+CarrierBuy	Покупка авианосца
+CarrierStats	Состояние авианосца
+CarrierTradeOrder	Торговый ордер авианосца
+CarrierDepositFuel	Заправка авианосца
+ColonisationConstructionDepot	Склад стройки
+ColonisationContribution	Вклад в стройку
+ColonisationSystemClaimed	Система заявлена
+DropshipDeploy	Десантирование
+Embark	Посадка
+Disembark	Высадка
+Touchdown	Приземление
+Liftoff	Взлёт
+CodexEntry	Запись кодекса
+NavRoute	Маршрут
+NavBeaconScan	Сканирование маяка
+ReceiveText	Сообщение
+SendText	Отправлено сообщение
+ScanOrganic	Организм просканирован
+Analyze	Анализ
+SuitLoadout	Снаряжение скафандра
+BuySuit	Покупка скафандра
+SellSuit	Продажа скафандра
+UpgradeSuit	Улучшение скафандра
+BuyWeapon	Покупка оружия
+SellWeapon	Продажа оружия
+UpgradeWeapon	Улучшение оружия
+Planetary construction depot	Планетарный строительный склад
+Planetary outpost	Планетарный аванпост
+Coriolis starport	Звёздный порт «Кориолис»
+Ocellus starport	Звёздный порт «Оцелл»
+Orbis starport	Звёздный порт «Орбис»
+Outpost	Аванпост
+Megaship	Мегакорабль
+Surface settlement	Поверхностное поселение
+Surface station	Поверхностная станция
+Asteroid base	Астероидная база
+Crater outpost	Кратерный аванпост
+Planetary port	Планетарный порт
+Installation	Установка
+Starport	Звёздный порт
+Settlement	Поселение
+Trade profit	Прибыль от торговли
+Passengers	Пассажиры
+Thargoids	Таргоиды
+Search and rescue	Поиск и спасение
+Money and assets	Деньги и имущество
+Exploration and travel	Исследование и полёты
+Career bests	Лучшие результаты
+Your records	Ваши рекорды
+Milestones within reach	Ближайшие рубежи
+Ship by ship	По кораблям
+By day	По дням
+Money in and out	Приход и расход
+Earned	Заработано
+Costs	Затраты
+Bought	Куплен
+Most time in	Больше всего времени
+Earned most	Больше всего заработано
+Jumped farthest	Дальше всех улетел
+Ships flown	Кораблей в полёте
+Profit from trade	Прибыль от торговли
+Goods traded	Товаров продано
+Markets traded with	Рынков посещено
+Best single sale	Лучшая разовая продажа
+Trade rank	Ранг торговли
+Bounties claimed	Наград получено
+Assassinations	Убийств по заказу
+Best single reward	Лучшая разовая награда
+Thargoids destroyed	Таргоидов уничтожено
+Exploration rank	Ранг исследования
+Planets mapped (level 3)	Планет нанесено (уровень 3)
+Planets mapped within the probe target	Планет нанесено в пределах цели зондов
+Best single exploration payout	Лучшая выплата за исследование
+Passengers delivered	Пассажиров доставлено
+Passenger missions accepted	Пассажирских миссий принято
+Search and rescue hand-ins	Сдач поиска и спасения
+Profit from mining	Прибыль от добычи
+Quantity mined	Добыто ресурсов
+Materials collected	Материалов собрано
+Earned from organic data	Заработано на образцах
+Organic data sold	Образцов продано
+Species logged first	Видов открыто первым
+Genera found	Родов найдено
+Species found	Видов найдено
+Variants found	Вариантов найдено
+Genera analysed	Родов изучено
+Planets with organics analysed	Планет с изученными организмами
+Systems with organics analysed	Систем с изученными организмами
+Stars and planets scanned	Звёзд и планет просканировано
+First discovered by you	Открыто вами впервые
+First mapped by you	Нанесено вами впервые
+New codex entries	Новых записей кодекса
+Data sold	Данных продано
+Systems jumped to	Прыжков в системы
+Carrier jumps you rode	Прыжков на авианосце
+Kills for bounties and combat bonds	Убийств за награды и бонды
+Worth	Стоимость
+Handed in	Сдано
+Deaths	Смертей
+Sales	Продаж
+Profit per tonne	Прибыль с тонны
+Cargo bought	Груза куплено
+Bought and not sold	Куплено и не продано
+Completed	Выполнено
+Rewards	Награды
+Abandoned	Брошено
+Raw	Сырьё
+Manufactured	Произведённые
+Encoded	Зашифрованные
+G1 - Very Common	G1 · Очень частые
+G2 - Common	G2 · Частые
+G3 - Standard	G3 · Обычные
+G4 - Rare	G4 · Редкие
+G5 - Very Rare	G5 · Очень редкие
+Full	Полно
+Near cap	Почти предел
+Suits	Скафандры
+Unlocked	Открыт
+Invited	Приглашён
+Known	Известен
+Next step	Следующий шаг
+Inactive	Неактивна
+Black Market	Чёрный рынок
+Captain	Капитан
+Refuel	Заправка
+Rearm	Боеприпасы
+Commodities	Товары
+Voucher Redemption	Выкуп ваучеров
+Shipyard	Верфь
+Armoury	Арсенал
+Bar	Бар
+Bartender	Бармен
+Cartographics	Картография
+Concourse	Конкорс
+Crew Lounge	Зал экипажа
+Flight Deck	Полётная палуба
+Interstellar Factors	Межзвёздные факторы
+Material Trader	Торговец материалами
+Redemption Office	Пункт выдачи
+Mass	Масса
+Internals	Внутренние слоты
+Primary	Основная
+Secondary	Дополнительная
+Axis	Ось
+Action	Действие
+Keyboard	Клавиатура
+Mouse	Мышь
+Recommended	Рекомендуется
+Folder	Папка
+Following	Отслеживается
+Found	Найдена
+Top left	Слева сверху
+Top centre	По центру
+Top right	Справа сверху
+Normal	Обычный
+Windows speech	Речь Windows
+Connected	Подключено
+Beacon deployed	Маяк развёрнут
+Construction site	Стройка
+Still needed	Ещё нужно
+In all	Всего
+Your claims	Ваши заявки
+Roll Left	Крен влево
+Roll Right	Крен вправо
+Pitch Up	Тангаж вверх
+Pitch Down	Тангаж вниз
+Yaw Left	Рыскание влево
+Yaw Right	Рыскание вправо
+Thrust Left	Тяга влево
+Thrust Right	Тяга вправо
+Thrust Up	Тяга вверх
+Thrust Down	Тяга вниз
+Increase Throttle	Увеличить тягу
+Decrease Throttle	Уменьшить тягу
+Set Speed to 0%	Скорость 0 %
+Toggle Flight Assist	Ассистент полёта
+Engine Boost	Ускорение двигателя
+Toggle Frame Shift Drive	Прыжковый двигатель
+Supercruise	Сверхкруиз
+Hyperspace	Гиперпространство
+Target next system in route	Следующая система маршрута
+System map	Карта системы
+Recall / dismiss ship	Вызвать или отозвать корабль
+Flight rotation	Вращение
+Flight thrust	Тяга
+Flight throttle	Ход
+Flight miscellaneous	Прочее
+#plural	{} jumps	{} прыжок	{} прыжка	{} прыжков
+#plural	{} events	{} событие	{} события	{} событий
+#plural	{} entries	{} запись	{} записи	{} записей
+#plural	{} docks	{} стыковка	{} стыковки	{} стыковок
+#plural	{} lines	{} строка	{} строки	{} строк
+#plural	{} days	{} день	{} дня	{} дней
+#plural	{} sessions	{} сессия	{} сессии	{} сессий
+#plural	{} modules	{} модуль	{} модуля	{} модулей
+{explored} · {} with unsold data, {}	{explored} · {} с непроданными данными, {}
+#plural	{} engineered modules	{} инженерный модуль	{} инженерных модуля	{} инженерных модулей
+What happened in the game, newest first, as the Dashboard's Activity tells it. Every event has the whole of your journals.	Что произошло в игре, сначала новое, как это показывает «Активность» на «Панели». Каждое событие берётся из всех ваших журналов.
+Every time you docked, newest first: stations, outposts, settlements and fleet carriers.	Каждая ваша стыковка, сначала новые: станции, аванпосты, поселения и авианосцы.
+Credits in and out as your journals record them, newest first.	Приход и расход кредитов по вашим журналам, сначала новое.
+Back to {}.	Начиная с {}.
+The latest {}, back to {}.	Последние {}, начиная с {}.
+Back to {}. Those listed come to {} and {}	Начиная с {}. Перечисленное даёт {} и {}
+#plural	{} signal sources	{} сигнал	{} сигнала	{} сигналов
+#plural	{} stations	{} станция	{} станции	{} станций
+#plural	{} planets	{} планета	{} планеты	{} планет
+#plural	{} bodies	{} тело	{} тела	{} тел
+#plural	{} species	{} вид	{} вида	{} видов
+Where you can fight	Где можно воевать
+How sure this guide is	Насколько это точно
+Conflict zones	Зоны конфликта
+Wanted ships	Корабли в розыске
+Anarchy systems	Анархические системы
+Combat missions	Боевые миссии
+Operations	Операции
+You may destroy a ship when the game shows it as Wanted here (target it and let the scan finish), when it fights for the other side in a conflict zone you've joined, or when it's a Thargoid.	Сбить корабль можно, если игра в этом месте помечает его как «в розыске» (наведитесь и дайте сканированию завершиться), если он воюет за другую сторону в зоне конфликта, куда вы вступили, или если это таргоид.
+Anything else is a crime: hitting a clean ship, a station or the police gets you a fine or a bounty, and destroying a clean ship is murder, which also adds to your notoriety.	Всё остальное — преступление: удар по чистому кораблю, станции или полиции приносит штраф или награду за голову, а уничтожение чистого корабля — убийство, которое ещё и повышает вашу дурную славу.
+Destroyed where you have a bounty, you're sent to a detention centre and pay the bounty with your rebuy. In an anarchy there's no law at all.	Если вас уничтожат там, где на вас есть награда за голову, вы окажетесь в центре задержания и заплатите эту награду вместе с выкупом корабля. В анархии закона нет вовсе.
+This is how the game works now (version 4.4). Frontier's Law & Disorder update, due in December 2026, rewrites crime and punishment: crimes will count only once the authorities confirm them, the Kill Warrant Scanner and Interstellar Factors go, inhabited anarchies get enforcer ships, and Powerplay kills stop being crimes. After it, trust the game's own Pilot's Handbook over this page.	Так игра работает сейчас (версия 4.4). Обновление Frontier «Law & Disorder», ожидаемое в декабре 2026 года, переписывает систему преступлений и наказаний: преступления будут учитываться только после подтверждения властями, сканер ордеров и межзвёздные факторы исчезнут, у обитаемых анархий появятся корабли-каратели, а убийства в Powerplay перестанут считаться преступлениями. После него доверяйте встроенному «Пилотскому справочнику» игры больше, чем этой странице.
+Set Speed to 100%	Полная тяга
+Ship Lights	Освещение корабля
+Cargo Scoop	Грузовой захват
+Landing Gear	Шасси
+Toggle Cargo Scoop	Открыть или закрыть грузовой захват
+Deploy Hardpoints	Выпустить оружие
+Fire Deploy Heatsink	Сбросить теплоотвод
+Fire Chaff Launcher	Выпустить дипольные отражатели
+Toggle Silent Running	Тихий режим
+Balanced Power Distribution	Равномерное распределение энергии
+Systems	Системы
+Engines	Двигатели
+Weapons	Оружие
+Boost	Ускорение
+Flight Assist	Ассистент полёта
+Rotate Left	Поворот влево
+Rotate Right	Поворот вправо
+Rotate Up	Поворот вверх
+Rotate Down	Поворот вниз
+Drive Assist	Ассистент движения
+Handbrake	Ручной тормоз
+On foot	Пешком
+General	Общие
+Custom	Пользовательские
+Actions bound	Привязок задано
+Elite Nexus only reads your bindings: it never changes them. Change them in the game (Options › Controls).	Elite Nexus только читает привязки и никогда их не меняет. Меняйте их в игре («Параметры» › «Управление»).
+Target Ahead	Цель впереди
+Next Target	Следующая цель
+Previous Target	Предыдущая цель
+Next Hostile Target	Следующая враждебная цель
+Highest Threat	Наибольшая угроза
+Target's Modules	Модули цели
+Fire Group 1	Огневая группа 1
+Cycle Fire Group Next	Следующая огневая группа
+Cycle Fire Group Previous	Предыдущая огневая группа
+Select Fire Button	Выбрать кнопку огня
+Reload	Перезарядка
+Charge	Заряд
+Toggle Supercruise	Сверхкруиз
+Open Galaxy Map	Открыть карту галактики
+Open System Map	Открыть карту системы
+Toggle Cockpit Mode	Режим кокпита
+Free Look	Свободный обзор
+Head Look	Обзор головой
+Zoom In	Приблизить
+Zoom Out	Отдалить
+UI Back	Назад
+UI Up	Вверх
+UI Down	Вниз
+UI Left	Влево
+UI Right	Вправо
+UI Select	Выбор
+Quick Communications	Быстрая связь
+Contact Panel	Панель контактов
+Nav Panel	Навигационная панель
+Role Panel	Панель ролей
+SRV Turret Mode	Режим турели
+SRV Deploy	Развернуть SRV
+SRV Handbrake	Ручной тормоз SRV
+Aim	Прицеливание
+Shoot	Огонь
+Reload Tool	Перезарядить
+Toggle Flashlight	Фонарь
+Sprint	Бег
+Crouch	Присесть
+Interact	Действие
+Item Wheel	Колесо предметов
+Use Medikit	Аптечка
+Use Energy Cell	Энергоячейка
+Emote	Эмоция
+Show Backpack	Рюкзак
+Select Focus	Выбор фокуса
+Tool Mode	Режим инструмента
+Secondary Fire	Дополнительный огонь
+Zoom	Приближение
+Free Camera	Свободная камера
+Wingman Nav Lock	Общий маршрут крыла
+Deploy SRV	Вызвать SRV
+Board Ship	Сесть в корабль
+Toggle Ship Lights	Освещение корабля
+Toggle Buggy Lights	Освещение багги
+Sensors	Сенсоры
+Silent Running	Тихий режим
+Thrust Forward	Тяга вперёд
+Thrust Backward	Тяга назад
+Pause	Пауза
+Target Next System in Route	Следующая система маршрута
+Target Highest Threat	Цель: наибольшая угроза
+Next Subsystem	Следующая подсистема
+Previous Subsystem	Предыдущая подсистема
+Select Subsystem	Выбрать подсистему
+Cycle Next Panel	Следующая панель
+Cycle Previous Panel	Предыдущая панель
+Show Comms Panel	Панель связи
+Show Internal Panel	Внутренняя панель
+Show External Panel	Внешняя панель
+Show Squad Panel	Панель эскадрильи
+Ship Panel	Панель корабля
+Galaxy Map	Карта галактики
+Commander Panel	Панель командира
+Pip Up	Увеличить питание
+Pip Down	Уменьшить питание
+Reset Power Distribution	Сбросить распределение
+Systems Power	Питание систем
+Engines Power	Питание двигателей
+Weapons Power	Питание оружия
+Throttle Up	Газ вперёд
+Throttle Down	Газ назад
+Full Stop	Полная остановка
+Camera Suite	Камеры
+Toggle Free Camera	Свободная камера
+Camera Zoom In	Приблизить камеру
+Camera Zoom Out	Отдалить камеру
+Nav Lock	Захват маршрута
+Wingman Target	Цель ведомого
+Deploy Fighter	Запустить истребитель
+Order Fighter: Defend	Истребитель: защита
+Order Fighter: Attack	Истребитель: атака
+Order Fighter: Follow	Истребитель: следование
+Order Fighter: Hold	Истребитель: держаться
+Request Docking	Запросить стыковку
+Request Landing	Запросить посадку
+Abort Docking	Отменить стыковку
+Toggle HUD Mode	Режим HUD
+Interdiction Escape	Уход от перехвата
+Interdiction Submit	Поддаться перехвату
+Screenshot	Снимок экрана
+Full Screen	Полный экран
+Eject All Cargo	Выбросить весь груз
+Jettison Cargo	Выбросить груз
+Toggle Rotation Correction	Коррекция вращения
+Toggle Orbit Lines	Линии орбит
+Toggle Drive Assist	Ассистент движения
+Select Highest Threat	Наибольшая угроза
+Exploration Mode	Режим исследования
+Analysis Mode	Режим анализа
+Next Fire Group	Следующая огневая группа
+Previous Fire Group	Предыдущая огневая группа
+Weapon of Choice	Выбранное оружие
+Wars and civil wars are fought in them: Fights near you lists the nearest. Join a side, and the other side's ships are fair game.	В них идут войны и гражданские войны: «Бои рядом» покажет ближайшие. Выберите сторону — и корабли другой стороны становятся законной целью.
+Bounty hunting: pirates gather at resource extraction sites and nav beacons, and only ships Wanted here are legal targets.	Охота за головами: пираты собираются у мест добычи ресурсов и навигационных маяков, и законной целью здесь считаются только корабли в розыске.
+A system run by an anarchy faction has no law: no fines, no bounties and no police.	В системе, которой правит анархическая фракция, нет закона: ни штрафов, ни наград за голову, ни полиции.
+Thargoids belong to no faction: each kill pays a combat bond.	Таргоиды не принадлежат ни одной фракции: за каждого убитого платят боевой бонд.
+Pledged to a Power? Its rivals' ships earn you merits.	Присягнули державе? За корабли её соперников дают заслуги.
+Massacre and assassination missions name your targets. Read the details before you accept.	В миссиях на массовое уничтожение и заказные убийства цели названы. Читайте условия, прежде чем браться.
+Squad fights for up to four, started from your ship's panel while docked: Mercenary or Powerplay operations.	Бои отряда до четырёх человек запускаются с панели корабля на стоянке: операции наёмников или Powerplay.
+Every crime costs a fine or a bounty from the faction whose space you're in.	Каждое преступление оборачивается штрафом или наградой за голову от фракции, в чьём пространстве вы находитесь.
+They show in your navigation panel while you're in supercruise within about 1,000 ls: Conflict Zone, at low, medium or high intensity. High intensity has the toughest ships, sometimes a capital ship.	Они видны в навигационной панели, пока вы в сверхкруизе в радиусе около 1 000 св. с: «Зона конфликта» низкой, средней или высокой интенсивности. В зонах высокой интенсивности самые крепкие корабли, иногда даже капитальный.
+When you drop in, choose a side in the Comms panel. Don't fire before that: until you've joined, the ships there aren't legal targets.	Войдя в зону, выберите сторону в панели связи. Не стреляйте раньше: пока вы не вступили, корабли там не являются законными целями.
+Once you've joined, nothing you destroy there adds notoriety. Keep off your own side's ships: they're allies, not targets.	После вступления уничтожение кораблей там не добавляет дурной славы. Не трогайте корабли своей стороны: это союзники, а не цели.
+Each kill pays a combat bond from your side. Hand bonds in at a station your side controls (Interstellar Factors takes them anywhere, for a 25 % cut), and before you risk the ship: bonds are lost with it.	За каждое убийство платят боевой бонд вашей стороны. Сдавайте бонды на станции, которую контролирует ваша сторона (межзвёздные факторы примут их где угодно за 25 %), и делайте это до того, как рискнёте кораблём: бонды пропадают вместе с ним.
+On foot: sign up at the Frontline Solutions desk in a port of that system (pick the settlement and the side, then ride the dropship), or land near the settlement and accept the prompt in the Comms panel.	Пешком: запишитесь у стойки Frontline Solutions в порту этой системы (выберите поселение и сторону, затем летите на десантном корабле) или сядьте рядом с поселением и примите приглашение в панели связи.
+Extraction sites come as low, normal, high and hazardous; the higher, the more ships. System security helps, except at hazardous sites and compromised nav beacons.	Места добычи бывают низкого, обычного, высокого и опасного уровня; чем выше, тем больше кораблей. Помогает система безопасности, кроме опасных мест и скомпрометированных навигационных маяков.
+Target a ship and let the scan finish: shoot only when it says Wanted. A ship whose bounties are all elsewhere isn't a legal target; a Kill Warrant Scanner reveals those bounties and pays them on the kill.	Наведитесь на корабль и дождитесь конца сканирования: стреляйте только когда появится «в розыске». Корабль, чьи награды висят в другом месте, законной целью не считается; сканер ордеров раскрывает такие награды и выплачивает их при уничтожении.
+Bounties are paid at a station of the faction that issued them, through its security contact, or at Interstellar Factors for any faction's, for a 25 % cut.	Награды за голову выплачивают на станции фракции, которая их выдала, через её контакт безопасности, а у межзвёздных факторов — за любую фракцию, но с вычетом 25 %.
+Destroying a clean ship there earns no bounty and no notoriety, and even the Pilots' Federation bounty for killing another player doesn't apply.	Уничтожение чистого корабля там не даёт ни награды за голову, ни дурной славы, и даже награда Федерации пилотов за убийство другого игрока не действует.
+The same goes for everyone else: anyone may attack you there.	То же касается всех остальных: там вас может атаковать кто угодно.
+On foot, a settlement of a faction that isn't an anarchy keeps its law, and killing there still adds notoriety.	Пешком: в поселении фракции, которая не анархия, закон сохраняется, и убийства там по-прежнему добавляют дурной славы.
+You need anti-xeno weapons and a ship built for it; ordinary weapons barely scratch them.	Нужны противоположные „антиксено“ оружие и корабль, собранный под это; обычное оружие их почти не пробивает.
+The Thargoid war ended when the last Titan fell in December 3310 (2024). In 2025 Thargoids still held parts of the Pleiades, Witch Head, Coalsack and California nebulae.	Война с таргоидами закончилась, когда пал последний Титан в декабре 3310 года (2024). В 2025-м таргоиды всё ещё удерживали части туманностей Плеяды, Ведьмин Хребет, Угольный Мешок и Калифорния.
+Killing ships of another Power pays merits in acquisition, reinforcement and undermining systems. Frontier still calls it technically a crime until December; players report small bounties for it, and no notoriety.	Уничтожение кораблей другой державы даёт заслуги в системах захвата, усиления и подрыва. Frontier до декабря всё ещё считает это формально преступлением; игроки сообщают о небольших наградах за голову, но не о дурной славе.
+Crimes between pledged commanders bring a Power bounty instead: no police come, only that Power's pledges can claim it, and it never sends you to a detention centre.	Преступления между присягнувшими командирами дают вместо этого награду державы: полиция не приезжает, забрать её могут только сторонники этой державы, и она никогда не отправляет вас в центр задержания.
+Power conflict zones form in contested systems (Power Conflict Zone in the navigation panel): merits for every kill, and bonds cashed only at the Power's stronghold carrier.	Зоны конфликта держав появляются в спорных системах («Зона конфликта держав» в навигационной панели): заслуги за каждое убийство, а бонды обналичивают только на авианосце-оплоте державы.
+Pirate massacre targets are Wanted, so killing them is legal. Massacre missions from several factions against the same target faction all count each kill: the Missions page counts the stack.	Цели миссий на уничтожение пиратов — в розыске, поэтому убивать их законно. Миссии от нескольких фракций против одной и той же цели засчитывают каждое убийство: страница «Миссии» считает весь набор.
+Some missions ask for illegal kills; the mission details usually say so, though not always. A clean target is murder, whoever asked for it.	Некоторые миссии требуют незаконных убийств; в условиях миссии обычно об этом сказано, хотя и не всегда. Чистая цель — это убийство, кто бы его ни заказал.
+Massacre missions for a side in a war are done in that war's conflict zones.	Миссии на уничтожение за сторону в войне выполняются в зонах конфликта этой войны.
+Your bounties, fines and bonds are set aside before you go in, and nothing you do there adds notoriety.	Ваши награды за голову, штрафы и бонды откладываются перед входом, и ничто сделанное там не добавляет дурной славы.
+They pay credits, materials and Merc Coins, and in Powerplay mode merits for pledged commanders.	За них платят кредиты, материалы и монеты наёмников, а в режиме Powerplay — заслуги для присягнувших командиров.
+Fines: illegal or stolen cargo, loitering at a station, hitting ships at speed near a station, abandoned missions, light hits on a clean ship (reckless weapons fire).	Штрафы: нелегальный или украденный груз, стоянка не на месте, столкновение с кораблями на скорости у станции, брошенные миссии, лёгкие попадания по чистому кораблю (неосторожная стрельба).
+Bounties: damaging or destroying clean ships or SRVs, killing people, trespassing, destroying property. Destroying a clean ship is murder.	Награды за голову: повреждение или уничтожение чистых кораблей и SRV, убийства людей, вторжение на чужую территорию, разрушение имущества. Уничтожение чистого корабля — убийство.
+Bounties never expire, and an unpaid fine can turn into one. Bounties from five or more factions of one superpower add a superpower bounty.	Награды за голову не истекают, а неоплаченный штраф может в неё превратиться. Награды от пяти и более фракций одной сверхдержавы добавляют награду самой сверхдержавы.
+From 0 to 10: each murder adds 1 (less on foot), and it drops by 1 for every two hours you're logged in, docked or not.	От 0 до 10: каждое убийство добавляет 1 (пешком меньше), а снижается она на 1 за каждые два часа в игре, на стоянке или в полёте.
+While it's above 0, Interstellar Factors won't clear your bounties, and every point makes a murder's bounty bigger.	Пока она выше 0, межзвёздные факторы не снимают ваши награды за голову, и каждая единица увеличивает награду за убийство.
+Kills in a conflict zone you've joined, and clean kills in an anarchy, add none.	Убийства в зоне конфликта, куда вы вступили, и чистые убийства в анархии её не добавляют.
+Get destroyed, or killed on foot, where you have a bounty, and whoever claims it sends you there.	Если вас уничтожат или убьют пешком там, где на вас есть награда за голову, тот, кто её заберёт, отправит вас туда.
+You pay your rebuy plus the fines and bounties of that jurisdiction; the others stay on record. A ship you committed crimes in is impounded and costs a release fee. If you can't pay, you start over in a Sidewinder.	Вы платите выкуп корабля плюс штрафы и награды этой юрисдикции; остальные остаются в записи. Корабль, на котором вы совершали преступления, задерживают, и за его выдачу надо заплатить. Если платить нечем, вы начинаете заново на Sidewinder.
+Headlook Reset	Сброс обзора
+Toggle Headlook	Обзор головой
+Look Up	Взгляд вверх
+Look Down	Взгляд вниз
+Look Left	Взгляд влево
+Look Right	Взгляд вправо
+Quick Comms	Быстрая связь
+Open Comms Panel	Панель связи
+Open Role Panel	Панель ролей
+Open Nav Panel	Навигационная панель
+Open Contacts	Контакты
+Open Social	Соцсеть
+Open Shop	Магазин
+Open Modules	Модули
+Open Cargo	Груз
+Open Ship	Корабль
+Open Squad	Эскадрилья
+Open Codex	Кодекс
+Honk	Зондирование
+Use Discovery Scanner	Сканер обнаружения
+Fire Detailed Surface Scanner	Детальный сканер поверхности
+Select Target	Выбрать цель
+Clear Target	Сбросить цель
+Target Next	Следующая цель
+Target Previous	Предыдущая цель
+Supercruise Overcharge	Разгон сверхкруиза
+Deploy Landing Gear	Выпустить шасси
+Cargo Hatch	Люк трюма
+Self Destruct	Самоуничтожение
+Exit Ship	Выйти из корабля
+Enter Ship	Сесть в корабль
+Night Vision	Ночное зрение
+Toggle Night Vision	Ночное зрение
+Scanner	Сканер
+Data Link Scanner	Сканер канала данных
+Composition Scanner	Сканер состава
+Pulse Wave Analyser	Импульсный анализатор
+Sub-Surface Displacement Missile	Ракета подповерхностного смещения
+Seismic Charge Launcher	Пусковая сейсмических зарядов
+Abrasion Blaster	Абразивный бластер
+Mining Laser	Добывающий лазер
+Prospector Limpet	Дрон-разведчик
+Collector Limpet	Дрон-сборщик
+Fire Limpet	Запустить дрон
+Deploy Heat Sink	Сбросить теплоотвод
+Shield Cell Bank	Банк щитовых ячеек
+Fire Shield Cell Bank	Активировать щитовую ячейку
+Chaff	Дипольные отражатели
+Ecm	РЭБ
+Point Defence	Точечная оборона
+Kill Warrant Scanner	Сканер ордеров
+Manifest Scanner	Сканер манифеста
+Wake Scanner	Сканер следа
+Frame Shift Wake Scanner	Сканер следа прыжка
+no free landing pad right now	нет свободной посадочной площадки
+Too far away	Слишком далеко
+Hostile	Враждебная станция
+No reason given	Причина не указана
+Today	Сегодня
+Yesterday	Вчера
+Jump Drive	Прыжковый двигатель
+Landing Pad	Посадочная площадка
+Lights	Освещение
+Full Spectrum Scanner	Полноспектральный сканер
+Discovery Scanner	Сканер обнаружения
+Surface Scanner	Сканер поверхности
+Toggle Alternate Flight Controls	Альтернативное управление
+Mouse Look	Обзор мышью
+Throttle Forward	Газ вперёд
+Throttle Back	Газ назад
+Pitch Axis	Ось тангажа
+Roll Axis	Ось крена
+Yaw Axis	Ось рыскания
+Vertical Thrusters	Вертикальная тяга
+Lateral Thrusters	Боковая тяга
+Boost Button	Кнопка форсажа
+Hardpoint	Оружие
+Fire Group	Огневая группа
+Weapon Toggle	Переключение оружия
+Nothing counted yet for CQC.	CQC пока не учитывается.
+From bounties, combat bonds and assassinations	За награды за головы, боевые бонды и заказные убийства
+Earned from exploration data	За проданные данные исследования
+Next Module	Следующий модуль
+Previous Module	Предыдущий модуль
+Next Route	Следующий пункт маршрута
+Previous Route	Предыдущий пункт маршрута
+Next Page	Следующая страница
+Previous Page	Предыдущая страница
+Next Tab	Следующая вкладка
+Previous Tab	Предыдущая вкладка
+Zoom In On Galaxy Map	Приблизить карту
+Zoom Out On Galaxy Map	Отдалить карту
+Toggle Map Mode	Режим карты
+Galaxy Map Search	Поиск по карте
+Plot Route	Проложить маршрут
+Select Destination	Выбрать пункт назначения
+Clear Route	Сбросить маршрут
+Target Wingman	Цель ведомого
+Select Wingman	Выбрать ведомого
+Wing Beam	Маяк крыла
+Multicrew Role Selection	Выбор роли экипажа
+Switch To Multicrew	Переход в мультикрю
+Request Multicrew	Запрос мультикрю
+Camera Front	Камера спереди
+Camera Rear	Камера сзади
+Camera Left	Камера слева
+Camera Right	Камера справа
+Free Camera Controls	Управление свободной камерой
+Toggle Camera Suite	Камеры
+On Foot: Sprint	Пешком: бег
+On Foot: Jump	Пешком: прыжок
+On Foot: Crouch	Пешком: присесть
+On Foot: Melee	Пешком: удар
+On Foot: Reload	Пешком: перезарядка
+On Foot: Grenade	Пешком: граната
+SRV: Turret	SRV: турель
+SRV: Boost	SRV: ускорение
+SRV: Handbrake	SRV: ручной тормоз
+SRV: Lights	SRV: освещение
+SRV: Cargo Scoop	SRV: грузовой захват
+SRV: Data Link Scanner	SRV: сканер канала данных
+The game doesn't total mission rewards or what ships and modules sold for, so they aren't here.	Игра не суммирует награды за миссии и выручку от продажи кораблей и модулей, поэтому их здесь нет.
+Fines aren't here (the game counts them received, not paid), nor your fleet carrier's upkeep.	Штрафов здесь нет (игра считает их полученными, а не оплаченными), как и содержания авианосца.
+Your whole career, as the game counts it in its own statistics	Вся ваша карьера, как её считает игра в своей статистике
+Your whole career, as the game counts it: from its own statistics, written when you last logged in ({when})	Вся ваша карьера, как её считает игра: по её собственной статистике, записанной при последнем входе ({when})
+{count} · {} with their modules	{count} · {} с модулями
+{} modules, none engineered	{} модулей, ни один не улучшен
+{} modules, {n} engineered: point at a blueprint for what it changes	{} модулей, улучшено {n}: наведите на чертёж, чтобы увидеть, что он меняет
+Local galaxy database	Локальная база галактики
+What it holds now, from the live feed, your journal and the Spansh import.	Что в ней сейчас: из живого потока, вашего журнала и импорта Spansh.
+Stations	Станции
+Prices	Цены
+Ring hotspots	Горячие точки колец
+Faction entries	Записи фракций
+Price history points	Точки истории цен
+Size on disk	Размер на диске
+Newest market report	Последний отчёт рынка
+Live feed (EDDN)	Живой поток (EDDN)
+What commanders all over the galaxy report as they dock, since Elite Nexus started.	Что сообщают командиры по всей галактике при стыковке с момента запуска Elite Nexus.
+Messages a minute	Сообщений в минуту
+Received	Получено
+Stored	Сохранено
+Duplicates	Дубликаты
+Test messages skipped	Тестовые сообщения пропущены
+Import every station (Spansh)	Импорт всех станций (Spansh)
+The live feed only sees the markets commanders visit while Elite Nexus runs: this fills in the rest.	Живой поток видит только те рынки, которые командиры посещают при работающем Elite Nexus: это дополняет остальное.
+What it downloads, and how long it takes	Что скачивается и сколько это занимает
+Or import a dump you downloaded	Или импортируйте скачанный дамп
+Import file	Импортировать файл
+In-game route	Маршрут в игре
+The route plotted in the game's galaxy map, or a tour you follow.	Маршрут, проложенный в карте галактики игры, или тур, за которым вы следуете.
+Exact plotter	Точный планировщик
+Where your carrier is and a route to it, its jumps and tritium, the nearest carrier administration.	Где ваш авианосец и маршрут к нему, его прыжки и тритий, ближайшая администрация авианосцев.
+Power Distributor	Распределитель питания
+Life Support	Жизнеобеспечение
+Fuel Scoop	Топливозаборник
+Frame Shift Drive	Прыжковый двигатель
+Shield Generator	Генератор щита
+Hull Reinforcement	Усиление корпуса
+Module Reinforcement	Усиление модулей
+Cargo Rack	Грузовой отсек
+Fuel Tank	Топливный бак
+Detailed Surface Scanner	Детальный сканер поверхности
+Docking Computer	Компьютер стыковки
+Supercruise Assist	Помощь в сверхкруизе
+Planetary Approach Suite	Комплект планетарного подхода
+Guardian Frame Shift Drive Booster	Усилитель ПСД Стражей
+Meta Alloy Hull Reinforcement	Усиление корпуса из метасплавов
+Hatch Breaker Limpet	Дрон-взломщик
+Fuel Transfer Limpet	Дрон-заправщик
+Repair Limpet	Дрон-ремонтник
+Decontamination Limpet	Дрон-деконтаминации
+Research Limpet	Исследовательский дрон
+Recon Limpet	Дрон-разведчик
+Every jump for your {s}: its FSD, fuel and cargo, where to scoop. Best for most trips.	Каждый прыжок вашего {s}: ПСД, топливо и груз, где заправляться. Лучше всего для большинства рейсов.
+Long trips: hops between neutron stars to boost your jump range. Needs only the range; fuel isn't planned.	Долгие перелёты: прыжки между нейтронными звёздами для увеличения дальности. Нужна только дальность, топливо не планируется.
+Copy the next system to the clipboard after every jump	Копировать следующую систему в буфер после каждого прыжка
+The route plotted in the game's galaxy map: plot or clear one there and this follows at once. A tour you start in Exploration, Exobiology, Mining or Market shows here instead, until you've reached its last stop.	Маршрут, проложенный в карте галактики игры: проложите или сотрите его там, и он сразу появится здесь. Вместо него здесь показывается тур, начатый в «Исследовании», «Экзобиологии», «Добыче» или на «Рынке», пока вы не дойдёте до последней остановки.
+This shows the route plotted in the game's galaxy map, and nothing is plotted there now. Plot one in the galaxy map and it appears here at once, or let a planner above plan one.	Здесь показывается маршрут, проложенный в карте галактики игры, а сейчас там ничего не проложено. Проложите его в карте — и он сразу появится здесь, либо дайте его спланировать планировщику выше.
+ and it shows up here.	— и он появится здесь.
+Holdings	Имущество
+Ships owned	Кораблей в собственности
+No loadout seen yet	Сборка ещё не встречалась
+raw	сырьё
+manufactured	произведённые
+encoded	зашифрованные
+Independent	Независимые
+Alliance	Альянс
+Controlled by	Под контролем
+Large	Большая
+Medium	Средняя
+Small	Малая
+At your carrier 	У вашего авианосца 
+At your squadron's carrier 	У авианосца вашей эскадрильи 
+At 	В 
+#plural	{} engineers unlocked	{} инженер открыт	{} инженера открыто	{} инженеров открыто
+Value now	Стоимость сейчас
+this session	за этот сеанс
+#plural	{} items	{} предмет	{} предмета	{} предметов
+{:.0}% built	Построено {:.0}%
+large	большая
+medium	средняя
+small	малая
+Select Target's Modules	Модули цели
+Target Next Module	Следующий модуль цели
+Target Previous Module	Предыдущий модуль цели
+Subsystem: Power Plant	Подсистема: энергоустановка
+Subsystem: Drives	Подсистема: двигатели
+Subsystem: FSD	Подсистема: ПСД
+Subsystem: Life Support	Подсистема: жизнеобеспечение
+Subsystem: Power Distributor	Подсистема: распределитель
+Subsystem: Sensors	Подсистема: сенсоры
+Subsystem: Weapons	Подсистема: оружие
+Cycle Next Hostile	Следующий враг
+Cycle Previous Hostile	Предыдущий враг
+Target Wingman 1	Ведомый 1
+Wing: Nav Lock	Крыло: захват курса
+Wing: Invite	Крыло: пригласить
+Wing: Leave	Крыло: покинуть
+Crew: Invite	Экипаж: пригласить
+Crew: Remove	Экипаж: убрать
+Crew: SRV	Экипаж: SRV
+Crew: Fighter	Экипаж: истребитель
+Open Comms	Открыть связь
+Quick Comms Wheel	Колесо быстрых сообщений
+Emote Wheel	Колесо эмоций
+Interact With Panel	Взаимодействие с панелью
+Holo-Me	Голо-Я
+Social Menu	Меню общения
+Galaxy Map: Next	Карта: далее
+Galaxy Map: Previous	Карта: назад
+Galaxy Map: Zoom	Карта: масштаб
+#plural	{} engineered	{} инж.	{} инж.	{} инж.
+#plural	{} ships	{} корабль	{} корабля	{} кораблей
+Hire Crew	Нанять экипаж
+Fire Crew	Уволить экипаж
+Assign Crew	Назначить экипаж
+Fighter Attack	Истребитель: атака
+Fighter Defend	Истребитель: защита
+Fighter Hold	Истребитель: удерживать
+Fighter Follow	Истребитель: следовать
+Cancel Docking	Отменить стыковку
+Toggle Landing Gear	Шасси
+Cargo Scoop Toggle	Грузовой захват
+Lights Toggle	Освещение
+Silent Running Toggle	Тихий режим
+Flight Assist Off	Ассистент полёта выкл.
+Interface Mode	Режим интерфейса
+Combat Mode	Боевой режим
+Deploy Weapons	Выпустить оружие
+Retract Weapons	Убрать оружие
+Fire Weapon	Огонь
+Throttle 0	Стоп
+Throttle 25	25 % тяги
+Throttle 50	50 % тяги
+Throttle 75	75 % тяги
+Throttle 100	Полная тяга
+No jump scheduled	Прыжок не запланирован
+Schedule a jump in the carrier management screen: the countdown, and the cooldown after the jump, show here.	Запланируйте прыжок в экране управления авианосцем: здесь появятся отсчёт и перезарядка после прыжка.
+Docking: everyone	Стыковка: всем
+Jump range now	Дальность прыжка сейчас
+Plan jumps	Планировать прыжки
+Available	Доступно
+Reserved	Зарезервировано
+Reserve	Зарезервировать
+Free	Свободно
+Market orders	Торговые ордера
+None in your journal	В журнале нет
+No orders recorded.	Ордера не записаны.
+{p:.0}% of the balance	{p:.0}% от баланса
+{} t in all	{} t всего
+None in carrier management's data	В данных управления авианосцем ничего нет
+{running} of {} running	{running} из {} работают
+From carrier management, {}. Changes other members make show the next time you open it.	Из управления авианосцем, {}. Изменения других участников появятся при следующем открытии.
+From carrier management, {}.	Из управления авианосцем, {}.
+ Last known position, {}.	 Последнее известное положение, {}.
+Suspended	Приостановлена
+You're in {sys} too.{known}{others}	Вы тоже в {sys}.{known}{others}
+In a system you claimed	В системе, которую вы заявили
+#plural	{} depots	{} стройка	{} стройки	{} строек
+#plural	{} out of date	{} устаревшая	{} устаревшие	{} устаревших
+#plural	{} finished	{} завершённая	{} завершённые	{} завершённых
+{}, each as of your last visit	{}, каждая по данным последнего визита
+Community goals	Цели сообщества
+Jumps and docking	Прыжки и стыковки
+Permits	Разрешения
+What you did before sync was on	Что было до включения синхронизации
+What you did while it was paused	Что было, пока она стояла на паузе
+Spansh plans the route, on Navigation.	Маршрут планируется на странице «Навигация».
+{}s ago	{} с назад
+{}m ago	{} мин назад
+{}h {}m ago	{} ч {} мин назад
+{}d ago	{} дн. назад
+never	никогда
+{}h {:02}m	{} ч {:02} мин
+{}m {:02}s	{} мин {:02} с
+No orders you set.	Вы не задавали ордера.
+No jump you scheduled	Прыжок не запланирован
+Target Panel	Панель цели
+Contacts Panel	Панель контактов
+Modules Panel	Панель модулей
+Fire Group Panel	Панель огневых групп
+Cargo Panel	Панель груза
+Galaxy Map Panel	Карта галактики
+System Map Panel	Карта системы
+Open Left Panel	Левая панель
+Open Right Panel	Правая панель
+Open Top Panel	Верхняя панель
+Open Bottom Panel	Нижняя панель
+Interface Focus Left	Фокус влево
+Interface Focus Right	Фокус вправо
+Interface Focus Up	Фокус вверх
+Interface Focus Down	Фокус вниз
+Headlook Mode	Режим обзора
+Mouse Headlook	Обзор мышью
+Reset Headlook	Сброс обзора
+Toggle Cockpit Camera	Камера кокпита
+Next Camera	Следующая камера
+Previous Camera	Предыдущая камера
+Enter FSS Mode	Режим FSS
+Exit FSS Mode	Выйти из FSS
+Enter SAA Mode	Режим DSS
+Exit SAA Mode	Выйти из DSS
+Fire Probe	Запустить зонд
+Honk System	Зондировать систему
+Night Vision Toggle	Ночное зрение
+On Foot: Interact	Пешком: действие
+On Foot: Reload Weapon	Пешком: перезарядка
+On Foot: Use Item	Пешком: использовать предмет
+On Foot: Switch Tool	Пешком: сменить инструмент
+On Foot: Holster	Пешком: убрать оружие
+On Foot: Scan	Пешком: сканирование
+SRV: Turret Deploy	SRV: развернуть турель
+SRV: Turret Retract	SRV: сложить турель
+SRV: Cargo Scoop Toggle	SRV: грузовой захват
+SRV: Data Link Scan	SRV: сканирование канала данных
+Journal files	Файлов журнала
+On disk	На диске
+History load time	Загрузка истории
+Live events this run	Живых событий за запуск
+Browse...	Обзор…
+Found automatically	Найдена автоматически
+Live	В сети
+Not found	Не найдена
+Browse…	Обзор…
+The game's folder is the one holding its Products folder: steamapps › common › Elite Dangerous in a Steam library, Frontier › EDLaunch for the Frontier launcher, Epic Games › EliteDangerous for Epic. Products itself, or the game's folder inside it, works too.	Папка игры — та, в которой лежит её папка Products: steamapps › common › Elite Dangerous в библиотеке Steam, Frontier › EDLaunch для лаунчера Frontier, Epic Games › EliteDangerous для Epic. Подойдёт и сама Products, и папка игры внутри неё.
+Wealth (credits and assets)	Богатство (кредиты и имущество)
+Spent on ships	Потрачено на корабли
+Spent on outfitting	Потрачено на оснащение
+Spent on repairs	Потрачено на ремонт
+Spent on fuel	Потрачено на топливо
+Spent on ammunition and restocking	Потрачено на боеприпасы и пополнение
+Ships lost and bought back (rebuys)	Кораблей потеряно и выкуплено
+Spent on rebuys	Потрачено на выкупы
+Suits owned	Скафандров в собственности
+Hand weapons owned	Ручного оружия в собственности
+Spent on suits	Потрачено на скафандры
+Spent on hand weapons	Потрачено на ручное оружие
+Spent on on-foot consumables	Потрачено на пешие расходники
+Average profit, as the game works it out	Средняя прибыль по подсчёту игры
+Time played	Время в игре
+Hyperspace jumps	Прыжков в гиперпространство
+Farthest from where you started	Дальше всего от старта
+Planets scanned (level 2)	Планет просканировано (уровень 2)
+Planets walked on	Планет, по которым ходили
+First footfalls	Первых следов
+Distance on foot	Пройдено пешком
+Earned from species logged first	Заработано на видах, открытых первыми
+Thargoid encounters	Встреч с таргоидами
+Last encounter: system	Последняя встреча: система
+Last encounter: when (game date)	Последняя встреча: когда (игровая дата)
+Last encounter: ship	Последняя встреча: корабль
+Bulk passengers	Массовые пассажиры
+Refugees delivered (bulk)	Беженцев доставлено (массово)
+Earned from bounties	Заработано на наградах за головы
+Earned from combat bonds	Заработано на боевых бондах
+Earned from assassinations	Заработано на заказных убийствах
+Combat bonds on foot	Боевых бондов пешком
+Earned from combat bonds on foot	Заработано на боевых бондах пешком
+Ships destroyed on foot	Кораблей уничтожено пешком
+Material traders	Торговцев материалами
+Trades at material traders	Обменов у торговцев материалами
+Materials traded	Материалов обменяно
+Raw materials traded	Сырья обменяно
+Encoded materials traded	Зашифрованных материалов обменяно
+Grade 1 materials traded	Материалов G1 обменяно
+Grade 2 materials traded	Материалов G2 обменяно
+Grade 3 materials traded	Материалов G3 обменяно
+Grade 4 materials traded	Материалов G4 обменяно
+Grade 5 materials traded	Материалов G5 обменяно
+Distance the carrier jumped	Пройдено авианосцем
+Multicrew	Мультикрю
+Time in multicrew	Время в мультикрю
+Time as a gunner	Время на месте стрелка
+Crime	Преступления
+Fines received	Штрафов получено
+Fines, in all	Штрафов всего
+Bounties put on you	Наград за голову на вас
+Bounties put on you, in all	Наград за голову на вас, всего
+Highest bounty on you	Наибольшая награда за голову
+Engineers you've worked with	Инженеров, с которыми работали
+Engineering rolls	Прокруток инженерии
+Grade 1 rolls	Прокруток G1
+Grade 2 rolls	Прокруток G2
+Grade 3 rolls	Прокруток G3
+Grade 4 rolls	Прокруток G4
+Grade 5 rolls	Прокруток G5
+Earned from search and rescue	Заработано на поиске и спасении
+Search and rescue items handed in	Предметов поиска и спасения сдано
+Wages paid to crew	Жалование экипажу
+Crew hired	Нанято экипажа
+Crew dismissed	Уволено экипажа
+Crew lost	Потеряно экипажа
+Credits deposited in the squadron bank	Кредитов внесено в банк эскадрильи
+Best squadron leaderboard contribution: bounty	Лучший вклад эскадрильи: награды за головы
+Best squadron leaderboard contribution: colonisation	Лучший вклад эскадрильи: колонизация
+Best squadron leaderboard contribution: combat	Лучший вклад эскадрильи: бой
+Best squadron leaderboard contribution: exploration	Лучший вклад эскадрильи: исследование
+Every figure the game keeps about your career, in plain words. The game updates them only at login, so today's play shows from your next one.	Каждая цифра, которую игра хранит о вашей карьере, простыми словами. Игра обновляет их только при входе, поэтому сегодняшняя игра появится в следующей записи.
+A name or a group	Имя или группа
+Your first conflict zone	Ваша первая зона конфликта
+Staying out of trouble	Как не нажить неприятностей
+Pick an active war in Fights near you and press Plot route; low intensity zones are the place to start.	Выберите идущую войну в «Боях рядом» и нажмите «Проложить маршрут»; начинать лучше с зон низкой интенсивности.
+In the system, open the navigation panel in supercruise and drop into a Conflict Zone.	В системе откройте навигационную панель в сверхкруизе и войдите в «Зону конфликта».
+Choose a side in the Comms panel as soon as you arrive. Before each kill, check the target's faction: only the other side.	Сразу по прибытии выберите сторону в панели связи. Перед каждым выстрелом проверяйте фракцию цели: стрелять можно только по другой стороне.
+Cash your bonds at a station of your side before you take the ship back out. If your shields fail, leave: bonds go down with the ship.	Обналичьте бонды на станции своей стороны, прежде чем снова вылетать. Если щиты падают — уходите: бонды пропадают вместе с кораблём.
+Attacking another commander is a crime like any other, unless they're Wanted here, you're in an anarchy, or you're both pledged to rival Powers.	Нападение на другого командира — такое же преступление, если только он не в розыске здесь, вы не в анархии и не присягнули враждующим державам.
+Murdering a player also brings a Pilots' Federation bounty, valid everywhere but in anarchies.	Убийство игрока вдобавок даёт награду Федерации пилотов, действующую везде, кроме анархий.
+A player can switch off reporting crimes against them; switched back on, it takes 15 seconds to count.	Игрок может отключить сообщения о преступлениях против него; после включения обратно нужно 15 секунд, чтобы они засчитывались.
+To stay out: pay your bounties first, at Interstellar Factors (in low-security and anarchy systems) once notoriety is 0, but not in a system where the faction that issued them is present. Waiting doesn't clear a bounty.	Чтобы туда не попасть: сначала оплатите награды за голову у межзвёздных факторов (в системах низкой безопасности и анархиях), когда дурная слава равна 0, но не в системе, где присутствует выдавшая их фракция. Ожидание награду не снимает.
+Handing yourself in at a station's security contact also pays them, and sends you to the nearest detention centre.	Явка с повинной у контакта безопасности станции тоже оплачивает их и отправляет вас в ближайший центр задержания.
+Neutron boost	Нейтронный разгон
+Routing	Маршрутизация
+Fuel reserve	Запас топлива
+Destination system	Система назначения
+Optimistic (fastest)	Оптимистично (быстрее всего)
+Pessimistic	Пессимистично
+Neutron-guided	По нейтронным звёздам
+Least fuel	Минимум топлива
+Least fuel, fewer jumps	Минимум топлива, меньше прыжков
+Refuel at every scoopable	Заправляться у каждой заправочной звезды
+Plan the carrier's jumps	Планировать прыжки авианосца
+Fleet Carrier Administration	Администрация авианосцев
+Near me	Рядом со мной
+About {} an hour, by the game's totals	Около {} в час по подсчёту игры
+Your credits and what you own, as the game counts it	Ваши кредиты и имущество по подсчёту игры
+{} jumps · {:.1} ly a jump	{} прыжков · {:.1} св. лет на прыжок
+Farthest {} from where you started	Дальше всего от старта: {}
+4 more without a known market	Ещё 4 без известного рынка
+Opened lately	Недавно открытые
+All goods	Все товары
+Buy here	Купить здесь
+The market, read again every ten seconds. Open more beside it to compare their prices: the cheapest and the best are marked.	Рынок перечитывается каждые десять секунд. Откройте рядом другие, чтобы сравнить цены: самый дешёвый и самый выгодный отмечены.
+In system-map order, moons under their planet. Pick one to see everything known about it.	В порядке карты системы, луны под своей планетой. Выберите тело, чтобы увидеть всё, что о нём известно.
+Bonus hunt: no one's been	Бонусная охота: здесь ещё никого
+Planets where a valuable species should grow and nobody has a record of sampling it. Be the first to log it and it pays 5× (the first-logged bonus), but the species there is predicted, not certain.	Планеты, где должен расти ценный вид и где никто ещё не брал образцы. Залогируйте его первым — и получите 5× (бонус за первое открытие), но вид там предсказан, а не гарантирован.
+Sure value: species on record	Надёжнее: виды в записях
+Planets where commanders have already logged valuable species. You know what's there, so the payout is certain, but someone logged it before you: expect the base value, the bonus has most likely been claimed.	Планеты, где командиры уже залогировали ценные виды. Вы знаете, что там, поэтому выплата гарантирована, но кто-то залогировал их раньше: рассчитывайте на базовую цену, бонус скорее всего уже забран.
+Jump history	История прыжков
+Unlock	Открыть
+Thursday 3 December	четверг, 3 декабря
+Get your Inara API key	Получить ключ API Inara
+Inara API key	Ключ API Inara
+Fleet-carrier market, crew and remote shipyard data. Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Данные рынка авианосца, экипажа и удалённой верфи. Нужен клиентский ID, одобренный Frontier для этого приложения (Developer Zone на user.frontierstore.net). Журнал уже покрывает почти всё.
+The agent starts Elite Nexus' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Elite Nexus and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData)."	Агент запускает собственную программу Elite Nexus с ключом --mcp: каждое обращение идёт через канал на этом компьютере, в сеть ничего не уходит. Агент читает то, что читает «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынка и Spansh. В игре и в Elite Nexus он ничего не меняет и маршруты не прокладывает. Один вызов за раз, не чаще 30 раз в минуту (10 из них — из Spansh или EDGalaxyData).
+Without a known market	Без известного рынка
+{unknown} more without a known market	Ещё {unknown} без известного рынка
+Open a station or carrier ID…	Идентификатор станции или авианосца…
+Docked here · {}	Пристыкован здесь · {}
+No prices yet	Цен пока нет
+The database has no prices for this market. They arrive when a commander who shares data opens it, or when you do.	В базе нет цен для этого рынка. Они появятся, когда его откроет командир, делящийся данными, или вы сами.
+{n} of {MAX_TILES} open	{n} из {MAX_TILES} открыто
+{}, estimated from your scans	{}, оценка по вашим сканам
+{} unsold in {}	{} непродано в {}
+{} · {} first logged	{} · {} за первое открытие
+{} planets · {species} · up to {} if first logged	{} планет · {species} · до {} за первое открытие
+From star	От звезды
+If first logged	За первое открытие
+Last data	Последние данные
+#plural	{} materials	{} материал	{} материала	{} материалов
+Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.	Каждый материал каждого рода по грейду, в сравнении с максимумом, который можно держать: 300 на G1 и до 100 на G5.
+{} held · {n} near or at the cap	{} в запасе · {n} у предела
+Unlocked · G{r}	Открыт · G{r}
+Barred	Заблокирован
+Ship modules	Корабельные модули
+system permit	разрешение на систему
+{} jumps in your journal; the last {HISTORY} here, newest first	{} прыжков в вашем журнале; последние {HISTORY} здесь, сначала новые
+{n} jumps in your journal, newest first	{n} прыжков в вашем журнале, сначала новые
+#plural	{} figures	{} показатель	{} показателя	{} показателей
+As the game wrote them at your last login ({when}).	По последнему входу в игру ({when}).
+#plural	{} goods	{} товар	{} товара	{} товаров
+Nothing counted yet for {}.	Пока ничего не учтено: {}.
+{d:.1} ly	{d:.1} св. лет
+Planetary Outpost	Планетарный аванпост
+Landing pads	Посадочные площадки
+Where to buy and sell it, latest prices	Где купить и продать, последние цены
+Its page: where to buy, where to sell, latest prices	Её страница: где купить, где продать, последние цены
+Stations and carriers buying a commodity for far more than its galactic average: sell there. Click a commodity for where to buy it, or a station for its whole market.	Станции и авианосцы, покупающие товар намного выше средней по галактике: продавайте там. Нажмите на товар, чтобы узнать, где его купить, или на станцию, чтобы увидеть весь её рынок.
+Stations and carriers selling a commodity for far less than its galactic average: buy there. Click a commodity for where to sell it, or a station for its whole market.	Станции и авианосцы, продающие товар намного ниже средней по галактике: покупайте там. Нажмите на товар, чтобы узнать, где его продать, или на станцию, чтобы увидеть весь её рынок.
+Wine	Вино
+Plans every jump for {} from its loadout: FSD, mass, fuel and cargo, with scooping stops and neutron boosts. Very long trips can take Spansh a while: Neutron is quicker for those.	Планирует каждый прыжок для {} по его сборке: ПСД, масса, топливо и груз, с остановками на заправку и нейтронными разгонами. Очень долгие рейсы Spansh считает небыстро: для них быстрее нейтронный планировщик.
+Routes through neutron stars, whose jets supercharge the frame shift drive for a much longer jump: the fewest jumps on long trips. Waypoints are a few jumps apart; the game's galaxy map plots the jumps between them, and fuel is up to you.	Маршрут через нейтронные звёзды: их выбросы перезаряжают прыжковый двигатель и дают куда более длинный прыжок — меньше всего прыжков на долгих рейсах. Промежуточные точки стоят через несколько прыжков; карта галактики игры прокладывает прыжки между ними, а топливо — на ваше усмотрение.
+Last sale	Последняя продажа
+Systems with unsold data	Системы с непроданными данными
+The most valuable first. Pick one to see its bodies.	Сначала самые ценные. Выберите систему, чтобы увидеть её тела.
+A tour of systems with bodies worth scanning: Earth-likes, water and ammonia worlds, terraformables (Spansh's Road to Riches). Spansh skips populated systems, so from the bubble the search widens until it finds some.	Тур по системам с телами, которые стоит сканировать: землеподобные, водные и аммиачные миры, терраформируемые (Road to Riches от Spansh). Spansh пропускает населённые системы, поэтому из «пузыря» поиск расширяется, пока не найдёт такие.
+Add the goods you need, a mission's or a build's, with the tonnes if you like. The trip goes to the nearest seller of one, then the nearest seller of the next from there, or a shorter order when there is one; a station that sells several of them is one stop.	Добавьте нужные товары — для миссии или сборки — и при желании тоннаж. Рейс идёт к ближайшему продавцу одного, затем к ближайшему продавцу следующего оттуда, либо в более коротком порядке, если он есть; станция, где есть несколько товаров, считается одной остановкой.
+Pin the orders you want to fill	Закрепите ордера, которые хотите закрыть
+Pin entries with the pin in front of a row (Find commodity, Abnormal prices, a station's market): places that buy what you'll sell, and, if you like, places to buy from. The planner finds a seller for every pinned buyer and a buyer for every pinned seller, fits your hold and credits, and orders the stops.	Закрепляйте строки значком булавки (на «Найти товар», «Аномальных ценах», рынке станции): места, где купят то, что вы продаёте, и, при желании, где купить. Планировщик найдёт продавца для каждого закреплённого покупателя и покупателя для каждого продавца, учтёт трюм и кредиты и упорядочит остановки.
+Raw material trader	Торговец сырьём
+Manufactured material trader	Торговец произведёнными материалами
+Encoded material trader	Торговец зашифрованными материалами
+Human technology broker	Брокер человеческих технологий
+Guardian technology broker	Брокер технологий Стражей
+Near you	Рядом с вами
+Along a route	По маршруту
+Landable bodies with planetary mining locations around you, nearest first, from the scans commanders share.	Тела для посадки с планетарными местами добычи рядом с вами, сначала ближайшие, по сканам, которыми делятся командиры.
+Your own scans mark where each one's ground and most mining locations are.	Ваши сканы отмечают, где находится грунт и большинство мест добычи.
+Icy	Ледяной
+Icy water geysers	Ледяные водяные гейзеры
+Its ground's locations listed most	Больше всего мест на его грунте
+The game records a depot's progress only while you're docked there, so every figure is from your last visit. The journal doesn't say whose project a depot is: Elite Nexus counts it as yours when your journals show you claimed its system or delivered to it.	Игра записывает прогресс склада только пока вы на нём, поэтому все цифры — с последнего визита. Журнал не говорит, чей это проект: Elite Nexus считает его вашим, если по журналам видно, что вы заявили систему или доставляли на него.
+Colonisation ship · the system's first port	Корабль колонизации · первый порт системы
+38 engineers: those who work for you first, then by how far each is	38 инженеров: сначала те, кто на вас работает, затем по расстоянию до каждого
+The nearest stations that sell one ship or module: type it and pick it from the list.	Ближайшие станции, где продаётся корабль или модуль: начните вводить и выберите из списка.
+A build you paste or one of your ships, as a shopping list: the stations that sell all of it, or the stops that cover it between them.	Вставленная сборка или один из ваших кораблей как список покупок: станции, где есть всё, или остановки, которые покрывают его вместе.
+Any age	Любой возраст
+30 days	30 дней
+Type what you want to buy and pick it from the list: Elite Nexus finds the nearest stations that sell it, starports, outposts, settlements and fleet carriers.	Введите, что хотите купить, и выберите из списка: Elite Nexus найдёт ближайшие станции, где это продаётся — звёздные порты, аванпосты, поселения и авианосцы.
+As the game works in November 2026. Frontier doesn't document every detail: how long a war stays pending, and exactly which stations take a side's bonds, vary between reports, so the advice on this page takes the safe side.	Так игра работает в ноябре 2026 года. Frontier не документирует всё: сколько висит ожидающая война и какие именно станции принимают бонды стороны — в отчётах по-разному, поэтому советы здесь даны с запасом.
+Plans every jump for {n} from its loadout: FSD, mass, fuel and cargo, with scooping stops and neutron boosts. Very long trips can take Spansh a while: Neutron is quicker for those.	Планирует каждый прыжок для {n} по его сборке: ПСД, масса, топливо и груз, с остановками на заправку и нейтронными разгонами. Очень долгие рейсы Spansh считает небыстро: для них быстрее нейтронный планировщик.
+Copied	Скопировано
+{} explored	{} систем изучено
+{explored} · all sold, the last on {} for {}	{explored} · всё продано, последний раз {} за {}
+{} engineers: those who work for you first, then by how far each is	{} инженеров: сначала те, кто на вас работает, затем по расстоянию до каждого
+Every station with {} that Elite Nexus knows, {} to {} from you.	Все станции с {}-услугой, известные Elite Nexus: от {} до {} от вас.
+Searching…	Поиск…
+Asking Spansh for bodies	Запрашиваю тела у Spansh
+Asking Spansh for the bodies along the way	Запрашиваю тела по маршруту у Spansh
+The landable planets your own scans described, most mining locations first.	Планеты для посадки, описанные вашими сканами: сначала те, где больше мест добычи.
+water geysers	водяные гейзеры
+Water geysers	водяные гейзеры
+No volcanism	без вулканизма
+Minor	слабый
+Major	сильный
+best price first	по лучшей цене
+Best first, by what one hold of {} t {} the average.	Сначала лучшее: по тому, насколько один трюм в {} т {} среднего.
+Stops on the way to a destination: in each stretch of the trip, the system nearby with the most mining locations.	Остановки по пути к пункту назначения: на каждом отрезке — ближайшая система с наибольшим числом мест добычи.
+pays at least	платит не менее
+sells for at most	продаёт не дороже
+sells it for at most	продаёт не дороже
+Demand at least	Спрос не менее
+Stock at least	Запас не менее
+Add alert	Добавить оповещение
+Every station with {}, that Elite Nexus knows: {} to {} from you.	Все станции с «{}», известные Elite Nexus: {} — {} от вас.
+The {} nearest stations with {}, {} to {} from you.	Ближайшие {} станций с «{}»: {} — {} от вас.
+The main menu and the store's ship previews stay in the standard colours.	Главное меню и предпросмотр кораблей в магазине остаются в стандартных цветах.
+It doesn't touch the cockpit's own lighting: dashboard lights and cabin glow keep their colour and brightness.	Он не трогает собственное освещение кокпита: подсветка приборов и свечение кабины сохраняют цвет и яркость.
+The game reads it only at launch; there is no way to reload it while playing.	Игра читает его только при запуске; перезагрузить на ходу нельзя.
+Save theme	Сохранить тему
+Use a theme someone shared	Взять тему, которой поделились
+From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {} reported in {}. A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. Days won, sides and stakes come from the game's own list of a system's conflicts; where Elite Nexus has only the factions' states (reports stored by an earlier version, a Spansh dump), the table says the score isn't reported.	По отчётам игровых клиентов, которые Elite Nexus получает от EDDN во время работы, и по вашему журналу: {} обитаемых систем {} — сообщено за {}. Система, которую никто не посещал с начала или с конца войны, показывает последний отчёт, поэтому перед долгим перелётом проверьте её в карте галактики игры. Дни побед, стороны и ставки берутся из собственного списка конфликтов системы; там, где у Elite Nexus есть только состояния фракций (отчёты прошлой версии, дамп Spansh), таблица сообщает, что счёт не сообщён.
+The live feed is switched off (Accounts & sync › Receive the live market feed), so only the systems you visit yourself are reported.	Живой поток выключен («Аккаунты и синхронизация» › «Получать живой поток рынка»), поэтому сообщаются только системы, которые вы посещаете сами.
+Paste a build or pick one of your ships, and this finds the nearest stations that sell all of it: starports, outposts, settlements and fleet carriers.	Вставьте сборку или выберите один из своих кораблей — и это найдёт ближайшие станции, где продаётся всё нужное: звёздные порты, аванпосты, поселения и авианосцы.
+Or start from one of your ships	Или начните с одного из своих кораблей
+A ship build exported from EDSY (OPS › Export… › SLEF) or Coriolis (name the build, then Export › SLEF), a link from EDSY or Coriolis that opens a build, or one of your ships' builds copied on the Ships tab.	Сборка, выгруженная из EDSY (OPS › Export… › SLEF) или Coriolis (назовите сборку, затем Export › SLEF), ссылка из EDSY или Coriolis, открывающая сборку, либо сборка одного из ваших кораблей, скопированная на вкладке «Корабли».
+Coriolis Starport	Звёздный порт «Кориолис»
+Orbis Starport	Звёздный порт «Орбис»
+Ocellus Starport	Звёздный порт «Оцеллус»
+Dodec Starport	Звёздный порт «Додек»
+Asteroid Base	Астероидная база
+Mega Ship	Мегакорабль
+Fleet Carrier	Авианосец
+Planetary Port	Планетарный порт
+Surface Station	Наземная станция
+Space Construction Depot	Космический строительный склад
+Planetary Construction Depot	Планетарный строительный склад
+Dockable Planet Station	Стыкуемая планетарная станция
+ly	св. лет
+ within {:.0} ly	 в радиусе {:.0} св. лет
+rare	редкий
+ ly	 св. лет
+ ls	 св. с
+ t	 т
+ Cr	 кр.
+t	т
+Cr	кр.
+ls	св. с
+Based on	Основано на
+Elite Nexus by CMDR Alka Uruskan, translated into Russian	Elite Nexus (автор CMDR Alka Uruskan), русский перевод

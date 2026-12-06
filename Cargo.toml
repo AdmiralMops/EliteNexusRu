@@ -12,6 +12,7 @@ members = [
     "crates/nexus-hud",
     "crates/nexus-ai",
     "crates/nexus-update",
+    "crates/nexus-i18n-macros",
     "crates/nexus-app",
 ]
 default-members = ["crates/nexus-app"]

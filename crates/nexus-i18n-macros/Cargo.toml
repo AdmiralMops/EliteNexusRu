@@ -1,0 +1,11 @@
+[package]
+name = "nexus-i18n-macros"
+description = "The `tr!` macro: a format string translated at compile time and chosen at run time"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+
+[lib]
+proc-macro = true
