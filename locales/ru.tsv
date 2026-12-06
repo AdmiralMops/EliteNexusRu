@@ -2934,3 +2934,24 @@ Plan a {} from the modules a shipyard sells it with	Спланируйте {} и
 Plan changes to this ship's modules and see what they come to (jump range, speed, shields, armour, power, cost), then find where to buy what's new	Спланируйте изменения модулей этого корабля и посмотрите, что получится (дальность прыжка, скорость, щиты, броня, мощность, стоимость), затем найдите, где купить новое
 Planets and species on record	Планеты и виды в записях
 Plans this blueprint, grade, roll and experimental effect for the other modules of this kind too. Values typed in for this one aren't copied.	Планирует этот чертёж, грейд, прокрутку и экспериментальный эффект и для других модулей этого вида. Значения, введённые для этого, не копируются.
+Power, deployed	Мощность, при выпущенном
+Preparing the price index	Готовлю индекс цен
+Put it back as the plan started	Вернуть как было в начале плана
+Rank {r} of 5: grades 1 to {r}	Ранг {r} из 5: грейды с 1 по {r}
+Redo (Ctrl+Y)	Повторить (Ctrl+Y)
+Scanned before a sale that Universal Cartographics didn't buy. The game keeps refusing it, so it's left out of unsold totals.	Отсканировано до продажи, которую Universal Cartographics не выкупили. Игра продолжает это отклонять, поэтому в непроданные не попадает.
+Search Where to buy for the nearest stations that sell it: what you don't have already, on a ship of yours of this type or in your storage	Ищите в «Где купить» ближайшие станции, где это продаётся: то, чего у вас ещё нет, — на вашем корабле этого типа или на складе
+See-through off: its own window, {what}	Прозрачность выключена: своё окно, {what}
+Set how many tonnes of a commodity the carrier holds now	Укажите, сколько тонн товара сейчас на авианосце
+Share: open this build in EDSY or Coriolis, or copy it	Поделиться: открыть эту сборку в EDSY или Coriolis либо скопировать её
+Short of {n} materials	Не хватает {n} материалов
+Short of {} of {}:	Не хватает {} из {}:
+Since the game's August 2024 update each roll fills a fixed share of its grade, set by your rank with the engineer rather than by luck (Frontier's update notes). The counts below the top rank are as commanders report them. Your counts are kept for your next plans.	С августовского обновления 2024 года каждая прокрутка заполняет фиксированную долю своего грейда, определяемую вашим рангом у инженера, а не удачей (по заметкам Frontier). Значения ниже максимального ранга приведены так, как их сообщают командиры. Ваши значения сохраняются для следующих планов.
+Spansh lists no credit price for the {} at these stations:	Spansh не указывает цену в кредитах для {} на этих станциях:
+Spansh lists no landable body with mining locations within {:.0} ly of the line from {from} to {to}. Widen the search, or ask for fewer locations or any class, volcanism or material.	Spansh не нашёл ни одного тела для посадки с местами добычи в радиусе {:.0} св. лет от линии {from} → {to}. Расширьте поиск или уменьшите число мест, класс, вулканизм или материал.
+Start from a new hull	Начать с нового корпуса
+Start from empty?	Начать с пустого?
+Start the game and get into your cockpit first.	Сначала запустите игру и сядьте в кокпит.
+Stations in some systems sell ships and modules for less than their list price: the hull's and modules' prices, and the rebuy, are worked out at this discount.	Станции в некоторых системах продают корабли и модули дешевле прайс-листа: цена корпуса и модулей, а также выкуп считаются с этой скидкой.
+Still to buy of the amounts set:	Ещё купить из заданного:
+Switched off: Power & heat has its switch.	Выключено: переключатель — в «Энергия и нагрев».
