@@ -3016,3 +3016,32 @@ mass 293.3 t · rebuy 1.3 M	масса 293.3 т · выкуп 1.3 млн
 missions to clear	миссии, которые нужно закрыть
 newer than this version's data, so their mass, power and the rest aren't counted. Their engineering can still be planned, for its materials.	новее данных этой версии, поэтому их масса, мощность и прочее не учитываются. Их инженерию всё равно можно спланировать по материалам.
 one JSON message a line	одно JSON-сообщение в строке
+power distributor	распределитель питания
+the current ship	текущий корабль
+the game writes them when you log in.	игра записывает их при входе.
+the hull, and every module fitted on it or in your storage. Tick what you'd buy again, for a second ship like it, or plan changes to it on the Plan a loadout tab.	корпус и каждый модуль, установленный на нём или лежащий на складе. Отметьте, что купили бы снова для второго такого корабля, или спланируйте изменения на вкладке «Планировать сборку».
+the program starts	программа запускается
+until it climbs, these grades take more rolls than at the top rank, up to 5 each. The pen sets the counts for rank {r}.	пока ранг не вырос, эти грейды требуют больше прокруток, чем на высшем ранге, до 5 на каждый. Перо задаёт счётчики для ранга {r}.
+you have them all	у вас есть все они
+{:.0} MJ, refilling {:.1} MJ/s at {} weapon pips; all firing draws {:.1} MJ/s	{:.0} МДж, восстановление {:.1} МДж/с при {} пипах в оружии; вся стрельба расходует {:.1} МДж/с
+{:.1} while the clip lasts, {:.2} shots a second	{:.1} за время обоймы, {:.2} выстрелов в секунду
+{cargo} / {} t	{cargo} / {} т
+{e}. Everything before it was imported: run it again to finish.	{e}. Всё до него импортировано: запустите ещё раз, чтобы закончить.
+{name}: {value} pips. Click to move a pip here	{name}: {value} пипа. Кликните, чтобы перенести пип сюда
+{nearest:.0} m · OK to sample	{nearest:.0} м · можно брать образец
+{scanned} of {total}{all}	{scanned} из {total}{all}
+{what} after {}	{what} через {}
+{whose} cooldown	перезарядка {whose}
+{why} Dock there to update it, or hide it.	{why} Пристыкуйтесь там, чтобы обновить, или скройте.
+{}  Side by side, figure by figure	{}  Рядом, показатель за показателем
+{} Add or correct	{} Добавить или исправить
+{} Choose the game folder…	{} Выберите папку игры…
+{} Put everything back	{} Вернуть всё как было
+{} Side by side	{} Рядом
+{} The nearest Elite Nexus's market database knows (from the live feed, your journal and the Spansh import): a trader it hasn't heard of isn't here.	{} Ближайшее, что знает база рынков Elite Nexus (по живому потоку, вашему журналу и импорту Spansh): торговца, о котором она не слышала, здесь нет.
+{} Where to buy this one	{} Где купить этот
+{} more worth mapping	{} ещё стоит нанести
+{} sells {} of the {n}, and {}, {:.1} ly further, the rest.	{} продаёт {} из {n}, а {} — ещё через {:.1} св. лет — остальное.
+{} sells {} of the {n}.	{} продаёт {} из {n}.
+{} t in the hold aren't in this list.	{} т в трюме не в этом списке.
+{} t, more than the {} t free in your hold.	{} т — больше, чем {} т свободно в трюме.
