@@ -429,9 +429,11 @@ fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp
     let mut add = false;
     widgets::filter_card(ui, |f| {
         f.field(crate::i18n::t("Module"), "", |ui| {
-            widgets::select(ui, "eng-module", &nexus_data::names::split_camel(&st.module), 230.0, |ui| {
+            let module_title = crate::i18n::module_name(&nexus_data::names::split_camel(&st.module));
+            widgets::select(ui, "eng-module", &module_title, 230.0, |ui| {
                 for m in eng::module_types() {
-                    if ui.selectable_label(st.module == *m, nexus_data::names::split_camel(m)).clicked() && st.module != *m {
+                    let option = crate::i18n::module_name(&nexus_data::names::split_camel(m));
+                    if ui.selectable_label(st.module == *m, &option).clicked() && st.module != *m {
                         st.module = (*m).to_string();
                         st.blueprint = None;
                         st.experimental = None;
@@ -1196,11 +1198,11 @@ fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
     let shown: usize = lists.iter().map(Vec::len).sum();
     let near = |items: &[(String, u8, i64)]| items.iter().filter(|(_, g, n)| fill(*g, *n) >= NEAR_CAP).count();
     let what = if filter.is_empty() {
-        "Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.".to_string()
+        crate::i18n::t("Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.").to_string()
     } else {
         format!("Materials whose name has \u{201c}{}\u{201d}, against the most you can hold of each.", st.filter.trim())
     };
-    let count = if shown == 1 { "1 material".to_string() } else { format!("{shown} materials") };
+    let count = tr!("{} materials", shown as i64);
     widgets::page_gap(ui);
     widgets::results_note(ui, "engineering.materials", &what, "", &count);
     widgets::page_gap(ui);
@@ -1210,7 +1212,7 @@ fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
                 let at_cap = near(items);
                 let note = match at_cap {
                     0 => format!("{} held", group(u64::try_from(m.total(*cat)).unwrap_or(0))),
-                    n => format!("{} held · {n} near or at the cap", group(u64::try_from(m.total(*cat)).unwrap_or(0))),
+                    n => tr!("{} held · {} near or at the cap", group(u64::try_from(m.total(*cat)).unwrap_or(0)), n as i64),
                 };
                 widgets::panel(ui, cat.label(), &note, |_| {}, |ui| {
                     if items.is_empty() {
@@ -1254,7 +1256,7 @@ fn material_table(ui: &mut Ui, i: usize, items: &[(String, u8, i64)]) {
                 match lines.get(row.index()) {
                     Some(MaterialLine::Grade(g)) => {
                         row.col(|ui| {
-                            ui.add(Label::new(role::LABEL.semibold().text(tr!("G{g} · {}", nexus_data::materials::grade_name(*g)))).truncate());
+                            ui.add(Label::new(role::LABEL.semibold().text(format!("G{} · {}", g, crate::i18n::td(nexus_data::materials::grade_name(*g))))).truncate());
                         });
                         row.col(|ui| {
                             widgets::right(ui, |ui| ui.label(role::LABEL.tabular().text(tr!("Up to {}", nexus_data::materials::cap(*g)))));
@@ -1266,7 +1268,7 @@ fn material_table(ui: &mut Ui, i: usize, items: &[(String, u8, i64)]) {
                         let share = fill(*grade, *n);
                         row.col(|ui| {
                             let look = if *n == 0 { role::BODY.with_color(pal::DIM) } else { role::BODY };
-                            ui.add(Label::new(look.text(name)).truncate());
+                            ui.add(Label::new(look.text(crate::i18n::item(name))).truncate());
                         });
                         row.col(|ui| {
                             widgets::right(ui, |ui| {
@@ -1275,9 +1277,9 @@ fn material_table(ui: &mut Ui, i: usize, items: &[(String, u8, i64)]) {
                                 let (ink, word) = if *n == 0 {
                                     (pal::DIM, "")
                                 } else if full {
-                                    (pal::WARN, "Full · ")
+                                    (pal::WARN, crate::i18n::t("Full · "))
                                 } else if share >= NEAR_CAP {
-                                    (pal::WARN, "Near cap · ")
+                                    (pal::WARN, crate::i18n::t("Near cap · "))
                                 } else {
                                     (pal::TEXT, "")
                                 };
@@ -1316,8 +1318,8 @@ fn standing_order(progress: Option<&str>) -> u8 {
 fn standing(gs: &GameState, e: &Engineer) -> (String, Color32) {
     match progress(gs, e) {
         Some("Unlocked") => match gs.cmdr.engineers.get(&e.id).and_then(|s| s.rank) {
-            Some(r) if e.kind == EngineerKind::Ship => (format!("Unlocked · G{r}"), pal::GOOD),
-            _ => ("Unlocked".into(), pal::GOOD),
+            Some(r) if e.kind == EngineerKind::Ship => (tr!("Unlocked · G{}", r as i64), pal::GOOD),
+            _ => (crate::i18n::t("Unlocked").into(), pal::GOOD),
         },
         Some("Barred") => ("Barred".into(), pal::BAD),
         Some(p) => (p.to_string(), if p == "Known" { pal::WARN } else { pal::ACCENT }),
@@ -1363,7 +1365,7 @@ fn engineers(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
             let count = |o: u8| list.iter().filter(|e| standing_order(progress(gs, e)) == o).count();
             let n = [count(0), count(1), count(2), count(3)].map(|n| n.to_string());
             widgets::figure_row(ui, &[
-                Figure::new(&n[0], "Unlocked").zero(n[0] == "0"),
+                Figure::new(&n[0], crate::i18n::t("Unlocked")).zero(n[0] == "0"),
                 Figure::new(&n[1], "Invited").zero(n[1] == "0"),
                 Figure::new(&n[2], "Known").zero(n[2] == "0"),
                 Figure::new(&n[3], "Not known yet").zero(n[3] == "0"),
@@ -1435,7 +1437,7 @@ fn engineers_table(ui: &mut Ui, gs: &GameState, list: &[&'static Engineer], st: 
             .column(Column::exact(status_w).clip(true))
             .column(Column::remainder().at_least(next_w).clip(true))
             .header(HEAD_H, |mut h| {
-                for t in ["Engineer", "Where", "You", "Next step"] {
+                for t in ["Engineer", "Where", "You", "Next step"].map(crate::i18n::t) {
                     h.col(|ui| widgets::th(ui, t));
                 }
             })
@@ -1467,7 +1469,7 @@ fn engineers_table(ui: &mut Ui, gs: &GameState, list: &[&'static Engineer], st: 
                     row.col(|ui| match next {
                         _ if p == Some("Barred") => two_lines(ui, role::BODY.with_color(pal::BAD_TEXT).text("Your journal says they've barred you."), "Barred"),
                         Some(s) => two_lines(ui, role::BODY.text(e.step(s)), s.label()),
-                        None => two_lines(ui, role::BODY.text(works_on(e).join(" · ")), "Works on"),
+                        None => two_lines(ui, role::BODY.text(works_on(e).join(" · ")), crate::i18n::t("Works on")),
                     });
                     if row.response().clicked() || name_clicked {
                         clicked = Some(e.id);
@@ -1584,7 +1586,7 @@ fn engineer_detail(ui: &mut Ui, gs: &GameState, e: &Engineer, st: &mut Engineeri
         let offers = works_on(e);
         if !offers.is_empty() {
             widgets::divider(ui);
-            ui.label(role::CARD_TITLE.text("Works on"));
+            ui.label(role::CARD_TITLE.text(crate::i18n::t("Works on")));
             ui.add_space(space::S4);
             widgets::badge_wrap(ui, offers.iter().map(|o| (o.as_str(), pal::TEXT)));
         }
@@ -1710,7 +1712,7 @@ fn synthesis(ui: &mut Ui, gs: &GameState) {
     let mut families: Vec<&str> = eng::synthesis_recipes().iter().map(|r| r.family.as_str()).collect();
     families.dedup();
     let ready = eng::synthesis_recipes().iter().filter(|r| r.cost.iter().all(|i| have(&i.symbol) >= i64::from(i.count))).count();
-    let what = "Each family's recipes at the synthesis menu, against the materials you hold.";
+    let what = crate::i18n::t("Each family's recipes at the synthesis menu, against the materials you hold.");
     widgets::results_note(ui, "engineering.synthesis", what, "", &tr!("{ready} of {} ready", eng::synthesis_recipes().len()));
     widgets::page_gap(ui);
     // Two columns where there's room: a family's three rows don't need the whole width.

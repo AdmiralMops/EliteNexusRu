@@ -273,11 +273,11 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
             ids.dedup();
             ids.len()
         };
-        let (one, many) = if prefs.elections { ("conflict", "conflicts") } else { ("fight", "fights") };
+        let _ = prefs.elections;
         // Found in all, without the current system's (shown above).
         let total = scan.total - (scan.hits.len() - hits.len());
         let count = if total > hits.len() {
-            format!("The {} nearest of {} {many}", hits.len(), nexus_data::names::group_digits(total as i64))
+            tr!("The {} nearest of {}", hits.len() as i64, nexus_data::names::group_digits(total as i64))
         } else {
             format!("{} · {}", tr!("{} fights", hits.len() as i64), tr!("{} systems", systems as i64))
         };
