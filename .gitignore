@@ -28,3 +28,6 @@ __pycache__/
 /site/fonts/
 /site/social-preview.png
 /site/user-guide.md
+
+# release staging (built locally, never committed)
+out/
