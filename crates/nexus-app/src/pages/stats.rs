@@ -817,7 +817,7 @@ fn pick_period(ui: &mut Ui, gs: &GameState, now: Timestamp) -> (u32, Window) {
 
 /// "the last 30 days", "all time".
 fn span_words(days: u32) -> String {
-    if days == 0 { "all time".into() } else { format!("the last {days} days") }
+    if days == 0 { crate::i18n::t("all time").into() } else { tr!("the last {} days", days) }
 }
 
 /// The line beside the period picker: "Everything below is for the last 30 days: 18 Oct to 16 Nov 2026".
