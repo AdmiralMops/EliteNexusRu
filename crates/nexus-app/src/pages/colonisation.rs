@@ -292,10 +292,10 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
     widgets::table(ui, &format!("depot-needs-{}", d.market_id), |t| {
         // Narrower figures with a carrier's two columns, so the names keep their room.
         // Without a carrier, the widths the table always had.
-        let (delivered, to_go, paid) = if with_carrier { (112.0, 88.0, 88.0) } else { (124.0, 104.0, 92.0) };
-        let mut t = t.vscroll(false).column(widgets::flex_column(130.0)).column(Column::exact(delivered)).column(Column::exact(to_go)).column(Column::exact(92.0));
+        let (delivered, to_go, paid) = if with_carrier { (104.0, 84.0, 76.0) } else { (118.0, 100.0, 88.0) };
+        let mut t = t.vscroll(false).column(widgets::flex_column(104.0)).column(Column::exact(delivered)).column(Column::exact(to_go)).column(Column::exact(84.0));
         if with_carrier {
-            t = t.column(Column::exact(108.0)).column(Column::exact(88.0));
+            t = t.column(Column::exact(88.0)).column(Column::exact(80.0));
         }
         t.column(Column::exact(paid))
             .header(ROW_H, |mut h| {
