@@ -171,14 +171,14 @@ fn constructions_note(yours: &[(&Depot, Involvement)], now: Timestamp) -> String
     let n = yours.len();
     let stale = yours.iter().filter(|(d, _)| !d.finished() && d.is_stale(now)).count();
     let done = yours.iter().filter(|(d, _)| d.finished()).count();
-    let mut parts = vec![if n == 1 { "1 depot".to_string() } else { format!("{n} depots") }];
+    let mut parts = vec![tr!("{} depots", n as i64)];
     if stale > 0 {
-        parts.push(format!("{stale} out of date"));
+        parts.push(tr!("{} out of date", stale as i64));
     }
     if done > 0 {
-        parts.push(format!("{done} finished"));
+        parts.push(tr!("{} finished", done as i64));
     }
-    format!("{}, each as of your last visit", parts.join(", "))
+    tr!("{}, each as of your last visit", parts.join(", "))
 }
 
 fn depot_name(d: &Depot) -> String {
@@ -236,7 +236,7 @@ fn summary(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Timesta
         });
     }
     let whose = match inv {
-        Involvement::Claimed => "In a system you claimed".to_string(),
+        Involvement::Claimed => crate::i18n::t("In a system you claimed").to_string(),
         Involvement::Contributed => format!("You delivered {} t", group_digits(d.delivered_tons())),
         Involvement::Visited => "You only docked here".to_string(),
     };
@@ -307,14 +307,14 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
                 });
                 if with_carrier {
                     h.col(|ui| {
-                        widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text("On your carrier"))).on_hover_text("What your fleet carrier holds, as Fleet carrier › Cargo keeps it from your journals");
+                        widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text(crate::i18n::t("On your carrier")))).on_hover_text("What your fleet carrier holds, as Fleet carrier › Cargo keeps it from your journals");
                     });
                     h.col(|ui| {
                         widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text("Still to get"))).on_hover_text("To go, less what your ship and your carrier hold");
                     });
                 }
                 h.col(|ui| {
-                    widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text("Paid / t"))).on_hover_text("What the depot pays you per tonne delivered");
+                    widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text(crate::i18n::t("Paid / t")))).on_hover_text("What the depot pays you per tonne delivered");
                 });
             })
             .body(|mut body| {
