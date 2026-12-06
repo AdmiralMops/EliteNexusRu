@@ -171,7 +171,7 @@ This market is no longer in the database.	Этого рынка больше н�
 Pick one from the suggestions as you type.	Выберите из подсказок при вводе.
 The price when pinned (loading the latest)	Цена на момент закрепления (загружается последняя)
 They're counted a moment after the database opens.	Они считаются через мгновение после открытия базы.
-Every ring Nexus RU knows, up to the whole galaxy.	Все кольца, которые знает Nexus RU, вплоть до всей галактики.
+Every ring Elite Nexus knows, up to the whole galaxy.	Все кольца, которые знает Nexus RU, вплоть до всей галактики.
 The next nearest stations with this service, however far	Ближайшие следующие станции с этой услугой, как бы далеко они ни были
 The longest trip between buying and selling, up to 500 ly.	Самая длинная поездка между покупкой и продажей, до 500 св. лет.
 From where you are when the market report arrives, or anywhere.	От места, где вы будете при появлении данных о рынке, или где угодно.
@@ -181,8 +181,8 @@ Each route buys what these credits pay for, up to the cargo space.	Каждый 
 Fleet carriers' orders: their owners set the prices, and they move.	Заказы авианосцев: цены задают владельцы, и авианосцы перемещаются.
 A station's name anywhere on the Market page opens its market here too.	Имя станции на странице «Рынок» открывает её рынок и здесь.
 {} goods at most, so planning stays quick: take one off to add another.	Не более {} товаров, чтобы планирование оставалось быстрым: уберите один, чтобы добавить другой.
-Pick it from the list: a rule fires only for a commodity Nexus RU knows.	Выберите из списка: правило срабатывает только для известного Nexus RU товара.
-Every market Nexus RU knows within this distance, up to the whole galaxy.	Все рынки, известные Nexus RU, в этом радиусе, вплоть до всей галактики.
+Pick it from the list: a rule fires only for a commodity Elite Nexus knows.	Выберите из списка: правило срабатывает только для известного Nexus RU товара.
+Every market Elite Nexus knows within this distance, up to the whole galaxy.	Все рынки, известные Nexus RU, в этом радиусе, вплоть до всей галактики.
 Hotspots of this commodity in the same ring: overlapping hotspots yield more.	Горячие точки этого товара в том же кольце: пересекающиеся дают больше.
 Least stock where you buy, least demand where you sell. 1 lists every market.	Наименьший запас там, где покупаете, наименьший спрос там, где продаёте. 1 — все рынки.
 The same setting as Find commodity's: prices reported longer ago are left out.	Та же настройка, что в «Найти товар»: более старые цены исключаются.
@@ -195,9 +195,9 @@ Mission cargo, stolen goods and limpets are left out: they can't be sold at a ma
 Up to 500 ly. Every market within reach is loaded, so far reaches take a few seconds.	До 500 св. лет. Загружаются все рынки в радиусе, поэтому дальние вылеты занимают несколько секунд.
 Turn on "Receive the live market feed" in Accounts & sync for prices from all over the galaxy.	Включите «Получать живой поток рынка» в «Аккаунты и синхронизация», чтобы видеть цены со всей галактики.
 The same setting as Find commodity's: markets whose prices were reported longer ago are left out.	Та же настройка, что в «Найти товар»: рынки с более старыми ценами исключаются.
-Nexus RU's own galaxy database: every Market tab searches it, and the live feed keeps it current.	Собственная база галактики Nexus RU: её ищут все вкладки «Рынка», а живой поток держит её свежей.
+Elite Nexus's own galaxy database: every Market tab searches it, and the live feed keeps it current.	Собственная база галактики Nexus RU: её ищут все вкладки «Рынка», а живой поток держит её свежей.
 How far from the galactic average: at 2×, a station pays twice the average, or sells for half of it.	Насколько отличается от среднего по галактике: при 2× станция платит вдвое больше среднего или продаёт вдвое дешевле.
-Pick one from the list under the Commodity field: an alert fires only for a commodity Nexus RU knows.	Выберите из списка под полем «Товар»: оповещение срабатывает только для известного Nexus RU товара.
+Pick one from the list under the Commodity field: an alert fires only for a commodity Elite Nexus knows.	Выберите из списка под полем «Товар»: оповещение срабатывает только для известного Nexus RU товара.
 Find where to buy what the pinned buyers want (and buyers for pinned sellers), and the order to fly it in	Найти, где купить нужное закреплённым покупателям (и покупателей для закреплённых продавцов), и порядок полёта
 How far from you to look. The local database has no limit of its own: up to the whole galaxy, 100,000 ly.	Насколько далеко искать. У локальной базы своего предела нет: до всей галактики, 100 000 св. лет.
 This system's markets side by side, up to eight, in place of the ones open now (the one you're docked at stays)	Рынки этой системы рядом, до восьми, вместо открытых сейчас (тот, где вы стоите, остаётся)
@@ -211,7 +211,7 @@ How far from you the routes may start and end, up to 1,000 ly. Every market in t
 No price changes recorded here yet. History builds up from the live feed and your own visits: each price change is kept for 30 days.	Изменений цен здесь пока нет. История собирается из живого потока и ваших посещений: каждое изменение хранится 30 дней.
 Only markets you open yourself are checked. Turn on "Receive the live market feed" in Accounts & sync for alerts from all over the galaxy.	Проверяются только рынки, которые вы открываете сами. Включите «Получать живой поток рынка» в «Аккаунты и синхронизация» для оповещений со всей галактики.
 The game listed {k} fleet carriers in {} since you arrived, and not this one: it has probably jumped away. The database still places it here.	Игра показала {k} авианосцев в {} с момента прибытия, и не этот: вероятно, он улетел. База всё ещё считает его здесь.
-Nexus RU knows a market once a commander who shares data, or you, opened it (or the Spansh import had it). Without one there's nothing to open yet.	Nexus RU знает рынок, когда его открыл вы или командир, делящийся данными (или он был в импорте Spansh). Без этого открывать пока нечего.
+Elite Nexus knows a market once a commander who shares data, or you, opened it (or the Spansh import had it). Without one there's nothing to open yet.	Nexus RU знает рынок, когда его открыл вы или командир, делящийся данными (или он был в импорте Spansh). Без этого открывать пока нечего.
 Every market update from the live feed, and every market you open, is checked against your alerts the moment it arrives, usually seconds after a commander docks.	Каждое обновление рынка из живого потока и каждый открытый вами рынок проверяются по вашим оповещениям сразу по прибытии, обычно через секунды после стыковки командира.
 The game lists a system's carriers as they show up in your navigation panel: on arrival, or when you drop out of supercruise. None has been listed yet this visit.	Игра перечисляет авианосцы системы по мере появления в навигационной панели: при прибытии или выходе из сверхкруиза. В этот визит ещё ни одного не было.
 Fleet carriers move, and their owners switch services on and off, so they're left out unless you include them. Planetary: ports and settlements on planets' surfaces.	Авианосцы перемещаются, а владельцы включают и выключают услуги, поэтому они не учитываются, пока вы их не включите. Планетарные: порты и поселения на поверхности планет.
@@ -423,7 +423,7 @@ Engineered in the build: stations sell the plain module, and engineers do the re
 When Spansh last had this station's outfitting list (the shipyard too, for a hull)	Когда Spansh последний раз видел оснащение этой станции (и верфь, если это корпус)
 Copy the build as the game records it, to paste into EDSY, Coriolis or Where to buy	Скопировать сборку как её пишет игра, чтобы вставить в EDSY, Coriolis или «Где купить»
 Untick what you don't need to buy. Stations sell modules plain: engineer them afterwards.	Снимите галочки с того, что покупать не нужно. Станции продают модули обычными: улучшайте их потом.
-No loadout recorded for this ship yet — fly it once and Nexus RU captures the full build.	Конфигурация этого корабля ещё не записана — полетайте на нём, и Nexus RU запишет сборку целиком.
+No loadout recorded for this ship yet — fly it once and Elite Nexus captures the full build.	Конфигурация этого корабля ещё не записана — полетайте на нём, и Nexus RU запишет сборку целиком.
 The system to search from; left empty, where you are. Press Enter to search from a system typed here.	Система, откуда искать; пусто — от текущей. Нажмите Enter, чтобы искать из введённой системы.
 Your ships appear once the game records them: the one you fly when you start the game, the others when you open a shipyard.	Корабли появятся, когда игра их запишет: тот, на котором летаете при запуске, остальные — когда откроете верфь.
 Carriers sell what their owner stocks, and they move. Those that let only the owner's friends or squadron dock are left out.	Авианосцы продают то, что завёз владелец, и они перемещаются. Те, что пускают только друзей или эскадрилью владельца, не учитываются.
@@ -471,10 +471,10 @@ Don't plan stops at a system's secondary stars, which can be far from where you 
 # --- Навигация и Бой: продолжение ---
 Plots the carrier's jumps to {} with its tritium and cargo, in the form at the top of the tab.	Планирует прыжки авианосца до {} с его тритием и грузом, по форме вверху вкладки.
 You've reached every stop. Plot a route in the galaxy map and it shows here, or plan another one above.	Вы прошли все остановки. Проложите маршрут в карте галактики — он появится здесь, или спланируйте новый выше.
-Nexus RU puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.	Nexus RU копирует следующую систему маршрута в буфер при прибытии: вставьте её в карту галактики.
+Elite Nexus puts the route's next system on your clipboard as you arrive in each system: paste it into the galaxy map.	Nexus RU копирует следующую систему маршрута в буфер при прибытии: вставьте её в карту галактики.
 Plots a route to {} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут до {} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
 Plots a route from {} to {sys} for your ship: every jump with the exact plotter, or with Neutron while your ship's loadout isn't known.	Прокладывает маршрут из {} в {sys} для вашего корабля: каждый прыжок точным планировщиком или через нейтронные, пока конфигурация корабля неизвестна.
-{next} is the last thing Nexus RU copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}	{next} — последнее, что скопировал Nexus RU: вставьте в карту галактики. Скопированное потом в другой программе здесь не видно. Нажмите, чтобы скопировать снова.{after}
+{next} is the last thing Elite Nexus copied: paste it into the galaxy map. Something copied in another program since doesn't show here. Click to copy it again.{after}	{next} — последнее, что скопировал Nexus RU: вставьте в карту галактики. Скопированное потом в другой программе здесь не видно. Нажмите, чтобы скопировать снова.{after}
 Elections	Выборы
 Reported in	Сообщено в
 Step {} of {}	Шаг {} из {}
@@ -498,8 +498,8 @@ These rules change in December 2026.	Эти правила меняются в �
 Plan the route on the Navigation page	Проложить маршрут на странице «Навигация»
 {kinds} {within} reported in {}, nearest first.	{kinds} {within} — сообщено {}, сначала ближайшие.
 Plot route: plan the route on the Navigation page	Проложить маршрут: спланируйте на странице «Навигация»
-Wars are looked up in Nexus RU's galaxy database, which couldn't be opened. Market › Database says why.	Войны ищутся в базе галактики Nexus RU, а её не удалось открыть. Причина — в «Рынок › База».
-Nexus RU finds the fights nearest to you once the game says where you are: start the game, or jump once.	Nexus RU найдёт ближайшие бои, как только игра сообщит, где вы: запустите игру или прыгните.
+Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why.	Войны ищутся в базе галактики Nexus RU, а её не удалось открыть. Причина — в «Рынок › База».
+Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once.	Nexus RU найдёт ближайшие бои, как только игра сообщит, где вы: запустите игру или прыгните.
 
 # --- Добыча и Миссии ---
 0 t	0 т
@@ -555,7 +555,7 @@ No BGS activity in this period	За этот период активности B
 No faction activity recorded here in this period.	Активности фракций за этот период здесь не записано.
 The hour (UTC) your group sees the BGS tick: Since last tick counts from it.	Час (UTC), когда ваша группа видит тик BGS: «С последнего тика» считается от него.
 Missions, bounties, bonds, trade and data sales are attributed to the factions they affect, and Powerplay merits to the system you were in.	Миссии, награды, облигации, торговля и продажа данных относятся к затронутым фракциям, а заслуги Powerplay — к системе, где вы были.
-Powerplay merits the game awarded while you were in this system. The journal doesn't say which system an award counts for, so Nexus RU places it where you were.	Заслуги Powerplay, выданные игрой, пока вы были в этой системе. Журнал не говорит, к какой системе относится награда, поэтому Nexus RU относит её к текущей.
+Powerplay merits the game awarded while you were in this system. The journal doesn't say which system an award counts for, so Elite Nexus places it where you were.	Заслуги Powerplay, выданные игрой, пока вы были в этой системе. Журнал не говорит, к какой системе относится награда, поэтому Nexus RU относит её к текущей.
 Each system below shows the merits you earned there. The journal doesn't say which system a merit award counts for, so it's placed in the system you were in when the game awarded it.	Для каждой системы ниже — заслуги, заработанные там. Журнал не говорит, к какой системе относится награда, поэтому она относится к системе, где вы были в момент выдачи.
 Context	Контекст
 Devices	Устройства
@@ -612,12 +612,12 @@ Search every line	Искать во всех строках
 No journals read yet	Журналы ещё не прочитаны
 Nothing in or out yet	Пока ничего не приходило и не уходило
 Click an event for all it says: every field the game wrote, as JSON.	Нажмите на событие, чтобы увидеть всё: каждое поле, записанное игрой, в JSON.
-Each time you dock shows here, and those in your journals once Nexus RU has read them.	Каждая стыковка появится здесь, а из журналов — когда Nexus RU их прочитает.
+Each time you dock shows here, and those in your journals once Elite Nexus has read them.	Каждая стыковка появится здесь, а из журналов — когда Nexus RU их прочитает.
 Only events of one kind, by the journal's own name; beside each, how many your journals hold	Только события одного типа, по имени из журнала; рядом — сколько их в ваших журналах
-Each jump shows here as you make it, and those in your journals once Nexus RU has read them.	Каждый прыжок появится здесь сразу, а из журналов — когда Nexus RU их прочитает.
-Credits you earn and spend show here, and those in your journals once Nexus RU has read them.	Заработанные и потраченные кредиты появятся здесь, а из журналов — когда Nexus RU их прочитает.
-Every event shows here once Nexus RU has read your journal folder (Settings › Journal folder).	Все события появятся здесь, когда Nexus RU прочитает папку журналов («Настройки › Папка журналов»).
-What happens in the game shows here as you play, and from your journals once Nexus RU has read them.	Что происходит в игре, появится здесь по ходу, а из журналов — когда Nexus RU их прочитает.
+Each jump shows here as you make it, and those in your journals once Elite Nexus has read them.	Каждый прыжок появится здесь сразу, а из журналов — когда Nexus RU их прочитает.
+Credits you earn and spend show here, and those in your journals once Elite Nexus has read them.	Заработанные и потраченные кредиты появятся здесь, а из журналов — когда Nexus RU их прочитает.
+Every event shows here once Elite Nexus has read your journal folder (Settings › Journal folder).	Все события появятся здесь, когда Nexus RU прочитает папку журналов («Настройки › Папка журналов»).
+What happens in the game shows here as you play, and from your journals once Elite Nexus has read them.	Что происходит в игре, появится здесь по ходу, а из журналов — когда Nexus RU их прочитает.
 Finds the words anywhere in an event's line, in every journal file: a system, a station, a commander, a material. Press Search or Enter; reading every file can take a moment.	Ищет слова в любом месте строки события во всех файлах журналов: систему, станцию, командира, материал. Нажмите «Поиск» или Enter; чтение всех файлов может занять время.
 
 # --- Аккаунты и HUD ---
@@ -647,7 +647,7 @@ Your profile is sent when sync starts, then updated live as you play.	Профи
 Asks Inara who this key belongs to (counts towards its limit of about 2 requests a minute)	Спрашивает Inara, чей это ключ (учитывается в лимите около 2 запросов в минуту)
 The same data EDMC and EDDiscovery send. It keeps Inara, Spansh, EDSM and everyone else up to date.	Те же данные, что отправляют EDMC и EDDiscovery. Держит Inara, Spansh, EDSM и остальных в курсе.
 Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже.
-Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Nexus RU is running.	Всё выключено, пока вы не включите; ключи {}, а история никогда не загружается: только то, что происходит при работающем Nexus RU.
+Everything is off until you switch it on, keys are {}, and history is never uploaded: only what happens while Elite Nexus is running.	Всё выключено, пока вы не включите; ключи {}, а история никогда не загружается: только то, что происходит при работающем Nexus RU.
 Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Нужен client ID, одобренный Frontier для этого приложения (зона разработчика на user.frontierstore.net). Журнал уже покрывает почти всё.
 Use it	Использовать
 {ly} ly	{ly} св. лет
@@ -668,7 +668,7 @@ What this setting changes, and what it can't	Что меняет эта наст
 Your theme then colours only the HUD's orange.	Тогда тема окрашивает только оранжевый HUD.
 The three <Matrix…> lines commanders share on forums	Три строки <Matrix…>, которыми делятся на форумах
 Pick a theme or adjust the colours, then apply them here.	Выберите тему или настройте цвета и примените их здесь.
-Your file as it was before Nexus RU first changed it is kept next to it.	Ваш файл до первого изменения Nexus RU сохранён рядом.
+Your file as it was before Elite Nexus first changed it is kept next to it.	Ваш файл до первого изменения Nexus RU сохранён рядом.
 Each row says where one colour of the standard HUD goes: how much of it is shown as red, green and blue.	Каждая строка говорит, куда идёт один цвет стандартного HUD: сколько его показывается как красный, зелёный и синий.
 An impression, not a screenshot: the game draws its HUD with glow and transparency, and Odyssey renders some colours (reds especially) a little differently.	Впечатление, а не скриншот: игра рисует HUD со свечением и прозрачностью, а Odyssey передаёт некоторые цвета (особенно красные) немного иначе.
 
@@ -807,7 +807,7 @@ Game's screenshots	Скриншоты игры
 {} Reload journals	{} Перечитать журналы
 Alerts in XSOverlay	Оповещения в XSOverlay
 Speak from priority	Озвучивать с приоритета
-Support Nexus RU	Поддержать Nexus RU
+Support Elite Nexus	Поддержать Nexus RU
 Custom journal folder	Своя папка журналов
 Show the PNG's folder	Открыть папку PNG
 Text and controls size	Размер текста и элементов
@@ -818,13 +818,13 @@ Visible over every window	Виден поверх всех окон
 
 # --- Настройки: пояснения ---
 Run this once in a terminal.	Выполните это один раз в терминале.
-Let AI agents read Nexus RU	Разрешить ИИ-агентам читать Nexus RU
+Let AI agents read Elite Nexus	Разрешить ИИ-агентам читать Nexus RU
 Empty: next to the game's BMPs.	Пусто: рядом с BMP игры.
 Where you dragged it is forgotten	Куда вы его перетащили, забывается
 Back to the top of the game's screen	Обратно наверх экрана игры
 Looking for journals in that folder…	Ищу журналы в этой папке…
-Restart Nexus RU for this to take effect.	Перезапустите Nexus RU, чтобы это применилось.
-Empty: Nexus RU finds the folder by itself.	Пусто: Nexus RU найдёт папку сам.
+Restart Elite Nexus for this to take effect.	Перезапустите Nexus RU, чтобы это применилось.
+Empty: Elite Nexus finds the folder by itself.	Пусто: Nexus RU найдёт папку сам.
 Reads every journal again, from the folder set here	Перечитывает все журналы из указанной здесь папки
 SAPI also has the voices other programs install for it.	В SAPI есть и голоса, которые ставят другие программы.
 Text-to-speech for jumps, scans, missions and price alerts.	Озвучка прыжков, сканов, миссий и оповещений о ценах.
@@ -846,12 +846,12 @@ An opaque panel of fixed size that never hides, with larger text, to mirror into
 Clicks go through to the game, which keeps the focus. Unlock it to drag it elsewhere; a click on it then opens its page here.	Щелчки проходят в игру, которая сохраняет фокус. Разблокируйте, чтобы перетащить; тогда щелчок по нему открывает его страницу здесь.
 Closer than this to a planet with biology left to analyse, Exobiology opens instead of Exploration, until you climb a tenth higher.	Ближе этого к планете с непроанализированной биологией открывается «Экзобиология» вместо «Исследования», пока не подниметесь на десятую выше.
 Important alerts also appear as XSOverlay notifications in your headset. They're sent only to XSOverlay on this computer (port 42069).	Важные оповещения также показываются в XSOverlay в шлеме. Они отправляются только XSOverlay на этом компьютере (порт 42069).
-Off, it shows only while Elite Dangerous or Nexus RU is the window in front. Wayland and macOS don't say which window that is, so there it always shows.	Выключено — показывается, только когда впереди окно Elite Dangerous или Nexus RU. Wayland и macOS не сообщают, какое окно впереди, поэтому там он виден всегда.
+Off, it shows only while Elite Dangerous or Elite Nexus is the window in front. Wayland and macOS don't say which window that is, so there it always shows.	Выключено — показывается, только когда впереди окно Elite Dangerous или Nexus RU. Wayland и macOS не сообщают, какое окно впереди, поэтому там он виден всегда.
 A small black island at the top of the game's screen: it says what's going on in a word or two, opens up for the moments that need you and fades away when nothing does.	Небольшой чёрный островок вверху экрана игры: говорит, что происходит, парой слов, раскрывается в моменты, когда нужен, и исчезает, когда нечего сказать.
-Only screenshots taken while Nexus RU is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png.	Как PNG сохраняются только скриншоты, сделанные при работающем Nexus RU; уже лежащие в папке остаются как есть. Имя PNG — как «Sol (Earth) 2026-11-04 14-32-05.png».
+Only screenshots taken while Elite Nexus is running are saved as PNG; the ones already in the folder stay as they are. A PNG is named like Sol (Earth) 2026-11-04 14-32-05.png.	Как PNG сохраняются только скриншоты, сделанные при работающем Nexus RU; уже лежащие в папке остаются как есть. Имя PNG — как «Sol (Earth) 2026-11-04 14-32-05.png».
 Exploration while you fly a system, Exobiology near a planet with life, Navigation in the galaxy map or when a jump charges or the system is done. Only while you're on one of those pages.	«Исследование», пока летите по системе; «Экзобиология» рядом с планетой с жизнью; «Навигация» в карте галактики или когда заряжается прыжок либо система завершена. Только когда вы на одной из этих страниц.
-The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Nexus RU saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.	Игра сохраняет каждый скриншот (F10 или Alt+F10 в высоком разрешении) как несжатый BMP на несколько мегабайт. Nexus RU сохраняет каждый новый ещё и как PNG, все пиксели сохранены, имя — по системе, ближайшему телу и времени.
-Nexus RU is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Nexus RU (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Nexus RU is an unofficial community tool.	Nexus RU — свободное ПО под GNU GPL версии 3 или новее, без гарантий. Изменённая версия обязана это указывать и не может выдаваться за Nexus RU (LICENSE-ADDITIONAL-TERMS.md). Исходники: github.com/uruskan/EliteNexus. Elite Dangerous — торговая марка Frontier Developments plc; Nexus RU — неофициальный инструмент сообщества.
+The game saves each screenshot (F10, or Alt+F10 at high resolution) as an uncompressed BMP of several megabytes. Elite Nexus saves each new one again as a PNG, every pixel kept, named after the system, the nearest body and the time.	Игра сохраняет каждый скриншот (F10 или Alt+F10 в высоком разрешении) как несжатый BMP на несколько мегабайт. Nexus RU сохраняет каждый новый ещё и как PNG, все пиксели сохранены, имя — по системе, ближайшему телу и времени.
+Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool.	Nexus RU — свободное ПО под GNU GPL версии 3 или новее, без гарантий. Изменённая версия обязана это указывать и не может выдаваться за Nexus RU (LICENSE-ADDITIONAL-TERMS.md). Исходники: github.com/uruskan/EliteNexus. Elite Dangerous — торговая марка Frontier Developments plc; Nexus RU — неофициальный инструмент сообщества.
 
 # --- Исследование ---
 From	От
@@ -945,7 +945,7 @@ It fills in once you arrive in a system and scan it.	Заполнится, ко�
 Which planets to list, by what's on record about them	Какие планеты показывать, по записям о них
 Organic data is lost if you die. Sell it at Vista Genomics.	Органические данные теряются при смерти. Продавайте их в Vista Genomics.
 Nothing within {asked} ly, so the search was widened to {} ly.	В радиусе {asked} св. лет ничего, поэтому поиск расширен до {} св. лет.
-Sample positions are only recorded while Nexus RU is running.	Позиции образцов записываются только при работающем Nexus RU.
+Sample positions are only recorded while Elite Nexus is running.	Позиции образцов записываются только при работающем Nexus RU.
 A route through the best of these, nearest first, on the Navigation page	Маршрут по лучшим из них, сначала ближние, на странице «Навигация»
 FSS-scan the system; bodies with life appear here, DSS-map them to reveal the genera.	Просканируйте систему FSS; тела с жизнью появятся здесь, нанесите их DSS, чтобы увидеть роды.
 Systems within {} ly with planets where commanders logged species, in the order to fly them.	Системы в радиусе {} св. лет с планетами, где командиры записали виды, в порядке полёта.
@@ -1005,16 +1005,16 @@ Try again	Попробовать снова
 Download {}	Скачать {}
 Release page {}	Страница выпуска {}
 Check for updates	Проверить обновления
-Nexus RU {} is out.	Вышла версия Nexus RU {}.
+Elite Nexus {} is out.	Вышла версия Nexus RU {}.
 Show the update banner	Показывать баннер обновления
 The update didn't work.	Обновление не удалось.
-Downloading Nexus RU {}…	Скачиваю Nexus RU {}…
-Updated to Nexus RU {cur}.	Обновлено до Nexus RU {cur}.
-Nexus RU {version} is ready.	Nexus RU {version} готов.
+Downloading Elite Nexus {}…	Скачиваю Nexus RU {}…
+Updated to Elite Nexus {cur}.	Обновлено до Nexus RU {cur}.
+Elite Nexus {version} is ready.	Nexus RU {version} готов.
 Close: it shows again at the next start	Закройте: он появится снова при следующем запуске
 From {from}. Your settings and data are as they were.	Из {from}. Настройки и данные остались прежними.
 No banner for this version; a newer one shows again. Settings › About can still update to it.	Для этой версии баннера нет; более новая появится снова. Обновиться всё равно можно в «Настройки › О программе».
-A minute after start and every 12 hours, Nexus RU asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click.	Через минуту после запуска и каждые 12 часов Nexus RU спрашивает у GitHub, какая версия новее: это загрузка, как открыть страницу выпуска. Ничего о вас, командире или игре не отправляется. Обновление всегда требует нажатия.
+A minute after start and every 12 hours, Elite Nexus asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click.	Через минуту после запуска и каждые 12 часов Nexus RU спрашивает у GitHub, какая версия новее: это загрузка, как открыть страницу выпуска. Ничего о вас, командире или игре не отправляется. Обновление всегда требует нажатия.
 
 Counting all your journals (first activity {})	Считаем по всем журналам (первая активность {})
 Counting all your journals	Считаем по всем журналам
@@ -1071,16 +1071,16 @@ Search Where to buy for stations that sell it	Искать в «Где купи�
 No other modules yet: open a slot and pick one.	Других модулей пока нет: откройте слот и выберите.
 Open this build in EDSY or Coriolis, or copy it	Открыть сборку в EDSY или Coriolis либо скопировать
 {} Saving replaces your saved build “{}”.	{} Сохранение заменит вашу сохранённую сборку «{}».
-This version of Nexus RU has no figures for that hull.	В этой версии Nexus RU нет данных для этого корпуса.
+This version of Elite Nexus has no figures for that hull.	В этой версии Nexus RU нет данных для этого корпуса.
 Find the nearest stations that sell the module in this slot	Найти ближайшие станции, где продаётся модуль из этого слота
 newer than this version's data, so their mass, power and the rest aren't counted.	новее данных этой версии, поэтому их масса, мощность и остальное не учитываются.
 Your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships	Ваш корабль как есть, корпус как продаёт верфь, сохранённая сборка или другой ваш корабль
 How far through the grade's range its rolls get: 100 % is a full roll, the most the grade gives	Насколько прокрутки проходят диапазон уровня: 100 % — полная прокрутка, максимум уровня
 Keep this build on this computer, with the engineering planned for it, to open, compare or share later	Сохранить сборку на этом компьютере вместе с запланированной инженерией, чтобы открыть, сравнить или поделиться позже
-Saved on this computer, in Nexus RU's data folder (builds.json), with the engineering planned for each.	Сохранено на этом компьютере, в папке данных Nexus RU (builds.json), с запланированной инженерией для каждой.
+Saved on this computer, in Elite Nexus's data folder (builds.json), with the engineering planned for each.	Сохранено на этом компьютере, в папке данных Nexus RU (builds.json), с запланированной инженерией для каждой.
 Green where this plan does better, red where it does worse. Both at the same pips, cargo, fuel and discount.	Зелёным — где план лучше, красным — где хуже. Оба при одинаковых пипсах, грузе, топливе и скидке.
 Put the plan beside your ship as it is, the hull as a shipyard sells it, a saved build or another of your ships.	Поставить план рядом с вашим кораблём как есть, корпусом с верфи, сохранённой сборкой или другим вашим кораблём.
-This module is newer than the figures in this version of Nexus RU: its mass, power and the rest aren't counted.	Этот модуль новее данных этой версии Nexus RU: его масса, мощность и остальное не учитываются.
+This module is newer than the figures in this version of Elite Nexus: its mass, power and the rest aren't counted.	Этот модуль новее данных этой версии Nexus RU: его масса, мощность и остальное не учитываются.
 Engineered, as the game reported it: the figures use its engineered values. A different module here would be plain.	Улучшен, как сообщила игра: данные берут его улучшенные значения. Другой модуль здесь был бы обычным.
 With the engineering on its modules, and the engineering planned here at the rolls you set, as the game writes engineering.	С инженерией на модулях и с запланированной здесь инженерией при заданных прокрутках, как её пишет игра.
 Find the nearest stations that sell what you'd buy for this build: what you don't have already, on a ship of yours of this type or in your storage	Найти ближайшие станции, где продаётся нужное для этой сборки: то, чего у вас нет — на вашем корабле этого типа или в хранилище
@@ -1112,7 +1112,7 @@ Up to 1,000 ly, as Spansh's own planners.	До 1 000 св. лет, как у с�
 Its surveyed locations listed most: {line}	Больше всего дали его обследованные места: {line}
 The survey read no locations on its ground	Обследование не прочитало мест на его грунте
 None of the {} locations read on {} listed it.	Ни одно из {} мест, прочитанных на {}, его не показало.
-Jump or relog and Nexus RU reads it from the journal.	Прыгните или перезайдите — и Nexus RU прочитает это из журнала.
+Jump or relog and Elite Nexus reads it from the journal.	Прыгните или перезайдите — и Nexus RU прочитает это из журнала.
 None of the {} locations read on its ground listed {material}	Ни одно из {} мест на его грунте не дало {material}
 Bodies with no class on record: your journal has no scan of them	Тела без класса в записях: в журнале нет их сканов
 When a commander's scan last reported this body's signals to Spansh	Когда скан командира последний раз сообщал сигналы этого тела в Spansh
@@ -1146,7 +1146,7 @@ Cockpit-light dimmer	Затемнение света кокпита
 Dim the cockpit lights	Затемнять свет кокпита
 {} Download and install	{} Скачать и установить
 Deleting the capture files…	Удаляю файлы захвата…
-{} Let Nexus RU manage it	{} Пусть Nexus RU управляет
+{} Let Elite Nexus manage it	{} Пусть Nexus RU управляет
 Downloading and checking 3Dmigoto…	Скачиваю и проверяю 3Dmigoto…
 0 % switches the cockpit lights off.	0 % выключает свет кокпита.
 The dimmer is off while calibrating.	На время калибровки затемнение отключено.
@@ -1157,12 +1157,12 @@ The test version you put in by hand is installed.	Установлена тес�
 Stop calibrating; the previous fixes (if any) come back	Прекратить калибровку; прежние исправления (если были) вернутся
 Capture files from the setup are still in the game folder ({}).	Файлы захвата от настройки всё ещё в папке игры ({}).
 calibrating starts with its next start, so quit it after installing.	калибровка начнётся при следующем запуске, поэтому выйдите из игры после установки.
-For one game session the game records the shaders it loads; Nexus RU then finds the ones it needs	За один сеанс игра записывает загружаемые шейдеры; затем Nexus RU находит нужные
+For one game session the game records the shaders it loads; Elite Nexus then finds the ones it needs	За один сеанс игра записывает загружаемые шейдеры; затем Nexus RU находит нужные
 Lights closer to your eyes than this are dimmed. About 5 m covers most cockpits; big ships need more.	Свет ближе этого к глазам затемняется. Около 5 м покрывает большинство кокпитов; большим кораблям нужно больше.
-Nexus RU leaves it alone: two mods can't share the game's d3d11.dll. To use Nexus RU's dimmer instead, remove that mod first.	Nexus RU его не трогает: два мода не могут делить d3d11.dll игры. Чтобы использовать затемнение Nexus RU, сначала уберите тот мод.
+Elite Nexus leaves it alone: two mods can't share the game's d3d11.dll. To use Elite Nexus's dimmer instead, remove that mod first.	Nexus RU его не трогает: два мода не могут делить d3d11.dll игры. Чтобы использовать затемнение Nexus RU, сначала уберите тот мод.
 Dims your cockpit's own lights (lamps, panel glow, indicator lights) and nothing else: stations, carriers, planets and the HUD stay as they are.	Затемняет только свет вашего кокпита (лампы, свечение панелей, индикаторы), и ничего больше: станции, авианосцы, планеты и HUD остаются как есть.
-Let Nexus RU manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded.	Пусть Nexus RU управляет: он заменяет тестовую копию шейдера игры калиброванным исправлением, сохраняет настройки и может убрать его снова. Ничего не скачивается.
-The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Nexus RU can't keep a key from the game: the game gets every press too. It never changes your controls.	Клавиши работают, когда окно игры впереди, без Shift, Ctrl и Alt; установленное действует до закрытия игры. Nexus RU не может отнять клавишу у игры: игра получает каждое нажатие. Ваши привязки он не меняет.
+Let Elite Nexus manage it: it replaces the test's copy of the game's shader with a calibrated fix, keeps your settings and can remove it again. Nothing is downloaded.	Пусть Nexus RU управляет: он заменяет тестовую копию шейдера игры калиброванным исправлением, сохраняет настройки и может убрать его снова. Ничего не скачивается.
+The keys work while the game window is in front, without Shift, Ctrl or Alt held; what they set lasts until the game closes. Elite Nexus can't keep a key from the game: the game gets every press too. It never changes your controls.	Клавиши работают, когда окно игры впереди, без Shift, Ctrl и Alt; установленное действует до закрытия игры. Nexus RU не может отнять клавишу у игры: игра получает каждое нажатие. Ваши привязки он не меняет.
 
 # --- HUD: темы ---
 HUD colours	Цвета HUD
@@ -1191,7 +1191,7 @@ Go to Cockpit lights	Перейти к свету кокпита
 Let's fly	Полетели
 And your carrier	И ваш авианосец
 Speak important alerts	Озвучивать важные оповещения
-Welcome to Nexus RU	Добро пожаловать в Nexus RU
+Welcome to Elite Nexus	Добро пожаловать в Nexus RU
 {} Connect EDSM or Inara	{} Подключить EDSM или Inara
 A few choices to start with	Несколько настроек для начала
 Copy the next system after each jump	Копировать следующую систему после каждого прыжка
@@ -1200,7 +1200,7 @@ Paste it straight into the galaxy map.	Вставьте прямо в карту
 No commander found in the journal folder yet.	В папке журналов командир ещё не найден.
 Fresh prices from every commander, in real time.	Свежие цены от всех командиров, в реальном времени.
 High-value bodies, sample spacing, fuel, interdictions…	Ценные тела, дистанции образцов, топливо, перехваты…
-Start the game and Nexus RU picks everything up live.	Запустите игру — и Nexus RU подхватит всё вживую.
+Start the game and Elite Nexus picks everything up live.	Запустите игру — и Nexus RU подхватит всё вживую.
 You can change any of this later in Settings and Accounts & sync.	Всё это можно изменить позже в «Настройках» и «Аккаунтах и синхронизации».
 Shared scans	Общие сканы
 All {} traders	Все торговцы: {}
@@ -1209,7 +1209,7 @@ Where to get {}	Где взять {}
 The Market page's list of them	Список на странице «Рынок»
 Every market that sells it, on the Market page	Все рынки, где это продаётся, на странице «Рынок»
 Every ring with hotspots for it, on the Market page	Все кольца с горячими точками, на странице «Рынок»
-{} Nexus RU has no list of where each material drops.	{} У Nexus RU нет списка, где выпадает каждый материал.
+{} Elite Nexus has no list of where each material drops.	{} У Nexus RU нет списка, где выпадает каждый материал.
 Not here	Здесь нет
 Glare from lights	Блики от света
 Standard ACES curve	Стандартная кривая ACES
@@ -1348,7 +1348,7 @@ First discovery	Первое открытие
 Then {system}, {}	Затем {system}, {}
 Colony range {r} m	Радиус колонии {r} м
 Nearest sample {d} m away	Ближайший образец в {d} м
-Positions are recorded while Nexus RU runs	Позиции записываются, пока работает Nexus RU
+Positions are recorded while Elite Nexus runs	Позиции записываются, пока работает Nexus RU
 In	Приход
 Out	Расход
 More	Больше
@@ -1383,7 +1383,7 @@ in stock	в наличии
 # --- Аккаунты: пауза отправки ---
 Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later, so your EDSM flight log has a gap for that time.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже, поэтому в журнале полётов EDSM за это время будет пробел.
 Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later; when you resume, your profile is brought up to date as it is then.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже; при возобновлении профиль приводится к состоянию на тот момент.
-Inara accepts uploads only from apps it has approved by name; it approved "Nexus RU" in October 2026. Updates go in batches at least 35 seconds apart, within Inara's limit of about two requests a minute.	Inara принимает загрузки только от приложений, одобренных по имени; «Nexus RU» одобрен в октябре 2026. Обновления идут пакетами с интервалом не менее 35 секунд, в пределах лимита Inara около двух запросов в минуту.
+Inara accepts uploads only from apps it has approved by name; it approved "Elite Nexus" in October 2026. Updates go in batches at least 35 seconds apart, within Inara's limit of about two requests a minute.	Inara принимает загрузки только от приложений, одобренных по имени; «Nexus RU» одобрен в октябре 2026. Обновления идут пакетами с интервалом не менее 35 секунд, в пределах лимита Inara около двух запросов в минуту.
 Send nothing until you resume (also in the toolbar). What happens while paused is dropped, not sent later. Prices are only sent when you undock, so pausing while docked keeps a market you just found to yourself.	Ничего не отправляется до возобновления (кнопка есть и на панели). Происходящее на паузе отбрасывается, а не отправляется позже. Цены отправляются только при отходе от станции, поэтому пауза на стоянке оставляет найденный рынок при вас.
 
 # --- Аккаунты: состояния и метки ---
@@ -1418,7 +1418,7 @@ Keep hostile red, friendly green and shield blue	Сохранять красны
 Your theme. Right-click to delete it.	Ваша тема. Правый щелчок — удалить.
 Name this theme	Назовите тему
 
-Needs Nexus RU's graphics hook, which the Cockpit lights tab installs. Its dimmer can be switched off there if you only want this.	Нужен графический хук Nexus RU, который ставится на вкладке «Свет кокпита». Там можно отключить затемнение, если нужно только это.
+Needs Elite Nexus's graphics hook, which the Cockpit lights tab installs. Its dimmer can be switched off there if you only want this.	Нужен графический хук Nexus RU, который ставится на вкладке «Свет кокпита». Там можно отключить затемнение, если нужно только это.
 
 # --- HUD: текст с кавычками ---
 {} Delete "{}"	{} Удалить «{}»
@@ -1434,7 +1434,7 @@ Friendly green	Зелёный «дружественный»
 Highlight blue	Синий «выделение»
 White	Белый
 The HUD's orange, and every other colour the matrix moves with it.	Оранжевый HUD и все остальные цвета, которые двигаются вместе с ним.
-Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. "Keep hostile red, friendly green and shield blue" changes that, with Nexus RU's graphics hook.	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. Это меняет «Сохранять красный враждебный, зелёный дружественный и синий щит» вместе с графическим хуком Nexus RU.
+Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. "Keep hostile red, friendly green and shield blue" changes that, with Elite Nexus's graphics hook.	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. Это меняет «Сохранять красный враждебный, зелёный дружественный и синий щит» вместе с графическим хуком Nexus RU.
 
 # --- Блики и засветка ---
 Bloom, in the game's Graphics options, sets how much bright lights glow; Off removes that glow altogether.	Bloom в настройках графики игры задаёт, насколько ярко светятся огни; «Выкл.» убирает свечение совсем.
@@ -1459,10 +1459,10 @@ These are the game's own tone-mapping values (HDRNode_Reference). Frontier doesn
 The game's own values are read from {p}.	Собственные значения игры читаются из {p}.
 
 # --- Свет кокпита: пояснения ---
-The game has no setting for its cockpit lights. 3Dmigoto, a Direct3D 11 hook that sits next to the game, lets Nexus RU change one step of how the game lights the cockpit: lights within the reach of your eyes keep only part of their light.	У игры нет настройки для света кокпита. 3Dmigoto — хук Direct3D 11, который ставится рядом с игрой, — позволяет Nexus RU изменить один шаг того, как игра освещает кокпит: свет в пределах досягаемости ваших глаз сохраняет лишь часть яркости.
+The game has no setting for its cockpit lights. 3Dmigoto, a Direct3D 11 hook that sits next to the game, lets Elite Nexus change one step of how the game lights the cockpit: lights within the reach of your eyes keep only part of their light.	У игры нет настройки для света кокпита. 3Dmigoto — хук Direct3D 11, который ставится рядом с игрой, — позволяет Nexus RU изменить один шаг того, как игра освещает кокпит: свет в пределах досягаемости ваших глаз сохраняет лишь часть яркости.
 Only the cockpit's own lights change. Stations, carriers, planets, the HUD and everything else stay exactly as the game draws them.	Меняется только свет самого кокпита. Станции, авианосцы, планеты, HUD и всё остальное остаются точно такими, как рисует игра.
-Calibration: for one session the game records the shaders it loads; Nexus RU finds the light shader among them by what its code looks like and keeps a fix for exactly that shader, by its fingerprint. In the game, 3Dmigoto only swaps that one shader: every other shader, including ones the game adds later (new ships, new carriers), is left alone.	Калибровка: за один сеанс игра записывает загружаемые шейдеры; Nexus RU находит среди них шейдер света по виду его кода и хранит исправление именно для него, по отпечатку. В игре 3Dmigoto подменяет только этот шейдер: все остальные, включая добавленные игрой позже (новые корабли, новые авианосцы), не трогаются.
-After a game update that changes the light shader, the fingerprint no longer matches: the dimmer simply stays off until you calibrate again, and Nexus RU tells you when the game has been updated. The game is never affected.	После обновления игры, меняющего шейдер света, отпечаток перестаёт совпадать: затемнение просто не работает, пока вы не откалибруете снова, и Nexus RU сообщает, что игра обновилась. Сама игра не затрагивается.
+Calibration: for one session the game records the shaders it loads; Elite Nexus finds the light shader among them by what its code looks like and keeps a fix for exactly that shader, by its fingerprint. In the game, 3Dmigoto only swaps that one shader: every other shader, including ones the game adds later (new ships, new carriers), is left alone.	Калибровка: за один сеанс игра записывает загружаемые шейдеры; Nexus RU находит среди них шейдер света по виду его кода и хранит исправление именно для него, по отпечатку. В игре 3Dmigoto подменяет только этот шейдер: все остальные, включая добавленные игрой позже (новые корабли, новые авианосцы), не трогаются.
+After a game update that changes the light shader, the fingerprint no longer matches: the dimmer simply stays off until you calibrate again, and Elite Nexus tells you when the game has been updated. The game is never affected.	После обновления игры, меняющего шейдер света, отпечаток перестаёт совпадать: затемнение просто не работает, пока вы не откалибруете снова, и Nexus RU сообщает, что игра обновилась. Сама игра не затрагивается.
 The fixes are made on your PC from your game and never leave it.	Исправления делаются на вашем компьютере из вашей игры и никуда не уходят.
 Settings saved here apply the next time the game starts; F9, F7 and F8 change them while you play, and the game gets those presses too.	Сохранённые здесь настройки применятся при следующем запуске игры; F9, F7 и F8 меняют их во время игры, и игра тоже получает эти нажатия.
 The same install is the graphics hook HUD colours needs to keep hostile red, friendly green and shield blue out of a theme. If you only want that, switch the dimmer off here.	Эта же установка — графический хук, нужный цветам HUD, чтобы красный «враждебный», зелёный «дружественный» и синий «щит» оставались вне темы. Если нужно только это, отключите затемнение здесь.
@@ -1474,9 +1474,9 @@ Brightness	Яркость
 Saturation	Насыщенность
 Not calibrated yet:	Ещё не откалибровано:
 Glare and exposure: how bright lights glare and how the picture is exposed, in the same file as these colours.	Блики и засветка: насколько ярко блестят огни и как экспонируется картинка — в том же файле, что и эти цвета.
-Cockpit lights: the game has no setting for them, so the Cockpit lights tab dims them with Nexus RU's own dimmer.	Свет кокпита: у игры нет для него настройки, поэтому вкладка «Свет кокпита» приглушает его собственным затемнением Nexus RU.
+Cockpit lights: the game has no setting for them, so the Cockpit lights tab dims them with Elite Nexus's own dimmer.	Свет кокпита: у игры нет для него настройки, поэтому вкладка «Свет кокпита» приглушает его собственным затемнением Nexus RU.
 until the Cockpit lights tab has calibrated the graphics hook, the game has no HUD fix to load and your theme still colours every HUD colour.	пока вкладка «Свет кокпита» не откалибрует графический хук, игре нечего загружать для HUD, и ваша тема по-прежнему окрашивает все цвета HUD.
-Colours for single HUD elements: the game's setting can't do them. Nexus RU's graphics hook can keep hostile red, friendly green and shield blue out of a theme (the switch under In the game), but can't yet give one element, such as the scanner, a colour of its own.	Цвета отдельных элементов HUD: настройка игры так не умеет. Графический хук Nexus RU может оставить красный «враждебный», зелёный «дружественный» и синий «щит» вне темы (переключатель в «В игре»), но пока не может дать отдельному элементу, например сканеру, свой цвет.
+Colours for single HUD elements: the game's setting can't do them. Elite Nexus's graphics hook can keep hostile red, friendly green and shield blue out of a theme (the switch under In the game), but can't yet give one element, such as the scanner, a colour of its own.	Цвета отдельных элементов HUD: настройка игры так не умеет. Графический хук Nexus RU может оставить красный «враждебный», зелёный «дружественный» и синий «щит» вне темы (переключатель в «В игре»), но пока не может дать отдельному элементу, например сканеру, свой цвет.
 
 # --- Свет кокпита: состояния ---
 {key} is also {game},	{key} также {game},
@@ -1488,8 +1488,8 @@ which isn't among its controls: pressing it does both.	которого нет �
 3Dmigoto's d3d11.dll isn't in the game folder (renamed or deleted),	d3d11.dll от 3Dmigoto нет в папке игры (переименован или удалён),
 Couldn't check these keys against the control presets the game uses ({e}).	Не удалось сверить эти клавиши с пресетами управления игры ({e}).
 Pressing it does both, so give the game's action another key (Options › Controls in the game).	Нажатие сработает дважды, так что задайте действию игры другую клавишу («Параметры › Управление» в игре).
-the dimmer (and the HUD colour protection) stay off until Nexus RU has found your game's shaders.	затемнение (и защита цветов HUD) не работают, пока Nexus RU не найдёт шейдеры вашей игры.
-This install still uses the patterns of Nexus RU 0.3.0, which the game runs on every shader it loads.	Эта установка всё ещё использует шаблоны Nexus RU 0.3.0, которые игра применяет к каждому загружаемому шейдеру.
+the dimmer (and the HUD colour protection) stay off until Elite Nexus has found your game's shaders.	затемнение (и защита цветов HUD) не работают, пока Nexus RU не найдёт шейдеры вашей игры.
+This install still uses the patterns of Elite Nexus 0.3.0, which the game runs on every shader it loads.	Эта установка всё ещё использует шаблоны Nexus RU 0.3.0, которые игра применяет к каждому загружаемому шейдеру.
 If the update changed the light shader, the dimmer is off until you calibrate again; the game itself is fine either way.	Если обновление изменило шейдер света, затемнение не работает, пока вы не откалибруете снова; с самой игрой всё в порядке в любом случае.
 They crash the game when it loads the newer fleet carriers. The update replaces them with fixes for exactly the shaders the dimmer needs, found in one calibration.	Они роняют игру при загрузке новых авианосцев. Обновление заменяет их исправлениями именно для шейдеров, нужных затемнению, найденными за одну калибровку.
 the light kept was on F10, the game's screenshot key, so every screenshot changed it too. Save to move the keys to {}: F7 steps the light kept, F8 the reach, F9 switches it on and off.	сохраняемый свет был на F10, клавише скриншота игры, поэтому каждый скриншот его менял. «Сохранить» перенесёт клавиши на {}: F7 меняет сохраняемый свет, F8 — дальность, F9 включает и выключает.
@@ -1514,7 +1514,7 @@ Nav beacon	Навигационный маяк
 Pending	Ожидается
 
 {}  Route	{}  Маршрут
-Nexus RU has only the factions' states for this system (a report stored by an earlier version, a Spansh dump, or a sender that left the game's list of conflicts out): which factions are at war is known, not the days each has won or what's at stake. The next report from someone there fills it in.	Nexus RU знает о этой системе только состояния фракций (отчёт старой версии, выгрузка Spansh или отправитель без списка конфликтов игры): известно, какие фракции воюют, но не сколько дней каждая выиграла и что на кону. Следующий отчёт оттуда заполнит это.
+Elite Nexus has only the factions' states for this system (a report stored by an earlier version, a Spansh dump, or a sender that left the game's list of conflicts out): which factions are at war is known, not the days each has won or what's at stake. The next report from someone there fills it in.	Nexus RU знает о этой системе только состояния фракций (отчёт старой версии, выгрузка Spansh или отправитель без списка конфликтов игры): известно, какие фракции воюют, но не сколько дней каждая выиграла и что на кону. Следующий отчёт оттуда заполнит это.
 
 Low security	Низкая безопасность
 War	Война
@@ -2098,7 +2098,7 @@ On foot	Пешком
 General	Общие
 Custom	Пользовательские
 Actions bound	Привязок задано
-Nexus RU only reads your bindings: it never changes them. Change them in the game (Options › Controls).	Nexus RU только читает привязки и никогда их не меняет. Меняйте их в игре («Параметры» › «Управление»).
+Elite Nexus only reads your bindings: it never changes them. Change them in the game (Options › Controls).	Nexus RU только читает привязки и никогда их не меняет. Меняйте их в игре («Параметры» › «Управление»).
 Target Ahead	Цель впереди
 Next Target	Следующая цель
 Previous Target	Предыдущая цель
@@ -2387,14 +2387,14 @@ Price history points	Точки истории цен
 Size on disk	Размер на диске
 Newest market report	Последний отчёт рынка
 Live feed (EDDN)	Живой поток (EDDN)
-What commanders all over the galaxy report as they dock, since Nexus RU started.	Что сообщают командиры по всей галактике при стыковке с момента запуска Nexus RU.
+What commanders all over the galaxy report as they dock, since Elite Nexus started.	Что сообщают командиры по всей галактике при стыковке с момента запуска Nexus RU.
 Messages a minute	Сообщений в минуту
 Received	Получено
 Stored	Сохранено
 Duplicates	Дубликаты
 Test messages skipped	Тестовые сообщения пропущены
 Import every station (Spansh)	Импорт всех станций (Spansh)
-The live feed only sees the markets commanders visit while Nexus RU runs: this fills in the rest.	Живой поток видит только те рынки, которые командиры посещают при работающем Nexus RU: это дополняет остальное.
+The live feed only sees the markets commanders visit while Elite Nexus runs: this fills in the rest.	Живой поток видит только те рынки, которые командиры посещают при работающем Nexus RU: это дополняет остальное.
 What it downloads, and how long it takes	Что скачивается и сколько это занимает
 Or import a dump you downloaded	Или импортируйте скачанный дамп
 Import file	Импортировать файл
@@ -2713,7 +2713,7 @@ Thursday 3 December	четверг, 3 декабря
 Get your Inara API key	Получить ключ API Inara
 Inara API key	Ключ API Inara
 Fleet-carrier market, crew and remote shipyard data. Needs a client ID that Frontier approves for this app (Developer Zone at user.frontierstore.net). The journal already covers almost everything.	Данные рынка авианосца, экипажа и удалённой верфи. Нужен клиентский ID, одобренный Frontier для этого приложения (Developer Zone на user.frontierstore.net). Журнал уже покрывает почти всё.
-The agent starts Nexus RU' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Nexus RU and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData)."	Агент запускает собственную программу Nexus RU с ключом --mcp: каждое обращение идёт через канал на этом компьютере, в сеть ничего не уходит. Агент читает то, что читает «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынка и Spansh. В игре и в Nexus RU он ничего не меняет и маршруты не прокладывает. Один вызов за раз, не чаще 30 раз в минуту (10 из них — из Spansh или EDGalaxyData).
+The agent starts Elite Nexus' own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Elite Nexus and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData)."	Агент запускает собственную программу Nexus RU с ключом --mcp: каждое обращение идёт через канал на этом компьютере, в сеть ничего не уходит. Агент читает то, что читает «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынка и Spansh. В игре и в Nexus RU он ничего не меняет и маршруты не прокладывает. Один вызов за раз, не чаще 30 раз в минуту (10 из них — из Spansh или EDGalaxyData).
 Without a known market	Без известного рынка
 {unknown} more without a known market	Ещё {unknown} без известного рынка
 Open a station or carrier ID…	Идентификатор станции или авианосца…
@@ -2770,21 +2770,21 @@ Your own scans mark where each one's ground and most mining locations are.	Ва�
 Icy	Ледяной
 Icy water geysers	Ледяные водяные гейзеры
 Its ground's locations listed most	Больше всего мест на его грунте
-The game records a depot's progress only while you're docked there, so every figure is from your last visit. The journal doesn't say whose project a depot is: Nexus RU counts it as yours when your journals show you claimed its system or delivered to it.	Игра записывает прогресс склада только пока вы на нём, поэтому все цифры — с последнего визита. Журнал не говорит, чей это проект: Nexus RU считает его вашим, если по журналам видно, что вы заявили систему или доставляли на него.
+The game records a depot's progress only while you're docked there, so every figure is from your last visit. The journal doesn't say whose project a depot is: Elite Nexus counts it as yours when your journals show you claimed its system or delivered to it.	Игра записывает прогресс склада только пока вы на нём, поэтому все цифры — с последнего визита. Журнал не говорит, чей это проект: Nexus RU считает его вашим, если по журналам видно, что вы заявили систему или доставляли на него.
 Colonisation ship · the system's first port	Корабль колонизации · первый порт системы
 38 engineers: those who work for you first, then by how far each is	38 инженеров: сначала те, кто на вас работает, затем по расстоянию до каждого
 The nearest stations that sell one ship or module: type it and pick it from the list.	Ближайшие станции, где продаётся корабль или модуль: начните вводить и выберите из списка.
 A build you paste or one of your ships, as a shopping list: the stations that sell all of it, or the stops that cover it between them.	Вставленная сборка или один из ваших кораблей как список покупок: станции, где есть всё, или остановки, которые покрывают его вместе.
 Any age	Любой возраст
 30 days	30 дней
-Type what you want to buy and pick it from the list: Nexus RU finds the nearest stations that sell it, starports, outposts, settlements and fleet carriers.	Введите, что хотите купить, и выберите из списка: Nexus RU найдёт ближайшие станции, где это продаётся — звёздные порты, аванпосты, поселения и авианосцы.
+Type what you want to buy and pick it from the list: Elite Nexus finds the nearest stations that sell it, starports, outposts, settlements and fleet carriers.	Введите, что хотите купить, и выберите из списка: Nexus RU найдёт ближайшие станции, где это продаётся — звёздные порты, аванпосты, поселения и авианосцы.
 As the game works in November 2026. Frontier doesn't document every detail: how long a war stays pending, and exactly which stations take a side's bonds, vary between reports, so the advice on this page takes the safe side.	Так игра работает в ноябре 2026 года. Frontier не документирует всё: сколько висит ожидающая война и какие именно станции принимают бонды стороны — в отчётах по-разному, поэтому советы здесь даны с запасом.
 Plans every jump for {n} from its loadout: FSD, mass, fuel and cargo, with scooping stops and neutron boosts. Very long trips can take Spansh a while: Neutron is quicker for those.	Планирует каждый прыжок для {n} по его сборке: ПСД, масса, топливо и груз, с остановками на заправку и нейтронными разгонами. Очень долгие рейсы Spansh считает небыстро: для них быстрее нейтронный планировщик.
 Copied	Скопировано
 {} explored	{} систем изучено
 {explored} · all sold, the last on {} for {}	{explored} · всё продано, последний раз {} за {}
 {} engineers: those who work for you first, then by how far each is	{} инженеров: сначала те, кто на вас работает, затем по расстоянию до каждого
-Every station with {} that Nexus RU knows, {} to {} from you.	Все станции с {}-услугой, известные Nexus RU: от {} до {} от вас.
+Every station with {} that Elite Nexus knows, {} to {} from you.	Все станции с {}-услугой, известные Nexus RU: от {} до {} от вас.
 Searching…	Поиск…
 Asking Spansh for bodies	Запрашиваю тела у Spansh
 Asking Spansh for the bodies along the way	Запрашиваю тела по маршруту у Spansh
@@ -2803,14 +2803,14 @@ sells it for at most	продаёт не дороже
 Demand at least	Спрос не менее
 Stock at least	Запас не менее
 Add alert	Добавить оповещение
-Every station with {}, that Nexus RU knows: {} to {} from you.	Все станции с «{}», известные Nexus RU: {} — {} от вас.
+Every station with {}, that Elite Nexus knows: {} to {} from you.	Все станции с «{}», известные Nexus RU: {} — {} от вас.
 The {} nearest stations with {}, {} to {} from you.	Ближайшие {} станций с «{}»: {} — {} от вас.
 The main menu and the store's ship previews stay in the standard colours.	Главное меню и предпросмотр кораблей в магазине остаются в стандартных цветах.
 It doesn't touch the cockpit's own lighting: dashboard lights and cabin glow keep their colour and brightness.	Он не трогает собственное освещение кокпита: подсветка приборов и свечение кабины сохраняют цвет и яркость.
 The game reads it only at launch; there is no way to reload it while playing.	Игра читает его только при запуске; перезагрузить на ходу нельзя.
 Save theme	Сохранить тему
 Use a theme someone shared	Взять тему, которой поделились
-From the reports of players' game clients that Nexus RU receives from EDDN while it runs, and your own journal: {} populated systems {} reported in {}. A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. Days won, sides and stakes come from the game's own list of a system's conflicts; where Nexus RU has only the factions' states (reports stored by an earlier version, a Spansh dump), the table says the score isn't reported.	По отчётам игровых клиентов, которые Nexus RU получает от EDDN во время работы, и по вашему журналу: {} обитаемых систем {} — сообщено за {}. Система, которую никто не посещал с начала или с конца войны, показывает последний отчёт, поэтому перед долгим перелётом проверьте её в карте галактики игры. Дни побед, стороны и ставки берутся из собственного списка конфликтов системы; там, где у Nexus RU есть только состояния фракций (отчёты прошлой версии, дамп Spansh), таблица сообщает, что счёт не сообщён.
+From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {} reported in {}. A system nobody has visited since a war began, or since it ended, shows its last report, so check the system in the game's galaxy map before a long trip. Days won, sides and stakes come from the game's own list of a system's conflicts; where Elite Nexus has only the factions' states (reports stored by an earlier version, a Spansh dump), the table says the score isn't reported.	По отчётам игровых клиентов, которые Nexus RU получает от EDDN во время работы, и по вашему журналу: {} обитаемых систем {} — сообщено за {}. Система, которую никто не посещал с начала или с конца войны, показывает последний отчёт, поэтому перед долгим перелётом проверьте её в карте галактики игры. Дни побед, стороны и ставки берутся из собственного списка конфликтов системы; там, где у Nexus RU есть только состояния фракций (отчёты прошлой версии, дамп Spansh), таблица сообщает, что счёт не сообщён.
 The live feed is switched off (Accounts & sync › Receive the live market feed), so only the systems you visit yourself are reported.	Живой поток выключен («Аккаунты и синхронизация» › «Получать живой поток рынка»), поэтому сообщаются только системы, которые вы посещаете сами.
 Paste a build or pick one of your ships, and this finds the nearest stations that sell all of it: starports, outposts, settlements and fleet carriers.	Вставьте сборку или выберите один из своих кораблей — и это найдёт ближайшие станции, где продаётся всё нужное: звёздные порты, аванпосты, поселения и авианосцы.
 Or start from one of your ships	Или начните с одного из своих кораблей
@@ -2838,7 +2838,7 @@ t	т
 Cr	кр.
 ls	св. с
 Based on	Основано на
-Nexus RU by CMDR Alka Uruskan, translated into Russian	Nexus RU (автор CMDR Alka Uruskan), русский перевод
+Elite Nexus by CMDR Alka Uruskan, translated into Russian	Nexus RU (автор CMDR Alka Uruskan), русский перевод
 A SLEF export from EDSY or Coriolis, a link from either that opens a build, or a build copied on the Ships tab	Экспорт SLEF из EDSY или Coriolis, ссылка из любого из них, открывающая сборку, или сборка, скопированная на вкладке «Корабли»
 A name for this build	Название этой сборки
 Alerts less important than this aren't spoken, whatever Speak these says.	Оповещения менее важные, чем это, не озвучиваются, что бы ни было включено в «Озвучивать».
@@ -2885,7 +2885,7 @@ For six, one in the middle and five on a ring {spacing} out, evenly spaced. Depo
 Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. 	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. 
 From Spansh, among the planets commanders scanned and shared. The share is the planet's own mix, as its scan shows it: what you find on the ground varies from spot to spot.	Из Spansh, среди планет, которые сканировали и делились командиры. Доля — собственный состав планеты, как его показывает скан: что найдёте на грунте, зависит от места.
 From your Surface mining sites, by the ground of each body as your scan of it says. Tonnes are what the refinery made, by-products included, and 	По вашим местам поверхностной добычи, по грунту каждого тела, как говорит его скан. Тонны — то, что сделала переработка, включая побочные продукты, и 
-Galactic averages are looked up the slow way, so this search can take a minute or more. Nexus RU tries again at the next start; its log says what went wrong.	Средние по галактике ищутся медленным способом, поэтому поиск может занять минуту и больше. Nexus RU попробует снова при следующем запуске; в журнале сказано, что пошло не так.
+Galactic averages are looked up the slow way, so this search can take a minute or more. Elite Nexus tries again at the next start; its log says what went wrong.	Средние по галактике ищутся медленным способом, поэтому поиск может занять минуту и больше. Nexus RU попробует снова при следующем запуске; в журнале сказано, что пошло не так.
 Half to full in {} · broken back to half in {}	От половины до полного за {} · из сломанного до половины за {}
 Hardness {:.0}: weapons that pierce less do less to the hull	Твёрдость {:.0}: оружие с меньшим пробитием наносит корпусу меньше урона
 How fast a hull sheds heat isn't in this data, so the heat level over time and the time to overheat aren't worked out.	Как быстро корпус сбрасывает тепло, в этих данных нет, поэтому нагрев во времени и время до перегрева не рассчитываются.
@@ -2893,7 +2893,7 @@ Hull and modules, no fuel or cargo	Корпус и модули, без топл
 Hull critical	Корпус критичен
 In normal space	В обычном пространстве
 In supercruise	В сверхкруизе
-Inara is asked who the key belongs to, and wants your commander's name with the question. Nexus RU takes the name from your journals: from a session in the live galaxy, not a beta, Legacy or another commander's ship. It asks as soon as they have one.	У Inara спрашивают, кому принадлежит ключ, и в вопросе нужен ник командира. Nexus RU берёт его из журналов: из сессии в живой галактике, а не в бете, Legacy или на корабле другого командира. Запрос уйдёт, как только ник появится.
+Inara is asked who the key belongs to, and wants your commander's name with the question. Elite Nexus takes the name from your journals: from a session in the live galaxy, not a beta, Legacy or another commander's ship. It asks as soon as they have one.	У Inara спрашивают, кому принадлежит ключ, и в вопросе нужен ник командира. Nexus RU берёт его из журналов: из сессии в живой галактике, а не в бете, Legacy или на корабле другого командира. Запрос уйдёт, как только ник появится.
 It shows once the game writes where you are: start the game, or check the journal folder in Settings.	Появится, когда игра запишет, где вы: запустите игру или проверьте папку журналов в Настройках.
 It takes (you have / it needs)	Требуется (есть / нужно)
 Its latest market has no {} {} it. It was {} when pinned.	В последнем рынке нет {} {}. На момент закрепления было {}.
@@ -2964,7 +2964,7 @@ The island stays at the top instead of fading away when there's nothing to say: 
 The last connection failed.	Последнее подключение не удалось.
 The list holds {} t more than the hold.	В списке на {} т больше, чем вмещает трюм.
 The market database has no sellers yet.	В базе рынков пока нет продавцов.
-The nearest Nexus RU's market database knows: markets as someone last reported them, and rings someone scanned. A market or ring nobody reported isn't here. A fleet carrier ({}) says who may dock, as last reported.	Ближайшее, что знает база рынков Nexus RU: рынки в том виде, как их последний раз сообщили, и кольца, которые кто-то сканировал. Рынка или кольца, о которых никто не сообщал, здесь нет. Для авианосца ({}) указано, кому разрешена стыковка, по последнему отчёту.
+The nearest Elite Nexus's market database knows: markets as someone last reported them, and rings someone scanned. A market or ring nobody reported isn't here. A fleet carrier ({}) says who may dock, as last reported.	Ближайшее, что знает база рынков Nexus RU: рынки в том виде, как их последний раз сообщили, и кольца, которые кто-то сканировал. Рынка или кольца, о которых никто не сообщал, здесь нет. Для авианосца ({}) указано, кому разрешена стыковка, по последнему отчёту.
 The plan beside what Against names, figure by figure	План рядом с тем, что указано в «Сравнивать с», показатель за показателем
 The price index couldn't be prepared	Индекс цен не удалось подготовить
 The whole list, against what you hold	Весь список — против того, что у вас есть
@@ -3038,7 +3038,7 @@ you have them all	у вас есть все они
 {} Choose the game folder…	{} Выберите папку игры…
 {} Put everything back	{} Вернуть всё как было
 {} Side by side	{} Рядом
-{} The nearest Nexus RU's market database knows (from the live feed, your journal and the Spansh import): a trader it hasn't heard of isn't here.	{} Ближайшее, что знает база рынков Nexus RU (по живому потоку, вашему журналу и импорту Spansh): торговца, о котором она не слышала, здесь нет.
+{} The nearest Elite Nexus's market database knows (from the live feed, your journal and the Spansh import): a trader it hasn't heard of isn't here.	{} Ближайшее, что знает база рынков Nexus RU (по живому потоку, вашему журналу и импорту Spansh): торговца, о котором она не слышала, здесь нет.
 {} Where to buy this one	{} Где купить этот
 {} more worth mapping	{} ещё стоит нанести
 {} sells {} of the {n}, and {}, {:.1} ly further, the rest.	{} продаёт {} из {n}, а {} — ещё через {:.1} св. лет — остальное.
@@ -3049,3 +3049,6 @@ Every body here was discovered long ago, so scanning pays very little. Explorers
 Since {}	С {}
 {} · {} with their modules	{} · {} с модулями
 {} modules, {} engineered: point at a blueprint for what it changes	{} модулей, улучшено {}: наведите на чертёж, чтобы увидеть, что он меняет
+Compact: one bar holds the title and the page's tabs, tighter with the rest of the tabs under More in a window narrower than 1200 pt or lower than 900 pt. Roomy: a large title with its line under it, and every tab under that on as many rows as it needs.	Компактный: одна полоса с заголовком и вкладками страницы, остальные вкладки уходят под «Ещё», если окно уже 1200 пт или ниже 900 пт. Просторный: крупный заголовок с подписью под ним и все вкладки ниже, на стольких строках, сколько нужно.
+The arrow on the sidebar's edge switches between page names and icons only, and the choice stays. Automatic: icons only in a window narrower than 1180 pt, comes back only here.	Стрелка на краю боковой панели переключает названия страниц и значки, и выбор сохраняется. «Автоматически»: значки в окне уже 1180 пт, возвращается только здесь.
+The agent starts Nexus RU's own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Nexus RU and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData).	Агент запускает программу Nexus RU с ключом --mcp: каждый вызов передаётся этому окну через канал на этом компьютере, а не по сети. Агент читает то же, что «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынков и Spansh. В игре и в Nexus RU он ничего не меняет и маршрутов не планирует. Один вызов за раз, не больше 30 в минуту (10 из них — Spansh или EDGalaxyData).
