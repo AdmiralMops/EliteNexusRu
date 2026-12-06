@@ -137,12 +137,12 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                 sub.push(s.type_name.clone());
             }
             if let Some(pad) = nexus_data::ships::known_pad_size(&s.ship_type) {
-                sub.push(format!("{} pad", pad_name(pad)));
+                sub.push(tr!("{} pad", crate::i18n::t(pad_name(pad))));
             }
             sub.push(match s.engineered_modules() {
-                0 => "no engineered modules".to_string(),
-                1 => "1 engineered module".to_string(),
-                n => format!("{n} engineered modules"),
+                0 => crate::i18n::t("no engineered modules").to_string(),
+                1 => crate::i18n::t("1 engineered module").to_string(),
+                n => tr!("{} engineered modules", n as i64),
             });
             ui.scope(|ui| {
                 ui.spacing_mut().item_spacing.y = space::S4;
