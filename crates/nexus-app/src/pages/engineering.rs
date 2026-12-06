@@ -987,7 +987,7 @@ fn from_your_ship(ui: &mut Ui, gs: &GameState, wishlist: &mut Vec<WishItem>, rol
     let mut changed = false;
     widgets::panel(ui, "From your ship", note, |_| {}, |ui| {
         if upgrades.is_empty() {
-            ui.label(role::SECONDARY.text("Every engineered module on this ship is at its top grade."));
+            ui.label(role::SECONDARY.text(crate::i18n::t("Every engineered module on this ship is at its top grade.")));
             return;
         }
         widgets::table(ui, "eng-ship", |t| {
