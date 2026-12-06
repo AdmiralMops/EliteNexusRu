@@ -604,13 +604,13 @@ fn rank_row(ui: &mut Ui, ladder: &str, rank: &str, frac: f32, pct: &str, tip: &s
 /// The chip on the Location card: how you're there, when it's more than flying in normal space.
 fn state_chip(l: &Location) -> Option<(&'static str, &'static str)> {
     if l.hyperspace {
-        Some((icon::NAVIGATION_ARROW, "Hyperspace"))
+        Some((icon::NAVIGATION_ARROW, crate::i18n::t("Hyperspace")))
     } else if l.docked && l.station.is_some() {
         Some((icon::ANCHOR, crate::i18n::t("Docked")))
     } else if l.landed {
-        Some((icon::ARROW_LINE_DOWN, "Landed"))
+        Some((icon::ARROW_LINE_DOWN, crate::i18n::t("Landed")))
     } else if l.supercruise {
-        Some((icon::ROCKET, "Supercruise"))
+        Some((icon::ROCKET, crate::i18n::t("Supercruise")))
     } else {
         None
     }
@@ -622,7 +622,7 @@ pub fn header_line(gs: &GameState) -> String {
     if l.hyperspace {
         return match gs.jumping_to() {
             Some((to, _)) => tr!("In hyperspace to {}", to),
-            None => "In hyperspace".to_string(),
+            None => crate::i18n::t("In hyperspace").to_string(),
         };
     }
     let what = match l.station.as_ref().filter(|_| l.docked) {
@@ -654,9 +654,9 @@ fn whereabouts(gs: &GameState, now: Timestamp) -> LayoutJob {
     let mut put = |s: &str, f: &TextFormat| job.append(s, 0.0, f.clone());
     let near = l.body.as_deref().filter(|b| !b.is_empty());
     if l.hyperspace {
-        put("In hyperspace", &plain);
+        put(crate::i18n::t("In hyperspace"), &plain);
         if let Some((to, _)) = gs.jumping_to() {
-            put(", jumping to ", &plain);
+            put(crate::i18n::t(", jumping to "), &plain);
             put(to, &strong);
         }
     } else if let Some(st) = l.station.as_ref().filter(|_| l.docked) {

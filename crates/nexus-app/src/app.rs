@@ -619,7 +619,7 @@ impl NexusApp {
         if let Some(gs) = gs {
             let cr = if widest { widest_count(gs.cmdr.credits, 99_999_999_999) } else { gs.cmdr.credits };
             let figure = if short > 0 { nexus_data::names::compact_credits(cr) } else { nexus_data::names::group_digits(cr) };
-            items.push(CapItem::new(&[(&figure, CAP_FIGURE), (" Cr", CAP_UNIT)]).tip("Credit balance"));
+            items.push(CapItem::new(&[(&figure, CAP_FIGURE), (crate::i18n::t(" Cr"), CAP_UNIT)]).tip(crate::i18n::t("Credit balance")));
         }
         if let Some((connected, per_min)) = self.market.feed_state() {
             // `--demo` screenshots: the rate where the sample line ends, not the few seconds the run has been connected.
@@ -1634,7 +1634,7 @@ fn widest_count(n: i64, floor: i64) -> i64 {
 fn feed_item(connected: bool, per_min: u64, trend: &VecDeque<f64>, short: u8) -> CapItem {
     let mut tip = "Live market feed from EDDN: messages received in the last minute.".to_string();
     let item = if connected {
-        let rate = format!("{per_min}/min");
+        let rate = tr!("{} /min", per_min as i64);
         let mut item = if short > 1 { CapItem::new(&[(&rate, CAP_FIGURE)]) } else { CapItem::new(&[("EDDN ", CAP_DIM), (&rate, CAP_FIGURE)]) };
         if short == 0 && trend.len() >= 2 {
             item.trend = trend.iter().copied().collect();
@@ -2226,7 +2226,7 @@ mod tests {
         use std::collections::VecDeque;
         let ctx = egui::Context::default();
         crate::theme::install(&ctx);
-        let item = |text: &str| CapItem::new(&[(text, CAP_FIGURE), (" Cr", CAP_UNIT)]);
+        let item = |text: &str| CapItem::new(&[(text, CAP_FIGURE), (crate::i18n::t(" Cr"), CAP_UNIT)]);
         let state = || CapItem::new(&[("Live", CAP_TEXT)]).dot(crate::theme::pal::GOOD);
         let trend: VecDeque<f64> = (0..20).map(|i| f64::from(i % 7) * 10.0).collect();
         let mut out = ctx.run_ui(egui::RawInput::default(), |ui| {
