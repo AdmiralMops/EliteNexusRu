@@ -4,6 +4,7 @@
 //! the period before. **Ships**: the same period ship by ship. **All statistics**: every figure the game keeps,
 //! searchable, with the zeros put away. Every chart fits the period shown, and amounts read as "19.1 B".
 
+use nexus_i18n_macros::tr;
 use crate::charts;
 use crate::theme::{pal, role, space, Role, Weight};
 use crate::widgets::{self, Figure, GAP, StatTile, cards, footnote, section, short_credits, signed_credits};
@@ -20,7 +21,6 @@ use nexus_model::period::{Day, Money, Records, Summary, Window};
 use nexus_model::ships::ShipSummary;
 use nexus_model::GameState;
 use std::sync::Arc;
-use nexus_i18n_macros::tr;
 
 const CAREER: u8 = 0;
 const ACTIVITY: u8 = 1;
@@ -824,10 +824,10 @@ fn span_words(days: u32) -> String {
 fn covers(days: u32, start: Timestamp, now: Timestamp) -> String {
     let span = span_words(days);
     if start >= now {
-        return format!("Everything below is for {span}.");
+        return tr!("Everything below is for {}.", span);
     }
     let from = if start.to_local_string("%Y") == now.to_local_string("%Y") { start.to_local_string("%-d %b") } else { start.to_local_string("%-d %b %Y") };
-    format!("Everything below is for {span}: {from} to {}", now.to_local_string("%-d %b %Y"))
+    tr!("Everything below is for {}: {} to {}", span, from, now.to_local_string("%-d %b %Y"))
 }
 
 fn activity_tab(ui: &mut Ui, gs: &GameState) {
@@ -855,7 +855,7 @@ fn activity_tab(ui: &mut Ui, gs: &GameState) {
         cs.add(|ui| {
             let earned = s.money.earned();
             let info = if s.play_secs >= 600 && earned > 0 {
-                format!("{} an hour in the game", short_credits((earned as f64 / (s.play_secs as f64 / 3_600.0)) as i64))
+                tr!("{} an hour in the game", short_credits((earned as f64 / (s.play_secs as f64 / 3_600.0)) as i64))
             } else if earned == 0 {
                 "Nothing sold, cashed in or handed in".into()
             } else {
@@ -868,7 +868,7 @@ fn activity_tab(ui: &mut Ui, gs: &GameState) {
             period_tile(ui, "Time in the game", &career::duration(s.play_secs), before(|x| x.play_secs as f64), &info, &p.trend(|d| d.play_secs as f64));
         });
         cs.add(|ui| {
-            let info = format!("{} ly · {} · {} new", group_digits(s.ly.round() as i64), plural(s.systems, "system", "systems"), group_digits(s.first_visits as i64));
+            let info = tr!("{} ly · {} · {} new", group_digits(s.ly.round() as i64), plural(s.systems, "system", "systems"), group_digits(s.first_visits as i64));
             period_tile(ui, "Jumps", &group_digits(s.jumps as i64), before(|x| x.jumps as f64), &info, &p.trend(|d| f64::from(d.jumps)));
         });
         cs.add(|ui| {
