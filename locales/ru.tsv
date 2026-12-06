@@ -2874,3 +2874,21 @@ Engineering isn't sold: its materials are under Every material.	Инженери
 Engineering to plan	Инженерия для плана
 Every figure's change, and each dot on the map, is against {}. Pick another: the hull as a shipyard sells it, a saved build or another of your ships.	Каждое изменение показателя и каждая точка на карте — относительно {}. Выберите другое: корпус, как его продаёт верфь, сохранённую сборку или другой ваш корабль.
 Every kind of module that fits this slot, and a search of all {}	Все виды модулей, подходящих в этот слот, и поиск по всем {}
+Every material	Каждый материал
+Every ring with hotspots for it, on the Mining page	Каждое кольцо с горячими точками для него — на странице «Добыча»
+Every weapon firing and hitting at full damage, reloads included, until its ammunition runs out, against its resistances and two systems pips; its shields don't regenerate meanwhile, and shield cells aren't counted.{ammo}{capacitor}	Каждое оружие стреляет и попадает с полным уроном, с перезарядками, пока не кончится боезапас, против своих сопротивлений и двух пипов на системы; щиты при этом не восстанавливаются, ячейки щитов не учитываются.{ammo}{capacitor}
+Figures strip (instruments): figures that stay in view while what they measure is changed; a change in its colour, a figure a pointed-at choice would change in ACCENT_SOFT, the one whose detail is open on CARD_HI	Полоса показателей (приборы): цифры остаются на виду, пока меняется то, что они измеряют; изменение — в его цвете, цифра, которую изменил бы выбранный вариант, — в ACCENT_SOFT, открытая деталь — на CARD_HI
+Firepower, the weapons capacitor, each weapon, and how long they take against a target	Огневая мощь, оружейный конденсатор, каждое оружие и сколько времени оно тратит на цель
+Fit every core module at once	Установить все основные модули сразу
+Follows {ship}'s range until you change it. Spansh plans with 10 to 100 ly.	Использует дальность {ship}, пока вы её не измените. Spansh планирует в пределах от 10 до 100 св. лет.
+For six, one in the middle and five on a ring {spacing} out, evenly spaced. Deposits aren't round, so take the widths as a guide; a deposit's note keeps what really fitted.	Для шести: один в центре и пять по кольцу через {spacing}, равномерно. Залежи не круглые, поэтому ширину считайте ориентиром; примечание к залежи хранит то, что реально получилось.
+Friend and foe colours move with everything else, which is why the preview warns when hostile and friendly contacts end up alike. 	Цвета «своих» и «чужих» двигаются вместе со всем остальным, поэтому предпросмотр предупреждает, когда враждебные и дружественные контакты становятся похожи. 
+From Spansh, among the planets commanders scanned and shared. The share is the planet's own mix, as its scan shows it: what you find on the ground varies from spot to spot.	Из Spansh, среди планет, которые сканировали и делились командиры. Доля — собственный состав планеты, как его показывает скан: что найдёте на грунте, зависит от места.
+From your Surface mining sites, by the ground of each body as your scan of it says. Tonnes are what the refinery made, by-products included, and 	По вашим местам поверхностной добычи, по грунту каждого тела, как говорит его скан. Тонны — то, что сделала переработка, включая побочные продукты, и 
+Galactic averages are looked up the slow way, so this search can take a minute or more. Elite Nexus tries again at the next start; its log says what went wrong.	Средние по галактике ищутся медленным способом, поэтому поиск может занять минуту и больше. Elite Nexus попробует снова при следующем запуске; в журнале сказано, что пошло не так.
+Half to full in {} · broken back to half in {}	От половины до полного за {} · из сломанного до половины за {}
+Hardness {:.0}: weapons that pierce less do less to the hull	Твёрдость {:.0}: оружие с меньшим пробитием наносит корпусу меньше урона
+How fast a hull sheds heat isn't in this data, so the heat level over time and the time to overheat aren't worked out.	Как быстро корпус сбрасывает тепло, в этих данных нет, поэтому нагрев во времени и время до перегрева не рассчитываются.
+Hull and modules, no fuel or cargo	Корпус и модули, без топлива и груза
+Hull critical	Корпус критичен
+In normal space	В обычном пространстве
