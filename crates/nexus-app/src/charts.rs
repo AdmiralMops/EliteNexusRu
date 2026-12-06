@@ -785,7 +785,7 @@ fn flow_rows(ui: &mut Ui, id: impl Hash + Debug, rows: &[Flow], look: FlowLook, 
         if sel == Some(i) {
             p.rect_filled(Rect::from_x_y_ranges(rect.x_range(), (y - row_h / 2.0)..=(y + row_h / 2.0)), CornerRadius::same(4), pal::CARD_HI.gamma_multiply(0.5));
         }
-        let mut job = egui::text::LayoutJob::single_section(r.name.clone(), FIGURE.format());
+        let mut job = egui::text::LayoutJob::single_section(crate::i18n::td(&r.name).to_owned(), FIGURE.format());
         job.wrap = egui::text::TextWrapping::truncate_at_width(name_w - 10.0);
         let g = p.layout_job(job);
         p.galley(Pos2::new(rect.left(), y - g.size().y / 2.0), g, pal::TEXT);
