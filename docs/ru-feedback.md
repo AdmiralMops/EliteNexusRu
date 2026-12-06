@@ -207,3 +207,71 @@ python ~/.dsh/playbook/tools/accept_run.py --pages Accounts --cmd "powershell -N
 - подсказки в «Найти товар», «Закупка», «Оповещения»: `Chemicals`, `Helium`, `Helium-3`, `Hydrogen Fuel`, `Hydrogen Peroxide`, `Liquid oxygen`, `Mineral Oil`, `Nerve Agents`, `Pesticides`, `Rockforth Fertiliser`, `Surface Stabilisers`, `Synthetic Reagents`, `Water`, `Consumer Items`, `Clothing`, `Consumer Technology`, `Domestic Appliances`
 - плейсхолдер `A commodity: Cobalt...`
 
+## Пятая партия (17 скриншотов)
+
+### Оповещения и Станция
+- «Сейчас нет рынка within 50 ly, который buys его с этими фильтрами.» — гибрид
+- `Add alert` (кнопка)
+- `Markets` (заголовок панели), `Last market you opened`, `In Pleiades Sector CG-X c1-4`
+- `L pad` (тег площадки)
+- `The market, read again every ten seconds…` (примечание)
+- `1 of 8 open` (счётчик)
+- элементы списка станций: `Surface Station · no market in t…`, `Planetary Construction Depot…`, `Planetary Outpost · no market i…`, `Without a known market` — типы и хвосты не переведены
+- чип «Стыковка неизвестна» + английский хвост `no market in the database`
+
+### База и поток
+- `By kind of message` (заголовок)
+- `551 market reports stored this session, 23 older than what was already known.`
+- последние сообщения (правая колонка): `Scan … B Belt Cluster 1`, `Barycentre scanned in …`, `All 3 bodies found in …` — **текст событий журнала не переводится** (это фразы модели, не UI)
+
+### Добыча → Горячие точки
+- `Find hotspots` (кнопка)
+- описание пустого состояния («Pick a commodity and press Find hotspots…»)
+- раскрывашка «Откуда эти горячие точки»: «Hotspots come from Elite Nexus's own database on this PC, not Spansh…»
+
+### Настройки
+- «Озвучивать это»: карточки `Exploration`, `Exobiology`, `Navigation`, `Combat`, `Mining`, `Missions`, `Trade`, `Commander` и подписи `4 of 4 on, 1 silenced by priority`
+- `How Speak these and Speak from priority go together`
+- `Claude Code` / `Claude Desktop` (имена продуктов — оставить), но сноска «The agent starts Elite Nexus' own program with --mcp…» — перевести
+- «Боковая панель»: `The arrow on the sidebar's edge switches between page names and icons only…`
+
+### Аккаунты
+- `Sends` / `Never sends` (подписи групп, обе карточки)
+- `Get your EDSM API key` / `Get your Inara API key`
+- `Frontier Companion API` + описание (`Fleet-carrier market, crew and remote shipyard data…`)
+- счётчики `30 809 received`, `5 694 updates stored`
+
+### HUD и кокпит
+- `Standard orange` (заголовок темы), `Pick a theme or adjust the colours, then apply them here.`
+- легенда: `HUD orange`, `Hostile red`, `Friendly green`, `Highlight blue`, `White`
+- три абзаца: «The main menu and the store's ship previews…», «It doesn't touch the cockpit's own lighting…», «The game reads it only at launch…»
+
+### Привязки (крупный блок)
+- весь контекст `Ship`
+- имена действий: `Roll Left/Right`, `Thrust Left/Right/Up/Down`, `Increase/Decrease Throttle`, `Set Speed to 0%`, `Toggle Flight Assist`, `Engine Boost`, `Toggle Frame Shift Drive`, `Supercruise`, `Hyperspace Jump`
+- описания `Flight rotation/thrust/throttle/miscellaneous`
+→ в beta.4 страничные хуки привязок не перенесены (в beta.1 они были)
+
+### Статистика (много)
+- вводная строка «Your whole career, as the game counts it…»
+- заметки плиток: `About 29,1 млн an hour, by the game's totals`, `1727 jumps · 55.4 ly a jump`, `Farthest 22 889 ly from where you started`
+- легенды: `Exobiology data`, `Trade`, `Combat bonds`, `Bounties`, `Mining`, `Outfitting`, `Ships`, `Rebuys`, `Crew wages`, `Repairs`
+- `Nothing counted yet for CQC.`
+- карточки активности: `Elite · 82%`, `Combat rank`, `Mercenary rank`, `Defenceless · 0%`, `Ranger · 47%`, `Geneticist · 0%`
+- `Who you carried most`, `Refugees`, `Owned`, `3 suits · 4 hand weapons`, `Ships lost and bought back`, `Material trades`, `74 · 8 598 materials`, `Rolls by grade`, `Grade 1…5`, `Encounters`, `Last encounter`
+- блок рекордов: `Records and milestones`, `The game's own records`, `From your journals, so only since 7 ноя 2026`, `The next round number on your main counters, nearest first`, `Light years jumped`, `Best day`, `Biggest single payment`, `Longest jump`, `Most jumps in a day`, `Longest session`, `3 suits · 4 hand weapons`
+
+### Журнал
+- вводная строка «What happened in the game, newest first…», `300 lines`
+- колонка «Где»: `Docked at KBL-96Q` (фраза модели без перевода)
+
+### Бой
+- подзаголовок: `Combat rank: Expert`
+- `Seen in your scans here` (метка)
+- строка результатов: «Wars and civil wars within 100 ly — сообщено the last 3 days, сначала ближайшие.»
+- `1 fight in 1 system`
+- заголовок `Sides and days won`
+- кнопка **«ожить маршрут»** — обрезанный текст вместо «Проложить маршрут»
+- раскрывашка «Откуда эти отчёты» (длинный абзац)
+- справка «Как воевать легально»: баннер-предупреждение (гибрид), все карточки и пункты — английские; «Шаг 1 из 4» подпись переведена, текст шагов нет; `Your first conflict zone`, `Staying out of trouble`, `What makes you wanted`, `Notoriety`, `The detention centre`, `Other players`, `Operations`, `Powerplay`, `Combat missions`, `Thargoids`, `Anarchy systems`, `Wanted ships`, `Conflict zones`
+
