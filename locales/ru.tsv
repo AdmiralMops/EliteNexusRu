@@ -2047,7 +2047,7 @@ Flight miscellaneous	Прочее
 #plural	{} docks	{} стыковка	{} стыковки	{} стыковок
 #plural	{} lines	{} строка	{} строки	{} строк
 #plural	{} days	{} день	{} дня	{} дней
-#plural	{} sessions	{} сессия	{} сессии	{} сессий
+#plural	{} sessions	{} сеанс	{} сеанса	{} сеансов
 #plural	{} modules	{} модуль	{} модуля	{} модулей
 {explored} · {} with unsold data, {}	{explored} · {} с непроданными данными, {}
 #plural	{} engineered modules	{} инженерный модуль	{} инженерных модуля	{} инженерных модулей
@@ -3230,6 +3230,9 @@ Everything below is for {}: {} to {}	Всё ниже — за {}: с {} по {}
 {} an hour in the game	{} в час по игре
 {} ly · {} · {} new	{} св. лет · {} · {} новых
 {} · {} new	{} · {} новых
-{} sessions over {} days	{} сеансов за {} дн.
+{} over {}	{} за {}
+Your credits over the period, a step at each change	Кредиты за период, ступенька на каждом изменении
+Chart	График
+Table	Таблица
 all time	всё время
 the last {} days	последние {} дн.

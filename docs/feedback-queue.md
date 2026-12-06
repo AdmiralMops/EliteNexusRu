@@ -5,6 +5,10 @@ Every piece of feedback is a row here, with an ID, before any code changes.
 page ticket: it scans every tab, not only the marked text);
 `tools/i18n/feedback_check.py` is the release gate.
 
+Фидбек можно приносить файлами: положите заметки и снимки в `feedback/inbox/`,
+`tools/i18n/feedback_inbox.py` допишет новые строки сюда со статусом `new`
+(повторные пропустит) и перенесёт прочитанное в `feedback/done/`.
+
 ## Статусы
 
 `new` → `описано` (найдено место отрисовки, класс) → `переведено` (строка в
@@ -24,10 +28,10 @@ page ticket: it scans every tab, not only the marked text);
 
 | ID | Страница/вкладка | Источник | Что видно | Как должно быть | Где рисуется | Класс | Статус | Доказательство |
 |---|---|---|---|---|---|---|---|---|
-| FB-101 | Статистика / активность | вы | `370 systems` | «370 систем» | stats.rs | код | new | — |
-| FB-102 | Статистика / активность | вы | `47 sessions over 21 days` | «47 сеансов за 21 день» | stats.rs | код | new | — |
-| FB-103 | Статистика / активность | вы | `Your credits over the period` | «Кредиты за период» | stats.rs (карточка «Баланс») | каталог | new | — |
-| FB-104 | Статистика / активность | вы | `Chart` / `Table` | «График» / «Таблица» | stats.rs | каталог | new | — |
+| FB-101 | Статистика / активность | вы | `370 systems` | «370 систем» | stats.rs:871 | код | подключено | — |
+| FB-102 | Статистика / активность | вы | `47 sessions over 21 days` | «47 сеансов за 21 день» | stats.rs:867 | код | подключено | — |
+| FB-103 | Статистика / активность | вы | `Your credits over the period` | «Кредиты за период» | stats.rs:967 (карточка «Баланс») | каталог | подключено | — |
+| FB-104 | Статистика / активность | вы | `Chart` / `Table` | «График» / «Таблица» | charts.rs:1147 | каталог | подключено | — |
 | FB-105 | Флот / корабли | вы | `1 engineered module` | «1 инженерный модуль» | fleet.rs / dashboard.rs | код | new | — |
 | FB-106 | Настройки / голос | вы | `4 of 4 on, 1 silenced by priority` | «4 из 4 включено, 1 отключено приоритетом» | settings.rs | код | new | — |
 | FB-107 | Исследование / найти тела | вы | `Search` | «Поиск» | exploration.rs | каталог | new | — |

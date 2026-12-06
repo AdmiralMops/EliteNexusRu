@@ -864,11 +864,11 @@ fn activity_tab(ui: &mut Ui, gs: &GameState) {
             period_tile(ui, "Earned", &short_credits(earned), before(|x| x.money.earned() as f64), &info, &p.trend(|d| d.earned as f64));
         });
         cs.add(|ui| {
-            let info = if s.sessions > 0 { format!("{} over {}", plural(s.sessions, "session", "sessions"), plural(s.days_played, "day", "days")) } else { String::new() };
+            let info = if s.sessions > 0 { tr!("{} over {}", tr!("{} sessions", s.sessions as i64), tr!("{} days", s.days_played as i64)) } else { String::new() };
             period_tile(ui, "Time in the game", &career::duration(s.play_secs), before(|x| x.play_secs as f64), &info, &p.trend(|d| d.play_secs as f64));
         });
         cs.add(|ui| {
-            let info = tr!("{} ly · {} · {} new", group_digits(s.ly.round() as i64), plural(s.systems, "system", "systems"), group_digits(s.first_visits as i64));
+            let info = tr!("{} ly · {} · {} new", group_digits(s.ly.round() as i64), tr!("{} systems", s.systems as i64), group_digits(s.first_visits as i64));
             period_tile(ui, "Jumps", &group_digits(s.jumps as i64), before(|x| x.jumps as f64), &info, &p.trend(|d| f64::from(d.jumps)));
         });
         cs.add(|ui| {
