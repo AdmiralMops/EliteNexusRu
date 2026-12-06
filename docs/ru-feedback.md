@@ -275,3 +275,40 @@ python ~/.dsh/playbook/tools/accept_run.py --pages Accounts --cmd "powershell -N
 - раскрывашка «Откуда эти отчёты» (длинный абзац)
 - справка «Как воевать легально»: баннер-предупреждение (гибрид), все карточки и пункты — английские; «Шаг 1 из 4» подпись переведена, текст шагов нет; `Your first conflict zone`, `Staying out of trouble`, `What makes you wanted`, `Notoriety`, `The detention centre`, `Other players`, `Operations`, `Powerplay`, `Combat missions`, `Thargoids`, `Anarchy systems`, `Wanted ships`, `Conflict zones`
 
+## Шестая партия (7 скриншотов) — есть сломанное
+
+### 🔴 В шапке печатается сам плейсхолдер (баг, высокий приоритет)
+
+| экран | что видно | причина |
+|---|---|---|
+| Флот | `{} кораблей` вместо числа | строка каталога `{} кораблей` подставляется без аргумента: код берёт перевод из `t()`/`td()` вместо `counted()`/`tr!` |
+| Инженерия | `{} инженеров открыто` | то же для `{} инженеров открыто` |
+
+Проверить все заголовки, где раньше был `counted("{} …")`: Флот, Инженерия, Миссии (`0 active`), Статистика.
+
+### Миссии
+- `0 active` (подзаголовок шапки)
+- `The newest 40 of 56, newest first` (подпись под заголовком «Недавние миссии»)
+- `no reward` (колонка «Оплата»)
+
+### Инженерия → Планировщик
+- выпадающий список модулей английский: `Abrasion Blaster`, `Armour`, `Auto Field-Maintenance Unit`, `Beam Laser`, `Burst Laser`, `Cannon`, `Cargo Rack`, `Chaff Launcher`, `Collector Limpet Controller`, `Detailed Surface Scanner` — `module_name` не применён в `select`
+
+### Инженерия → Материалы
+- заголовок `Every material of each kind by grade, against the most you can hold of it: 300 at G1 down to 100 at G5.`
+- `147 materials`
+- `2 332 held · 1 near or at the cap`, `7 300 held · 12 near or at the cap`
+- грейды `G1 · Very Common`, `G2 · Common`, `G3 · Standard`
+- статусы `Full · 300`, `Near cap · 285`
+- **имена материалов**: `Carbon`, `Iron`, `Lead`, `Nickel`, `Phosphorus`, `Rhenium`, `Sulphur`, `Arsenic`, `Chromium`, `Germanium`, `Manganese`, `Vanadium`, `Zinc`, `Zirconium`, `Boron`, `Cadmium`, `Mercury`, `Molybdenum`, `Niobium`, `Tin`, `Tungsten` и все произведённые/зашифрованные — `item()` не применён в списках
+
+### Инженерия → Инженеры
+- статусы `Unlocked · G5`, `Invited`, `Known`
+- `Works on`, `Unlock`
+- требования: `Provide 50 units of Lavian Brandy.`, `Mine 10 units of Osmium.`, `Gain Friendly status with Alliance…`, `Travel 100 light years in Apex Interstellar Transport shuttles.`
+
+### Инженерия → Синтез
+- вводная строка `Each family's recipes at the synthesis menu, against the materials you hold.`
+- `Basic` / `Standard` / `Premium` и эффекты `+50% Repair Speed`, `+100% Repair Speed`, `+5% Damage Boost`, `+10% Damage Boost`, `50% Refill`, `100% Refill`
+- имена материалов в чипах (`Vanadium 54/3`, `Iron 143/3`, `Compact Composites 221/1`…)
+
