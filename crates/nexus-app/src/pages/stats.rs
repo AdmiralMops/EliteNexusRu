@@ -1748,7 +1748,7 @@ fn all_tab(ui: &mut Ui, gs: &GameState) {
     }
     let shown: usize = groups.iter().map(|(_, f, zero)| if zeros { f.len() } else { f.len() - zero }).sum();
     widgets::page_gap(ui);
-    widgets::results_note(ui, "stats.all", what, &fact, &plural(shown, "figure", "figures"));
+    widgets::results_note(ui, "stats.all", what, &fact, &tr!("{} figures", shown as i64));
     widgets::page_gap(ui);
     if groups.is_empty() {
         let hint = match (needle.is_empty(), quiet.is_empty()) {
