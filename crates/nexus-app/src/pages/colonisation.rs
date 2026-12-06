@@ -18,6 +18,7 @@ use nexus_model::GameState;
 use serde::{Deserialize, Serialize};
 use std::cmp::Reverse;
 use std::collections::BTreeMap;
+use nexus_i18n_macros::tr;
 
 #[derive(Default)]
 pub struct ColonisationUi {
@@ -73,7 +74,7 @@ pub fn show(ui: &mut Ui, gs: &GameState, market: &MarketService, st: &mut Coloni
     st.suppliers.tick();
     let col = &gs.colonisation;
     if col.depots.is_empty() && col.claims.is_empty() {
-        widgets::empty(ui, icon::BUILDINGS, "No colonisation activity", "Dock at a construction site and its shopping list appears here automatically.");
+        widgets::empty(ui, icon::BUILDINGS, crate::i18n::t("No colonisation activity"), crate::i18n::t("Dock at a construction site and its shopping list appears here automatically."));
         return false;
     }
     let before = prefs.clone();
@@ -87,10 +88,10 @@ pub fn show(ui: &mut Ui, gs: &GameState, market: &MarketService, st: &mut Coloni
     let (hidden, shown): (Vec<_>, Vec<_>) = depots.into_iter().partition(|(d, _)| prefs.hidden.contains(&d.market_id));
     let (yours, visited): (Vec<_>, Vec<_>) = shown.into_iter().partition(|(_, inv)| inv.is_yours());
 
-    heading(ui, "Your constructions", &constructions_note(&yours, now));
+    heading(ui, crate::i18n::t("Your constructions"), &constructions_note(&yours, now));
     if yours.is_empty() {
         widgets::card(ui, "", |ui| {
-            ui.add(Label::new(PARA.paragraph("None in your journals. A construction counts as yours once you've claimed its system or delivered to it.")).wrap());
+            ui.add(Label::new(PARA.paragraph(crate::i18n::t("None in your journals. A construction counts as yours once you've claimed its system or delivered to it."))).wrap());
         });
         widgets::page_gap(ui);
     }
@@ -102,11 +103,11 @@ pub fn show(ui: &mut Ui, gs: &GameState, market: &MarketService, st: &mut Coloni
     }
 
     if !visited.is_empty() {
-        widgets::disclosure(ui, &mut prefs.show_visited, &format!("Depots you only docked at ({})", visited.len()));
+        widgets::disclosure(ui, &mut prefs.show_visited, &tr!("Depots you only docked at ({})", visited.len()));
         widgets::footnote(
             ui,
-            "You docked at these, but your journals show no claim of their system and no delivery from you, so they're most likely other \
-             commanders' projects. Deliver to one and it moves up to your constructions.",
+            crate::i18n::t("You docked at these, but your journals show no claim of their system and no delivery from you, so they're most likely other \
+             commanders' projects. Deliver to one and it moves up to your constructions."),
         );
         if prefs.show_visited {
             ui.add_space(space::S12);
@@ -192,13 +193,13 @@ fn depot_card(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Time
     let mut hide = false;
     let kind = if d.colonisation_ship { "Colonisation ship · the system's first port" } else { "Construction site" };
     let right = |ui: &mut Ui| {
-        hide = widgets::icon_button(ui, icon::EYE_SLASH, "Hide this depot (Hidden, at the bottom of the page, brings it back)").clicked();
+        hide = widgets::icon_button(ui, icon::EYE_SLASH, crate::i18n::t("Hide this depot (Hidden, at the bottom of the page, brings it back)")).clicked();
         if d.complete {
-            widgets::badge(ui, "Complete", pal::GOOD);
+            widgets::badge(ui, crate::i18n::t("Complete"), pal::GOOD);
         } else if d.failed {
-            widgets::badge(ui, "Failed", pal::BAD);
+            widgets::badge(ui, crate::i18n::t("Failed"), pal::BAD);
         } else if stale {
-            widgets::badge(ui, "Out of date", pal::WARN);
+            widgets::badge(ui, crate::i18n::t("Out of date"), pal::WARN);
         }
     };
     widgets::card_with(ui, kind, right, |ui| {
@@ -239,7 +240,7 @@ fn summary(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Timesta
         Involvement::Contributed => format!("You delivered {} t", group_digits(d.delivered_tons())),
         Involvement::Visited => "You only docked here".to_string(),
     };
-    ui.add(Label::new(PARA.paragraph(format!("{whose}. Updated {}.", ago(d.updated)))).wrap());
+    ui.add(Label::new(PARA.paragraph(tr!("{whose}. Updated {}.", ago(d.updated)))).wrap());
     widgets::block_gap(ui);
     let progress = format!("{:.1} %", d.progress * 100.0);
     let remaining = format!("{} t", group_digits(d.remaining_tons()));
@@ -274,7 +275,7 @@ fn summary(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Timesta
         } else {
             "The game updates a depot only while you're docked there, so it may have moved on or been finished since."
         };
-        widgets::callout(ui, Tone::Warn, &format!("Not updated for {days} days."), &format!("{why} Dock there to update it, or hide it."), "");
+        widgets::callout(ui, Tone::Warn, &tr!("Not updated for {days} days."), &tr!("{why} Dock there to update it, or hide it."), "");
     }
 }
 
@@ -298,9 +299,9 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
         }
         t.column(Column::exact(paid))
             .header(ROW_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Commodity"));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Delivered")));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "To go")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Commodity")));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Delivered"))));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("To go"))));
                 h.col(|ui| {
                     widgets::right(ui, |ui| widgets::th(ui, if with_carrier { "In your ship" } else { "In your hold" }));
                 });
@@ -332,7 +333,7 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
                             });
                         });
                         row.col(|ui| {
-                            widgets::td_num(ui, role::BODY.semibold().tabular().text(format!("{} t", group_digits(r.remaining()))));
+                            widgets::td_num(ui, role::BODY.semibold().tabular().text(tr!("{} t", group_digits(r.remaining()))));
                         });
                         row.col(|ui| tonnes(ui, stock.ship(&r.symbol), false));
                         if with_carrier {
@@ -359,7 +360,7 @@ fn suppliers_section(ui: &mut Ui, gs: &GameState, d: &Depot, market: &MarketServ
         ui.spacing_mut().item_spacing.x = space::S12;
         if busy {
             widgets::busy_button(ui, "Searching");
-        } else if widgets::button(ui, &format!("{} Where to buy", icon::MAGNIFYING_GLASS)).clicked() {
+        } else if widgets::button(ui, &tr!("{} Where to buy", icon::MAGNIFYING_GLASS)).clicked() {
             let needs: Vec<finder::Line> = d.resources.iter().filter(|r| r.remaining() > 0).map(|r| (r.symbol.clone(), r.name.clone(), r.remaining())).collect();
             let (addr, here) = (d.system_address, gs.location.star_pos);
             st.for_depot = d.market_id;
@@ -373,7 +374,7 @@ fn suppliers_section(ui: &mut Ui, gs: &GameState, d: &Depot, market: &MarketServ
             'M' => "medium",
             _ => "large",
         };
-        ui.add(Label::new(role::SECONDARY.text(format!("The nearest sellers with stock, for a {pad_size} pad and a {hold} t hold, from the local market database"))).wrap());
+        ui.add(Label::new(role::SECONDARY.text(tr!("The nearest sellers with stock, for a {pad_size} pad and a {hold} t hold, from the local market database"))).wrap());
     });
     if st.for_depot != d.market_id {
         return;
@@ -381,12 +382,12 @@ fn suppliers_section(ui: &mut Ui, gs: &GameState, d: &Depot, market: &MarketServ
     match &st.suppliers.last {
         Some(Err(e)) => {
             widgets::block_gap(ui);
-            widgets::callout(ui, Tone::Danger, "The search failed.", e, "");
+            widgets::callout(ui, Tone::Danger, crate::i18n::t("The search failed."), e, "");
         }
         Some(Ok(list)) => {
             widgets::block_gap(ui);
             if list.iter().all(|s| s.hits.is_empty()) {
-                widgets::callout(ui, Tone::Info, "The market database has no sellers yet.", "Turn on the live feed or run the Spansh import (Market › Database & feed).", "");
+                widgets::callout(ui, Tone::Info, crate::i18n::t("The market database has no sellers yet."), crate::i18n::t("Turn on the live feed or run the Spansh import (Market › Database & feed)."), "");
             } else {
                 suppliers_table(ui, d, list);
             }
@@ -408,12 +409,12 @@ fn suppliers_table(ui: &mut Ui, d: &Depot, list: &[Supplier]) {
             .column(Column::exact(84.0))
             .column(Column::exact(104.0))
             .header(ROW_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Commodity"));
-                h.col(|ui| widgets::th(ui, "Nearest seller"));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Distance")));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Price")));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Stock")));
-                h.col(|ui| widgets::th(ui, "Price data"));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Commodity")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Nearest seller")));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Distance"))));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Price"))));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Stock"))));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Price data")));
             })
             .body(|mut body| {
                 for s in list {
@@ -439,7 +440,7 @@ fn suppliers_table(ui: &mut Ui, d: &Depot, list: &[Supplier]) {
                             let others: Vec<String> = s.hits.iter().skip(1).map(|o| format!("{} — {} ({:.1} ly)", o.station, o.system, o.distance_ly.unwrap_or(0.0))).collect();
                             let r = cell.show(ui);
                             if !others.is_empty() {
-                                r.on_hover_text(format!("Also selling:\n{}", others.join("\n")));
+                                r.on_hover_text(tr!("Also selling:\n{}", others.join("\n")));
                             }
                         });
                         row.col(|ui| {
@@ -471,9 +472,9 @@ fn claims_panel(ui: &mut Ui, gs: &GameState) {
                 .column(Column::exact(140.0))
                 .column(Column::exact(104.0))
                 .header(ROW_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "System"));
-                    h.col(|ui| widgets::th(ui, "State"));
-                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Claimed")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("System")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("State")));
+                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Claimed"))));
                 })
                 .body(|mut body| {
                     for c in claims {
@@ -547,7 +548,7 @@ fn hidden_panel(ui: &mut Ui, hidden: &[(&Depot, Involvement)], prefs: &mut Colon
                             });
                             row.col(|ui| {
                                 widgets::right(ui, |ui| {
-                                    if widgets::button(ui, "Show again").clicked() {
+                                    if widgets::button(ui, crate::i18n::t("Show again")).clicked() {
                                         back = Some(d.market_id);
                                     }
                                 });

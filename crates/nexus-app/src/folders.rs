@@ -8,6 +8,7 @@ use crate::widgets;
 use egui::{RichText, Ui};
 use egui_phosphor::regular as icon;
 use std::path::PathBuf;
+use nexus_i18n_macros::tr;
 
 /// Where the game folder is, for the pages that ask for it.
 pub const GAME_FOLDER_HINT: &str = "The game's folder is the one holding its Products folder: steamapps › common › Elite Dangerous in a Steam library, Frontier › EDLaunch for the Frontier launcher, Epic Games › EliteDangerous for Epic. Products itself, or the game's folder inside it, works too.";
@@ -178,10 +179,10 @@ pub fn choose_game_folder(ui: &mut Ui, picker: &mut Picker, game_dir: &mut Optio
         if picker.busy() {
             ui.spinner();
             ui.label(RichText::new("Pick the folder in the window that opened…").color(pal::DIM));
-        } else if widgets::primary_button(ui, &format!("{} Choose the game folder…", icon::FOLDER_OPEN)).clicked() {
+        } else if widgets::primary_button(ui, &tr!("{} Choose the game folder…", icon::FOLDER_OPEN)).clicked() {
             picker.open(ui.ctx(), GAME_PICKER_TITLE, game_dir.clone());
         }
-        if game_dir.is_some() && widgets::button(ui, "Find it automatically").clicked() {
+        if game_dir.is_some() && widgets::button(ui, crate::i18n::t("Find it automatically")).clicked() {
             set_game_dir(game_dir, None);
             changed = true;
         }

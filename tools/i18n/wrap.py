@@ -95,8 +95,7 @@ def add_macro_import(source):
     """`use nexus_i18n_macros::tr;` after the file's last `use`, when the file now calls `tr!`."""
     if "use nexus_i18n_macros::tr;" in source or "tr!(" not in source:
         return source
-    lines = source.split("
-")
+    lines = source.split("\n")
     last_use = None
     for index, line in enumerate(lines[:400]):
         if line.startswith("use "):
@@ -104,8 +103,7 @@ def add_macro_import(source):
     if last_use is None:
         return source
     lines.insert(last_use + 1, "use nexus_i18n_macros::tr;")
-    return "
-".join(lines)
+    return chr(10).join(lines)
 
 
 def wrap_file(path, apply, formats):

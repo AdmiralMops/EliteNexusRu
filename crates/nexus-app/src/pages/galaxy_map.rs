@@ -16,6 +16,7 @@ use nexus_model::GameState;
 use nexus_model::carrier::CarrierKind;
 use nexus_model::location::distance;
 use std::sync::Arc;
+use nexus_i18n_macros::tr;
 
 /// Well-known places and where they are (x, y, z, ly).
 const LANDMARKS: &[(&str, [f64; 3])] = &[
@@ -525,10 +526,10 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut MapUi, route: &[Waypoint]) -> 
                     ui.set_width(LAYERS_W.min(inner.width()) - 2.0 * space::S16);
                     ui.label(role::CARD_TITLE.text("Show on the map"));
                     ui.add_space(space::S4);
-                    widgets::toggle(ui, &mut st.show_route, "Travels and route");
-                    widgets::toggle(ui, &mut st.show_assets, "Carriers and ships");
-                    widgets::toggle(ui, &mut st.show_landmarks, "Landmarks");
-                    widgets::toggle(ui, &mut st.show_labels, "Names");
+                    widgets::toggle(ui, &mut st.show_route, crate::i18n::t("Travels and route"));
+                    widgets::toggle(ui, &mut st.show_assets, crate::i18n::t("Carriers and ships"));
+                    widgets::toggle(ui, &mut st.show_landmarks, crate::i18n::t("Landmarks"));
+                    widgets::toggle(ui, &mut st.show_labels, crate::i18n::t("Names"));
                 });
             });
     }
@@ -807,7 +808,7 @@ fn picked_card(ui: &mut Ui, sel: &Pick, here: Option<[f64; 3]>) -> (bool, Option
     let mut plot = None;
     ui.horizontal(|ui| {
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-            if widgets::icon_button(ui, icon::X, "Close").clicked() {
+            if widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked() {
                 close = true;
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
@@ -833,7 +834,7 @@ fn picked_card(ui: &mut Ui, sel: &Pick, here: Option<[f64; 3]>) -> (bool, Option
     }
     if sel.kind != PickKind::Here && !sel.system.is_empty() {
         ui.add_space(space::S12 - ui.spacing().item_spacing.y);
-        if widgets::primary_button(ui, &format!("{} Plot route", icon::NAVIGATION_ARROW)).on_hover_text(format!("Opens Navigation with {} as the destination", sel.system)).clicked() {
+        if widgets::primary_button(ui, &tr!("{} Plot route", icon::NAVIGATION_ARROW)).on_hover_text(tr!("Opens Navigation with {} as the destination", sel.system)).clicked() {
             plot = Some(sel.system.clone());
         }
     }

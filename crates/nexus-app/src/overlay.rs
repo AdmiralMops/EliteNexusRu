@@ -26,6 +26,7 @@ use nexus_model::context::{Activity, Context, Vehicle};
 use nexus_model::location::{surface_bearing, surface_distance};
 use nexus_model::{Alert, AlertKind, GameState, Priority};
 use std::collections::VecDeque;
+use nexus_i18n_macros::tr;
 
 // ---------------------------------------------------------------------------------------------
 // What the island shows
@@ -1313,7 +1314,7 @@ fn jump_card(j: &Jump, c: &Context) -> Card {
         spread.push(vec![text(if n <= 1 { "Neutron next".to_string() } else { format!("Neutron in {n}") }, Style::Label, Tint::Cyan)]);
     }
     if let Some(f) = j.fuel {
-        spread.push(vec![Piece::Fuel(f), text(format!("{f} %"), Style::Label, fuel_tint(f))]);
+        spread.push(vec![Piece::Fuel(f), text(tr!("{f} %"), Style::Label, fuel_tint(f))]);
     }
     let mut rows = vec![Row::Header { lead: Some(lead), top: span(top, Style::Caption, Tint::Dim), bottom: span(system, Style::Title, Tint::White), right }];
     if !spread.is_empty() {
@@ -1449,7 +1450,7 @@ fn to_map_lines(list: &[WorthMapping]) -> Vec<Vec<Vec<Piece>>> {
     let rest = &list[shown..];
     if !rest.is_empty() {
         lines.push(vec![
-            vec![text(format!("{} more worth mapping", rest.len()), Style::Caption, Tint::Dim)],
+            vec![text(tr!("{} more worth mapping", rest.len()), Style::Caption, Tint::Dim)],
             vec![text(compact_credits(rest.iter().map(|w| w.value).sum()), Style::Value, Tint::Gold)],
         ]);
     }
@@ -1522,7 +1523,7 @@ fn sampling_card(s: &Sampling) -> Card {
     let trail = match (status.is_empty(), s.range_m) {
         (false, _) if tint == Tint::Green => vec![text(status.clone(), Style::Value, tint), Piece::Glyph(icon(glyph::CHECK_CIRCLE, Tint::Green, 16))],
         (false, _) => vec![text(status.clone(), Style::Value, tint)],
-        (true, Some(r)) => vec![text(format!("Colony range {r} m"), Style::Caption, Tint::Dim)],
+        (true, Some(r)) => vec![text(tr!("Colony range {r} m"), Style::Caption, Tint::Dim)],
         (true, None) => Vec::new(),
     };
     let compact = Compact { lead: vec![Piece::Glyph(icon(glyph::LEAF, Tint::Mint, 20)), text(count.clone(), Style::Label, Tint::Dim)], trail };
@@ -1534,7 +1535,7 @@ fn sampling_card(s: &Sampling) -> Card {
     match (&s.dial, s.nearest_m) {
         (Some(dial), Some(d)) => rows.push(Row::Dial {
             dial: dial.clone(),
-            lines: vec![vec![text(status, Style::Hero, tint)], vec![text(format!("Nearest sample {d} m away"), Style::Caption, Tint::Dim)]],
+            lines: vec![vec![text(status, Style::Hero, tint)], vec![text(tr!("Nearest sample {d} m away"), Style::Caption, Tint::Dim)]],
             ring: Some((s.stage.min(3), 3)),
         }),
         _ => {
@@ -1553,7 +1554,7 @@ fn mining_card(m: &Mining) -> Card {
     };
     let mut trail = Vec::new();
     if let Some(t) = m.hold_t {
-        trail.extend([text("Hold", Style::Caption, Tint::Dim), text(format!("{t} t"), Style::Value, Tint::White)]);
+        trail.extend([text("Hold", Style::Caption, Tint::Dim), text(tr!("{t} t"), Style::Value, Tint::White)]);
     }
     if let Some(g) = goal {
         trail.extend([Piece::Glyph(Glyph::Arrow { turn: g.turn, tint: Tint::White, size: 16 }), text(distance_text(f64::from(g.dist_m)), Style::Value, Tint::White)]);
@@ -1569,7 +1570,7 @@ fn mining_card(m: &Mining) -> Card {
         };
         lines.push(vec![text(what, Style::Value, Tint::White)]);
         lines.push(vec![text(distance_text(f64::from(g.dist_m)), Style::Hero, Tint::White)]);
-        lines.push(vec![Piece::Glyph(Glyph::Arrow { turn: g.turn, tint: Tint::Orange, size: 14 }), text(format!("Bearing {:03}°", g.bearing), Style::Label, Tint::Orange)]);
+        lines.push(vec![Piece::Glyph(Glyph::Arrow { turn: g.turn, tint: Tint::Orange, size: 14 }), text(tr!("Bearing {:03}°", g.bearing), Style::Label, Tint::Orange)]);
     }
     let mut rows = vec![Row::Dial { dial: m.dial.clone(), lines, ring: None }];
     let mut spread = Vec::new();
@@ -1584,7 +1585,7 @@ fn mining_card(m: &Mining) -> Card {
     // What's aboard, and honestly not how much fits: the journal doesn't write the Rhino's hold size.
     if let Some(t) = m.hold_t {
         rows.push(Row::Spread(vec![
-            vec![text("In the hold", Style::Label, Tint::White), text(format!("{t} t"), Style::Value, Tint::White)],
+            vec![text("In the hold", Style::Label, Tint::White), text(tr!("{t} t"), Style::Value, Tint::White)],
             vec![text("Its size isn't in the journal", Style::Caption, Tint::Dim)],
         ]));
     }
@@ -1628,9 +1629,9 @@ fn trade_card(t: &Trade) -> Card {
         Presence::Here => vec![vec![Piece::Glyph(icon(glyph::CHECK_CIRCLE, Tint::Green, 16)), text("Here", Style::Label, Tint::Green)]],
         p => vec![vec![text(presence_words(p).1, Style::Label, presence_words(p).2)]],
     };
-    let mut spread = vec![vec![text(format!("{} Cr/t", group_digits(t.price)), Style::Label, Tint::White), text(format!("· {}", ago(t.age_secs)), Style::Caption, Tint::Dim)]];
+    let mut spread = vec![vec![text(tr!("{} Cr/t", group_digits(t.price)), Style::Label, Tint::White), text(format!("· {}", ago(t.age_secs)), Style::Caption, Tint::Dim)]];
     if let Some((system, jumps)) = &t.then {
-        spread.push(vec![text(format!("Then {system}, {}", plural(*jumps, "jump", "jumps")), Style::Caption, Tint::Dim)]);
+        spread.push(vec![text(tr!("Then {system}, {}", plural(*jumps, "jump", "jumps")), Style::Caption, Tint::Dim)]);
     }
     let rows = vec![Row::Header { lead: Some(icon(glyph::PACKAGE, Tint::Blue, 30)), top: span(top, Style::Caption, Tint::Dim), bottom: span(what, Style::Title, Tint::White), right }, Row::Spread(spread)];
     Card { moment: Moment::Trade, compact, expanded: Some(Expanded { rows }) }
@@ -1661,7 +1662,7 @@ fn docked_card(d: &Docked) -> Card {
     let compact = match d.orders.first() {
         Some((buy, name, _)) if total == 0 => Compact {
             lead: vec![Piece::Glyph(icon(glyph::BUILDINGS, Tint::White, 20)), text("Pinned here", Style::Label, Tint::Dim)],
-            trail: vec![text(format!("{} {name}", if *buy { "Buy" } else { "Sell" }), Style::Value, Tint::Blue)],
+            trail: vec![text(tr!("{} {name}", if *buy { "Buy" } else { "Sell" }), Style::Value, Tint::Blue)],
         },
         _ => Compact { lead: vec![Piece::Glyph(icon(glyph::BUILDINGS, Tint::White, 20)), text("Sell here", Style::Label, Tint::Dim)], trail: vec![text(compact_credits(total), Style::Value, Tint::Gold)] },
     };
@@ -1722,7 +1723,7 @@ fn carrier_card(cj: &CarrierJump, now: i64) -> Card {
     let whose = cj.whose();
     let (compact, top, figure, under, tint) = if cj.cooling {
         (
-            Compact { lead: vec![Piece::Glyph(icon(glyph::ANCHOR, Tint::Cyan, 20)), text(format!("{whose} cooldown"), Style::Label, Tint::Dim)], trail: vec![text(clock.clone(), Style::Value, Tint::Cyan)] },
+            Compact { lead: vec![Piece::Glyph(icon(glyph::ANCHOR, Tint::Cyan, 20)), text(tr!("{whose} cooldown"), Style::Label, Tint::Dim)], trail: vec![text(clock.clone(), Style::Value, Tint::Cyan)] },
             format!("{whose} cooldown · jumped to"),
             clock,
             "until it can jump",
@@ -1731,7 +1732,7 @@ fn carrier_card(cj: &CarrierJump, now: i64) -> Card {
     } else {
         (
             Compact {
-                lead: vec![Piece::Glyph(icon(glyph::ANCHOR, Tint::Indigo, 20)), text(format!("{whose} → {}", cj.to), Style::Label, Tint::Dim)],
+                lead: vec![Piece::Glyph(icon(glyph::ANCHOR, Tint::Indigo, 20)), text(tr!("{whose} → {}", cj.to), Style::Label, Tint::Dim)],
                 // The cooldown after it, in its colour, short enough to leave the system its room.
                 trail: vec![text(clock.clone(), Style::Value, Tint::Indigo), text(format!("+{}", countdown(COOLDOWN_SECS)), Style::Caption, Tint::Cyan)],
             },
@@ -1753,7 +1754,7 @@ fn carrier_card(cj: &CarrierJump, now: i64) -> Card {
             vec![text("Can jump again in", Style::Caption, Tint::Dim), text(format!("≈{}", countdown(cj.ready - now)), Style::Value, Tint::White)],
         ]));
     }
-    rows.push(Row::Spread(vec![vec![text(format!("The game's usual {} cooldown, not from the journal", cooldown_words()), Style::Caption, Tint::Dim)]]));
+    rows.push(Row::Spread(vec![vec![text(tr!("The game's usual {} cooldown, not from the journal", cooldown_words()), Style::Caption, Tint::Dim)]]));
     Card { moment: Moment::Carrier, compact, expanded: Some(Expanded { rows }) }
 }
 

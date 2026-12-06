@@ -16,6 +16,7 @@ use nexus_journal::Timestamp;
 use nexus_model::GameState;
 use serde::{Deserialize, Serialize};
 use std::time::{Duration, Instant};
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -161,7 +162,7 @@ fn fights(ui: &mut Ui, gs: &GameState, db: Option<&GalaxyDb>, feed: bool, st: &m
     }
 
     let Some(db) = db else {
-        empty(ui, icon::DATABASE, "The galaxy database isn't open", "Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why.");
+        empty(ui, icon::DATABASE, crate::i18n::t("The galaxy database isn't open"), crate::i18n::t("Wars are looked up in Elite Nexus's galaxy database, which couldn't be opened. Market › Database says why."));
         return action;
     };
     let asked = Asked { system: gs.location.system.clone(), prefs };
@@ -182,14 +183,14 @@ fn fights(ui: &mut Ui, gs: &GameState, db: Option<&GalaxyDb>, feed: bool, st: &m
 
     widgets::page_gap(ui);
     match &st.scan.last {
-        None if gs.location.system.is_empty() => empty(ui, icon::CROSSHAIR, "Where are you?", "Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once."),
+        None if gs.location.system.is_empty() => empty(ui, icon::CROSSHAIR, crate::i18n::t("Where are you?"), crate::i18n::t("Elite Nexus finds the fights nearest to you once the game says where you are: start the game, or jump once.")),
         None => {
             ui.horizontal(|ui| {
                 ui.spinner();
                 ui.label(role::SECONDARY.text("Looking for wars near you…"));
             });
         }
-        Some(Err(e)) => widgets::banner(ui, Tone::Warn, "Couldn't look for wars.", e),
+        Some(Err(e)) => widgets::banner(ui, Tone::Warn, crate::i18n::t("Couldn't look for wars."), e),
         Some(Ok(scan)) => {
             if let Some(a) = list(ui, gs, scan, prefs, feed) {
                 action = Some(a);
@@ -204,13 +205,13 @@ const ELECTIONS_TIP: &str = "Elections have no conflict zones: they're won with 
 /// The search choices, in the filter card above the list.
 fn filters(ui: &mut Ui, prefs: &mut CombatPrefs) {
     widgets::filter_card(ui, |f| {
-        f.field("Within", "", |ui| {
+        f.field(crate::i18n::t("Within"), "", |ui| {
             widgets::segmented(ui, &mut prefs.range, &[(Range::Ly25, "25 ly"), (Range::Ly50, "50 ly"), (Range::Ly100, "100 ly"), (Range::Ly250, "250 ly"), (Range::Anywhere, "Anywhere")]);
         });
-        f.field("Reported in", "", |ui| {
+        f.field(crate::i18n::t("Reported in"), "", |ui| {
             widgets::segmented(ui, &mut prefs.fresh, &[(Fresh::Day, "24 h"), (Fresh::ThreeDays, "3 days"), (Fresh::Week, "7 days")]);
         });
-        f.field("Elections", ELECTIONS_TIP, |ui| {
+        f.field(crate::i18n::t("Elections"), ELECTIONS_TIP, |ui| {
             widgets::switch(ui, &mut prefs.elections).on_hover_text(ELECTIONS_TIP);
         });
     });
@@ -262,7 +263,7 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
             )
         };
         widgets::card(ui, "", |ui| {
-            empty(ui, icon::CROSSHAIR, &format!("{what} reported {within}"), &hint);
+            empty(ui, icon::CROSSHAIR, &tr!("{what} reported {within}"), &hint);
             widgets::block_gap(ui);
             widgets::explain(ui, "combat-fights-sources", "Where these reports come from", &note);
         });
@@ -281,7 +282,7 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
             format!("{} {} in {} {}", hits.len(), if hits.len() == 1 { one } else { many }, systems, if systems == 1 { "system" } else { "systems" })
         };
         let kinds = if prefs.elections { "Wars, civil wars and elections" } else { "Wars and civil wars" };
-        widgets::results_note(ui, "combat.fights", &format!("{kinds} {within} reported in {}, nearest first.", prefs.fresh.words()), "", &count);
+        widgets::results_note(ui, "combat.fights", &tr!("{kinds} {within} reported in {}, nearest first.", prefs.fresh.words()), "", &count);
         widgets::page_gap(ui);
         widgets::card(ui, "", |ui| {
             if let Some(a) = fights_table(ui, "combat-fights", &hits, false) {
@@ -366,18 +367,18 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
         }
         t.header(HEAD_H, |mut h| {
             if !here {
-                h.col(|ui| widgets::th(ui, "System"));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("System")));
             }
-            h.col(|ui| widgets::th(ui, "Conflict"));
+            h.col(|ui| widgets::th(ui, crate::i18n::t("Conflict")));
             h.col(|ui| {
                 ui.add(Label::new(role::LABEL.semibold().text("Sides and days won"))).on_hover_text(DAYS_TIP);
             });
             if !here {
                 h.col(|ui| {
-                    widgets::right(ui, |ui| widgets::th(ui, "Distance"));
+                    widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Distance")));
                 });
                 if wide {
-                    h.col(|ui| widgets::th(ui, "Reported"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Reported")));
                 }
                 h.col(|_| {});
             }
@@ -404,7 +405,7 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
                 if !here {
                     row.col(|ui| {
                         top(ui, egui::Align::Max, 0.0, |ui| {
-                            ui.label(role::BODY.tabular().text(format!("{:.1} ly", hit.distance_ly)));
+                            ui.label(role::BODY.tabular().text(tr!("{:.1} ly", hit.distance_ly)));
                         });
                     });
                     if wide {
@@ -417,9 +418,9 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
                     row.col(|ui| {
                         // A button is taller than a line of text: its middle on the first line's.
                         let clicked = top(ui, egui::Align::Max, -6.0, |ui| if wide {
-                            widgets::button(ui, &format!("{}  Plot route", icon::NAVIGATION_ARROW)).on_hover_text("Plan the route on the Navigation page").clicked()
+                            widgets::button(ui, &tr!("{}  Plot route", icon::NAVIGATION_ARROW)).on_hover_text("Plan the route on the Navigation page").clicked()
                         } else {
-                            widgets::icon_button(ui, icon::NAVIGATION_ARROW, "Plot route: plan the route on the Navigation page").clicked()
+                            widgets::icon_button(ui, icon::NAVIGATION_ARROW, crate::i18n::t("Plot route: plan the route on the Navigation page")).clicked()
                         });
                         if clicked {
                             action = Some(CombatAction::PlotTo(hit.system.clone()));
@@ -541,13 +542,13 @@ fn side(ui: &mut Ui, s: &ConflictSide, lead: u32) {
                 ui.painter().circle_stroke(c, 4.0, egui::Stroke::new(1.0, pal::FAINT));
             }
         }
-        resp.on_hover_text(format!("{won} {} won. {DAYS_TIP}", if won == 1 { "day" } else { "days" }));
+        resp.on_hover_text(tr!("{won} {} won. {DAYS_TIP}", if won == 1 { "day" } else { "days" }));
         ui.add(Label::new(role::BODY.text(&s.faction)).truncate()).on_hover_text(faction_tip(s));
     });
     if let Some(stake) = &s.stake {
         ui.horizontal(|ui| {
             ui.add_space(INDENT);
-            ui.add(Label::new(role::SECONDARY.text(format!("stands to lose {stake}"))).truncate());
+            ui.add(Label::new(role::SECONDARY.text(tr!("stands to lose {stake}"))).truncate());
         });
     }
 }
@@ -642,7 +643,7 @@ fn here(ui: &mut Ui, gs: &GameState) {
     if conflicts.is_empty() && signals.is_empty() {
         return;
     }
-    widgets::card(ui, "Where you are", |ui| {
+    widgets::card(ui, crate::i18n::t("Where you are"), |ui| {
         // Five or six facts: one line that wraps whole pieces, not one fact per row.
         let summary = |ui: &mut Ui| {
             ui.horizontal_wrapped(|ui| {
@@ -662,11 +663,11 @@ fn here(ui: &mut Ui, gs: &GameState) {
             });
             if !conflicts.is_empty() {
                 ui.add_space(space::S4);
-                ui.label(role::SECONDARY.text(format!("Conflicts as of your arrival, {}", widgets::ago(info.updated))));
+                ui.label(role::SECONDARY.text(tr!("Conflicts as of your arrival, {}", widgets::ago(info.updated))));
             }
             if !conflicts.is_empty() && !fighting && !coming {
                 ui.add_space(space::S8);
-                ui.add(Label::new(role::SECONDARY.paragraph("No fighting here now.")).wrap());
+                ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::t("No fighting here now."))).wrap());
             }
         };
         if conflicts.is_empty() {
@@ -969,9 +970,9 @@ const RULES_CHANGE: &str = "This is how the game works now (version 4.4). Fronti
      get enforcer ships, and Powerplay kills stop being crimes. After it, trust the game's own Pilot's Handbook over this page.";
 
 fn guide(ui: &mut Ui, gs: &GameState) {
-    widgets::banner(ui, Tone::Warn, "These rules change in December 2026.", RULES_CHANGE);
+    widgets::banner(ui, Tone::Warn, crate::i18n::t("These rules change in December 2026."), RULES_CHANGE);
     widgets::page_gap(ui);
-    widgets::card(ui, "The short version", |ui| {
+    widgets::card(ui, crate::i18n::t("The short version"), |ui| {
         for (i, (glyph, text)) in SHORT.iter().enumerate() {
             if i > 0 {
                 ui.add_space(space::S12);
@@ -1017,7 +1018,7 @@ fn guide(ui: &mut Ui, gs: &GameState) {
                     ui.horizontal(|ui| {
                         ui.spacing_mut().item_spacing.x = space::S8;
                         widgets::icon_tile(ui, &(i + 1).to_string(), 28.0, pal::TEXT);
-                        ui.label(role::LABEL.text(format!("Step {} of {}", i + 1, FIRST.len())));
+                        ui.label(role::LABEL.text(tr!("Step {} of {}", i + 1, FIRST.len())));
                     });
                     ui.add_space(space::S12);
                     ui.add(Label::new(role::BODY.paragraph(*step)).wrap());

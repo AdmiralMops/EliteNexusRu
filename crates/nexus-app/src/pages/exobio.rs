@@ -16,6 +16,7 @@ use crate::jobs::Slot;
 use crate::pages::navigation::PlannedRoute;
 use crate::tours::{self, Tour, limits};
 use crate::untouched::{self, Candidate, Evidence, Stats};
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -240,19 +241,19 @@ fn bonus_hunt(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_spa
     };
     let mut search = false;
     widgets::filter_card(ui, |f| {
-        f.field("Species", "Species worth 10 M Cr or more, the most valuable first, with what each pays the first to log it", |ui| {
+        f.field(crate::i18n::t("Species"), crate::i18n::t("Species worth 10 M Cr or more, the most valuable first, with what each pays the first to log it"), |ui| {
             if let Some(cur) = cur {
                 let picked = format!("{} · {} first logged", cur.name, short_credits(nexus_data::bio_predict::payout(cur.value, true)));
                 widgets::select(ui, "untouched-species", &picked, 300.0, |ui| {
                     for (i, s) in targets.iter().enumerate() {
-                        ui.selectable_value(&mut st.target, i, format!("{} · {} ({} first logged)", s.name, short_credits(s.value), short_credits(nexus_data::bio_predict::payout(s.value, true))));
+                        ui.selectable_value(&mut st.target, i, tr!("{} · {} ({} first logged)", s.name, short_credits(s.value), short_credits(nexus_data::bio_predict::payout(s.value, true))));
                     }
                 });
             }
         });
         f.field(
-            "Within",
-            "How far from you to look. The search reads the nearest planets first, up to 2,000 of them (or until 200 are worth trying), which keeps it quick: what it found says how far out it got.",
+            crate::i18n::t("Within"),
+            crate::i18n::t("How far from you to look. The search reads the nearest planets first, up to 2,000 of them (or until 200 are worth trying), which keeps it quick: what it found says how far out it got."),
             |ui| {
                 widgets::segmented(ui, &mut st.radius, &[(250, "250 ly"), (500, "500 ly"), (1000, "1,000 ly"), (2000, "2,000 ly")]);
             },
@@ -271,23 +272,23 @@ fn bonus_hunt(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_spa
         // What it found, filtered at once, no new search: on a row of its own.
         if let Some((no_record, mapped)) = counts {
             f.ui.end_row();
-            f.field("Show", "Which planets to list, by what's on record about them", |ui| {
+            f.field(crate::i18n::t("Show"), crate::i18n::t("Which planets to list, by what's on record about them"), |ui| {
                 ui.horizontal(|ui| {
                     ui.spacing_mut().item_spacing.x = space::S8;
-                    widgets::chip_toggle(ui, &mut st.filters.no_record, &format!("No record ({no_record})")).on_hover_text(Evidence::NoTrace.explain());
-                    widgets::chip_toggle(ui, &mut st.filters.mapped, &format!("Mapped, no samples ({mapped})")).on_hover_text(Evidence::GenusConfirmed.explain());
+                    widgets::chip_toggle(ui, &mut st.filters.no_record, &tr!("No record ({no_record})")).on_hover_text(Evidence::NoTrace.explain());
+                    widgets::chip_toggle(ui, &mut st.filters.mapped, &tr!("Mapped, no samples ({mapped})")).on_hover_text(Evidence::GenusConfirmed.explain());
                 });
             });
-            f.field("Chance", "How likely the species is there, at least: the genus's odds on such a planet, times the species' share of it", |ui| {
+            f.field(crate::i18n::t("Chance"), crate::i18n::t("How likely the species is there, at least: the genus's odds on such a planet, times the species' share of it"), |ui| {
                 let mut pct = (st.filters.min_chance * 100.0).round() as u32;
                 if widgets::segmented(ui, &mut pct, &[(0, "Any"), (50, "50 %+"), (80, "80 %+")]) {
                     st.filters.min_chance = pct as f32 / 100.0;
                 }
             });
-            f.field("From the star", "How far the planet is from the arrival star, at most", |ui| {
+            f.field(crate::i18n::t("From the star"), crate::i18n::t("How far the planet is from the arrival star, at most"), |ui| {
                 widgets::segmented(ui, &mut st.filters.max_ls, &[(0, "Any"), (25_000, "≤ 25,000 ls"), (5_000, "≤ 5,000 ls")]);
             });
-            f.field("Gravity", "The planet's gravity, at most", |ui| {
+            f.field(crate::i18n::t("Gravity"), crate::i18n::t("The planet's gravity, at most"), |ui| {
                 let mut g10 = (st.filters.max_g * 10.0).round() as u32;
                 if widgets::segmented(ui, &mut g10, &[(0, "Any"), (10, "≤ 1 g"), (5, "≤ 0.5 g")]) {
                     st.filters.max_g = g10 as f32 / 10.0;
@@ -315,8 +316,8 @@ fn bonus_hunt(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_spa
     let mut action = None;
     match &st.job.last {
         None if busy => widgets::loading(ui, true, &looking, "", |_| {}),
-        None => widgets::results_note(ui, "exobio.untouched-start", "Pick a species and a range, then Search. Every planet that suits it is checked against everything commanders have shared through EDDN.", "", ""),
-        Some(Err(e)) => widgets::loading(ui, busy, &looking, "", |ui| widgets::banner(ui, Tone::Warn, "The search failed.", e)),
+        None => widgets::results_note(ui, "exobio.untouched-start", crate::i18n::t("Pick a species and a range, then Search. Every planet that suits it is checked against everything commanders have shared through EDDN."), "", ""),
+        Some(Err(e)) => widgets::loading(ui, busy, &looking, "", |ui| widgets::banner(ui, Tone::Warn, crate::i18n::t("The search failed."), e)),
         Some(Ok((list, stats))) => {
             let (name, radius) = st.results_for.unwrap_or(("", st.radius));
             let genus = targets.iter().find(|s| s.name == name).map_or("the genus", |s| s.genus);
@@ -362,7 +363,7 @@ fn bonus_results(ui: &mut Ui, gs: &GameState, found: &Found, filters: &Filters, 
         "Best first, weighing what the species pays, its chance and how far it is",
         |ui| {
             if n > 0 {
-                tour = widgets::button(ui, &format!("{} Tour the best {n}", icon::PATH)).on_hover_text("A route through the best of these, nearest first, on the Navigation page").clicked();
+                tour = widgets::button(ui, &tr!("{} Tour the best {n}", icon::PATH)).on_hover_text("A route through the best of these, nearest first, on the Navigation page").clicked();
             }
         },
         |ui| {
@@ -372,13 +373,13 @@ fn bonus_results(ui: &mut Ui, gs: &GameState, found: &Found, filters: &Filters, 
                 } else {
                     "The filters hide every planet found. Loosen them above."
                 };
-                empty(ui, icon::PLANET, "No planets to show", hint);
+                empty(ui, icon::PLANET, crate::i18n::t("No planets to show"), hint);
                 return;
             }
             candidates_table(ui, &shown[..shown.len().min(*rows)], action);
             if shown.len() > *rows {
                 ui.add_space(space::S12);
-                if widgets::button(ui, &format!("Show {} more", (shown.len() - *rows).min(ROWS))).clicked() {
+                if widgets::button(ui, &tr!("Show {} more", (shown.len() - *rows).min(ROWS))).clicked() {
                     *rows += ROWS;
                 }
             }
@@ -438,7 +439,7 @@ fn funnel(ui: &mut Ui, found: &Found) {
         widgets::block_gap(ui);
         footnote(
             ui,
-            "This is only what commanders share through EDDN (EDMC, EDDiscovery…), collected by Spansh. Anyone who sampled without such a tool, or who already had the species in their codex for this region, left no record, so nothing here is guaranteed.",
+            crate::i18n::t("This is only what commanders share through EDDN (EDMC, EDDiscovery…), collected by Spansh. Anyone who sampled without such a tool, or who already had the species in their codex for this region, left no record, so nothing here is guaranteed."),
         );
     });
 }
@@ -476,7 +477,7 @@ fn candidates_table(ui: &mut Ui, list: &[&Candidate], action: &mut Option<ExoAct
             .column(Column::exact(84.0))
             .column(Column::exact(36.0))
             .header(HEAD, |mut h| {
-                h.col(|ui| th(ui, "Planet"));
+                h.col(|ui| th(ui, crate::i18n::t("Planet")));
                 for t in ["Distance", "From star", "Gravity", "Chance", "If first logged", "Last data"] {
                     h.col(|ui| widgets::right(ui, |ui| th(ui, t)));
                 }
@@ -488,7 +489,7 @@ fn candidates_table(ui: &mut Ui, list: &[&Candidate], action: &mut Option<ExoAct
                     let short = c.body.strip_prefix(&c.system).map(str::trim).filter(|s| !s.is_empty()).unwrap_or(&c.body);
                     let tag = if c.evidence == Evidence::NoTrace { pal::GOOD } else { pal::WARN };
                     row.col(|ui| {
-                        let name = widgets::NameCell::new(icon::PLANET, short).tag(c.evidence.label(), tag).system(&c.system).show(ui).on_hover_text(format!(
+                        let name = widgets::NameCell::new(icon::PLANET, short).tag(c.evidence.label(), tag).system(&c.system).show(ui).on_hover_text(tr!(
                             "{} · {:.0} K · {} biological signal{}\n\n{}\n\nClick to copy the system's name.",
                             c.atmosphere,
                             c.temperature_k.unwrap_or(0.0),
@@ -522,7 +523,7 @@ fn candidates_table(ui: &mut Ui, list: &[&Candidate], action: &mut Option<ExoAct
                             .on_hover_text("Newest data Spansh has about this planet");
                     });
                     row.col(|ui| {
-                        if widgets::icon_button(ui, icon::PATH, "Plot a route there").clicked() {
+                        if widgets::icon_button(ui, icon::PATH, crate::i18n::t("Plot a route there")).clicked() {
                             *action = Some(ExoAction::PlotTo(c.system.clone()));
                         }
                     });
@@ -564,13 +565,13 @@ fn known_species(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_
     let busy = k.job.busy();
     let mut search = false;
     widgets::filter_card(ui, |f| {
-        f.field("Within", "Spansh searches up to 1,000 ly around you.", |ui| {
+        f.field(crate::i18n::t("Within"), crate::i18n::t("Spansh searches up to 1,000 ly around you."), |ui| {
             widgets::whole_field(ui, &mut k.radius, limits::RADIUS_LY, widgets::Steps::Through(&RADII), " ly");
         });
-        f.field("Stops", "Spansh plans up to 2,000 systems.", |ui| {
+        f.field(crate::i18n::t("Stops"), crate::i18n::t("Spansh plans up to 2,000 systems."), |ui| {
             widgets::whole_field(ui, &mut k.systems, limits::SYSTEMS, widgets::Steps::Through(&STOPS), "");
         });
-        f.field("Planets worth at least", "", |ui| {
+        f.field(crate::i18n::t("Planets worth at least"), "", |ui| {
             let mut m = k.min_value as f64 / 1e6;
             if widgets::number_field(ui, &mut m, 0.0..=200.0, widgets::Steps::Through(&WORTH), 1, " M Cr").changed() {
                 k.min_value = (m * 1e6).round() as u64;
@@ -591,12 +592,12 @@ fn known_species(ui: &mut Ui, gs: &GameState, st: &mut ExobioUi, spansh: &nexus_
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
         None => {
             let from = if gs.location.system.is_empty() { "where you are".to_string() } else { gs.location.system.clone() };
-            widgets::results_note(ui, "exobio.known-start", &format!("From {from}, Spansh plans a route through the planets where commanders logged species worth this much. Choose how far, how many stops and how much, then Search."), "", "");
+            widgets::results_note(ui, "exobio.known-start", &tr!("From {from}, Spansh plans a route through the planets where commanders logged species worth this much. Choose how far, how many stops and how much, then Search."), "", "");
         }
-        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, "The search failed.", e)),
+        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, crate::i18n::t("The search failed."), e)),
         Some(Ok(t)) if t.is_empty() => widgets::loading(ui, busy, looking, "", |ui| {
             widgets::card(ui, "", |ui| {
-                empty(ui, icon::PLANT, &format!("No species on record within {} ly", group(t.radius as usize)), "Spansh found no planets with logged species worth this much, even with the search widened. Lower the value, or search from somewhere else.");
+                empty(ui, icon::PLANT, &tr!("No species on record within {} ly", group(t.radius as usize)), crate::i18n::t("Spansh found no planets with logged species worth this much, even with the search widened. Lower the value, or search from somewhere else."));
             });
         }),
         Some(Ok(t)) => widgets::loading(ui, busy, looking, "The route found last stays until the new one comes", |ui| action = known_results(ui, t)),
@@ -611,13 +612,13 @@ fn known_results(ui: &mut Ui, t: &Tour) -> Option<ExoAction> {
     widgets::results_note(
         ui,
         "exobio.known",
-        &format!("Systems within {} ly with planets where commanders logged species, in the order to fly them.", group(t.radius as usize)),
+        &tr!("Systems within {} ly with planets where commanders logged species, in the order to fly them.", group(t.radius as usize)),
         "",
         &count(stops.len(), "system", "systems"),
     );
     if let Some(asked) = t.widened_from {
         widgets::page_gap(ui);
-        widgets::banner(ui, Tone::Info, &format!("Nothing within {asked} ly, so the search was widened to {} ly.", t.radius), "");
+        widgets::banner(ui, Tone::Info, &tr!("Nothing within {asked} ly, so the search was widened to {} ly.", t.radius), "");
     }
     widgets::page_gap(ui);
     let (mut follow, mut open) = (false, false);
@@ -627,9 +628,9 @@ fn known_results(ui: &mut Ui, t: &Tour) -> Option<ExoAction> {
         "Certain, but someone logged them before you: expect the base value",
         |ui| {
             ui.horizontal(|ui| {
-                follow = widgets::button(ui, &format!("{} Follow this route", icon::NAVIGATION_ARROW)).on_hover_text("Shows it on the Navigation page and copies the next system after every jump").clicked();
+                follow = widgets::button(ui, &tr!("{} Follow this route", icon::NAVIGATION_ARROW)).on_hover_text("Shows it on the Navigation page and copies the next system after every jump").clicked();
                 ui.add_space(space::S8);
-                open = widgets::link(ui, &format!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(t.web_url.as_str()).clicked();
+                open = widgets::link(ui, &tr!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(t.web_url.as_str()).clicked();
             });
         },
         |ui| {
@@ -649,7 +650,7 @@ fn known_results(ui: &mut Ui, t: &Tour) -> Option<ExoAction> {
             widgets::block_gap(ui);
             known_table(ui, &stops);
             widgets::block_gap(ui);
-            footnote(ui, "Route data © Spansh (spansh.co.uk)");
+            footnote(ui, crate::i18n::t("Route data © Spansh (spansh.co.uk)"));
         },
     );
     if open {
@@ -674,11 +675,11 @@ fn known_table(ui: &mut Ui, stops: &[&nexus_spansh::ScanSystem]) {
             .column(widgets::flex_column(240.0))
             .header(HEAD, |mut h| {
                 h.col(|ui| widgets::right(ui, |ui| th(ui, "#")));
-                h.col(|ui| th(ui, "System"));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Base value")));
+                h.col(|ui| th(ui, crate::i18n::t("System")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Base value"))));
                 h.col(|ui| {
                     ui.add_space(TAGS_LEAD);
-                    th(ui, "Planets and species on record");
+                    th(ui, crate::i18n::t("Planets and species on record"));
                 });
             })
             .body(|body| {
@@ -772,14 +773,14 @@ fn show_page(ui: &mut Ui, gs: &GameState, confirm_clear: &mut bool) -> Option<Ti
 fn sampling_card(ui: &mut Ui, gs: &GameState) {
     let status = gs.status.as_ref();
     let (pos, radius, heading) = (status.and_then(|s| s.lat_lon()), status.and_then(|s| s.planet_radius), status.and_then(|s| s.heading));
-    widgets::card(ui, "Sampling", |ui| {
+    widgets::card(ui, crate::i18n::t("Sampling"), |ui| {
         match &gs.exobio.current {
             Some(cur) => sampling(ui, cur, pos, radius, heading),
             None => empty(
                 ui,
                 icon::PLANT,
-                "No sample in progress",
-                "Use the genetic sampler on a plant: progress, the distance to the next valid sample and the colony range appear here live.",
+                crate::i18n::t("No sample in progress"),
+                crate::i18n::t("Use the genetic sampler on a plant: progress, the distance to the next valid sample and the colony range appear here live."),
             ),
         }
         widgets::block_gap(ui);
@@ -819,11 +820,11 @@ fn clear_question(n: usize) -> String {
 /// time to clear the list up to, once the commander confirms.
 fn unsold(ui: &mut Ui, bio: &ExoBio, confirm: &mut bool) -> Option<Timestamp> {
     let mut clear = None;
-    widgets::card(ui, "Unsold Vista Genomics data", |ui| {
+    widgets::card(ui, crate::i18n::t("Unsold Vista Genomics data"), |ui| {
         if bio.unsold.is_empty() {
             *confirm = false;
             let title = if bio.cleared.is_some() { "Nothing unsold since you cleared this list." } else { "Everything sold." };
-            empty(ui, icon::FLASK, title, "Each species you analyse waits here, with what it should pay, until you sell it at Vista Genomics.");
+            empty(ui, icon::FLASK, title, crate::i18n::t("Each species you analyse waits here, with what it should pay, until you sell it at Vista Genomics."));
             widgets::block_gap(ui);
             widgets::card_bottom(ui, |ui| {
                 widgets::hairline(ui);
@@ -880,12 +881,12 @@ fn unsold(ui: &mut Ui, bio: &ExoBio, confirm: &mut bool) -> Option<Timestamp> {
             }
             ui.horizontal(|ui| {
                 ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                    if !*confirm && widgets::button(ui, "Clear list").on_hover_text(CLEAR_TIP).clicked() {
+                    if !*confirm && widgets::button(ui, crate::i18n::t("Clear list")).on_hover_text(CLEAR_TIP).clicked() {
                         *confirm = true;
                     }
                     ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
                         ui.vertical(|ui| {
-                            ui.add(egui::Label::new(role::SECONDARY.paragraph("Organic data is lost if you die. Sell it at Vista Genomics.")).wrap());
+                            ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Organic data is lost if you die. Sell it at Vista Genomics."))).wrap());
                         });
                     });
                 });
@@ -937,7 +938,7 @@ fn sampling(ui: &mut Ui, cur: &SampleInProgress, pos: Option<(f64, f64)>, radius
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = space::S12;
         widgets::step_dots(ui, 3, usize::from(cur.stage), pal::ACCENT).on_hover_text("Three samples complete the analysis");
-        ui.label(role::BODY.semibold().text(format!("Sample {} of 3", cur.stage)));
+        ui.label(role::BODY.semibold().text(tr!("Sample {} of 3", cur.stage)));
     });
     let range = cur.colony_range_m.map(f64::from);
     let range_text = range.map(|r| format!("{r:.0} m"));
@@ -955,23 +956,23 @@ fn sampling(ui: &mut Ui, cur: &SampleInProgress, pos: Option<(f64, f64)>, radius
     }
     let (Some(p), Some(rad)) = (pos, radius) else {
         widgets::block_gap(ui);
-        footnote(ui, "Position appears once you're on the surface.");
+        footnote(ui, crate::i18n::t("Position appears once you're on the surface."));
         return;
     };
     if cur.points.is_empty() {
         widgets::block_gap(ui);
-        footnote(ui, "Sample positions are only recorded while Elite Nexus is running.");
+        footnote(ui, crate::i18n::t("Sample positions are only recorded while Elite Nexus is running."));
         return;
     }
     let nearest = cur.nearest_sample_m(p, rad).unwrap_or(0.0);
     widgets::block_gap(ui);
     match range {
         Some(r) if nearest < r => {
-            widgets::meter(ui, "Nearest sample", &format!("Too close · {nearest:.0} / {r:.0} m"), (nearest / r) as f32, Some(pal::BAD));
-            ui.add(egui::Label::new(role::SECONDARY.paragraph(format!("Move another {:.0} m away from the nearest sample", r - nearest))).wrap());
+            widgets::meter(ui, crate::i18n::t("Nearest sample"), &tr!("Too close · {nearest:.0} / {r:.0} m"), (nearest / r) as f32, Some(pal::BAD));
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(tr!("Move another {:.0} m away from the nearest sample", r - nearest))).wrap());
         }
-        Some(_) => widgets::meter(ui, "Nearest sample", &format!("{nearest:.0} m · OK to sample"), 1.0, None),
-        None => widgets::kv_line(ui, "Nearest sample", role::SECONDARY.semibold().with_color(pal::TEXT).text(format!("{nearest:.0} m"))),
+        Some(_) => widgets::meter(ui, crate::i18n::t("Nearest sample"), &tr!("{nearest:.0} m · OK to sample"), 1.0, None),
+        None => widgets::kv_line(ui, crate::i18n::t("Nearest sample"), role::SECONDARY.semibold().with_color(pal::TEXT).text(tr!("{nearest:.0} m"))),
     }
     widgets::block_gap(ui);
     radar(ui, cur, p, rad, heading.unwrap_or(0.0), range.unwrap_or(100.0));
@@ -1033,13 +1034,13 @@ fn radar(ui: &mut Ui, cur: &SampleInProgress, me: (f64, f64), radius_m: f64, hea
     // You, in the accent.
     let tri = [c + Vec2::new(0.0, -9.0), c + Vec2::new(6.0, 7.0), c + Vec2::new(-6.0, 7.0)];
     p.add(egui::Shape::convex_polygon(tri.to_vec(), pal::ACCENT, Stroke::NONE));
-    p.text(rect.left_top() + Vec2::new(6.0, 4.0), egui::Align2::LEFT_TOP, format!("{:.0} m", max_d), role::LABEL.font(), pal::DIM);
+    p.text(rect.left_top() + Vec2::new(6.0, 4.0), egui::Align2::LEFT_TOP, tr!("{:.0} m", max_d), role::LABEL.font(), pal::DIM);
 }
 
 /// The bodies in this system with life: what you analysed, what you're sampling and what's likely there.
 fn bio_bodies(ui: &mut Ui, gs: &GameState) {
     let Some(sys) = gs.exploration.current_system() else {
-        widgets::panel(ui, "Biological signals", "", |_| {}, |ui| empty(ui, icon::PLANT, "No system data.", "It fills in once you arrive in a system and scan it."));
+        widgets::panel(ui, "Biological signals", "", |_| {}, |ui| empty(ui, icon::PLANT, crate::i18n::t("No system data."), crate::i18n::t("It fills in once you arrive in a system and scan it.")));
         return;
     };
     let mut bodies: Vec<&Body> = sys.bodies.values().filter(|b| b.bio_signals > 0 || !b.organics.is_empty()).collect();
@@ -1051,14 +1052,14 @@ fn bio_bodies(ui: &mut Ui, gs: &GameState) {
     };
     widgets::panel(ui, "Biological signals", &note, |_| {}, |ui| {
         if bodies.is_empty() {
-            empty(ui, icon::PLANT, "No biological signals detected", "FSS-scan the system; bodies with life appear here, DSS-map them to reveal the genera.");
+            empty(ui, icon::PLANT, crate::i18n::t("No biological signals detected"), crate::i18n::t("FSS-scan the system; bodies with life appear here, DSS-map them to reveal the genera."));
             return;
         }
         bio_table(ui, sys, &bodies);
         ui.add_space(space::S12);
         footnote(
             ui,
-            &format!(
+            &tr!(
                 "{} marks a species you analysed, 2/3 the samples of one you're taking. For a genus you haven't sampled: its most likely species, what that pays and how far apart its samples must be; before a DSS map, the species likely there. Those are predictions from the body's conditions, not certain.",
                 icon::CHECK
             ),
@@ -1083,14 +1084,14 @@ fn bio_table(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body]) {
             .column(Column::exact(60.0))
             .column(widgets::flex_column(220.0))
             .header(HEAD, |mut h| {
-                h.col(|ui| th(ui, "Body"));
-                h.col(|ui| th(ui, "Atmosphere"));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Gravity")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Temp")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Signals")));
+                h.col(|ui| th(ui, crate::i18n::t("Body")));
+                h.col(|ui| th(ui, crate::i18n::t("Atmosphere")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Gravity"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Temp"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Signals"))));
                 h.col(|ui| {
                     ui.add_space(TAGS_LEAD);
-                    th(ui, "Genera and species");
+                    th(ui, crate::i18n::t("Genera and species"));
                 });
             })
             .body(|body| {

@@ -10,6 +10,7 @@ use nexus_model::exploration::{interesting, Body, BodyKind, DataStatus, FssSigna
 use nexus_model::GameState;
 use nexus_spansh::RichesRouteRequest;
 use std::collections::BTreeMap;
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Tab {
@@ -282,13 +283,13 @@ fn nothing_scanned(ui: &mut Ui, gs: &GameState, sys: Option<&SystemScan>, st: &m
     let mut to = None;
     widgets::cards(ui, 2, 340.0, |c| {
         c.add(|ui| {
-            widgets::card(ui, "System", |ui| {
+            widgets::card(ui, crate::i18n::t("System"), |ui| {
                 if !name.is_empty() {
                     heading_name(ui, name);
                     ui.label(role::SECONDARY.text(where_line(sys, here)));
                     widgets::block_gap(ui);
                 }
-                if widgets::callout(ui, Tone::Info, &lead, &detail, "Find valuable bodies") {
+                if widgets::callout(ui, Tone::Info, &lead, &detail, crate::i18n::t("Find valuable bodies")) {
                     to = Some(Go::Tab(Tab::Find));
                 }
                 if away {
@@ -314,7 +315,7 @@ fn unsold_card(ui: &mut Ui, gs: &GameState) -> Option<Tab> {
     let ex = &gs.exploration;
     let (total, systems) = (ex.unsold_value(), ex.unsold().count());
     let mut to = None;
-    widgets::card(ui, "Unsold data", |ui| {
+    widgets::card(ui, crate::i18n::t("Unsold data"), |ui| {
         let (value, exact, n) = (short_credits(total), widgets::credits(total), systems.to_string());
         let (sold, sold_exact) = (short_credits(ex.sold_total), widgets::credits(ex.sold_total));
         widgets::figure_row(
@@ -340,18 +341,18 @@ fn unsold_card(ui: &mut Ui, gs: &GameState) -> Option<Tab> {
 /// refuses it) or lost (red), with what each means on hover.
 fn status_badge(ui: &mut Ui, s: &SystemScan) -> egui::Response {
     match s.status() {
-        DataStatus::Unsold => badge(ui, "Unsold", pal::TEXT),
-        DataStatus::Sold(ts) => badge(ui, &format!("Sold {}", ts.to_local_string("%d %b")), pal::GOOD),
-        DataStatus::SoldThenUnsold(ts) => badge(ui, "Partly sold", pal::TEXT).on_hover_text(format!(
+        DataStatus::Unsold => badge(ui, crate::i18n::t("Unsold"), pal::TEXT),
+        DataStatus::Sold(ts) => badge(ui, &tr!("Sold {}", ts.to_local_string("%d %b")), pal::GOOD),
+        DataStatus::SoldThenUnsold(ts) => badge(ui, crate::i18n::t("Partly sold"), pal::TEXT).on_hover_text(tr!(
             "Sold on {}. What you scanned or mapped here since isn't sold yet: about {}, and only that counts as unsold. Value is the whole system's.",
             ts.to_local_string("%d %b"),
             short_credits(s.unsold_value())
         )),
-        DataStatus::SoldThenLost(ts) => badge(ui, &format!("Sold {}", ts.to_local_string("%d %b")), pal::GOOD)
+        DataStatus::SoldThenLost(ts) => badge(ui, &tr!("Sold {}", ts.to_local_string("%d %b")), pal::GOOD)
             .on_hover_text("What you scanned or mapped here after that sale was lost when the ship was destroyed."),
-        DataStatus::NotSellable => badge(ui, "Not sellable", pal::WARN)
+        DataStatus::NotSellable => badge(ui, crate::i18n::t("Not sellable"), pal::WARN)
             .on_hover_text("Scanned before a sale that Universal Cartographics didn't buy. The game keeps refusing it, so it's left out of unsold totals."),
-        DataStatus::Lost => badge(ui, "Lost", pal::BAD).on_hover_text("Unsold when the ship was destroyed."),
+        DataStatus::Lost => badge(ui, crate::i18n::t("Lost"), pal::BAD).on_hover_text("Unsold when the ship was destroyed."),
     }
 }
 
@@ -361,7 +362,7 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
     let ex = &gs.exploration;
     let all: Vec<&SystemScan> = ex.history().collect();
     if all.is_empty() {
-        widgets::card(ui, "", |ui| empty(ui, icon::CLOCK_COUNTER_CLOCKWISE, "No scans yet", "Every system you scan is listed here, sold or not."));
+        widgets::card(ui, "", |ui| empty(ui, icon::CLOCK_COUNTER_CLOCKWISE, crate::i18n::t("No scans yet"), crate::i18n::t("Every system you scan is listed here, sold or not.")));
         return;
     }
     let count_of = |f: HistoryFilter| all.iter().filter(|s| keep(f, s.status())).count();
@@ -377,13 +378,13 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
     }
     let opts: Vec<(HistoryFilter, &str)> = options.iter().map(|(f, l)| (*f, l.as_str())).collect();
     widgets::filter_card(ui, |c| {
-        c.field("Show", "What became of each system's data", |ui| {
+        c.field(crate::i18n::t("Show"), crate::i18n::t("What became of each system's data"), |ui| {
             widgets::segmented(ui, &mut st.history, &opts);
         });
     });
     if st.history == HistoryFilter::NotSellable {
         widgets::page_gap(ui);
-        footnote(ui, "Data scanned before a sale that Universal Cartographics didn't buy. The game keeps refusing it, so it's left out of unsold totals.");
+        footnote(ui, crate::i18n::t("Data scanned before a sale that Universal Cartographics didn't buy. The game keeps refusing it, so it's left out of unsold totals."));
     }
     widgets::page_gap(ui);
     let mut list: Vec<&SystemScan> = all.iter().copied().filter(|s| keep(st.history, s.status())).collect();
@@ -397,7 +398,7 @@ fn history(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
     widgets::page_gap(ui);
     widgets::panel(ui, "Systems", "What became of each one's data. Pick one to see its bodies.", |_| {}, |ui| {
         if list.is_empty() {
-            empty(ui, icon::CHECK_CIRCLE, "Nothing here", "Show All for every system you've scanned.");
+            empty(ui, icon::CHECK_CIRCLE, crate::i18n::t("Nothing here"), crate::i18n::t("Show All for every system you've scanned."));
             return;
         }
         systems_table(ui, "exploration-history", &list, st, false);
@@ -434,33 +435,33 @@ fn find_bodies(ui: &mut Ui, gs: &GameState, f: &mut FindBodies, spansh: &nexus_s
     let mut search = std::mem::take(&mut f.autorun);
     let ship = gs.fleet.current().map(|s| s.type_name.clone()).filter(|n| !n.is_empty()).map_or_else(|| "your ship".to_string(), |n| format!("your {n}"));
     widgets::filter_card(ui, |c| {
-        c.field("From", "Where the tour starts: empty for where you are now.", |ui| {
+        c.field(crate::i18n::t("From"), crate::i18n::t("Where the tour starts: empty for where you are now."), |ui| {
             widgets::text_field(ui, &mut f.from, &format!("From {}", gs.location.system), 220.0);
         });
-        c.field("Bodies", "Which bodies the tour looks for", |ui| {
+        c.field(crate::i18n::t("Bodies"), crate::i18n::t("Which bodies the tour looks for"), |ui| {
             widgets::segmented(ui, &mut f.kind, &[(BodyFilter::All, "All valuable"), (BodyFilter::EarthLike, "Earth-likes"), (BodyFilter::Ammonia, "Ammonia worlds"), (BodyFilter::RockyHmc, "Rocky & metal-rich")]);
         });
-        c.field("Within", "How far from the start Spansh looks, up to 1,000 ly. When it finds nothing (it skips populated systems), the search widens by itself.", |ui| {
+        c.field(crate::i18n::t("Within"), crate::i18n::t("How far from the start Spansh looks, up to 1,000 ly. When it finds nothing (it skips populated systems), the search widens by itself."), |ui| {
             widgets::whole_field(ui, &mut f.radius, limits::RADIUS_LY, Steps::Through(&RADII), " ly");
         });
-        c.field("Stops", "Systems in the tour: Spansh plans up to 2,000.", |ui| {
+        c.field(crate::i18n::t("Stops"), crate::i18n::t("Systems in the tour: Spansh plans up to 2,000."), |ui| {
             widgets::whole_field(ui, &mut f.systems, limits::SYSTEMS, Steps::Through(&STOPS), "");
         });
-        c.field("Jump range", &format!("Follows {ship}'s range until you change it. Spansh plans with 10 to 100 ly."), |ui| {
+        c.field(crate::i18n::t("Jump range"), &tr!("Follows {ship}'s range until you change it. Spansh plans with 10 to 100 ly."), |ui| {
             widgets::number_field(ui, &mut f.range, limits::RANGE_LY, Steps::By(1.0), 1, " ly");
         });
         if f.kind == BodyFilter::All {
-            c.field("Bodies worth at least", "Bodies worth less than this are left out of the tour.", |ui| {
+            c.field(crate::i18n::t("Bodies worth at least"), crate::i18n::t("Bodies worth less than this are left out of the tour."), |ui| {
                 let mut m = f.min_value as f64 / 1e6;
                 if widgets::number_field(ui, &mut m, 0.0..=50.0, Steps::Through(&WORTH), 2, " M Cr").changed() {
                     f.min_value = (m * 1e6).round() as u64;
                 }
             });
         }
-        c.field("Furthest from the star", "Bodies further out take long to reach in supercruise.", |ui| {
+        c.field(crate::i18n::t("Furthest from the star"), crate::i18n::t("Bodies further out take long to reach in supercruise."), |ui| {
             widgets::whole_field(ui, &mut f.max_ls, 100..=1_000_000, Steps::Through(&FURTHEST), " ls");
         });
-        c.field("Values", "What a body is worth to you: once mapped with the Detailed Surface Scanner, or from the FSS scan alone (quicker, but it pays much less).", |ui| {
+        c.field(crate::i18n::t("Values"), crate::i18n::t("What a body is worth to you: once mapped with the Detailed Surface Scanner, or from the FSS scan alone (quicker, but it pays much less)."), |ui| {
             widgets::segmented(ui, &mut f.mapping, &[(true, "If I map them"), (false, "Scan only")]);
         });
         c.action(|ui| search |= widgets::search_action(ui, "Search", busy.then_some("Searching…")));
@@ -489,14 +490,14 @@ fn find_bodies(ui: &mut Ui, gs: &GameState, f: &mut FindBodies, spansh: &nexus_s
     match &f.job.last {
         None if busy => widgets::loading(ui, true, looking, "", |_| {}),
         None => widgets::results_note(ui, "exploration.find-start", RICHES_INTRO, "", ""),
-        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, "The search failed.", e)),
+        Some(Err(e)) => widgets::loading(ui, busy, looking, "", |ui| widgets::banner(ui, Tone::Warn, crate::i18n::t("The search failed."), e)),
         Some(Ok(t)) if t.is_empty() => widgets::loading(ui, busy, looking, "", |ui| {
             widgets::card(ui, "", |ui| {
                 empty(
                     ui,
                     icon::PLANET,
-                    &format!("Nothing worth scanning within {} ly", t.radius),
-                    "Spansh skips populated systems and found no bodies that match, even with the search widened. Lower \"Bodies worth at least\", or start from somewhere further out.",
+                    &tr!("Nothing worth scanning within {} ly", t.radius),
+                    crate::i18n::t("Spansh skips populated systems and found no bodies that match, even with the search widened. Lower \"Bodies worth at least\", or start from somewhere further out."),
                 );
             });
         }),
@@ -509,10 +510,10 @@ fn find_bodies(ui: &mut Ui, gs: &GameState, f: &mut FindBodies, spansh: &nexus_s
 /// route and Open on Spansh, its systems in order and where the data comes from. `mapping`: values once mapped.
 fn tour_results(ui: &mut Ui, t: &Tour, mapping: bool) -> Option<PlannedRoute> {
     let stops: Vec<&nexus_spansh::ScanSystem> = t.route.systems.iter().filter(|s| !s.bodies.is_empty()).collect();
-    widgets::results_note(ui, "exploration.find", &format!("Systems within {} ly with bodies worth scanning, in the order to fly them.", group(t.radius as usize)), "", &count(stops.len(), "system", "systems"));
+    widgets::results_note(ui, "exploration.find", &tr!("Systems within {} ly with bodies worth scanning, in the order to fly them.", group(t.radius as usize)), "", &count(stops.len(), "system", "systems"));
     if let Some(asked) = t.widened_from {
         widgets::page_gap(ui);
-        widgets::banner(ui, Tone::Info, &format!("Nothing within {asked} ly (Spansh skips populated systems), so the search was widened to {} ly.", t.radius), "");
+        widgets::banner(ui, Tone::Info, &tr!("Nothing within {asked} ly (Spansh skips populated systems), so the search was widened to {} ly.", t.radius), "");
     }
     widgets::page_gap(ui);
     let (mut follow, mut open) = (false, false);
@@ -522,9 +523,9 @@ fn tour_results(ui: &mut Ui, t: &Tour, mapping: bool) -> Option<PlannedRoute> {
         "The bodies worth scanning in each system, in the order to fly them",
         |ui| {
             ui.horizontal(|ui| {
-                follow = widgets::button(ui, &format!("{} Follow this route", icon::NAVIGATION_ARROW)).on_hover_text("Shows it on the Navigation page and copies the next system after every jump").clicked();
+                follow = widgets::button(ui, &tr!("{} Follow this route", icon::NAVIGATION_ARROW)).on_hover_text("Shows it on the Navigation page and copies the next system after every jump").clicked();
                 ui.add_space(space::S8);
-                open = widgets::link(ui, &format!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&t.web_url).clicked();
+                open = widgets::link(ui, &tr!("Open on Spansh {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&t.web_url).clicked();
             });
         },
         |ui| {
@@ -549,7 +550,7 @@ fn tour_results(ui: &mut Ui, t: &Tour, mapping: bool) -> Option<PlannedRoute> {
             widgets::block_gap(ui);
             tour_table(ui, &stops);
             widgets::block_gap(ui);
-            footnote(ui, "Route data © Spansh (spansh.co.uk)");
+            footnote(ui, crate::i18n::t("Route data © Spansh (spansh.co.uk)"));
         },
     );
     if open {
@@ -575,12 +576,12 @@ fn tour_table(ui: &mut Ui, stops: &[&nexus_spansh::ScanSystem]) {
             .column(widgets::flex_column(240.0))
             .header(HEAD, |mut h| {
                 h.col(|ui| widgets::right(ui, |ui| th(ui, "#")));
-                h.col(|ui| th(ui, "System"));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Jumps")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Value")));
+                h.col(|ui| th(ui, crate::i18n::t("System")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Jumps"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Value"))));
                 h.col(|ui| {
                     ui.add_space(TAGS_LEAD);
-                    th(ui, "Bodies to scan");
+                    th(ui, crate::i18n::t("Bodies to scan"));
                 });
             })
             .body(|body| {
@@ -668,8 +669,8 @@ fn unsold_view(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
     widgets::cards(ui, 2, 340.0, |c| {
         c.add(|ui| {
             if list.is_empty() {
-                widgets::card(ui, "Unsold", |ui| {
-                    empty(ui, icon::CHECK_CIRCLE, "No unsold cartographic data", "Each system you scan waits here, with what its data should pay, until you sell it at Universal Cartographics.");
+                widgets::card(ui, crate::i18n::t("Unsold"), |ui| {
+                    empty(ui, icon::CHECK_CIRCLE, crate::i18n::t("No unsold cartographic data"), crate::i18n::t("Each system you scan waits here, with what its data should pay, until you sell it at Universal Cartographics."));
                 });
             } else {
                 unsold_total(ui, &list);
@@ -690,7 +691,7 @@ fn unsold_view(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
             ui.add_space(space::S12);
             footnote(
                 ui,
-                "Where you sold data before, only what you scanned or mapped since counts. A planet mapped after you sold its scan counts at its full mapped value: what Universal Cartographics pays for it then isn't known.",
+                crate::i18n::t("Where you sold data before, only what you scanned or mapped since counts. A planet mapped after you sold its scan counts at its full mapped value: what Universal Cartographics pays for it then isn't known."),
             );
         }
     });
@@ -702,7 +703,7 @@ fn unsold_total(ui: &mut Ui, list: &[&SystemScan]) {
     let total: i64 = list.iter().map(|s| s.unsold_value()).sum();
     let bodies: usize = list.iter().map(|s| s.unsold_bodies()).sum();
     let potential: i64 = list.iter().map(|s| s.unsold_potential_value()).sum();
-    widgets::card(ui, "Unsold", |ui| {
+    widgets::card(ui, crate::i18n::t("Unsold"), |ui| {
         widgets::hero(ui, &short_credits(total), &format!("{}, estimated", widgets::credits(total)), None);
         widgets::block_gap(ui);
         let (systems, scanned, mapped) = (list.len().to_string(), bodies.to_string(), short_credits(potential));
@@ -718,7 +719,7 @@ fn unsold_total(ui: &mut Ui, list: &[&SystemScan]) {
         widgets::card_bottom(ui, |ui| {
             widgets::hairline(ui);
             ui.add_space(space::S12);
-            ui.add(egui::Label::new(role::SECONDARY.paragraph("Cartographic data is lost if your ship is destroyed. Sell it at Universal Cartographics.")).wrap());
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("Cartographic data is lost if your ship is destroyed. Sell it at Universal Cartographics."))).wrap());
         });
     });
 }
@@ -726,7 +727,7 @@ fn unsold_total(ui: &mut Ui, list: &[&SystemScan]) {
 /// What you've sold: the last sale, how many, and what they earned, with a link to History. True when it's clicked.
 fn sold_card(ui: &mut Ui, ex: &nexus_model::exploration::Exploration) -> bool {
     let mut history = false;
-    widgets::card(ui, "Sold", |ui| {
+    widgets::card(ui, crate::i18n::t("Sold"), |ui| {
         let last = ex.last_sale().map_or_else(|| quiet("None yet".to_string(), true), |s| RichText::new(format!("{} · {}", s.ts.to_local_string("%d %b"), short_credits(s.earnings))));
         widgets::kv_list(
             ui,
@@ -755,14 +756,14 @@ fn systems_table(ui: &mut Ui, id: &str, list: &[&SystemScan], st: &mut Explorati
         }
         t.column(Column::exact(112.0))
             .header(HEAD, |mut h| {
-                h.col(|ui| th(ui, "System"));
-                h.col(|ui| th(ui, "Data"));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Bodies")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Value")));
+                h.col(|ui| th(ui, crate::i18n::t("System")));
+                h.col(|ui| th(ui, crate::i18n::t("Data")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Bodies"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Value"))));
                 if unsold {
-                    h.col(|ui| widgets::right(ui, |ui| th(ui, "If mapped")));
+                    h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("If mapped"))));
                 }
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Last visit")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Last visit"))));
             })
             .body(|body| {
                 body.rows(LINE_ROW, list.len(), |mut row| {
@@ -844,7 +845,7 @@ fn system_view(ui: &mut Ui, gs: &GameState, sys: &SystemScan, st: &mut Explorati
         bodies.sort_by_cached_key(|b| (std::cmp::Reverse(b.recent_scan.map(ScanActivity::order_key)), b.recent_scan.is_none().then(|| tree_key(b))));
         widgets::page_gap(ui);
         let shown = if bodies.len() == all { count(all, "body", "bodies") } else { format!("{} of {all} bodies", group(bodies.len())) };
-        widgets::results_note(ui, "exploration.recent", "Each body by its latest scan or mapping, from this visit and earlier ones; mapping a body brings it back to the top.", "", &shown);
+        widgets::results_note(ui, "exploration.recent", crate::i18n::t("Each body by its latest scan or mapping, from this visit and earlier ones; mapping a body brings it back to the top."), "", &shown);
     }
     widgets::page_gap(ui);
 
@@ -908,9 +909,9 @@ fn system_card(ui: &mut Ui, sys: &SystemScan, here: bool, away: bool) -> bool {
             match sys.fss_body_count.filter(|n| *n > 0) {
                 Some(total) => {
                     let all = if sys.all_bodies_found { " · all found" } else { "" };
-                    widgets::meter(ui, "Bodies scanned", &format!("{scanned} of {total}{all}"), scanned as f32 / total as f32, None);
+                    widgets::meter(ui, crate::i18n::t("Bodies scanned"), &tr!("{scanned} of {total}{all}"), scanned as f32 / total as f32, None);
                 }
-                None => widgets::kv_line(ui, "Bodies scanned", AMOUNT.text(scanned.to_string())),
+                None => widgets::kv_line(ui, crate::i18n::t("Bodies scanned"), AMOUNT.text(scanned.to_string())),
             }
             widgets::block_gap(ui);
             let bio = sys.bio_signal_total();
@@ -938,7 +939,7 @@ fn system_card(ui: &mut Ui, sys: &SystemScan, here: bool, away: bool) -> bool {
 /// when that differs; the footer says what you hold unsold everywhere. Returns the tab its link goes to, when clicked.
 fn value_card(ui: &mut Ui, gs: &GameState, sys: &SystemScan) -> Option<Tab> {
     let mut to = None;
-    widgets::card(ui, "Value", |ui| {
+    widgets::card(ui, crate::i18n::t("Value"), |ui| {
         let v = sys.value();
         widgets::hero(ui, &short_credits(v), &format!("{}, estimated from your scans", widgets::credits(v)), None);
         widgets::block_gap(ui);
@@ -984,7 +985,7 @@ fn worth_card(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body]) {
     let mut best: Vec<&Body> = bodies.iter().copied().filter(|b| b.has_scan && matches!(b.kind, BodyKind::Star | BodyKind::Planet)).collect();
     best.sort_by_key(|b| std::cmp::Reverse(worth(b)));
     best.truncate(WORTH_ROWS);
-    widgets::card(ui, "Worth the most", |ui| {
+    widgets::card(ui, crate::i18n::t("Worth the most"), |ui| {
         if best.is_empty() {
             ui.label(role::SECONDARY.text("Nothing scanned here yet."));
             return;
@@ -1022,30 +1023,30 @@ fn worth_card(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body]) {
 fn order_card(ui: &mut Ui, st: &mut ExplorationUi, bodies: &[&Body]) {
     let f = &mut st.recent_filters;
     widgets::filter_card(ui, |c| {
-        c.field("Order", "System Map lists moons under their planet; Newest First puts the latest scan or mapping first, with what it was and when", |ui| {
+        c.field(crate::i18n::t("Order"), crate::i18n::t("System Map lists moons under their planet; Newest First puts the latest scan or mapping first, with what it was and when"), |ui| {
             widgets::segmented(ui, &mut st.body_order, &[(BodyOrder::SystemMap, "System Map"), (BodyOrder::NewestFirst, "Newest First")]);
         });
         if st.body_order != BodyOrder::NewestFirst {
             return;
         }
-        c.field("Show", "", |ui| {
+        c.field(crate::i18n::t("Show"), "", |ui| {
             widgets::segmented(ui, &mut f.mapping, &[(MappingFilter::All, "All bodies"), (MappingFilter::Unmapped, "Unmapped planets"), (MappingFilter::Mapped, "Mapped")]);
         });
-        c.field("Type", "What the body is, as the table names it", |ui| {
+        c.field(crate::i18n::t("Type"), crate::i18n::t("What the body is, as the table names it"), |ui| {
             let kinds: std::collections::BTreeSet<String> = bodies.iter().map(|b| type_label(b)).collect();
             let shown = f.body_type.clone().unwrap_or_else(|| "All types".to_string());
             widgets::select(ui, "recent-body-type", &shown, 200.0, |ui| {
-                ui.selectable_value(&mut f.body_type, None, "All types");
+                ui.selectable_value(&mut f.body_type, None, crate::i18n::t("All types"));
                 for kind in kinds {
                     ui.selectable_value(&mut f.body_type, Some(kind.clone()), kind);
                 }
             });
         });
-        c.field("Value at least", "What it's worth as scanned; Any for no limit", |ui| widgets::limit_field(ui, &mut f.min_value, 10_000_000.0, Steps::By(10_000.0), 0, " Cr"));
-        c.field("If mapped at least", "Planets only: what it pays once mapped; Any for no limit", |ui| widgets::limit_field(ui, &mut f.min_mapped_value, 10_000_000.0, Steps::By(100_000.0), 0, " Cr"));
-        c.field("Distance up to", "From the arrival star; Any for no limit", |ui| widgets::limit_field(ui, &mut f.max_distance, 100_000.0, Steps::By(100.0), 0, " ls"));
-        c.field("Gravity up to", "Any for no limit", |ui| widgets::limit_field(ui, &mut f.max_gravity, 10.0, Steps::By(0.1), 2, " g"));
-        c.field("Temperature up to", "Any for no limit", |ui| widgets::limit_field(ui, &mut f.max_temperature, 10_000.0, Steps::By(10.0), 0, " K"));
+        c.field(crate::i18n::t("Value at least"), crate::i18n::t("What it's worth as scanned; Any for no limit"), |ui| widgets::limit_field(ui, &mut f.min_value, 10_000_000.0, Steps::By(10_000.0), 0, " Cr"));
+        c.field(crate::i18n::t("If mapped at least"), crate::i18n::t("Planets only: what it pays once mapped; Any for no limit"), |ui| widgets::limit_field(ui, &mut f.min_mapped_value, 10_000_000.0, Steps::By(100_000.0), 0, " Cr"));
+        c.field(crate::i18n::t("Distance up to"), crate::i18n::t("From the arrival star; Any for no limit"), |ui| widgets::limit_field(ui, &mut f.max_distance, 100_000.0, Steps::By(100.0), 0, " ls"));
+        c.field(crate::i18n::t("Gravity up to"), crate::i18n::t("Any for no limit"), |ui| widgets::limit_field(ui, &mut f.max_gravity, 10.0, Steps::By(0.1), 2, " g"));
+        c.field(crate::i18n::t("Temperature up to"), crate::i18n::t("Any for no limit"), |ui| widgets::limit_field(ui, &mut f.max_temperature, 10_000.0, Steps::By(10.0), 0, " K"));
         if *f != RecentFilters::default() {
             c.action(|ui| {
                 if widgets::ghost_button(ui, "Reset filters").clicked() {
@@ -1064,12 +1065,12 @@ fn bodies_panel(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body], st: &mut Explor
     };
     widgets::panel(ui, "Bodies", note, |_| {}, |ui| {
         if bodies.is_empty() {
-            empty(ui, icon::FUNNEL, "No matching bodies", "Change or reset the filters to see more bodies.");
+            empty(ui, icon::FUNNEL, crate::i18n::t("No matching bodies"), crate::i18n::t("Change or reset the filters to see more bodies."));
             return;
         }
         body_table(ui, sys, bodies, st, high_value);
         ui.add_space(space::S12);
-        footnote(ui, &format!("Values are estimated from your scans. Those worth at least {} (Settings › High-value body) are in bold.", short_credits(high_value)));
+        footnote(ui, &tr!("Values are estimated from your scans. Those worth at least {} (Settings › High-value body) are in bold.", short_credits(high_value)));
     });
 }
 
@@ -1242,7 +1243,7 @@ fn signals_panel(ui: &mut Ui, sys: &SystemScan, here: bool) {
         widgets::block_gap(ui);
         footnote(
             ui,
-            &format!("From your journal: the game lists a system's signal sources as you enter or drop out of supercruise there, and the Full Spectrum Scanner (FSS) adds what it finds.{older}"),
+            &tr!("From your journal: the game lists a system's signal sources as you enter or drop out of supercruise there, and the Full Spectrum Scanner (FSS) adds what it finds.{older}"),
         );
     });
 }
@@ -1424,20 +1425,20 @@ fn body_table(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body], st: &mut Explorat
         }
         t.column(widgets::flex_column(160.0))
             .header(HEAD, |mut h| {
-                h.col(|ui| th(ui, "Body"));
+                h.col(|ui| th(ui, crate::i18n::t("Body")));
                 if recent {
-                    h.col(|ui| th(ui, "Last scan"));
+                    h.col(|ui| th(ui, crate::i18n::t("Last scan")));
                 }
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Distance")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "Value")));
-                h.col(|ui| widgets::right(ui, |ui| th(ui, "If mapped")));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Distance"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Value"))));
+                h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("If mapped"))));
                 if wide {
-                    h.col(|ui| widgets::right(ui, |ui| th(ui, "Gravity")));
-                    h.col(|ui| widgets::right(ui, |ui| th(ui, "Temp")));
+                    h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Gravity"))));
+                    h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("Temp"))));
                 }
                 h.col(|ui| {
                     ui.add_space(TAGS_LEAD);
-                    th(ui, "Notes");
+                    th(ui, crate::i18n::t("Notes"));
                 });
             })
             .body(|body| {
@@ -1466,12 +1467,12 @@ fn body_table(ui: &mut Ui, sys: &SystemScan, bodies: &[&Body], st: &mut Explorat
                             }
                         });
                     }
-                    row.col(|ui| num(ui, NUM.text(format!("{} ls", widgets::grouped(b.distance_ls, 0)))));
+                    row.col(|ui| num(ui, NUM.text(tr!("{} ls", widgets::grouped(b.distance_ls, 0)))));
                     row.col(|ui| num(ui, amount(b.value.current, high_value)));
                     row.col(|ui| {
                         if b.kind == BodyKind::Planet {
                             if b.mapped {
-                                num(ui, NUM.with_color(pal::GOOD).text(format!("{} Mapped", icon::CHECK)));
+                                num(ui, NUM.with_color(pal::GOOD).text(tr!("{} Mapped", icon::CHECK)));
                             } else {
                                 num(ui, amount(b.value.mapped, high_value));
                             }
@@ -1568,13 +1569,13 @@ fn body_detail(ui: &mut Ui, sys: &SystemScan, b: &Body, st: &mut ExplorationUi, 
     widgets::card_with(
         ui,
         "Body",
-        |ui| close = widgets::icon_button(ui, icon::X, "Close").clicked(),
+        |ui| close = widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked(),
         |ui| {
             // The name as the system map shows it; its copy button copies the whole name, with the system's.
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S4;
                 ui.label(role::HEADING.text(b.short_name(&sys.name)));
-                widgets::copy_button(ui, &b.name).on_hover_text(format!("Copy {}", b.name));
+                widgets::copy_button(ui, &b.name).on_hover_text(tr!("Copy {}", b.name));
             });
             ui.label(role::SECONDARY.text(type_label(b)));
             let tags = body_tags(b, sys, high_value);
@@ -1613,7 +1614,7 @@ fn body_detail(ui: &mut Ui, sys: &SystemScan, b: &Body, st: &mut ExplorationUi, 
                 });
                 if bonus {
                     ui.add_space(space::S8);
-                    footnote(ui, "Values include the likely first-logged bonus (5×).");
+                    footnote(ui, crate::i18n::t("Values include the likely first-logged bonus (5×)."));
                 }
             }
             if !b.materials.is_empty() {
@@ -1634,7 +1635,7 @@ fn body_detail(ui: &mut Ui, sys: &SystemScan, b: &Body, st: &mut ExplorationUi, 
                     let class = nexus_data::names::split_camel(r.class.trim_start_matches("eRingClass_"));
                     widgets::kv_line(ui, r.name.strip_prefix(&sys.name).unwrap_or(&r.name).trim(), role::BODY.text(class));
                     for (k, n) in &r.signals {
-                        ui.label(role::SECONDARY.with_color(pal::TEXT).text(format!("{n} × {k} hotspot")));
+                        ui.label(role::SECONDARY.with_color(pal::TEXT).text(tr!("{n} × {k} hotspot")));
                     }
                 }
             }
@@ -1765,7 +1766,7 @@ fn prediction_row(ui: &mut Ui, p: &nexus_data::bio_predict::Prediction, bonus: b
 fn codex(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
     let list = &gs.exploration.codex;
     if list.is_empty() {
-        widgets::card(ui, "", |ui| empty(ui, icon::BOOK_BOOKMARK, "No codex entries yet", "Scan anything new and it shows up here."));
+        widgets::card(ui, "", |ui| empty(ui, icon::BOOK_BOOKMARK, crate::i18n::t("No codex entries yet"), crate::i18n::t("Scan anything new and it shows up here.")));
         return;
     }
     // How many were new is a fact that stays when the explanation is closed.
@@ -1774,7 +1775,7 @@ fn codex(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
         1 => "1 entry was new to it.".to_string(),
         n => format!("{} entries were new to it.", group(n)),
     };
-    widgets::results_note(ui, "exploration.codex", "What your codex logged, the latest first.", &new, &count(list.len(), "entry", "entries"));
+    widgets::results_note(ui, "exploration.codex", crate::i18n::t("What your codex logged, the latest first."), &new, &count(list.len(), "entry", "entries"));
     widgets::page_gap(ui);
     let mut open = None;
     widgets::panel(ui, "Codex entries", "New marks an entry your codex didn't have yet. Pick one to see where it was logged.", |_| {}, |ui| {
@@ -1786,10 +1787,10 @@ fn codex(ui: &mut Ui, gs: &GameState, st: &mut ExplorationUi) {
                 .column(Column::exact(200.0).clip(true))
                 .column(Column::exact(112.0))
                 .header(HEAD, |mut h| {
-                    h.col(|ui| th(ui, "Entry"));
-                    h.col(|ui| th(ui, "Category"));
-                    h.col(|ui| th(ui, "Region"));
-                    h.col(|ui| widgets::right(ui, |ui| th(ui, "When")));
+                    h.col(|ui| th(ui, crate::i18n::t("Entry")));
+                    h.col(|ui| th(ui, crate::i18n::t("Category")));
+                    h.col(|ui| th(ui, crate::i18n::t("Region")));
+                    h.col(|ui| widgets::right(ui, |ui| th(ui, crate::i18n::t("When"))));
                 })
                 .body(|body| {
                     body.rows(NAME_ROW, list.len(), |mut row| {

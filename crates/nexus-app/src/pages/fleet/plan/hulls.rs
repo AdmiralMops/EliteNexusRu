@@ -6,6 +6,7 @@ use egui::{Label, Sense, Ui};
 use egui_extras::Column;
 use nexus_data::fitting::{self, Hull};
 use nexus_data::outfitting::SlotKind;
+use nexus_i18n_macros::tr;
 
 const TABLE: &str = "plan-hulls";
 /// The heading row, and a hull's row: its name over its maker and pad.
@@ -89,8 +90,8 @@ pub fn table(ui: &mut Ui) -> Option<&'static Hull> {
                     row.col(|ui| {
                         ui.vertical(|ui| {
                             ui.spacing_mut().item_spacing.y = 1.0;
-                            ui.add(Label::new(NAME.text(&h.name)).truncate().selectable(false)).on_hover_text(format!("Plan a {} from the modules a shipyard sells it with", h.name));
-                            ui.add(Label::new(role::SECONDARY.text(format!("{} · {} pad", h.manufacturer, h.pad))).truncate().selectable(false));
+                            ui.add(Label::new(NAME.text(&h.name)).truncate().selectable(false)).on_hover_text(tr!("Plan a {} from the modules a shipyard sells it with", h.name));
+                            ui.add(Label::new(role::SECONDARY.text(tr!("{} · {} pad", h.manufacturer, h.pad))).truncate().selectable(false));
                         });
                     });
                     row.col(|ui| {
@@ -120,6 +121,6 @@ pub fn table(ui: &mut Ui) -> Option<&'static Hull> {
                 });
             });
     });
-    footnote(ui, "The hull's own ratings: its thrusters and mass change the speed and boost, a shield generator multiplies the shields, bulkheads and reinforcements add to the armour. Weapons counts hardpoints and Internals optional internal slots: point at a number for their sizes. Prices are list prices, with the standard modules.");
+    footnote(ui, crate::i18n::t("The hull's own ratings: its thrusters and mass change the speed and boost, a shield generator multiplies the shields, bulkheads and reinforcements add to the armour. Weapons counts hardpoints and Internals optional internal slots: point at a number for their sizes. Prices are list prices, with the standard modules."));
     picked
 }

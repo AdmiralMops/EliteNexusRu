@@ -8,6 +8,7 @@ use nexus_journal::Timestamp;
 use nexus_model::{Alert, Priority};
 use std::collections::VecDeque;
 use std::time::{Duration, Instant};
+use crate::i18n::t;
 
 /// The most alerts kept; the oldest go first.
 pub const KEEP: usize = 200;
@@ -101,7 +102,7 @@ impl AlertHistory {
                 ui.horizontal(|ui| {
                     ui.label(RichText::new("Alerts").font(display(size::HEADLINE)).color(pal::TEXT));
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        if !items.is_empty() && widgets::button(ui, "Clear").on_hover_text("Empties the list. Alerts still to come are kept.").clicked() {
+                        if !items.is_empty() && widgets::button(ui, t("Clear")).on_hover_text("Empties the list. Alerts still to come are kept.").clicked() {
                             clear = true;
                         }
                     });

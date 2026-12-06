@@ -147,7 +147,7 @@ impl Card {
                     });
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         if done {
-                            closed = widgets::primary_button(ui, "Close").clicked();
+                            closed = widgets::primary_button(ui, crate::i18n::t("Close")).clicked();
                         } else {
                             ring(ui, &countdown);
                             ui.label(RichText::new("You can close this in").size(size::FOOTNOTE).color(pal::DIM));
