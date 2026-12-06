@@ -32,13 +32,13 @@ pub fn show(ui: &mut Ui, notices: &mut Vec<Notice>, data_dir: &Path) -> Option<A
         } else {
             // Right to left: Close at the far right, the way on beside it.
             widgets::banner_with(ui, Tone::Warn, n.title, &n.text, |ui| {
-                if n.closable && widgets::button(ui, "Close").clicked() {
+                if n.closable && widgets::button(ui, crate::i18n::t("Close")).clicked() {
                     close = Some(i);
                 }
-                if n.action == Some(Action::DataFolder) && widgets::button(ui, "Open data folder").on_hover_text(data_dir.display().to_string()).clicked() {
+                if n.action == Some(Action::DataFolder) && widgets::button(ui, crate::i18n::t("Open data folder")).on_hover_text(data_dir.display().to_string()).clicked() {
                     crate::folders::reveal(data_dir);
                 }
-                if n.action == Some(Action::CockpitLights) && widgets::button(ui, "Open Cockpit lights").clicked() {
+                if n.action == Some(Action::CockpitLights) && widgets::button(ui, crate::i18n::t("Open Cockpit lights")).clicked() {
                     followed = Some(Action::CockpitLights);
                 }
             });

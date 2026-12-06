@@ -8,6 +8,7 @@ use egui_extras::Column;
 use egui_phosphor::regular as icon;
 use nexus_binds::{analyze, find_presets, render_html, Bindings, BindsError, Context, PresetCategory, PresetDirectory, Report, Slot};
 use std::path::PathBuf;
+use nexus_i18n_macros::tr;
 
 /// Said wherever the page could look like it changed something.
 const READ_ONLY: &str = "Elite Nexus only reads your bindings: it never changes them. Change them in the game (Options › Controls).";
@@ -112,7 +113,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     let loaded = match &st.loaded {
         Some(Ok(l)) => l,
         Some(Err(e)) => {
-            if widgets::empty_with(ui, icon::GAME_CONTROLLER, "Couldn't read your bindings", e, Some(&format!("{} Reload", icon::ARROW_CLOCKWISE))) {
+            if widgets::empty_with(ui, icon::GAME_CONTROLLER, crate::i18n::t("Couldn't read your bindings"), e, Some(&format!("{} Reload", icon::ARROW_CLOCKWISE))) {
                 st.load();
                 return changed;
             }
@@ -131,7 +132,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     if let Some(f) = &loaded.fallback {
         let start = loaded.dir.start_preset_path.as_ref().and_then(|p| p.file_name()).map_or("its start file".into(), |n| n.to_string_lossy());
         let text = format!("The game uses {} (from {start}). {} Shown instead: {}. The conflicts and missing essentials below are that preset's. {READ_ONLY}", active_list(&loaded.dir), f.why, f.shown);
-        widgets::banner(ui, Tone::Warn, "These aren't the bindings your game uses.", &text);
+        widgets::banner(ui, Tone::Warn, crate::i18n::t("These aren't the bindings your game uses."), &text);
         if st.needs_game_folder {
             let mut dir = game_dir.clone();
             if crate::folders::choose_game_folder(ui, &mut st.picker, &mut dir) {
@@ -146,7 +147,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     let essentials = r.missing_essentials().count();
     widgets::cards(ui, 4, 300.0, |c| {
         c.add(|ui| {
-            card(ui, "Active presets", |ui| {
+            card(ui, crate::i18n::t("Active presets"), |ui| {
                 let rows: Vec<(&str, RichText)> = [PresetCategory::General, PresetCategory::Ship, PresetCategory::Srv, PresetCategory::OnFoot]
                     .into_iter()
                     .map(|cat| (cat.label(), role::BODY.text(loaded.dir.active_name(cat).unwrap_or("?"))))
@@ -161,12 +162,12 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
             });
         });
         c.add(|ui| {
-            card(ui, "Conflicts", |ui| {
+            card(ui, crate::i18n::t("Conflicts"), |ui| {
                 let n = r.conflicts.len().to_string();
                 widgets::figure_row(ui, &[widgets::Figure::new(&n, "Conflicts").color(if r.conflicts.is_empty() { pal::DIM } else { pal::BAD_TEXT })]);
                 widgets::block_gap(ui);
                 if r.conflicts.is_empty() {
-                    widgets::status_dot(ui, pal::GOOD, "None — nice.");
+                    widgets::status_dot(ui, pal::GOOD, crate::i18n::t("None — nice."));
                 }
                 widgets::capped_list(ui, "bindings-conflicts", 180.0, |ui| {
                     for (i, cf) in r.conflicts.iter().enumerate() {
@@ -186,7 +187,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
             });
         });
         c.add(|ui| {
-            card(ui, "Missing essentials", |ui| {
+            card(ui, crate::i18n::t("Missing essentials"), |ui| {
                 let missing = essentials.to_string();
                 let recommended = (r.missing.len() - essentials).to_string();
                 widgets::figure_row(
@@ -198,7 +199,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                 );
                 widgets::block_gap(ui);
                 if essentials == 0 {
-                    widgets::status_dot(ui, pal::GOOD, "All essentials bound.");
+                    widgets::status_dot(ui, pal::GOOD, crate::i18n::t("All essentials bound."));
                 }
                 widgets::capped_list(ui, "bindings-missing", 180.0, |ui| {
                     for (i, m) in r.missing_essentials().enumerate() {
@@ -217,7 +218,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
             });
         });
         c.add(|ui| {
-            card(ui, "Devices", |ui| {
+            card(ui, crate::i18n::t("Devices"), |ui| {
                 for (i, d) in r.devices.iter().enumerate() {
                     if i > 0 {
                         ui.add_space(space::S8);
@@ -242,23 +243,23 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     widgets::page_gap(ui);
 
     widgets::filter_card(ui, |f| {
-        f.field("Search", "", |ui| widgets::search_field(ui, &mut st.filter, "Search actions or keys", 280.0));
-        f.field("Context", "", |ui| {
+        f.field(crate::i18n::t("Search"), "", |ui| widgets::search_field(ui, &mut st.filter, "Search actions or keys", 280.0));
+        f.field(crate::i18n::t("Context"), "", |ui| {
             widgets::select(ui, "bindctx", st.context.map(|c| c.label()).unwrap_or("All contexts"), 200.0, |ui| {
-                ui.selectable_value(&mut st.context, None, "All contexts");
+                ui.selectable_value(&mut st.context, None, crate::i18n::t("All contexts"));
                 for c in CONTEXTS {
                     ui.selectable_value(&mut st.context, Some(c), c.label());
                 }
             });
         });
-        f.field("Show", "", |ui| widgets::chip_toggle(ui, &mut st.only_problems, "Only conflicts"));
+        f.field(crate::i18n::t("Show"), "", |ui| widgets::chip_toggle(ui, &mut st.only_problems, crate::i18n::t("Only conflicts")));
         f.action(|ui| {
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S8;
                 if widgets::icon_action(ui, icon::ARROW_CLOCKWISE, "Reload").clicked() {
                     st.load();
                 }
-                if widgets::button(ui, &format!("{} Printable reference card", icon::PRINTER)).on_hover_text("Writes an HTML card and opens it in your browser").clicked()
+                if widgets::button(ui, &tr!("{} Printable reference card", icon::PRINTER)).on_hover_text("Writes an HTML card and opens it in your browser").clicked()
                     && let Some(Ok(l)) = &st.loaded {
                         let html = render_html(&l.bindings, &l.report);
                         let path = data_dir.join("bindings-refcard.html");

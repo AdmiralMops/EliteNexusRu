@@ -20,6 +20,7 @@ use nexus_model::inventory::MaterialCategory;
 use nexus_model::location::{Location, StationInfo};
 use nexus_model::session::Session;
 use nexus_model::{FeedItem, GameState};
+use nexus_i18n_macros::tr;
 
 /// Where a link on the Dashboard goes; the app opens it.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -116,8 +117,8 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
 
 fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
     let Some(s) = gs.fleet.current() else {
-        widgets::card(ui, "Ship", |ui| {
-            ui.add(egui::Label::new(role::SECONDARY.paragraph("No ship seen yet: it shows once the game writes your loadout, which it does at every login.")).wrap());
+        widgets::card(ui, crate::i18n::t("Ship"), |ui| {
+            ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("No ship seen yet: it shows once the game writes your loadout, which it does at every login."))).wrap());
         });
         return;
     };
@@ -156,7 +157,7 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                     _ => String::new(),
                 };
                 let detail = format!("This is your own ship{left}: its fuel, hull and cargo as you left them, not the ride's.");
-                widgets::callout(ui, widgets::Tone::Info, &format!("You're aboard {ride}."), &detail, "");
+                widgets::callout(ui, widgets::Tone::Info, &tr!("You're aboard {ride}."), &detail, "");
             }
             widgets::block_gap(ui);
             let jump = format!("{:.1} ly", s.max_jump_range);
@@ -180,17 +181,17 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                 // Before the game writes the ship's loadout its tank and racks aren't known: not empty.
                 let unknown = || VALUE.with_color(pal::DIM).text("Not known yet");
                 if s.fuel_main_capacity > 0.0 {
-                    widgets::meter(ui, "Fuel", &low(fuel_frac, format!("{fuel:.1} / {:.0} t", s.fuel_main_capacity)), fuel_frac, (fuel_frac < 0.25).then_some(pal::BAD));
+                    widgets::meter(ui, crate::i18n::t("Fuel"), &low(fuel_frac, format!("{fuel:.1} / {:.0} t", s.fuel_main_capacity)), fuel_frac, (fuel_frac < 0.25).then_some(pal::BAD));
                 } else {
-                    widgets::kv_line(ui, "Fuel", unknown());
+                    widgets::kv_line(ui, crate::i18n::t("Fuel"), unknown());
                 }
-                widgets::meter(ui, "Hull", &low(hull, format!("{:.0}%", s.hull_health * 100.0)), hull, (hull < 0.25).then_some(pal::BAD));
+                widgets::meter(ui, crate::i18n::t("Hull"), &low(hull, format!("{:.0}%", s.hull_health * 100.0)), hull, (hull < 0.25).then_some(pal::BAD));
                 if s.cargo_capacity > 0 {
-                    widgets::meter(ui, "Cargo", &format!("{cargo} / {} t", s.cargo_capacity), cargo as f32 / s.cargo_capacity as f32, None);
+                    widgets::meter(ui, crate::i18n::t("Cargo"), &tr!("{cargo} / {} t", s.cargo_capacity), cargo as f32 / s.cargo_capacity as f32, None);
                 } else if s.loadout_ts.is_zero() {
-                    widgets::kv_line(ui, "Cargo", unknown());
+                    widgets::kv_line(ui, crate::i18n::t("Cargo"), unknown());
                 } else {
-                    widgets::kv_line(ui, "Cargo", role::SECONDARY.text("No cargo racks"));
+                    widgets::kv_line(ui, crate::i18n::t("Cargo"), role::SECONDARY.text("No cargo racks"));
                 }
             });
             widgets::block_gap(ui);
@@ -209,13 +210,13 @@ fn location(ui: &mut Ui, gs: &GameState, now: Timestamp) {
         "Location",
         |ui| {
             if let Some((glyph, word)) = state_chip(l) {
-                widgets::badge(ui, &format!("{glyph} {word}"), pal::ACCENT);
+                widgets::badge(ui, &tr!("{glyph} {word}"), pal::ACCENT);
             }
         },
         |ui| {
             if l.system.is_empty() {
                 ui.label(role::HEADING.text("Not known yet"));
-                ui.add(egui::Label::new(role::SECONDARY.paragraph("It shows once the game writes where you are: start the game, or check the journal folder in Settings.")).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("It shows once the game writes where you are: start the game, or check the journal folder in Settings."))).wrap());
                 return;
             }
             ui.horizontal(|ui| {
@@ -239,11 +240,11 @@ fn location(ui: &mut Ui, gs: &GameState, now: Timestamp) {
             if let Some(t) = &l.fsd_target {
                 let left = t.remaining_jumps.map(|j| if j == 1 { " · 1 jump left".to_string() } else { format!(" · {j} jumps left") }).unwrap_or_default();
                 let class = if t.star_class.is_empty() { String::new() } else { format!(" ({})", t.star_class) };
-                ui.add(egui::Label::new(role::SECONDARY.text(format!("{} Target: {}{class}{left}", icon::CROSSHAIR, t.name))).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Target: {}{class}{left}", icon::CROSSHAIR, t.name))).wrap());
             }
             if let Some(dest) = route.last() {
                 let jumps = if route.len() == 1 { "1 jump".to_string() } else { format!("{} jumps", route.len()) };
-                ui.add(egui::Label::new(role::SECONDARY.text(format!("{} Route: {jumps} to {}", icon::PATH, dest.star_system))).wrap());
+                ui.add(egui::Label::new(role::SECONDARY.text(tr!("{} Route: {jumps} to {}", icon::PATH, dest.star_system))).wrap());
             }
             if let Some(st) = l.station.as_ref().filter(|_| l.docked) {
                 widgets::block_gap(ui);
@@ -308,13 +309,13 @@ fn system(ui: &mut Ui, gs: &GameState, high_value: i64, goto: &mut Option<Goto>)
             match scan {
                 Some(sys) => scanned(ui, sys, high_value),
                 None => {
-                    ui.add(egui::Label::new(role::SECONDARY.paragraph("No scan data for this system yet: it fills in as you scan.")).wrap());
+                    ui.add(egui::Label::new(role::SECONDARY.paragraph(crate::i18n::t("No scan data for this system yet: it fills in as you scan."))).wrap());
                 }
             }
             if l.info.population > 0 && !l.system.is_empty() {
                 widgets::block_gap(ui);
                 let detail = "Every body here was discovered long ago, so scanning pays very little. Explorers earn in unpopulated space.";
-                if widgets::callout(ui, Tone::Info, &format!("{} is populated.", l.system), detail, "Find valuable bodies") {
+                if widgets::callout(ui, Tone::Info, &tr!("{} is populated.", l.system), detail, crate::i18n::t("Find valuable bodies")) {
                     *goto = Some(Goto::FindBodies);
                 }
             }
@@ -349,7 +350,7 @@ fn scanned(ui: &mut Ui, sys: &SystemScan, high_value: i64) {
     );
     let bio = sys.bio_signal_total();
     if bio > 0 {
-        ui.label(role::SECONDARY.text(format!("{} {bio} biological signals", icon::PLANT)));
+        ui.label(role::SECONDARY.text(tr!("{} {bio} biological signals", icon::PLANT)));
     }
     let mut best: Vec<_> = sys.bodies.values().filter(|b| b.has_scan).collect();
     best.sort_by_key(|b| std::cmp::Reverse(b.value.mapped));
@@ -377,7 +378,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
     widgets::card_with(
         ui,
         "Holdings",
-        |ui| fleet = widgets::link(ui, "Fleet").clicked(),
+        |ui| fleet = widgets::link(ui, crate::i18n::t("Fleet")).clicked(),
         |ui| {
             let ships = gs.fleet.ships.len();
             let locker = gs.inventory.ship_locker.total();
@@ -395,7 +396,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
             for d in gs.colonisation.active_depots(now).filter(|d| !hidden_depots.contains(&d.market_id)).take(2) {
                 widgets::block_gap(ui);
                 let name = d.station.clone().unwrap_or_else(|| d.system.clone());
-                widgets::meter(ui, &format!("{} {name}", icon::BUILDINGS), &format!("{:.0}% built", d.progress * 100.0), d.progress as f32, None);
+                widgets::meter(ui, &tr!("{} {name}", icon::BUILDINGS), &tr!("{:.0}% built", d.progress * 100.0), d.progress as f32, None);
             }
             // The commander's own carrier and their squadron's; a scrapped one isn't a holding any more.
             let carriers = gs.carriers(now);
@@ -424,7 +425,7 @@ fn materials(ui: &mut Ui, gs: &GameState) {
     let m = &gs.inventory.materials;
     let parts = [("Raw", m.total(MaterialCategory::Raw)), ("Manufactured", m.total(MaterialCategory::Manufactured)), ("Encoded", m.total(MaterialCategory::Encoded))];
     let total: i64 = parts.iter().map(|p| p.1).sum();
-    widgets::kv_line(ui, "Materials", if total > 0 { VALUE.text(group_digits(total)) } else { VALUE.with_color(pal::DIM).text("0") });
+    widgets::kv_line(ui, crate::i18n::t("Materials"), if total > 0 { VALUE.text(group_digits(total)) } else { VALUE.with_color(pal::DIM).text("0") });
     if total <= 0 {
         return;
     }
@@ -469,9 +470,9 @@ fn carrier(ui: &mut Ui, kind: CarrierKind, c: &Carrier, now: Timestamp) {
     ui.add_space(space::S4);
     if squadron {
         // A squadron carrier's tank isn't a personal one's 1,000 t.
-        widgets::kv_line(ui, "Tritium in the tank", VALUE.text(format!("{} t", group_digits(c.fuel))));
+        widgets::kv_line(ui, crate::i18n::t("Tritium in the tank"), VALUE.text(tr!("{} t", group_digits(c.fuel))));
     } else {
-        widgets::meter(ui, "Tritium in the tank", &format!("{} / {} t", group_digits(c.fuel), group_digits(PERSONAL_TANK_T as i64)), c.fuel as f32 / PERSONAL_TANK_T, None);
+        widgets::meter(ui, crate::i18n::t("Tritium in the tank"), &tr!("{} / {} t", group_digits(c.fuel), group_digits(PERSONAL_TANK_T as i64)), c.fuel as f32 / PERSONAL_TANK_T, None);
     }
     if let Some(line) = decommission_line(c) {
         ui.add(egui::Label::new(role::SECONDARY.with_color(pal::BAD_TEXT).text(line)).wrap());
@@ -490,7 +491,7 @@ fn activity(ui: &mut Ui, gs: &GameState, now: Timestamp) -> bool {
     widgets::card_with(
         ui,
         "Activity",
-        |ui| open = widgets::link(ui, "Open the logbook").clicked(),
+        |ui| open = widgets::link(ui, crate::i18n::t("Open the logbook")).clicked(),
         |ui| {
             if gs.feed.is_empty() {
                 ui.label(role::SECONDARY.text("Nothing yet. Events appear here as you play."));
@@ -505,7 +506,7 @@ fn activity(ui: &mut Ui, gs: &GameState, now: Timestamp) -> bool {
                 let day = days.day(f.ts);
                 if last != Some(day) && day != today {
                     ui.add_space(space::S12);
-                    ui.label(role::LABEL.text(if day == today - 1 { "Yesterday".to_string() } else { LocalDays::label(day, "%A %-d %B") }));
+                    ui.label(role::LABEL.text(if day == today - 1 { "Yesterday".to_string() } else { LocalDays::label(day, crate::i18n::t("%A %-d %B")) }));
                     ui.add_space(space::S8);
                 }
                 last = Some(day);
@@ -753,7 +754,7 @@ fn station_chips(ui: &mut Ui, st: &StationInfo) {
             }
         }
         if let Some(p) = &st.pads {
-            widgets::badge(ui, &format!("Pads L{} · M{} · S{}", p.large, p.medium, p.small), pal::TEXT);
+            widgets::badge(ui, &tr!("Pads L{} · M{} · S{}", p.large, p.medium, p.small), pal::TEXT);
         }
     });
 }

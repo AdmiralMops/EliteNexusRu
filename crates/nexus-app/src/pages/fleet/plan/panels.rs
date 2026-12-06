@@ -12,6 +12,7 @@ use egui_extras::Column;
 use egui_phosphor::regular as icon;
 use nexus_data::fitting::{self, Figures, Hull, Pips, Plan, Resistances, Setup, Shield};
 use nexus_data::outfitting;
+use nexus_i18n_macros::tr;
 
 /// The panels of the right side.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -59,11 +60,11 @@ pub fn setup_bar(ui: &mut Ui, setup: &mut Setup, f: &Figures, panel: Panel) -> b
     let mut changed = false;
     let carried = panel == Panel::Travel;
     widgets::filter_card(ui, |bar| {
-        bar.field("Pips", "Systems, engines, weapons: a click moves a pip there, as the game's buttons do. Systems pips harden the shields and recharge them, engine pips speed the ship and its turns, weapon pips recharge the weapons capacitor.", |ui| {
+        bar.field(crate::i18n::t("Pips"), crate::i18n::t("Systems, engines, weapons: a click moves a pip there, as the game's buttons do. Systems pips harden the shields and recharge them, engine pips speed the ship and its turns, weapon pips recharge the weapons capacitor."), |ui| {
             changed |= pips(ui, &mut setup.pips);
         });
         if panel == Panel::Overview {
-            bar.field("Discount", "Stations in some systems sell ships and modules for less than their list price: the hull's and modules' prices, and the rebuy, are worked out at this discount.", |ui| {
+            bar.field(crate::i18n::t("Discount"), crate::i18n::t("Stations in some systems sell ships and modules for less than their list price: the hull's and modules' prices, and the rebuy, are worked out at this discount."), |ui| {
                 let mut pct = (setup.discount * 100.0).round();
                 if widgets::number_field(ui, &mut pct, 0.0..=50.0, widgets::Steps::Through(&[0.0, 5.0, 10.0, 15.0, 20.0, 25.0, 30.0]), 0, " %").changed() {
                     setup.discount = (pct / 100.0).clamp(0.0, 0.5);
@@ -72,7 +73,7 @@ pub fn setup_bar(ui: &mut Ui, setup: &mut Setup, f: &Figures, panel: Panel) -> b
             });
         }
         if carried && f.cargo > 0.0 {
-            bar.field("Cargo carried", "Tonnes in the hold: the jump range and speed below are for this much", |ui| {
+            bar.field(crate::i18n::t("Cargo carried"), crate::i18n::t("Tonnes in the hold: the jump range and speed below are for this much"), |ui| {
                 let mut c = setup.cargo.min(f.cargo);
                 if widgets::number_field(ui, &mut c, 0.0..=f.cargo, widgets::Steps::By((f.cargo / 4.0).max(1.0).round()), 0, " t").changed() {
                     setup.cargo = c;
@@ -81,7 +82,7 @@ pub fn setup_bar(ui: &mut Ui, setup: &mut Setup, f: &Figures, panel: Panel) -> b
             });
         }
         if carried && f.fuel > 0.0 {
-            bar.field("Fuel", "Tonnes in the tanks: the jump range and speed below are for this much", |ui| {
+            bar.field(crate::i18n::t("Fuel"), crate::i18n::t("Tonnes in the tanks: the jump range and speed below are for this much"), |ui| {
                 let mut fuel = setup.fuel.unwrap_or(f.fuel).min(f.fuel);
                 if widgets::number_field(ui, &mut fuel, 0.0..=f.fuel, widgets::Steps::By((f.fuel / 4.0).max(1.0).round()), 0, " t").changed() {
                     setup.fuel = if (fuel - f.fuel).abs() < 1e-9 { None } else { Some(fuel) };
@@ -103,7 +104,7 @@ pub fn pips(ui: &mut Ui, pips: &mut Pips) -> bool {
         ui.spacing_mut().item_spacing.x = 6.0;
         for (i, (name, value)) in [("SYS", pips.sys), ("ENG", pips.eng), ("WEP", pips.wep)].into_iter().enumerate() {
             let (rect, resp) = ui.allocate_exact_size(Vec2::new(38.0, 52.0), Sense::click());
-            let resp = resp.on_hover_text(format!("{name}: {value} pips. Click to move a pip here")).on_hover_cursor(egui::CursorIcon::PointingHand);
+            let resp = resp.on_hover_text(tr!("{name}: {value} pips. Click to move a pip here")).on_hover_cursor(egui::CursorIcon::PointingHand);
             if resp.clicked() {
                 pips.press(i);
                 changed = true;
@@ -128,7 +129,7 @@ pub fn pips(ui: &mut Ui, pips: &mut Pips) -> bool {
                 p.text(egui::pos2(rect.center().x, rect.bottom() - 6.0), egui::Align2::CENTER_CENTER, name, role::LABEL.font(), pal::DIM);
             }
         }
-        if widgets::button(ui, "Reset").on_hover_text("Two pips each").clicked() && *pips != Pips::default() {
+        if widgets::button(ui, crate::i18n::t("Reset")).on_hover_text("Two pips each").clicked() && *pips != Pips::default() {
             *pips = Pips::default();
             changed = true;
         }
@@ -287,7 +288,7 @@ fn tile(ui: &mut Ui, label: &str, value: &str, zero: bool, change: Option<(Strin
                 None => (icon::ARROW_UP_RIGHT, text.strip_prefix('+').unwrap_or(text.as_str())),
             };
             let ink = if good { pal::GOOD } else { pal::BAD_TEXT };
-            ui.add(Label::new(role::SECONDARY.semibold().with_color(ink).text(format!("{arrow} {amount}")))).on_hover_text(compared);
+            ui.add(Label::new(role::SECONDARY.semibold().with_color(ink).text(tr!("{arrow} {amount}")))).on_hover_text(compared);
         }
         for l in lines.iter().filter(|l| !l.is_empty()) {
             note(ui, role::SECONDARY, l);
@@ -310,9 +311,9 @@ fn power_tile(ui: &mut Ui, f: &Figures) {
         let fill = if over { pal::BAD } else if close { pal::WARN } else { widgets::neutral() };
         widgets::bar(ui, share.min(1.0) as f32, fill, 6.0, None);
         let words = if close { ", near all the plant makes" } else { "" };
-        note(ui, role::SECONDARY, &format!("Deployed {:.0} %{words} · retracted {:.0} %", share * 100.0, f.power_retracted / plant * 100.0));
+        note(ui, role::SECONDARY, &tr!("Deployed {:.0} %{words} · retracted {:.0} %", share * 100.0, f.power_retracted / plant * 100.0));
         if over {
-            note(ui, role::SECONDARY.with_color(pal::BAD_TEXT), "More than the power plant makes: the lowest priority groups switch off when you deploy hardpoints. See Power & heat.");
+            note(ui, role::SECONDARY.with_color(pal::BAD_TEXT), crate::i18n::t("More than the power plant makes: the lowest priority groups switch off when you deploy hardpoints. See Power & heat."));
         }
     });
 }
@@ -326,8 +327,8 @@ pub fn defence(ui: &mut Ui, f: &Figures) {
         c.add(|ui| match f.shield {
             Some(s) => shields_card(ui, f, &s),
             None => {
-                card(ui, "Shields", |ui| {
-                    note(ui, role::BODY.with_color(pal::DIM), "No shield generator fitted, or it's switched off.");
+                card(ui, crate::i18n::t("Shields"), |ui| {
+                    note(ui, role::BODY.with_color(pal::DIM), crate::i18n::t("No shield generator fitted, or it's switched off."));
                 });
             }
         });
@@ -336,7 +337,7 @@ pub fn defence(ui: &mut Ui, f: &Figures) {
 }
 
 fn shields_card(ui: &mut Ui, f: &Figures, s: &Shield) {
-    card(ui, "Shields", |ui| {
+    card(ui, crate::i18n::t("Shields"), |ui| {
         let (strength, regen, broken) = (format!("{:.0} MJ", s.strength), format!("{:.1} MJ/s", s.regen), format!("{:.1} MJ/s", s.broken_regen));
         widgets::figure_row(ui, &[Figure::new(&strength, "Strength"), Figure::new(&regen, "Regenerates"), Figure::new(&broken, "While broken")]);
         let mut parts = vec![format!("generator {:.0}", s.generator)];
@@ -360,13 +361,13 @@ fn shields_card(ui: &mut Ui, f: &Figures, s: &Shield) {
         ], &format!("MJ to break at {sys} systems pips"));
         widgets::block_gap(ui);
         let when = |t: Option<f64>| t.map_or_else(|| "never at these pips".to_string(), |t| format!("{t:.0} s"));
-        note(ui, role::BODY, &format!("Half to full in {} · broken back to half in {}", when(s.recharge), when(s.recover)));
-        footnote(ui, &format!("At {sys} systems pips: they harden the shields by {:.0} % on top of their resistances and refill the systems capacitor the shields regenerate from. Coming back from broken takes 16 seconds before it starts.", s.sys_res * 100.0));
+        note(ui, role::BODY, &tr!("Half to full in {} · broken back to half in {}", when(s.recharge), when(s.recover)));
+        footnote(ui, &tr!("At {sys} systems pips: they harden the shields by {:.0} % on top of their resistances and refill the systems capacitor the shields regenerate from. Coming back from broken takes 16 seconds before it starts.", s.sys_res * 100.0));
     });
 }
 
 fn armour_card(ui: &mut Ui, f: &Figures) {
-    card(ui, "Armour", |ui| {
+    card(ui, crate::i18n::t("Armour"), |ui| {
         let (armour, hardness, kept) = (format!("{:.0}", f.armour), format!("{:.0}", f.hardness), format!("{:.0} %", f.module_protection * 100.0));
         let mut figures = vec![Figure::new(&armour, "Hull points"), Figure::new(&hardness, "Hardness")];
         if f.module_protection > 0.0 {
@@ -384,9 +385,9 @@ fn armour_card(ui: &mut Ui, f: &Figures) {
             ("Absolute", 0.0, f.armour),
         ], "Damage to destroy the hull");
         widgets::block_gap(ui);
-        note(ui, role::BODY, &format!("Hardness {:.0}: weapons that pierce less do less to the hull", f.hardness));
+        note(ui, role::BODY, &tr!("Hardness {:.0}: weapons that pierce less do less to the hull", f.hardness));
         if f.module_protection > 0.0 {
-            note(ui, role::BODY, &format!("Module reinforcements take {:.0} % of the damage to modules, {:.0} in all", f.module_protection * 100.0, f.module_armour));
+            note(ui, role::BODY, &tr!("Module reinforcements take {:.0} % of the damage to modules, {:.0} in all", f.module_protection * 100.0, f.module_armour));
         }
     });
 }
@@ -402,8 +403,8 @@ fn damage_table(ui: &mut Ui, id: &str, rows: &[(&str, f64, f64)], what: &str) {
             .column(Column::exact(84.0))
             .column(Column::exact((head_w + space::S8).ceil().max(96.0)))
             .header(HEAD_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Damage"));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Resistance")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Damage")));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Resistance"))));
                 h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, what)));
             })
             .body(|body| {
@@ -436,8 +437,8 @@ fn capitalise(s: &str) -> String {
 /// and the name it was picked by.
 pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&str, &Figures)>, options: &[Choice]) -> Option<(Pick, String)> {
     if f.weapons.is_empty() {
-        card(ui, "Weapons", |ui| {
-            note(ui, role::BODY.with_color(pal::DIM), "No weapons fitted.");
+        card(ui, crate::i18n::t("Weapons"), |ui| {
+            note(ui, role::BODY.with_color(pal::DIM), crate::i18n::t("No weapons fitted."));
         });
         return None;
     }
@@ -454,7 +455,7 @@ pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&s
     ];
     widgets::cards(ui, 2, 220.0, |c| {
         c.add(|ui| {
-            card(ui, "Firepower", |ui| {
+            card(ui, crate::i18n::t("Firepower"), |ui| {
                 let (over_time, clips) = (format!("{sdps:.1} DPS"), format!("{dps:.1} DPS"));
                 widgets::figure_row(ui, &[Figure::new(&over_time, "Over time, reloads included"), Figure::new(&clips, "While the clips last")]);
                 widgets::block_gap(ui);
@@ -467,7 +468,7 @@ pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&s
             });
         });
         c.add(|ui| {
-            card(ui, "Weapons capacitor", |ui| {
+            card(ui, crate::i18n::t("Weapons capacitor"), |ui| {
                 let w = f.wep;
                 let lasts = match w.time_to_empty {
                     Some(t) => format!("{t:.0} s"),
@@ -475,7 +476,7 @@ pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&s
                 };
                 widgets::figure_row(ui, &[Figure::new(&lasts, "All weapons firing")]);
                 ui.spacing_mut().item_spacing.y = space::S4;
-                note(ui, role::SECONDARY, &format!("{:.0} MJ, refilling {:.1} MJ/s at {} weapon pips; all firing draws {:.1} MJ/s", w.capacity, w.recharge, pips_text(f.setup.pips.wep), w.drain));
+                note(ui, role::SECONDARY, &tr!("{:.0} MJ, refilling {:.1} MJ/s at {} weapon pips; all firing draws {:.1} MJ/s", w.capacity, w.recharge, pips_text(f.setup.pips.wep), w.drain));
             });
         });
     });
@@ -524,7 +525,7 @@ pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&s
                             .on_hover_text(format!("{} · {}{}", outfitting::display_name(&w.item), outfitting::slot_display(&w.slot), if narrow && !falls.is_empty() { format!("\n{falls}") } else { String::new() }));
                         });
                         row.col(|ui| {
-                            widgets::td_num(ui, format!("{:.1}", w.sustained_dps)).on_hover_text(format!("{:.1} while the clip lasts, {:.2} shots a second", w.dps, w.rate));
+                            widgets::td_num(ui, format!("{:.1}", w.sustained_dps)).on_hover_text(tr!("{:.1} while the clip lasts, {:.2} shots a second", w.dps, w.rate));
                         });
                         row.col(|ui| {
                             if narrow {
@@ -561,7 +562,7 @@ pub fn weapons(ui: &mut Ui, f: &Figures, target: &mut String, chosen: Option<(&s
                     });
                 });
         });
-        footnote(ui, "DPS over time, reloads included; draw on the weapons capacitor in MJ a second and heat a second, while firing; the range it reaches and how far its damage stays full; clip and reserve, how long they last firing, and the reload.");
+        footnote(ui, crate::i18n::t("DPS over time, reloads included; draw on the weapons capacitor in MJ a second and heat a second, while firing; the range it reaches and how far its damage stays full; clip and reserve, how long they last firing, and the reload."));
     });
     widgets::page_gap(ui);
     against_card(ui, f, target, chosen, options)
@@ -577,8 +578,8 @@ fn span(secs: f64) -> String {
 /// name of one picked.
 fn against_card(ui: &mut Ui, f: &Figures, text: &mut String, chosen: Option<(&str, &Figures)>, options: &[Choice]) -> Option<(Pick, String)> {
     let mut picked = None;
-    card(ui, "Against a target", |ui| {
-        note(ui, role::SECONDARY, "Pick a ship as a shipyard sells it, a saved build or one of yours: how long your weapons take to break its shields and destroy its hull.");
+    card(ui, crate::i18n::t("Against a target"), |ui| {
+        note(ui, role::SECONDARY, crate::i18n::t("Pick a ship as a shipyard sells it, a saved build or one of yours: how long your weapons take to break its shields and destroy its hull."));
         ui.add_space(space::S4);
         let width = (ui.available_width() - 44.0).clamp(200.0, 380.0);
         let hint = chosen.map_or("A ship: Anaconda, Python, Federal Corvette…", |(label, _)| label);
@@ -632,7 +633,7 @@ fn against_card(ui: &mut Ui, f: &Figures, text: &mut String, chosen: Option<(&st
             }
         }
         let ammo = if dry.is_empty() { String::new() } else { format!(" Out of ammunition first, and stopped from then: {}.", dry.join(", ")) };
-        footnote(ui, &format!("Every weapon firing and hitting at full damage, reloads included, until its ammunition runs out, against its resistances and two systems pips; its shields don't regenerate meanwhile, and shield cells aren't counted.{ammo}{capacitor}"));
+        footnote(ui, &tr!("Every weapon firing and hitting at full damage, reloads included, until its ammunition runs out, against its resistances and two systems pips; its shields don't regenerate meanwhile, and shield cells aren't counted.{ammo}{capacitor}"));
     });
     picked
 }
@@ -663,10 +664,10 @@ pub fn power(ui: &mut Ui, plan: &Plan, f: &Figures) -> Option<PowerEdit> {
                 .column(Column::exact(90.0))
                 .column(Column::exact(90.0))
                 .header(HEAD_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "Group"));
-                    h.col(|ui| widgets::th(ui, "Of the plant, deployed"));
-                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Retracted")));
-                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Deployed")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Group")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Of the plant, deployed")));
+                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Retracted"))));
+                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Deployed"))));
                 })
                 .body(|body| {
                     body.rows(LINE_ROW_H, f.power_groups.len(), |mut row| {
@@ -695,7 +696,7 @@ pub fn power(ui: &mut Ui, plan: &Plan, f: &Figures) -> Option<PowerEdit> {
         if f.power_deployed > f.power_generated + 1e-9 {
             let first_off = f.power_groups.iter().position(|g| g.deployed > f.power_generated + 1e-9).map_or(5, |i| i + 1);
             widgets::block_gap(ui);
-            widgets::callout(ui, Tone::Danger, "Deployed, the ship draws more than the plant makes:", &format!("groups {first_off} to 5 switch off."), "");
+            widgets::callout(ui, Tone::Danger, crate::i18n::t("Deployed, the ship draws more than the plant makes:"), &tr!("groups {first_off} to 5 switch off."), "");
         }
     });
     widgets::page_gap(ui);
@@ -715,14 +716,14 @@ pub fn power(ui: &mut Ui, plan: &Plan, f: &Figures) -> Option<PowerEdit> {
                 .column(Column::exact(136.0))
                 .column(Column::exact(58.0))
                 .header(HEAD_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "Module"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Module")));
                     h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "MW")));
                     // Set off from the figures before them.
                     h.col(|ui| {
                         ui.add_space(space::S16);
-                        widgets::th(ui, "Group");
+                        widgets::th(ui, crate::i18n::t("Group"));
                     });
-                    h.col(|ui| widgets::th(ui, "On"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("On")));
                 })
                 .body(|body| {
                     body.rows(ROW_H, lives.len(), |mut row| {
@@ -768,7 +769,7 @@ pub fn power(ui: &mut Ui, plan: &Plan, f: &Figures) -> Option<PowerEdit> {
 
 fn heat_card(ui: &mut Ui, f: &Figures) {
     let h = f.heat;
-    card(ui, "Heat", |ui| {
+    card(ui, crate::i18n::t("Heat"), |ui| {
         let holds = format!("{:.0}", h.capacity);
         widgets::figure_row(ui, &[Figure::new(&holds, "What the ship holds")]);
         ui.spacing_mut().item_spacing.y = space::S4;
@@ -787,7 +788,7 @@ fn heat_card(ui: &mut Ui, f: &Figures) {
         for l in lines {
             note(ui, role::BODY, &l);
         }
-        footnote(ui, "How fast a hull sheds heat isn't in this data, so the heat level over time and the time to overheat aren't worked out.");
+        footnote(ui, crate::i18n::t("How fast a hull sheds heat isn't in this data, so the heat level over time and the time to overheat aren't worked out."));
     });
 }
 
@@ -798,11 +799,11 @@ fn heat_card(ui: &mut Ui, f: &Figures) {
 pub fn travel(ui: &mut Ui, f: &Figures) {
     widgets::cards(ui, 2, 240.0, |c| {
         c.add(|ui| {
-            card(ui, "Jump range", |ui| {
+            card(ui, crate::i18n::t("Jump range"), |ui| {
                 let range = format!("{:.2} ly", f.range_carrying);
                 widgets::figure_row(ui, &[Figure::new(&range, "With what's carried")]);
                 ui.spacing_mut().item_spacing.y = space::S4;
-                note(ui, role::SECONDARY, &format!("With {:.0} t of cargo and {:.1} t of fuel", f.setup.cargo.min(f.cargo), f.setup.fuel.unwrap_or(f.fuel).min(f.fuel)));
+                note(ui, role::SECONDARY, &tr!("With {:.0} t of cargo and {:.1} t of fuel", f.setup.cargo.min(f.cargo), f.setup.fuel.unwrap_or(f.fuel).min(f.fuel)));
                 widgets::block_gap(ui);
                 facts(ui, &[
                     ("The game's maximum", format!("{:.2} ly", f.max_range)),
@@ -826,7 +827,7 @@ pub fn travel(ui: &mut Ui, f: &Figures) {
                     }
                     rows.extend([("Basic FSD injection, +25\u{a0}%", boosted(1.25)), ("Standard, +50\u{a0}%", boosted(1.5)), ("Premium, +100\u{a0}%", boosted(2.0))]);
                     widgets::block_gap(ui);
-                    widgets::th(ui, "One jump boosted");
+                    widgets::th(ui, crate::i18n::t("One jump boosted"));
                     facts(ui, &rows);
                     let mut notes = Vec::new();
                     if f.booster > 0.0 {
@@ -842,7 +843,7 @@ pub fn travel(ui: &mut Ui, f: &Figures) {
             });
         });
         c.add(|ui| {
-            card(ui, "Speed", |ui| {
+            card(ui, crate::i18n::t("Speed"), |ui| {
                 let eng = f.setup.pips.eng;
                 let at = |p: f64| {
                     let lo = f.speed_by_pips[p.floor().clamp(0.0, 4.0) as usize];
@@ -852,7 +853,7 @@ pub fn travel(ui: &mut Ui, f: &Figures) {
                 let speed = if f.speed > 0.0 { format!("{:.0} m/s", at(eng)) } else { "Too heavy".into() };
                 widgets::figure_row(ui, &[Figure::new(&speed, "Top speed")]);
                 ui.spacing_mut().item_spacing.y = space::S4;
-                note(ui, role::SECONDARY, &format!("At {} engine pips, with what's carried", pips_text(eng)));
+                note(ui, role::SECONDARY, &tr!("At {} engine pips, with what's carried", pips_text(eng)));
                 widgets::block_gap(ui);
                 // Its top speed at each number of engine pips, the pips across: narrow columns, so all five fit a card
                 // as narrow as a row of cards makes it.
@@ -863,7 +864,7 @@ pub fn travel(ui: &mut Ui, f: &Figures) {
                         t = t.column(Column::exact(each));
                     }
                     t.header(HEAD_H, |mut h| {
-                        h.col(|ui| widgets::th(ui, "Pips"));
+                        h.col(|ui| widgets::th(ui, crate::i18n::t("Pips")));
                         for p in 0..5 {
                             h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, &p.to_string())));
                         }
@@ -883,15 +884,15 @@ pub fn travel(ui: &mut Ui, f: &Figures) {
                 });
                 widgets::block_gap(ui);
                 note(ui, role::BODY, &boost_line(f, f.speed_by_pips[4], f.boost_carrying));
-                note(ui, role::BODY, &format!("Turns: pitch {:.1}°/s, yaw {:.1}°/s, roll {:.1}°/s", f.pitch, f.yaw, f.roll));
+                note(ui, role::BODY, &tr!("Turns: pitch {:.1}°/s, yaw {:.1}°/s, roll {:.1}°/s", f.pitch, f.yaw, f.roll));
             });
         });
         c.add(|ui| {
-            card(ui, "Mass and hold", |ui| {
+            card(ui, crate::i18n::t("Mass and hold"), |ui| {
                 let mass = format!("{:.1} t", f.unladen_mass);
                 widgets::figure_row(ui, &[Figure::new(&mass, "Unladen")]);
                 ui.spacing_mut().item_spacing.y = space::S4;
-                note(ui, role::SECONDARY, "Hull and modules, no fuel or cargo");
+                note(ui, role::SECONDARY, crate::i18n::t("Hull and modules, no fuel or cargo"));
                 widgets::block_gap(ui);
                 facts(ui, &[
                     ("The hull alone", format!("{:.1} t", f.hull_mass)),

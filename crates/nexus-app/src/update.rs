@@ -18,6 +18,7 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::{Duration, Instant};
+use nexus_i18n_macros::tr;
 
 /// The changelog as this version shipped it: "What's new" after an update, without the network.
 const CHANGELOG: &str = include_str!("../../../CHANGELOG.md");
@@ -479,7 +480,7 @@ impl Updater {
             let (got, total) = (d.got.load(Ordering::Relaxed), d.total.max(1));
             let detail = format!("{} of {}. It's checked against the release's signed manifest before anything changes.", megabytes(got), megabytes(total));
             let mut cancel = false;
-            banner(ui, Tone::Info, &format!("Downloading Elite Nexus {}…", d.version), &detail, |ui| cancel = widgets::button(ui, "Cancel").clicked(), |ui| {
+            banner(ui, Tone::Info, &tr!("Downloading Elite Nexus {}…", d.version), &detail, |ui| cancel = widgets::button(ui, crate::i18n::t("Cancel")).clicked(), |ui| {
                 widgets::bar(ui, (got as f32 / total as f32).clamp(0.0, 1.0), pal::BLUE, 4.0, None);
             });
             if cancel && let Some(d) = &self.download {
@@ -496,13 +497,13 @@ impl Updater {
             banner(
                 ui,
                 Tone::Warn,
-                "The update didn't work.",
+                crate::i18n::t("The update didn't work."),
                 &detail,
                 |ui| {
                     close = close_button(ui);
-                    page = widgets::button(ui, &format!("Release page {}", icon::ARROW_SQUARE_OUT)).clicked();
+                    page = widgets::button(ui, &tr!("Release page {}", icon::ARROW_SQUARE_OUT)).clicked();
                     if self.found.is_some() && self.installable.is_ok() {
-                        again = widgets::button(ui, "Try again").clicked();
+                        again = widgets::button(ui, crate::i18n::t("Try again")).clicked();
                     }
                 },
                 |_| {},
@@ -529,12 +530,12 @@ impl Updater {
             banner(
                 ui,
                 Tone::Info,
-                &format!("Elite Nexus {version} is ready."),
+                &tr!("Elite Nexus {version} is ready."),
                 &detail,
                 |ui| {
                     close = close_button(ui);
-                    notes = widgets::button(ui, "What's new").clicked();
-                    restart = widgets::primary_button(ui, "Restart now").clicked();
+                    notes = widgets::button(ui, crate::i18n::t("What's new")).clicked();
+                    restart = widgets::primary_button(ui, crate::i18n::t("Restart now")).clicked();
                 },
                 |_| {},
             );
@@ -559,15 +560,15 @@ impl Updater {
             banner(
                 ui,
                 Tone::Info,
-                &format!("Elite Nexus {} is out.", found.version),
+                &tr!("Elite Nexus {} is out.", found.version),
                 &detail,
                 |ui| {
                     close = close_button(ui);
-                    notes = widgets::button(ui, "What's new").clicked();
+                    notes = widgets::button(ui, crate::i18n::t("What's new")).clicked();
                     if can {
-                        update = widgets::primary_button(ui, "Update").clicked();
+                        update = widgets::primary_button(ui, crate::i18n::t("Update")).clicked();
                     } else {
-                        page = widgets::primary_button(ui, &format!("Download {}", icon::ARROW_SQUARE_OUT)).on_hover_text(found.page()).clicked();
+                        page = widgets::primary_button(ui, &tr!("Download {}", icon::ARROW_SQUARE_OUT)).on_hover_text(found.page()).clicked();
                     }
                 },
                 |_| {},
@@ -589,11 +590,11 @@ impl Updater {
             banner(
                 ui,
                 Tone::Info,
-                &format!("Updated to Elite Nexus {cur}."),
-                &format!("From {from}. Your settings and data are as they were."),
+                &tr!("Updated to Elite Nexus {cur}."),
+                &tr!("From {from}. Your settings and data are as they were."),
                 |ui| {
                     close = close_button(ui);
-                    notes = widgets::button(ui, "What's new").clicked();
+                    notes = widgets::button(ui, crate::i18n::t("What's new")).clicked();
                 },
                 |_| {},
             );
@@ -653,15 +654,15 @@ impl Updater {
                 ui.separator();
                 ui.add_space(8.0);
                 ui.horizontal(|ui| {
-                    if widgets::button(ui, &format!("Release page {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&page).clicked() {
+                    if widgets::button(ui, &tr!("Release page {}", icon::ARROW_SQUARE_OUT)).on_hover_text(&page).clicked() {
                         ctx.open_url(egui::OpenUrl::new_tab(&page));
                     }
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                        close = widgets::primary_button(ui, "Close").clicked();
+                        close = widgets::primary_button(ui, crate::i18n::t("Close")).clicked();
                         if let Some(f) = &offered
                             && self.download.is_none()
                         {
-                            skip = widgets::button(ui, &format!("Skip {}", f.version)).on_hover_text("No banner for this version; a newer one shows again. Settings › About can still update to it.").clicked();
+                            skip = widgets::button(ui, &tr!("Skip {}", f.version)).on_hover_text("No banner for this version; a newer one shows again. Settings › About can still update to it.").clicked();
                         }
                     });
                 });
@@ -720,24 +721,24 @@ impl Updater {
         }
         let status = self.status(prefs);
         let mut action = None;
-        g.row("Updates", &status, |ui| {
+        g.row(crate::i18n::t("Updates"), &status, |ui| {
             if self.download.is_some() {
-                if widgets::button(ui, "Cancel").clicked() {
+                if widgets::button(ui, crate::i18n::t("Cancel")).clicked() {
                     action = Some("cancel");
                 }
             } else if self.ready.is_some() {
-                if widgets::primary_button(ui, "Restart now").clicked() {
+                if widgets::primary_button(ui, crate::i18n::t("Restart now")).clicked() {
                     action = Some("restart");
                 }
             } else if let Some(f) = &self.found {
                 let can = self.installable.is_ok() && f.manifest.asset(&nexus_update::manifest::this_platform()).is_some();
-                if can && widgets::primary_button(ui, "Update").clicked() {
+                if can && widgets::primary_button(ui, crate::i18n::t("Update")).clicked() {
                     action = Some("update");
                 }
-                if !can && widgets::primary_button(ui, &format!("Download {}", icon::ARROW_SQUARE_OUT)).clicked() {
+                if !can && widgets::primary_button(ui, &tr!("Download {}", icon::ARROW_SQUARE_OUT)).clicked() {
                     action = Some("page");
                 }
-                if widgets::button(ui, "What's new").clicked() {
+                if widgets::button(ui, crate::i18n::t("What's new")).clicked() {
                     action = Some("notes");
                 }
             } else {
@@ -770,8 +771,8 @@ impl Updater {
         }
         if g.switch(
             &mut prefs.check,
-            "Check for updates",
-            "A minute after start and every 12 hours, Elite Nexus asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click.",
+            crate::i18n::t("Check for updates"),
+            crate::i18n::t("A minute after start and every 12 hours, Elite Nexus asks GitHub which version is newest: a download, like opening the release page. Nothing about you, your commander or your game is sent. Updating always takes a click."),
         ) {
             self.set_auto(prefs.check && (!cfg!(debug_assertions) || self.source != Source::GitHub), live);
             changed = true;
@@ -956,7 +957,7 @@ fn banner(ui: &mut Ui, tone: Tone, title: &str, detail: &str, buttons: impl FnOn
 }
 
 fn close_button(ui: &mut Ui) -> bool {
-    widgets::icon_button(ui, icon::X, "Close: it shows again at the next start").clicked()
+    widgets::icon_button(ui, icon::X, crate::i18n::t("Close: it shows again at the next start")).clicked()
 }
 
 /// The changelog's sections: the version and its day, then its groups and items.

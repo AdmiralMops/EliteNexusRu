@@ -11,6 +11,7 @@ use egui::text::LayoutJob;
 use egui::{Align, Align2, FontId, Frame, Label, Layout, Margin, ScrollArea, Sense, Stroke, TextEdit, TextFormat, Ui, Vec2};
 use egui_phosphor::regular as icon;
 use nexus_ai::ProviderKind;
+use nexus_i18n_macros::tr;
 
 #[derive(Default)]
 pub struct AskUi {
@@ -118,7 +119,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                     ui.spacing_mut().item_spacing.y = space::S12;
                     if let Some(url) = kind.key_url() {
                         step(ui, "1", |ui| {
-                            if widgets::link(ui, &format!("Get a free {} key {}", short_name(kind), icon::ARROW_SQUARE_OUT)).on_hover_text(url).clicked() {
+                            if widgets::link(ui, &tr!("Get a free {} key {}", short_name(kind), icon::ARROW_SQUARE_OUT)).on_hover_text(url).clicked() {
                                 ui.ctx().open_url(egui::OpenUrl::new_tab(url));
                             }
                         });
@@ -141,7 +142,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                     if !ai.api_key.is_empty() {
                         ui.horizontal(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
-                            widgets::status_dot(ui, pal::GOOD, &format!("A key is saved, {}", secrets::KEPT));
+                            widgets::status_dot(ui, pal::GOOD, &tr!("A key is saved, {}", secrets::KEPT));
                             if widgets::ghost_button(ui, "Remove").clicked() {
                                 ai.api_key.clear();
                                 action = AskAction::SettingsChanged;
@@ -151,7 +152,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                 } else {
                     ui.add(Label::new(role::BODY.with_color(pal::DIM).text("Uses a model running on this computer: start Ollama or LM Studio with a model that supports tools.")).wrap());
                     ui.add_space(space::S12);
-                    if widgets::primary_button(ui, "Connect").clicked() {
+                    if widgets::primary_button(ui, crate::i18n::t("Connect")).clicked() {
                         st.show_setup = false;
                         action = AskAction::SettingsChanged;
                     }
@@ -168,11 +169,11 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
             });
             ui.add_space(space::S12);
             // Hidden depth: other providers, model, address.
-            if widgets::disclosure(ui, &mut st.show_other, "Other providers and model") {
+            if widgets::disclosure(ui, &mut st.show_other, crate::i18n::t("Other providers and model")) {
                 widgets::card(ui, "", |ui| {
                     ui.spacing_mut().item_spacing.y = space::S16;
                     let w = ui.available_width();
-                    widgets::labelled(ui, "Provider", |ui| {
+                    widgets::labelled(ui, crate::i18n::t("Provider"), |ui| {
                         widgets::select(ui, "ai-provider", ai.provider.label(), w - 2.0 * space::S12 - 20.0, |ui| {
                             for k in ProviderKind::ALL {
                                 if ui.selectable_value(&mut ai.provider, k, k.label()).changed() {
@@ -185,7 +186,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                         });
                     });
                     let auto = ai.provider.preferred_models().first().map(|m| format!("Automatic ({m})")).unwrap_or_else(|| "Automatic".into());
-                    widgets::labelled(ui, "Model", |ui| {
+                    widgets::labelled(ui, crate::i18n::t("Model"), |ui| {
                         if widgets::text_field(ui, &mut ai.model, &auto, w).changed() {
                             action = AskAction::SettingsChanged;
                         }
@@ -195,7 +196,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
                             "" => "https://…/v1/",
                             u => u,
                         };
-                        widgets::labelled(ui, "Address", |ui| {
+                        widgets::labelled(ui, crate::i18n::t("Address"), |ui| {
                             if widgets::text_field(ui, &mut ai.base_url, hint, w).changed() {
                                 action = AskAction::SettingsChanged;
                             }
@@ -205,7 +206,7 @@ fn setup(ui: &mut Ui, st: &mut AskUi, ai: &mut AiSettings) -> AskAction {
             }
             if ai.is_ready() && st.show_setup {
                 ui.add_space(space::S12);
-                if widgets::button(ui, "Done").clicked() {
+                if widgets::button(ui, crate::i18n::t("Done")).clicked() {
                     st.show_setup = false;
                 }
             }
@@ -235,13 +236,13 @@ fn chat(ui: &mut Ui, svc: &mut AssistantService, st: &mut AskUi) -> AskAction {
                 widgets::badge_mono(ui, m);
             }
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if widgets::icon_button(ui, icon::GEAR_SIX, "Assistant settings").clicked() {
+                if widgets::icon_button(ui, icon::GEAR_SIX, crate::i18n::t("Assistant settings")).clicked() {
                     st.show_setup = true;
                 }
-                if widgets::icon_button(ui, icon::LIST_CHECKS, "What Ask can see and do").clicked() {
+                if widgets::icon_button(ui, icon::LIST_CHECKS, crate::i18n::t("What Ask can see and do")).clicked() {
                     st.show_tools = !st.show_tools;
                 }
-                if !svc.exchanges.is_empty() && widgets::icon_button(ui, icon::NOTE_PENCIL, "New conversation").clicked() {
+                if !svc.exchanges.is_empty() && widgets::icon_button(ui, icon::NOTE_PENCIL, crate::i18n::t("New conversation")).clicked() {
                     svc.clear();
                 }
             });
@@ -280,7 +281,7 @@ fn chat(ui: &mut Ui, svc: &mut AssistantService, st: &mut AskUi) -> AskAction {
                         }
                         if !st.show_tools {
                             ui.add_space(space::S8);
-                            if widgets::link(ui, &format!("{} What I can see and do", icon::LIST_CHECKS)).clicked() {
+                            if widgets::link(ui, &tr!("{} What I can see and do", icon::LIST_CHECKS)).clicked() {
                                 st.show_tools = true;
                             }
                         }
@@ -299,7 +300,7 @@ fn chat(ui: &mut Ui, svc: &mut AssistantService, st: &mut AskUi) -> AskAction {
                             match &ex.answer {
                                 None if ex.stopped => {
                                     ui.add_space(5.0);
-                                    widgets::status_dot(ui, pal::GRAY, "Stopped");
+                                    widgets::status_dot(ui, pal::GRAY, crate::i18n::t("Stopped"));
                                 }
                                 None => {
                                     ui.horizontal(|ui| {
@@ -428,7 +429,7 @@ fn capabilities(ui: &mut Ui) -> bool {
         ui,
         "What I can see and do",
         "Every answer comes from these tools, and the rows above it name the ones it used. Hover over one for what the model is told about it.",
-        |ui| closed = widgets::icon_button(ui, icon::X, "Close").clicked(),
+        |ui| closed = widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked(),
         |ui| {
             let cols = if ui.available_width() > 620.0 { 2 } else { 1 };
             for (heading, pick, note) in groups {
@@ -457,7 +458,7 @@ fn capabilities(ui: &mut Ui) -> bool {
             let agents: Vec<String> = TOOLS.iter().filter(|t| t.offered_to(Caller::Mcp) && !t.offered_to(Caller::Ask)).map(|t| lower_first(t.title)).collect();
             if !agents.is_empty() {
                 widgets::divider(ui);
-                widgets::footnote(ui, &format!("AI agents (Settings › AI agents) may also read {}. They can't change anything.", agents.join(", ")));
+                widgets::footnote(ui, &tr!("AI agents (Settings › AI agents) may also read {}. They can't change anything.", agents.join(", ")));
             }
         },
     );

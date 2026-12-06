@@ -13,6 +13,7 @@ use nexus_model::{Alert, Priority};
 use std::collections::VecDeque;
 use std::path::PathBuf;
 use std::time::{Duration, Instant};
+use nexus_i18n_macros::tr;
 
 struct Toast {
     alert: Alert,
@@ -1775,7 +1776,7 @@ fn sidebar_app(ui: &mut Ui, wide: bool) {
     let (row, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 2.0 + TILE + 10.0), Sense::hover());
     if !wide {
         // The rail has no room for the name and version: the tile says them.
-        resp.on_hover_text(format!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+        resp.on_hover_text(tr!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
     }
     let left = if wide { row.left() + 8.0 } else { row.center().x - TILE / 2.0 };
     let tile = Rect::from_min_size(egui::pos2(left, row.top() + 2.0), Vec2::splat(TILE));

@@ -334,7 +334,7 @@ pub fn show(ui: &mut Ui, rect: Rect, lay: &Layout, input: &MapIn) -> Option<Stri
             p.vline(tip.x + at.x, (tip.y + at.y + 6.0)..=(at.y + bottom * 0.5), Stroke::new(1.0, pal::CARD_HI.gamma_multiply(0.6)));
         }
         if !lay.narrow {
-            p.text(lay.wings_label + at, egui::Align2::LEFT_TOP, "Optional internals", role::LABEL.font(), pal::DIM);
+            p.text(lay.wings_label + at, egui::Align2::LEFT_TOP, crate::i18n::t("Optional internals"), role::LABEL.font(), pal::DIM);
         }
     }
     for place in &lay.places {

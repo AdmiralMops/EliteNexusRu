@@ -136,6 +136,8 @@ impl GameState {
         if amount == 0 {
             return;
         }
+        let note: String = note.into();
+        let note = crate::state::locale::line(&note, "", "").unwrap_or(note);
         self.history.ledger(ts, cat, amount, note);
         self.cmdr.credits += amount;
         if cat != LedgerCategory::Transfer {
@@ -194,12 +196,14 @@ impl GameState {
     }
 
     fn feed(&mut self, ts: Timestamp, event: &str, text: String) {
+        let text = crate::state::locale::line(&text, "", "").unwrap_or(text);
         self.push_feed(FeedItem { ts, event: event.to_string(), text, system: None, system_at: 0 });
     }
 
     /// A feed line about a system: `before`, the system's name, then `after`.
     fn feed_in(&mut self, ts: Timestamp, event: &str, before: &str, system: &str, after: &str) {
-        let text = format!("{before}{system}{after}");
+        let text = crate::state::locale::line(before, system, after)
+            .unwrap_or_else(|| format!("{before}{system}{after}"));
         let system = (!system.is_empty()).then(|| system.to_string());
         self.push_feed(FeedItem { ts, event: event.to_string(), text, system_at: if system.is_some() { before.len() } else { 0 }, system });
     }
@@ -1753,5 +1757,26 @@ impl Model {
         if let Some(gs) = self.active_mut() {
             gs.apply_companion(c, live, alerts);
         }
+    }
+}
+
+/// The interface's language for the lines this model builds (feed entries, ledger notes).
+pub mod locale {
+    use std::sync::RwLock;
+
+    type Line = fn(&str, &str, &str) -> Option<String>;
+
+    static HOOK: RwLock<Option<Line>> = RwLock::new(None);
+
+    /// Installs the translator (the app's interface language decides it).
+    pub fn set(hook: Line) {
+        if let Ok(mut held) = HOOK.write() {
+            *held = Some(hook);
+        }
+    }
+
+    /// The line in the interface's language, or none when it has no row for it.
+    pub fn line(before: &str, system: &str, after: &str) -> Option<String> {
+        HOOK.read().ok().and_then(|held| *held).and_then(|f| f(before, system, after))
     }
 }

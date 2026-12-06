@@ -19,6 +19,7 @@ use nexus_model::GameState;
 use nexus_model::inventory::MaterialCategory;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+use nexus_i18n_macros::tr;
 
 /// The most modules one plan rolls a blueprint on: more than any ship has slots of a kind, for a plan that covers two
 /// ships.
@@ -367,7 +368,7 @@ fn planner(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, wishlist: &mut V
             let count = if st.modules > 1 { format!("{} in all", rolls_text(one.saturating_mul(st.modules))) } else { rolls_text(one) };
             widgets::results_note(ui, "engineering.plan", &plan_line(st, b), "", &count);
         }
-        None => widgets::results_note(ui, "engineering.plan-start", "Pick a blueprint to see what it needs and who can do it.", "", ""),
+        None => widgets::results_note(ui, "engineering.plan-start", crate::i18n::t("Pick a blueprint to see what it needs and who can do it."), "", ""),
     }
     widgets::page_gap(ui);
     panes(ui, |ui, i| {
@@ -379,7 +380,7 @@ fn planner(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, wishlist: &mut V
                     goto = goto.take().or(g);
                 }
                 None => {
-                    card(ui, "", |ui| empty(ui, icon::WRENCH, "No blueprint picked", "Pick a module and a blueprint above: what it needs, who can do it and the recipe at each grade show here."));
+                    card(ui, "", |ui| empty(ui, icon::WRENCH, crate::i18n::t("No blueprint picked"), crate::i18n::t("Pick a module and a blueprint above: what it needs, who can do it and the recipe at each grade show here.")));
                 }
             }
         } else if wishlist.is_empty() && !st.demo_list.is_empty() {
@@ -427,7 +428,7 @@ fn plan_line(st: &EngineeringUi, bp: &Blueprint) -> String {
 fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp: &mut Option<&'static Blueprint>) -> bool {
     let mut add = false;
     widgets::filter_card(ui, |f| {
-        f.field("Module", "", |ui| {
+        f.field(crate::i18n::t("Module"), "", |ui| {
             widgets::select(ui, "eng-module", &nexus_data::names::split_camel(&st.module), 230.0, |ui| {
                 for m in eng::module_types() {
                     if ui.selectable_label(st.module == *m, nexus_data::names::split_camel(m)).clicked() && st.module != *m {
@@ -441,7 +442,7 @@ fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp
                 }
             });
         });
-        f.field("Blueprint", "Merc Coins blueprints are marked with a coin", |ui| {
+        f.field(crate::i18n::t("Blueprint"), crate::i18n::t("Merc Coins blueprints are marked with a coin"), |ui| {
             let shown = (*bp).map_or_else(|| "Pick a blueprint".to_string(), |b| blueprint_label(&b));
             widgets::select(ui, "eng-blueprint", &shown, 250.0, |ui| {
                 for b in bps {
@@ -455,27 +456,27 @@ fn plan_form(ui: &mut Ui, st: &mut EngineeringUi, bps: &[&'static Blueprint], bp
         });
         let Some(b) = *bp else { return };
         let (lo, hi) = (b.min_grade(), b.max_grade());
-        f.field("Upgrade to", "", |ui| {
+        f.field(crate::i18n::t("Upgrade to"), "", |ui| {
             if widgets::segmented(ui, &mut st.to, &grade_options(lo..=hi)) {
                 st.from = st.from.min(st.to);
             }
         });
         if lo < st.to {
-            f.field("Start at", "For a module that already has some grades of this blueprint.", |ui| {
+            f.field(crate::i18n::t("Start at"), crate::i18n::t("For a module that already has some grades of this blueprint."), |ui| {
                 widgets::segmented(ui, &mut st.from, &grade_options(lo..=st.to));
             });
         }
         f.field(
-            &format!("Modules {}", icon::INFO),
-            "How many modules get this blueprint, on one ship or several. Each is rolled on its own, so four hull reinforcement packages take four times the rolls and materials.",
+            &tr!("Modules {}", icon::INFO),
+            crate::i18n::t("How many modules get this blueprint, on one ship or several. Each is rolled on its own, so four hull reinforcement packages take four times the rolls and materials."),
             |ui| widgets::whole_field(ui, &mut st.modules, 1..=MAX_MODULES, Steps::By(1.0), ""),
         );
         let exps = eng::experimentals_for(&st.module);
         if !exps.is_empty() {
-            f.field("Experimental effect", "", |ui| {
+            f.field(crate::i18n::t("Experimental effect"), "", |ui| {
                 let selected = st.experimental.as_deref().and_then(eng::experimental).map_or_else(|| "None".to_string(), |e| e.name.clone());
                 widgets::select(ui, "eng-experimental", &selected, 220.0, |ui| {
-                    ui.selectable_value(&mut st.experimental, None, "None");
+                    ui.selectable_value(&mut st.experimental, None, crate::i18n::t("None"));
                     for e in exps {
                         ui.selectable_value(&mut st.experimental, Some(e.symbol.clone()), &e.name);
                     }
@@ -502,7 +503,7 @@ fn blueprint_pane(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, inv: &Has
         ui.horizontal_wrapped(|ui| {
             ui.label(role::HEADING.text(&bp.name));
             if bp.is_merc() {
-                widgets::badge(ui, &format!("{} Merc", icon::COINS), pal::TEXT);
+                widgets::badge(ui, &tr!("{} Merc", icon::COINS), pal::TEXT);
             }
         });
         let what = match &bp.merc_module {
@@ -513,7 +514,7 @@ fn blueprint_pane(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, inv: &Has
         ui.label(role::SECONDARY.text(what));
         if let Some(effects) = bp.effects.get(usize::from(st.to) - 1).filter(|e| !e.is_empty()) {
             widgets::block_gap(ui);
-            ui.label(role::LABEL.text(format!("At G{}", st.to)));
+            ui.label(role::LABEL.text(tr!("At G{}", st.to)));
             // What gets better in green, what gets worse in red: the sign says which way each goes.
             let tags: Vec<(String, Color32)> = effects.iter().map(|e| (format!("{} {}", e.property, e.value), if e.good { pal::GOOD } else { pal::BAD })).collect();
             widgets::badge_wrap(ui, tags.iter().map(|(t, c)| (t.as_str(), *c)));
@@ -570,14 +571,14 @@ fn rolls_editor(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, prefs: &mut
                 st.edit_rolls = !st.edit_rolls;
             }
             ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
-                ui.add(Label::new(role::CARD_TITLE.text(format!("Rolls at each grade {}", icon::INFO))).selectable(false)).on_hover_text(ROLLS_TIP);
+                ui.add(Label::new(role::CARD_TITLE.text(tr!("Rolls at each grade {}", icon::INFO))).selectable(false)).on_hover_text(ROLLS_TIP);
             });
         });
     });
     ui.horizontal_wrapped(|ui| {
         for g in planned.clone() {
             let n = rolls[usize::from(g) - 1];
-            if widgets::count_chip(ui, &format!("G{g}"), &n.to_string()).on_hover_text(format!("{} at G{g}: click to change", rolls_text(n))).clicked() {
+            if widgets::count_chip(ui, &format!("G{g}"), &n.to_string()).on_hover_text(tr!("{} at G{g}: click to change", rolls_text(n))).clicked() {
                 st.edit_rolls = !st.edit_rolls;
             }
         }
@@ -594,15 +595,15 @@ fn rolls_editor(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, prefs: &mut
                 .column(Column::exact(124.0))
                 .column(widgets::flex_column(120.0))
                 .header(HEAD_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "Grade"));
-                    h.col(|ui| widgets::th(ui, "Rolls"));
-                    h.col(|ui| widgets::th(ui, "What commanders report"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Grade")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Rolls")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("What commanders report")));
                 })
                 .body(|body| {
                     body.rows(40.0, 5, |mut row| {
                         let grade = row.index() as u8 + 1;
                         row.col(|ui| {
-                            ui.label(role::BODY.text(format!("G{grade}")));
+                            ui.label(role::BODY.text(tr!("G{grade}")));
                         });
                         row.col(|ui| {
                             widgets::stepper(ui, &mut rolls[usize::from(grade) - 1], 1..=eng::MAX_ROLLS);
@@ -619,23 +620,23 @@ fn rolls_editor(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, prefs: &mut
         });
         ui.add_space(space::S8);
         ui.horizontal_wrapped(|ui| {
-            if rolls != eng::GRADE_ROLLS && widgets::button(ui, "Top rank's counts").on_hover_text("1 roll at G1 up to 5 at G5, as at an engineer's rank 5").clicked() {
+            if rolls != eng::GRADE_ROLLS && widgets::button(ui, crate::i18n::t("Top rank's counts")).on_hover_text("1 roll at G1 up to 5 at G5, as at an engineer's rank 5").clicked() {
                 rolls = eng::GRADE_ROLLS;
             }
             if let Some((e, r)) = lead.filter(|(_, r)| *r < 5) {
                 let at = eng::grade_rolls_at_rank(r);
-                if at != rolls && widgets::button(ui, &format!("For rank {r} with {}", e.name)).on_hover_text("Your rank with them, as your journal last reported it, and the rolls commanders report at that rank: until it climbs, grades take more").clicked() {
+                if at != rolls && widgets::button(ui, &tr!("For rank {r} with {}", e.name)).on_hover_text("Your rank with them, as your journal last reported it, and the rolls commanders report at that rank: until it climbs, grades take more").clicked() {
                     rolls = at;
                 }
             }
         });
-        widgets::footnote(ui, "Since the game's August 2024 update each roll fills a fixed share of its grade, set by your rank with the engineer rather than by luck (Frontier's update notes). The counts below the top rank are as commanders report them. Your counts are kept for your next plans.");
+        widgets::footnote(ui, crate::i18n::t("Since the game's August 2024 update each roll fills a fixed share of its grade, set by your rank with the engineer rather than by luck (Frontier's update notes). The counts below the top rank are as commanders report them. Your counts are kept for your next plans."));
     } else if let Some((e, r)) = lead.filter(|(_, r)| *r < 5 && short_at(*r, &rolls)) {
         widgets::block_gap(ui);
-        widgets::callout(ui, widgets::Tone::Info, &format!("Your rank with {} is {r} of 5:", e.name), &format!("until it climbs, these grades take more rolls than at the top rank, up to 5 each. The pen sets the counts for rank {r}."), "");
+        widgets::callout(ui, widgets::Tone::Info, &tr!("Your rank with {} is {r} of 5:", e.name), &tr!("until it climbs, these grades take more rolls than at the top rank, up to 5 each. The pen sets the counts for rank {r}."), "");
     } else if lead.is_none() && !gs.cmdr.engineers.is_empty() && short_at(1, &rolls) {
         widgets::block_gap(ui);
-        widgets::callout(ui, widgets::Tone::Info, &format!("No engineer who does G{} works for you yet.", st.to), "With a new engineer each grade takes 5 rolls until your rank climbs: the pen changes the counts.", "");
+        widgets::callout(ui, widgets::Tone::Info, &tr!("No engineer who does G{} works for you yet.", st.to), crate::i18n::t("With a new engineer each grade takes 5 rolls until your rank climbs: the pen changes the counts."), "");
     }
     if rolls == before {
         return false;
@@ -696,11 +697,11 @@ fn needs(ui: &mut Ui, gs: &GameState, inv: &HashMap<String, i64>, need: &[(Strin
         gaps.push(format!("{coins_short} Merc Coins"));
     }
     if !gaps.is_empty() {
-        widgets::status_dot(ui, pal::WARN, &format!("Short of {}", gaps.join(" and ")));
+        widgets::status_dot(ui, pal::WARN, &tr!("Short of {}", gaps.join(" and ")));
     } else if coins > 0 && balance.is_none() {
-        widgets::status_dot(ui, pal::BLUE, &format!("You have the materials; it also takes {coins} Merc Coins"));
+        widgets::status_dot(ui, pal::BLUE, &tr!("You have the materials; it also takes {coins} Merc Coins"));
     } else {
-        widgets::status_dot(ui, pal::GOOD, "You have everything it needs");
+        widgets::status_dot(ui, pal::GOOD, crate::i18n::t("You have everything it needs"));
     }
 
     let mut rows: Vec<NeedRow> = Vec::new();
@@ -782,7 +783,7 @@ fn need_table(ui: &mut Ui, id: &str, rows: &[NeedRow], head: bool, mut get: Opti
                     match (r.have, r.short()) {
                         (None, _) => widgets::td_num(ui, role::BODY.with_color(pal::DIM).text("—")),
                         (Some(_), 0) => widgets::td_num(ui, role::BODY.with_color(pal::GOOD).text(icon::CHECK)).on_hover_text("Enough"),
-                        (Some(_), n) => widgets::td_num(ui, role::BODY.with_color(pal::WARN).text(format!("{} more", group(n)))),
+                        (Some(_), n) => widgets::td_num(ui, role::BODY.with_color(pal::WARN).text(tr!("{} more", group(n)))),
                     };
                 });
                 if button {
@@ -796,10 +797,10 @@ fn need_table(ui: &mut Ui, id: &str, rows: &[NeedRow], head: bool, mut get: Opti
         };
         if head {
             t.header(HEAD_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Material"));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Have")));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Need")));
-                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Short")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Material")));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Have"))));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Need"))));
+                h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Short"))));
                 if button {
                     h.col(|_| {});
                 }
@@ -827,11 +828,11 @@ fn recipes(ui: &mut Ui, bp: &Blueprint) {
             let t = if merc { t.column(Column::exact(78.0)) } else { t };
             t.column(widgets::flex_column(140.0))
                 .header(HEAD_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "Grade"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Grade")));
                     if merc {
-                        h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Merc Coins")));
+                        h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Merc Coins"))));
                     }
-                    h.col(|ui| widgets::th(ui, "A roll takes"));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("A roll takes")));
                 })
                 .body(|body| {
                     let width = body.widths().last().copied().unwrap_or(200.0);
@@ -839,7 +840,7 @@ fn recipes(ui: &mut Ui, bp: &Blueprint) {
                     body.heterogeneous_rows(heights.into_iter(), |mut row| {
                         let Some((grade, tags)) = grades.get(row.index()) else { return };
                         row.col(|ui| {
-                            ui.label(role::BODY.text(format!("G{grade}")));
+                            ui.label(role::BODY.text(tr!("G{grade}")));
                         });
                         if merc {
                             row.col(|ui| td_count(ui, u64::from(bp.merc_coins_for(*grade))));
@@ -860,7 +861,7 @@ fn where_to_engineer(ui: &mut Ui, gs: &GameState, bp: &Blueprint, grade: u8, sho
     list.sort_by(|a, b| unlocked(gs, b.0).cmp(&unlocked(gs, a.0)).then_with(|| dist(a.0).total_cmp(&dist(b.0))));
     widgets::panel(ui, &format!("Who can do G{grade}"), "Those who work for you first, then the nearest", |_| {}, |ui| {
         if list.is_empty() {
-            ui.label(role::SECONDARY.text(format!("No engineer offers G{grade} of this blueprint.")));
+            ui.label(role::SECONDARY.text(tr!("No engineer offers G{grade} of this blueprint.")));
             return;
         }
         let shown = if *show_all { list.len() } else { 1 };
@@ -873,13 +874,13 @@ fn where_to_engineer(ui: &mut Ui, gs: &GameState, bp: &Blueprint, grade: u8, sho
                 .column(Column::exact(52.0))
                 .column(Column::exact(140.0))
                 .header(HEAD_H, |mut h| {
-                    h.col(|ui| widgets::th(ui, "Engineer"));
-                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Distance")));
-                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, "Up to")));
+                    h.col(|ui| widgets::th(ui, crate::i18n::t("Engineer")));
+                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Distance"))));
+                    h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Up to"))));
                     h.col(|ui| {
                         // Set off from the figures before it.
                         ui.add_space(space::S12);
-                        widgets::th(ui, "You");
+                        widgets::th(ui, crate::i18n::t("You"));
                     });
                 })
                 .body(|body| {
@@ -998,7 +999,7 @@ fn from_your_ship(ui: &mut Ui, gs: &GameState, wishlist: &mut Vec<WishItem>, rol
                     row.col(|ui| two_lines(ui, NAME.text(&title), &format!("{} · G{level} to G{top}", bp.name)));
                     row.col(|ui| {
                         widgets::right(ui, |ui| {
-                            if widgets::button(ui, "Add").on_hover_text("Add it to the wishlist, on every module counted").clicked() {
+                            if widgets::button(ui, crate::i18n::t("Add")).on_hover_text("Add it to the wishlist, on every module counted").clicked() {
                                 // The wishlist row says on how many modules.
                                 let from = u8::try_from(level + 1).unwrap_or(top).min(top);
                                 wishlist.push(wish_item(format!("{name} — {}", bp.name), bp, kind, from, top, rolls, *count, None));
@@ -1017,7 +1018,7 @@ fn from_your_ship(ui: &mut Ui, gs: &GameState, wishlist: &mut Vec<WishItem>, rol
 /// item was removed.
 fn wishlist_rows(ui: &mut Ui, wishlist: &mut Vec<WishItem>) -> bool {
     if wishlist.is_empty() {
-        empty(ui, icon::LIST_BULLETS, "Nothing planned yet", "Add a blueprint, and everything your plan needs adds up here.");
+        empty(ui, icon::LIST_BULLETS, crate::i18n::t("Nothing planned yet"), crate::i18n::t("Add a blueprint, and everything your plan needs adds up here."));
         return false;
     }
     let mut remove = None;
@@ -1037,7 +1038,7 @@ fn wishlist_rows(ui: &mut Ui, wishlist: &mut Vec<WishItem>) -> bool {
                 }
                 row.col(|ui| two_lines(ui, NAME.text(&w.label), &detail));
                 row.col(|ui| {
-                    if widgets::icon_button(ui, icon::TRASH, "Remove").clicked() {
+                    if widgets::icon_button(ui, icon::TRASH, crate::i18n::t("Remove")).clicked() {
                         remove = Some(i);
                     }
                 });
@@ -1089,10 +1090,10 @@ fn shopping_list(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, inv: &Hash
                     .column(widgets::flex_column(110.0))
                     .column(Column::exact(104.0))
                     .header(HEAD_H, |mut h| {
-                        h.col(|ui| widgets::th(ui, "Give"));
+                        h.col(|ui| widgets::th(ui, crate::i18n::t("Give")));
                         h.col(|_| {});
-                        h.col(|ui| widgets::th(ui, "Get"));
-                        h.col(|ui| widgets::th(ui, "Trader"));
+                        h.col(|ui| widgets::th(ui, crate::i18n::t("Get")));
+                        h.col(|ui| widgets::th(ui, crate::i18n::t("Trader")));
                     })
                     .body(|body| {
                         body.rows(LINE_ROW_H, plan.trades.len(), |mut row| {
@@ -1130,15 +1131,15 @@ fn shopping_list(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi, inv: &Hash
                             ui.add(Label::new(role::BODY.text(item_name(&u.symbol))).truncate());
                         });
                         row.col(|ui| {
-                            widgets::td_num(ui, role::BODY.with_color(pal::WARN).text(format!("{} more", u.qty)));
+                            widgets::td_num(ui, role::BODY.with_color(pal::WARN).text(tr!("{} more", u.qty)));
                         });
                     });
                 });
             });
         }
         ui.add_space(space::S8);
-        if widgets::disclosure(ui, &mut st.show_list_options, "Options") {
-            widgets::toggle(ui, &mut st.cross_category, "Trade across categories (costs 6× more)");
+        if widgets::disclosure(ui, &mut st.show_list_options, crate::i18n::t("Options")) {
+            widgets::toggle(ui, &mut st.cross_category, crate::i18n::t("Trade across categories (costs 6× more)"));
         }
     }));
     if reveal {
@@ -1173,7 +1174,7 @@ const NEAR_CAP: f32 = 0.9;
 /// cap.
 fn materials(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
     widgets::filter_card(ui, |f| {
-        f.field("Filter", "", |ui| widgets::search_field(ui, &mut st.filter, "Filter materials", 280.0));
+        f.field(crate::i18n::t("Filter"), "", |ui| widgets::search_field(ui, &mut st.filter, "Filter materials", 280.0));
     });
     let filter = st.filter.to_ascii_lowercase();
     let m = &gs.inventory.materials;
@@ -1253,10 +1254,10 @@ fn material_table(ui: &mut Ui, i: usize, items: &[(String, u8, i64)]) {
                 match lines.get(row.index()) {
                     Some(MaterialLine::Grade(g)) => {
                         row.col(|ui| {
-                            ui.add(Label::new(role::LABEL.semibold().text(format!("G{g} · {}", nexus_data::materials::grade_name(*g)))).truncate());
+                            ui.add(Label::new(role::LABEL.semibold().text(tr!("G{g} · {}", nexus_data::materials::grade_name(*g)))).truncate());
                         });
                         row.col(|ui| {
-                            widgets::right(ui, |ui| ui.label(role::LABEL.tabular().text(format!("Up to {}", nexus_data::materials::cap(*g)))));
+                            widgets::right(ui, |ui| ui.label(role::LABEL.tabular().text(tr!("Up to {}", nexus_data::materials::cap(*g)))));
                         });
                     }
                     Some(MaterialLine::Item(j)) => {
@@ -1282,7 +1283,7 @@ fn material_table(ui: &mut Ui, i: usize, items: &[(String, u8, i64)]) {
                                 };
                                 // The bar at the right edge, so the bars line up; the figure before it.
                                 if cap > 0 {
-                                    widgets::ratio_bar(ui, share, if share >= NEAR_CAP { pal::WARN } else { widgets::neutral() }).on_hover_text(format!("{n} of the {cap} you can hold"));
+                                    widgets::ratio_bar(ui, share, if share >= NEAR_CAP { pal::WARN } else { widgets::neutral() }).on_hover_text(tr!("{n} of the {cap} you can hold"));
                                 }
                                 ui.label(role::SECONDARY.tabular().with_color(ink).text(format!("{word}{n}")));
                             });
@@ -1357,7 +1358,7 @@ fn engineers(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
     list.sort_by(|a, b| standing_order(progress(gs, a)).cmp(&standing_order(progress(gs, b))).then_with(|| dist(a).total_cmp(&dist(b))));
     card(ui, "", |ui| {
         if gs.cmdr.engineers.is_empty() {
-            widgets::callout(ui, widgets::Tone::Info, "Your journal hasn't listed your engineers yet:", "the game writes them when you log in.", "");
+            widgets::callout(ui, widgets::Tone::Info, crate::i18n::t("Your journal hasn't listed your engineers yet:"), crate::i18n::t("the game writes them when you log in."), "");
         } else {
             let count = |o: u8| list.iter().filter(|e| standing_order(progress(gs, e)) == o).count();
             let n = [count(0), count(1), count(2), count(3)].map(|n| n.to_string());
@@ -1369,7 +1370,7 @@ fn engineers(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
             ]);
         }
         widgets::block_gap(ui);
-        widgets::footnote(ui, "From your journal. Click an engineer for the whole way to them, how to rank up and what they work on.");
+        widgets::footnote(ui, crate::i18n::t("From your journal. Click an engineer for the whole way to them, how to rank up and what they work on."));
     });
     widgets::page_gap(ui);
     let selected = st.engineer.and_then(eng::engineer_by_id);
@@ -1459,7 +1460,7 @@ fn engineers_table(ui: &mut Ui, gs: &GameState, list: &[&'static Engineer], st: 
                             widgets::status_dot(ui, tint, &text);
                             if p != Some("Barred") && !gs.cmdr.engineers.is_empty() {
                                 let done = next.map_or(Step::ALL.len(), |s| s as usize);
-                                widgets::step_dots(ui, Step::ALL.len(), done, pal::ACCENT).on_hover_text(format!("{done} of {} steps", Step::ALL.len()));
+                                widgets::step_dots(ui, Step::ALL.len(), done, pal::ACCENT).on_hover_text(tr!("{done} of {} steps", Step::ALL.len()));
                             }
                         });
                     });
@@ -1489,7 +1490,7 @@ fn engineer_detail(ui: &mut Ui, gs: &GameState, e: &Engineer, st: &mut Engineeri
     card(ui, "", |ui| {
         ui.horizontal(|ui| {
             ui.with_layout(Layout::right_to_left(Align::Min), |ui| {
-                if widgets::icon_button(ui, icon::X, "Close").clicked() {
+                if widgets::icon_button(ui, icon::X, crate::i18n::t("Close")).clicked() {
                     st.engineer = None;
                 }
                 ui.with_layout(Layout::left_to_right(Align::Min), |ui| {
@@ -1523,7 +1524,7 @@ fn engineer_detail(ui: &mut Ui, gs: &GameState, e: &Engineer, st: &mut Engineeri
                         Some(pct) => format!("{pct} % to {}", r + 1),
                         None => format!("Grades 1 to {r}"),
                     };
-                    widgets::meter(ui, &format!("Rank {r} of 5: grades 1 to {r}"), &value, pct.map_or(0.0, |p| p as f32 / 100.0), None);
+                    widgets::meter(ui, &tr!("Rank {r} of 5: grades 1 to {r}"), &value, pct.map_or(0.0, |p| p as f32 / 100.0), None);
                 }
                 Some(_) if e.kind == EngineerKind::Ship => {
                     ui.label(role::SECONDARY.text("Every grade they offer"));
@@ -1565,9 +1566,9 @@ fn engineer_detail(ui: &mut Ui, gs: &GameState, e: &Engineer, st: &mut Engineeri
             });
         }
         if p == Some("Barred") {
-            widgets::footnote(ui, "Your journal says this engineer has barred you.");
+            widgets::footnote(ui, crate::i18n::t("Your journal says this engineer has barred you."));
         } else if gs.cmdr.engineers.is_empty() {
-            widgets::footnote(ui, "The steps you've done show once your journal lists your engineers (at your next login).");
+            widgets::footnote(ui, crate::i18n::t("The steps you've done show once your journal lists your engineers (at your next login)."));
         }
 
         if e.kind == EngineerKind::Ship {
@@ -1630,7 +1631,7 @@ struct Recipe<'a> {
 /// modifications, against what's in your ship locker.
 fn odyssey(ui: &mut Ui, gs: &GameState, st: &mut EngineeringUi) {
     if eng::odyssey_items().is_empty() {
-        card(ui, "", |ui| empty(ui, icon::BACKPACK, "No Odyssey data", ""));
+        card(ui, "", |ui| empty(ui, icon::BACKPACK, crate::i18n::t("No Odyssey data"), ""));
         return;
     }
     let locker = &gs.inventory.ship_locker;
@@ -1710,7 +1711,7 @@ fn synthesis(ui: &mut Ui, gs: &GameState) {
     families.dedup();
     let ready = eng::synthesis_recipes().iter().filter(|r| r.cost.iter().all(|i| have(&i.symbol) >= i64::from(i.count))).count();
     let what = "Each family's recipes at the synthesis menu, against the materials you hold.";
-    widgets::results_note(ui, "engineering.synthesis", what, "", &format!("{ready} of {} ready", eng::synthesis_recipes().len()));
+    widgets::results_note(ui, "engineering.synthesis", what, "", &tr!("{ready} of {} ready", eng::synthesis_recipes().len()));
     widgets::page_gap(ui);
     // Two columns where there's room: a family's three rows don't need the whole width.
     widgets::cards(ui, 2, 460.0, |c| {
@@ -1765,8 +1766,8 @@ fn recipe_table(ui: &mut Ui, id: &str, rows: &[Recipe<'_>], have: &dyn Fn(&str) 
             .column(Column::exact(200.0).clip(true))
             .column(widgets::flex_column(150.0))
             .header(HEAD_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Recipe"));
-                h.col(|ui| widgets::th(ui, "It takes (you have / it needs)"));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Recipe")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("It takes (you have / it needs)")));
             })
             .body(|body| {
                 let width = body.widths().last().copied().unwrap_or(200.0);
@@ -1790,9 +1791,9 @@ fn recipe_table(ui: &mut Ui, id: &str, rows: &[Recipe<'_>], have: &dyn Fn(&str) 
                                 ui.add(Label::new(role::SECONDARY.text(&r.detail)).truncate()).on_hover_text(&r.detail);
                             }
                             match short {
-                                0 => widgets::status_dot(ui, pal::GOOD, "Ready"),
-                                1 => widgets::status_dot(ui, pal::WARN, "Short of 1 material"),
-                                n => widgets::status_dot(ui, pal::WARN, &format!("Short of {n} materials")),
+                                0 => widgets::status_dot(ui, pal::GOOD, crate::i18n::t("Ready")),
+                                1 => widgets::status_dot(ui, pal::WARN, crate::i18n::t("Short of 1 material")),
+                                n => widgets::status_dot(ui, pal::WARN, &tr!("Short of {n} materials")),
                             };
                         });
                     });

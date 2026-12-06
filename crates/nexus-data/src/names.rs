@@ -79,13 +79,26 @@ pub fn is_colonisation_ship(raw_station_name: &str) -> bool {
 }
 
 /// Thousands-separated credits, e.g. `12 345 678 Cr` -> "12,345,678".
+/// The character between thousands: a comma in English, a space in Russian. Set once by the app, which
+/// knows the interface's language; a library never does.
+static GROUP_SEPARATOR: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(44);
+
+/// Sets the thousands separator (`','`, ' '): what [`group_digits`] puts between groups.
+pub fn set_group_separator(separator: char) {
+    GROUP_SEPARATOR.store(u32::from(separator), std::sync::atomic::Ordering::Relaxed);
+}
+
+fn group_separator() -> char {
+    char::from_u32(GROUP_SEPARATOR.load(std::sync::atomic::Ordering::Relaxed)).unwrap_or(',')
+}
+
 pub fn group_digits(v: i64) -> String {
     let neg = v < 0;
     let digits = v.unsigned_abs().to_string();
     let mut out = String::with_capacity(digits.len() + digits.len() / 3 + 1);
     for (i, ch) in digits.chars().enumerate() {
         if i > 0 && (digits.len() - i).is_multiple_of(3) {
-            out.push(',');
+            out.push(group_separator());
         }
         out.push(ch);
     }

@@ -15,6 +15,7 @@ use nexus_data::fitting::{self, Figures, Fitted, Goal, Hull, Live, ModuleData, P
 use nexus_data::outfitting::{self, SlotKind};
 use nexus_model::GameState;
 use rustc_hash::FxHashMap;
+use nexus_i18n_macros::tr;
 
 /// What a choice gains or costs, as its button says it ("+26.9 ly"), and whether that's for the better.
 pub type Gain = Option<(String, bool)>;
@@ -271,7 +272,7 @@ pub fn show(ui: &mut Ui, rect: Rect, gs: &GameState, st: &mut PlanUi, hull: &'st
         if !figures.unknown.is_empty() {
             ui.add_space(space::S12);
             let names: Vec<String> = figures.unknown.iter().map(|s| outfitting::display_name(s)).collect();
-            widgets::callout(ui, Tone::Warn, &format!("No figures for {}:", names.join(", ")), "newer than this version's data, so their mass, power and the rest aren't counted. Their engineering can still be planned, for its materials.", "");
+            widgets::callout(ui, Tone::Warn, &tr!("No figures for {}:", names.join(", ")), crate::i18n::t("newer than this version's data, so their mass, power and the rest aren't counted. Their engineering can still be planned, for its materials."), "");
         }
     });
     // How tall it all came to, for the narrow layout, where the card is as tall as its content.
@@ -384,7 +385,7 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
             }
         }
         if !f.on {
-            ui.add(Label::new(role::SECONDARY.paragraph("Switched off: Power & heat has its switch.")).wrap());
+            ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::t("Switched off: Power & heat has its switch."))).wrap());
         }
     }
     let all = fits(hull, plan, s);
@@ -411,7 +412,7 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
         if let Some(goal) = engineering(ui, gs, st, &slot, "", &f.item, f.goal.as_ref(), f.blueprint.as_ref(), f.experimental.as_deref(), &apply) {
             st.commit(with_goal(plan, &slot, goal));
         }
-        caption(ui, "Change it", |_| {});
+        caption(ui, crate::i18n::t("Change it"), |_| {});
         st.flat = true;
         every_module(ui, st, plan, s, fitted, &all, &kinds, start.as_ref());
         return None;
@@ -438,7 +439,7 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
     } else if kinds.len() > 3 {
         ui.horizontal(|ui| {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
-                if widgets::button(ui, &format!("Change {}", icon::CARET_DOWN)).on_hover_text(format!("Every kind of module that fits this slot, and a search of all {}", all.len())).clicked() {
+                if widgets::button(ui, &tr!("Change {}", icon::CARET_DOWN)).on_hover_text(tr!("Every kind of module that fits this slot, and a search of all {}", all.len())).clicked() {
                     st.type_open = true;
                     st.filter.clear();
                 }
@@ -460,7 +461,7 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
     let mount = mine.and_then(|m| m.mount).filter(|m| mounts.contains(m)).or_else(|| mounts.first().copied());
     let rating = mine.map(|m| m.rating);
     if mounts.len() > 1 {
-        caption(ui, "Mount", |_| {});
+        caption(ui, crate::i18n::t("Mount"), |_| {});
         let options: Vec<(char, &str)> = mounts.iter().map(|m| (*m, mount_name(*m))).collect();
         let mut at = mount.unwrap_or('F');
         if widgets::segmented(ui, &mut at, &options) {
@@ -535,14 +536,14 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
         if let Some(f) = fitted {
-            if widgets::button(ui, &format!("{} Where to buy this one", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell the module in this slot").clicked() {
+            if widgets::button(ui, &tr!("{} Where to buy this one", icon::STOREFRONT)).on_hover_text("Find the nearest stations that sell the module in this slot").clicked() {
                 out = Some(PlanOut::BuyOne(f.item.clone()));
             }
-            if s.kind != SlotKind::Core && widgets::button(ui, "Empty the slot").clicked() {
+            if s.kind != SlotKind::Core && widgets::button(ui, crate::i18n::t("Empty the slot")).clicked() {
                 pick(st, None);
             }
         }
-        if all.len() > rated.len() && widgets::button(ui, "List every module").on_hover_text(format!("All {} modules that fit this slot, with a search", all.len())).clicked() {
+        if all.len() > rated.len() && widgets::button(ui, crate::i18n::t("List every module")).on_hover_text(tr!("All {} modules that fit this slot, with a search", all.len())).clicked() {
             st.type_open = true;
             st.flat = true;
             st.filter.clear();
@@ -550,7 +551,7 @@ fn module(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
     });
     if s.kind == SlotKind::Hardpoint && fitted.is_some() {
         ui.add_space(space::S4);
-        if widgets::link(ui, "Weapons, and against a target").clicked() {
+        if widgets::link(ui, crate::i18n::t("Weapons, and against a target")).clicked() {
             st.sheet = Some(Panel::Weapons);
         }
     }
@@ -603,7 +604,7 @@ fn every_module(ui: &mut Ui, st: &mut PlanUi, plan: &Plan, s: &SlotDef, fitted: 
             }
         }
         ui.add_space(space::S8);
-        if widgets::link(ui, "List every module").on_hover_text("One list of them all, biggest and best first, with each one's figures and price").clicked() {
+        if widgets::link(ui, crate::i18n::t("List every module")).on_hover_text("One list of them all, biggest and best first, with each one's figures and price").clicked() {
             st.flat = true;
         }
         if let Some(item) = picked {
@@ -617,7 +618,7 @@ fn every_module(ui: &mut Ui, st: &mut PlanUi, plan: &Plan, s: &SlotDef, fitted: 
     // By kind of module, then biggest and best first.
     list.sort_by(|a, b| kind_name(a).cmp(&kind_name(b)).then(b.class.cmp(&a.class)).then(a.rating.cmp(&b.rating)).then(a.mount.cmp(&b.mount)));
     if list.is_empty() {
-        ui.add(Label::new(role::BODY.with_color(pal::DIM).paragraph("Nothing that fits here matches. The list holds only what the game lets you fit in this slot.")).wrap());
+        ui.add(Label::new(role::BODY.with_color(pal::DIM).paragraph(crate::i18n::t("Nothing that fits here matches. The list holds only what the game lets you fit in this slot."))).wrap());
         return;
     }
     ui.spacing_mut().item_spacing.y = 2.0;
@@ -671,14 +672,14 @@ fn engineering(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, slot: &str, grp: &s
     let blueprints: Vec<_> = nexus_data::engineering::blueprints_for_module(item).into_iter().filter(|b| b.merc_module.is_none()).collect();
     if blueprints.is_empty() {
         ui.add_space(space::S8);
-        ui.add(Label::new(role::SECONDARY.paragraph("No engineering for this module.")).wrap());
+        ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::t("No engineering for this module."))).wrap());
         return None;
     }
     let mut edit = None;
-    caption(ui, "Engineering to plan", |_| {});
+    caption(ui, crate::i18n::t("Engineering to plan"), |_| {});
     if let Some((bp, grade)) = done {
         let effect = done_experimental.and_then(nexus_data::engineering::experimental).map(|e| format!(" · {}", e.name)).unwrap_or_default();
-        ui.add(Label::new(role::SECONDARY.paragraph(format!("On it now, as the game reported it: G{grade} {}{effect}", nexus_data::engineering::blueprint_name(item, bp)))).wrap());
+        ui.add(Label::new(role::SECONDARY.paragraph(tr!("On it now, as the game reported it: G{grade} {}{effect}", nexus_data::engineering::blueprint_name(item, bp)))).wrap());
     }
     ui.scope(|ui| {
         ui.spacing_mut().item_spacing.y = space::S4;
@@ -741,10 +742,10 @@ fn engineering(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, slot: &str, grp: &s
     });
     let experimentals = nexus_data::engineering::experimentals_for(item);
     if !experimentals.is_empty() {
-        caption(ui, "Experimental effect", |_| {});
+        caption(ui, crate::i18n::t("Experimental effect"), |_| {});
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(6.0, 6.0);
-            if widgets::pill(ui, g.experimental.is_none(), "None").clicked() && g.experimental.is_some() {
+            if widgets::pill(ui, g.experimental.is_none(), crate::i18n::t("None")).clicked() && g.experimental.is_some() {
                 edit = Some(Some(Goal { experimental: None, exact: Vec::new(), ..g.clone() }));
             }
             for x in experimentals {
@@ -779,23 +780,23 @@ fn engineering(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, slot: &str, grp: &s
         ui.add_space(space::S4);
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(5.0, 2.0);
-            ui.label(role::SECONDARY.text(format!("Takes {} materials ({} rolls a grade),", need.len(), fitting::ROLLS_PER_GRADE)));
+            ui.label(role::SECONDARY.text(tr!("Takes {} materials ({} rolls a grade),", need.len(), fitting::ROLLS_PER_GRADE)));
             if short.is_empty() {
                 ui.label(role::SECONDARY.with_color(pal::GOOD).text("you have them all"));
             } else {
                 let names = format!("{}{}", short.iter().take(2).cloned().collect::<Vec<_>>().join(", "), if short.len() > 2 { "…" } else { "" });
-                ui.label(role::SECONDARY.with_color(pal::WARN).text(format!("short of {}:", short.len()))).on_hover_text(short.join("\n"));
+                ui.label(role::SECONDARY.with_color(pal::WARN).text(tr!("short of {}:", short.len()))).on_hover_text(short.join("\n"));
                 ui.add(Label::new(role::SECONDARY.text(names)).wrap()).on_hover_text(short.join("\n"));
             }
         });
     }
     if !fitting::has_figures(item, &g.blueprint, g.grade) {
         ui.add_space(space::S4);
-        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(format!("{} This version's data has no figures for this blueprint at this grade: it adds up its materials, but the figures stay as they are.", icon::INFO))).wrap());
+        ui.add(Label::new(role::SECONDARY.with_color(pal::WARN).paragraph(tr!("{} This version's data has no figures for this blueprint at this grade: it adds up its materials, but the figures stay as they are.", icon::INFO))).wrap());
     } else if let Some(x) = g.experimental.as_deref().filter(|x| !fitting::effect_has_figures(x)) {
         let name = nexus_data::engineering::experimental(x).map_or_else(|| x.to_string(), |e| e.name.clone());
         ui.add_space(space::S4);
-        ui.add(Label::new(role::SECONDARY.paragraph(format!("{} {name} changes what the figures here don't show (how the weapon behaves), so it adds up its materials only.", icon::INFO))).wrap());
+        ui.add(Label::new(role::SECONDARY.paragraph(tr!("{} {name} changes what the figures here don't show (how the weapon behaves), so it adds up its materials only.", icon::INFO))).wrap());
     }
     if let Some(e) = exact_figures(ui, st, slot, item, g) {
         edit = Some(Some(e));
@@ -818,7 +819,7 @@ fn armour(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
             let make = || with_bulkheads(start.as_ref(), plan, &b.symbol);
             let gain = if on { ("fitted".to_string(), pal::DIM) } else { say(&st.gains.gain(&format!("{ARMOUR}|{}", b.symbol), "bh", make), "\u{2013}") };
             let value = format!("{} · {}", gain.0, short_credits(b.cost as i64));
-            let r = widgets::choice_row(ui, on, &b.name, (&value, gain.1)).on_hover_text(format!("+{:.0} % armour · {:.0} t · {}", b.hullboost * 100.0, b.mass, short_credits(b.cost as i64)));
+            let r = widgets::choice_row(ui, on, &b.name, (&value, gain.1)).on_hover_text(tr!("+{:.0} % armour · {:.0} t · {}", b.hullboost * 100.0, b.mass, short_credits(b.cost as i64)));
             if r.hovered() && !on {
                 st.hover = Some(make());
             }
@@ -835,7 +836,7 @@ fn armour(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pla
         }
     }
     ui.add_space(space::S12);
-    if widgets::link(ui, "Armour against each damage type").clicked() {
+    if widgets::link(ui, crate::i18n::t("Armour against each damage type")).clicked() {
         st.sheet = Some(Panel::Defence);
     }
 }
@@ -862,7 +863,7 @@ fn changes(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pl
         ui.horizontal(|ui| {
             ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                 // Back to what the plan started from, whatever the changes are measured against.
-                if start.as_ref().is_some_and(|s| super::map::changed(plan, s, slot)) && widgets::icon_button(ui, icon::ARROW_COUNTER_CLOCKWISE, "Put it back as the plan started").clicked() {
+                if start.as_ref().is_some_and(|s| super::map::changed(plan, s, slot)) && widgets::icon_button(ui, icon::ARROW_COUNTER_CLOCKWISE, crate::i18n::t("Put it back as the plan started")).clicked() {
                     back = Some(slot.to_string());
                 }
                 ui.with_layout(Layout::top_down(Align::Min), |ui| {
@@ -886,7 +887,7 @@ fn changes(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pl
                     if let Some(l) = plan_line {
                         ui.add(Label::new(role::SECONDARY.with_color(pal::ACCENT_SOFT).text(l)).truncate());
                     }
-                    ui.add(Label::new(role::SECONDARY.text(format!("{label} · was {was}"))).truncate());
+                    ui.add(Label::new(role::SECONDARY.text(tr!("{label} · was {was}"))).truncate());
                 });
             });
         });
@@ -898,17 +899,17 @@ fn changes(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pl
         st.select(Some(slot));
     }
     // The details the strip's figures don't open, a click away.
-    caption(ui, "More detail", |_| {});
+    caption(ui, crate::i18n::t("More detail"), |_| {});
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
-        if widgets::button(ui, &format!("{} Weapons", icon::CROSSHAIR)).on_hover_text("Firepower, the weapons capacitor, each weapon, and how long they take against a target").clicked() {
+        if widgets::button(ui, &tr!("{} Weapons", icon::CROSSHAIR)).on_hover_text("Firepower, the weapons capacitor, each weapon, and how long they take against a target").clicked() {
             st.sheet = Some(Panel::Weapons);
         }
-        if widgets::button(ui, &format!("{} Side by side", icon::COLUMNS)).on_hover_text("The plan beside what Against names, figure by figure").clicked() {
+        if widgets::button(ui, &tr!("{} Side by side", icon::COLUMNS)).on_hover_text("The plan beside what Against names, figure by figure").clicked() {
             st.sheet = Some(Panel::Compare);
         }
     });
-    caption(ui, "Fit every core module at once", |_| {});
+    caption(ui, crate::i18n::t("Fit every core module at once"), |_| {});
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = Vec2::splat(space::S8);
         for (text, rating, tip) in [
@@ -930,7 +931,7 @@ fn changes(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pl
     });
     if st.start.as_ref().is_some_and(|s| s != plan) {
         ui.add_space(space::S8);
-        if widgets::button(ui, &format!("{} Put everything back", icon::ARROW_COUNTER_CLOCKWISE)).on_hover_text(format!("Back to {}", st.saved_as.as_ref().map_or_else(|| st.source.clone(), |n| format!("\u{201c}{n}\u{201d} as it was saved")))).clicked()
+        if widgets::button(ui, &tr!("{} Put everything back", icon::ARROW_COUNTER_CLOCKWISE)).on_hover_text(tr!("Back to {}", st.saved_as.as_ref().map_or_else(|| st.source.clone(), |n| format!("\u{201c}{n}\u{201d} as it was saved")))).clicked()
             && let Some(s) = st.start.clone()
         {
             st.commit(s);
@@ -939,20 +940,20 @@ fn changes(ui: &mut Ui, gs: &GameState, st: &mut PlanUi, hull: &'static Hull, pl
     // The planned engineering's materials, in a line; the whole table is in the figures' detail.
     let need = fitting::goal_materials(plan);
     if !need.is_empty() {
-        caption(ui, "Materials for the engineering", |_| {});
+        caption(ui, crate::i18n::t("Materials for the engineering"), |_| {});
         let have = |symbol: &str| gs.inventory.materials.count(symbol).max(0) as u32;
         let short: Vec<String> = need.iter().filter(|(s, n)| have(s) < *n).map(|(s, n)| nexus_data::engineering::Ingredient { symbol: s.clone(), count: *n }.name()).collect();
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = egui::vec2(5.0, 2.0);
             if short.is_empty() {
-                ui.label(role::SECONDARY.with_color(pal::GOOD).text(format!("You have all {}.", need.len())));
+                ui.label(role::SECONDARY.with_color(pal::GOOD).text(tr!("You have all {}.", need.len())));
             } else {
-                ui.label(role::SECONDARY.with_color(pal::WARN).text(format!("Short of {} of {}:", short.len(), need.len())));
+                ui.label(role::SECONDARY.with_color(pal::WARN).text(tr!("Short of {} of {}:", short.len(), need.len())));
                 ui.add(Label::new(role::SECONDARY.text(format!("{}{}", short.iter().take(3).cloned().collect::<Vec<_>>().join(", "), if short.len() > 3 { "…" } else { "" }))).wrap()).on_hover_text(short.join("\n"));
             }
         });
         ui.add_space(space::S4);
-        if widgets::link(ui, "Every material").on_hover_text("The whole list, against what you hold").clicked() {
+        if widgets::link(ui, crate::i18n::t("Every material")).on_hover_text("The whole list, against what you hold").clicked() {
             st.sheet = Some(Panel::Overview);
         }
     }
@@ -996,15 +997,15 @@ fn buy(ui: &mut Ui, st: &mut PlanUi, hull: &'static Hull, plan: &Plan) -> Option
     let reference = st.reference(hull);
     let anything = super::whats_new_rows(ui, hull, Some(&reference), st.owned(), plan, st.setup.discount);
     ui.add_space(space::S8);
-    if anything && widgets::primary_button(ui, &format!("{} Find stations", icon::MAGNIFYING_GLASS)).on_hover_text("Search Where to buy for the nearest stations that sell it: what you don't have already, on a ship of yours of this type or in your storage").clicked() {
+    if anything && widgets::primary_button(ui, &tr!("{} Find stations", icon::MAGNIFYING_GLASS)).on_hover_text("Search Where to buy for the nearest stations that sell it: what you don't have already, on a ship of yours of this type or in your storage").clicked() {
         out = Some(PlanOut::Buy { loadout: plan.to_loadout().to_string(), source: format!("planned ({})", st.saved_as.clone().unwrap_or_else(|| st.source.clone())) });
     }
     if fitting::goal_materials(plan).is_empty() {
         return out;
     }
     ui.add_space(space::S8);
-    ui.add(Label::new(role::SECONDARY.paragraph("Engineering isn't sold: its materials are under Every material.")).wrap());
-    if widgets::link(ui, "Every material").clicked() {
+    ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::t("Engineering isn't sold: its materials are under Every material."))).wrap());
+    if widgets::link(ui, crate::i18n::t("Every material")).clicked() {
         st.sheet = Some(Panel::Overview);
     }
     out

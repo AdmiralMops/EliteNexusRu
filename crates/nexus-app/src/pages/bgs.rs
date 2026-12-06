@@ -12,6 +12,7 @@ use nexus_journal::Timestamp;
 use nexus_model::bgs::{last_tick, BgsKind, FactionSummary, SystemSummary};
 use nexus_model::GameState;
 use serde::{Deserialize, Serialize};
+use nexus_i18n_macros::tr;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub enum Period {
@@ -61,11 +62,11 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut BgsPrefs) -> bool {
     let before = *st;
     let now = Timestamp::now();
     widgets::filter_card(ui, |f| {
-        f.field("Period", "", |ui| {
+        f.field(crate::i18n::t("Period"), "", |ui| {
             widgets::segmented(ui, &mut st.period, &[(Period::SinceTick, "Since last tick"), (Period::Day, "Last 24 h"), (Period::Week, "7 days"), (Period::All, "All time")]);
         });
         if st.period == Period::SinceTick {
-            f.field("Tick at", "The hour (UTC) your group sees the BGS tick: Since last tick counts from it.", |ui| {
+            f.field(crate::i18n::t("Tick at"), crate::i18n::t("The hour (UTC) your group sees the BGS tick: Since last tick counts from it."), |ui| {
                 widgets::whole_field(ui, &mut st.tick_hour_utc, 0..=23, widgets::Steps::By(1.0), ":00 UTC");
             });
         }
@@ -92,7 +93,7 @@ pub fn show(ui: &mut Ui, gs: &GameState, st: &mut BgsPrefs) -> bool {
     widgets::page_gap(ui);
 
     if summary.is_empty() {
-        empty(ui, icon::SCALES, "No BGS activity in this period", "Missions, bounties, bonds, trade and data sales are attributed to the factions they affect, and Powerplay merits to the system you were in.");
+        empty(ui, icon::SCALES, crate::i18n::t("No BGS activity in this period"), crate::i18n::t("Missions, bounties, bonds, trade and data sales are attributed to the factions they affect, and Powerplay merits to the system you were in."));
         return changed;
     }
     for sys in &summary {
@@ -149,7 +150,7 @@ fn factions(ui: &mut Ui, sys: &SystemSummary) {
                 t = t.column(Column::exact(KIND_W));
             }
             t.header(HEAD_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Faction"));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Faction")));
                 for k in &kinds {
                     h.col(|ui| {
                         widgets::right(ui, |ui| widgets::th(ui, k.label()));
@@ -186,8 +187,8 @@ fn factions(ui: &mut Ui, sys: &SystemSummary) {
             .column(Column::exact(name_w))
             .column(widgets::flex_column(160.0))
             .header(HEAD_H, |mut h| {
-                h.col(|ui| widgets::th(ui, "Faction"));
-                h.col(|ui| widgets::th(ui, "What you did"));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("Faction")));
+                h.col(|ui| widgets::th(ui, crate::i18n::t("What you did")));
             })
             .body(|body| {
                 let width = body.widths().get(1).copied().unwrap_or(160.0);
@@ -233,7 +234,7 @@ fn merits_here(ui: &mut Ui, merits: i64) {
     if merits == 0 {
         return;
     }
-    widgets::badge(ui, &format!("{} {} merits", icon::CROWN, group_digits(merits)), pal::TEXT)
+    widgets::badge(ui, &tr!("{} {} merits", icon::CROWN, group_digits(merits)), pal::TEXT)
         .on_hover_text("Powerplay merits the game awarded while you were in this system. The journal doesn't say which system an award counts for, so Elite Nexus places it where you were.");
 }
 
@@ -241,14 +242,14 @@ fn merits_here(ui: &mut Ui, merits: i64) {
 /// beside Merits by day when there are merits on more than one award.
 fn powerplay(ui: &mut Ui, gs: &GameState, since: Timestamp) {
     let Some(pp) = &gs.cmdr.powerplay else {
-        widgets::card(ui, "Powerplay", |ui| {
+        widgets::card(ui, crate::i18n::t("Powerplay"), |ui| {
             ui.label(role::SECONDARY.text("Not pledged to a power."));
         });
         return;
     };
     let period = gs.bgs.merits_since(since);
     let card = |ui: &mut Ui| {
-        widgets::card(ui, "Powerplay", |ui| {
+        widgets::card(ui, crate::i18n::t("Powerplay"), |ui| {
             ui.label(role::HEADING.text(&pp.power));
             let (rank, total, pledged) = (pp.rank.to_string(), group_digits(pp.merits), widgets::duration(pp.time_pledged_secs));
             let (rank, total, pledged) = (Figure::new(&rank, "Rank"), Figure::new(&total, "Merits in all"), Figure::new(&pledged, "Pledged"));
@@ -265,7 +266,7 @@ fn powerplay(ui: &mut Ui, gs: &GameState, since: Timestamp) {
             if period != 0 {
                 widgets::card_bottom(ui, |ui| {
                     widgets::block_gap(ui);
-                    widgets::footnote(ui, "Each system below shows the merits you earned there. The journal doesn't say which system a merit award counts for, so it's placed in the system you were in when the game awarded it.");
+                    widgets::footnote(ui, crate::i18n::t("Each system below shows the merits you earned there. The journal doesn't say which system a merit award counts for, so it's placed in the system you were in when the game awarded it."));
                 });
             }
         });
@@ -294,7 +295,7 @@ fn merits_by_day(ui: &mut Ui, gs: &GameState) {
         if table.get() {
             // Newest first, the days with any.
             let list: Vec<(&i64, &i64)> = per_day.iter().rev().collect();
-            let row = |i: usize| vec![LocalDays::label(*list[i].0, "%d %b %Y"), group_digits(*list[i].1)];
+            let row = |i: usize| vec![LocalDays::label(*list[i].0, crate::i18n::t("%d %b %Y")), group_digits(*list[i].1)];
             charts::table(ui, "bgs-merits", &["Day", "Merits"], list.len(), &row, height);
             return;
         }
@@ -302,12 +303,12 @@ fn merits_by_day(ui: &mut Ui, gs: &GameState) {
         let first = per_day.keys().next().copied().unwrap_or_default();
         let last = per_day.keys().next_back().copied().unwrap_or_default().max(first);
         let values: Vec<f64> = (first..=last).map(|d| per_day.get(&d).copied().unwrap_or_default() as f64).collect();
-        let label = |i: usize| LocalDays::label(first + i as i64, "%d %b");
+        let label = |i: usize| LocalDays::label(first + i as i64, crate::i18n::t("%d %b"));
         let mark = |i: usize| group_digits(values[i].round() as i64);
         let tip = |i: usize| {
             let day = first + i as i64;
             let merits = per_day.get(&day).map_or_else(|| "no merits".to_string(), |m| format!("{} merits", group_digits(*m)));
-            (LocalDays::label(day, "%d %b"), vec![merits])
+            (LocalDays::label(day, crate::i18n::t("%d %b")), vec![merits])
         };
         let count = |v: f64| group_digits(v.round() as i64);
         let y = charts::Y { log: false, unit: 1.0, reach: None, label: &count };
