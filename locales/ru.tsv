@@ -2955,3 +2955,26 @@ Start the game and get into your cockpit first.	Сначала запустит�
 Stations in some systems sell ships and modules for less than their list price: the hull's and modules' prices, and the rebuy, are worked out at this discount.	Станции в некоторых системах продают корабли и модули дешевле прайс-листа: цена корпуса и модулей, а также выкуп считаются с этой скидкой.
 Still to buy of the amounts set:	Ещё купить из заданного:
 Switched off: Power & heat has its switch.	Выключено: переключатель — в «Энергия и нагрев».
+Systems, engines, weapons: a click moves a pip there, as the game's buttons do. Systems pips harden the shields and recharge them, engine pips speed the ship and its turns, weapon pips recharge the weapons capacitor.	Системы, двигатели, оружие: клик перемещает пип туда, как кнопки в игре. Пипы на системы укрепляют щиты и подзаряжают их, на двигатели — ускоряют корабль и его повороты, на оружие — заряжают оружейный конденсатор.
+Takes {} materials ({} rolls a grade),	Требуется {} материалов ({} прокруток на грейд),
+The download was interrupted.	Загрузка прервалась.
+The game's usual {} cooldown, not from the journal	Обычная игровая перезарядка {} — не из журнала
+The hull's own ratings: its thrusters and mass change the speed and boost, a shield generator multiplies the shields, bulkheads and reinforcements add to the armour. Weapons counts hardpoints and Internals optional internal slots: point at a number for their sizes. Prices are list prices, with the standard modules.	Собственные характеристики корпуса: двигатели и масса меняют скорость и форсаж, генератор щита умножает щиты, силовой набор и усилители добавляют броню. «Оружие» считает точки подвески, «Внутренние» — дополнительные внутренние слоты: наведите на число, чтобы увидеть размеры. Цены — прайс-листовые, со стандартными модулями.
+The island stays at the top instead of fading away when there's nothing to say: it keeps your next jump or a market you pinned in view, and is a small empty capsule only when there's neither.	Островок остаётся сверху вместо исчезновения, когда сказать нечего: он держит в поле зрения следующий прыжок или закреплённый рынок, и становится маленькой пустой капсулой, только если нет ни того, ни другого.
+The last connection failed.	Последнее подключение не удалось.
+The list holds {} t more than the hold.	В списке на {} т больше, чем вмещает трюм.
+The market database has no sellers yet.	В базе рынков пока нет продавцов.
+The nearest Elite Nexus's market database knows: markets as someone last reported them, and rings someone scanned. A market or ring nobody reported isn't here. A fleet carrier ({}) says who may dock, as last reported.	Ближайшее, что знает база рынков Elite Nexus: рынки в том виде, как их последний раз сообщили, и кольца, которые кто-то сканировал. Рынка или кольца, о которых никто не сообщал, здесь нет. Для авианосца ({}) указано, кому разрешена стыковка, по последнему отчёту.
+The plan beside what Against names, figure by figure	План рядом с тем, что указано в «Сравнивать с», показатель за показателем
+The price index couldn't be prepared	Индекс цен не удалось подготовить
+The whole list, against what you hold	Весь список — против того, что у вас есть
+Then cooldown	Затем перезарядка
+To go, less what your ship and your carrier hold	Осталось купить, за вычетом того, что есть на корабле и авианосце
+Tonnes in the hold: the jump range and speed below are for this much	Тонн в трюме: дальность прыжка и скорость ниже — для этой загрузки
+Tonnes in the tanks: the jump range and speed below are for this much	Тонн в баках: дальность прыжка и скорость ниже — для такого запаса
+Too close · {nearest:.0} / {r:.0} m	Слишком близко · {nearest:.0} / {r:.0} м
+Top speed and boost the hull is rated for, m/s	Максимальная скорость и форсаж, на которые рассчитан корпус, м/с
+Turn on the live feed or run the Spansh import (Market › Database & feed).	Включите живой поток или запустите импорт Spansh («Рынок» › «База и поток»).
+Turns: pitch {:.1}°/s, yaw {:.1}°/s, roll {:.1}°/s	Повороты: тангаж {:.1}°/с, рыскание {:.1}°/с, крен {:.1}°/с
+VR mode: a panel of fixed size	Режим VR: панель фиксированного размера
+Weapons, and against a target	Оружие и против цели
