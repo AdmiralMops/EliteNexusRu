@@ -3204,3 +3204,10 @@ Fulfil Kit Fowler's referral requirement.	Выполните условие ре
 Fulfil Terra Velasquez's referral requirement.	Выполните условие рекомендации от Terra Velasquez.
 Fulfil Wellington Beck's referral requirement.	Выполните условие рекомендации от Wellington Beck.
 #plural	{} figures	{} показатель	{} показателя	{} показателей
+Sent 	Отправлено 
+Pause uploads	Приостановить выгрузку
+Resume uploads	Возобновить выгрузку
+Offline	Не в сети
+In game	В игре
+Under way	В процессе
+#plural	{} active	{} активная	{} активные	{} активных

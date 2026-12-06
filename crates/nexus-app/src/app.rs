@@ -636,7 +636,7 @@ impl NexusApp {
             let trouble = widest || all.iter().any(|x| x.paused.is_some() || (x.last_error.is_some() && x.last_success.is_none()));
             let sent = nexus_data::names::group_digits(i64::try_from(sent).unwrap_or(i64::MAX));
             let waiting = format!(" · {queued} queued");
-            let mut parts = vec![("Sent ", CAP_DIM), (sent.as_str(), CAP_FIGURE)];
+            let mut parts = vec![(crate::i18n::t("Sent "), CAP_DIM), (sent.as_str(), CAP_FIGURE)];
             if queued > 0 && short < 2 {
                 parts.push((waiting.as_str(), CAP_DIM));
             }
@@ -665,16 +665,16 @@ impl NexusApp {
                 if names.contains(&"EDDN") {
                     tip += " Prices go to EDDN only when you undock, so pausing while docked keeps a market you just found to yourself.";
                 }
-                CapItem::new(&[(&format!("{} ", icon::PAUSE), CAP_DIM), (format!("Pause {what}").trim_end(), CAP_TEXT)]).tip(tip)
+                CapItem::new(&[(&format!("{} ", icon::PAUSE), CAP_DIM), (crate::i18n::td(&format!("Pause {what}")), CAP_TEXT)]).tip(crate::i18n::td(&tip))
             } else {
                 let tip = format!("Paused: {}. What happens meanwhile is dropped, not sent later. Click to share again.", crate::settings::and_list(&paused));
-                CapItem::new(&[(&format!("{} ", icon::PLAY), CAP_DIM.with_color(pal::WARN)), (format!("Resume {what}").trim_end(), CAP_TEXT)]).tip(tip)
+                CapItem::new(&[(&format!("{} ", icon::PLAY), CAP_DIM.with_color(pal::WARN)), (crate::i18n::td(&format!("Resume {what}")), CAP_TEXT)]).tip(crate::i18n::td(&tip))
             };
             items.push(item.action(CapAction::TogglePause));
         }
         let (label, col) = match &status.phase {
             Phase::Live => {
-                if game_live(true, status.last_live, gs) { ("Live", pal::GOOD) } else { ("Offline", pal::GRAY) }
+                if game_live(true, status.last_live, gs) { (crate::i18n::t("Live"), pal::GOOD) } else { (crate::i18n::t("Offline"), pal::GRAY) }
             }
             Phase::Loading { .. } | Phase::Starting => ("Loading", pal::WARN),
             Phase::Error(_) => ("Error", pal::BAD),
@@ -1930,7 +1930,7 @@ fn page_heading(page: Page, gs: &nexus_model::GameState) -> (String, String) {
         Page::Exobiology => format!("Exobiologist: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Exobiologist)),
         Page::Engineering => tr!("{} engineers unlocked", gs.cmdr.unlocked_engineers().count()),
         Page::Fleet => tr!("{} ships", gs.fleet.ships.len()),
-        Page::Missions => format!("{} active", gs.missions.active.len()),
+        Page::Missions => tr!("{} active", gs.missions.active.len() as i64),
         Page::Combat => format!("{}: {}", crate::i18n::t("Combat rank"), crate::i18n::td(gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat))),
         _ => page_about(page).to_string(),
     };
