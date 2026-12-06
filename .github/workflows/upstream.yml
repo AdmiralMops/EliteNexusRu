@@ -1,0 +1,59 @@
+name: Upstream check
+
+# Once a day (and on demand) this looks at the original repository and opens one issue when it has
+# moved past the commit we last synced to. It never touches the code: it only tells us that there is
+# something to bring over, and how much.
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare with upstream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          baseline=$(head -n1 .github/upstream-baseline | tr -d '[:space:]')
+          head=$(gh api repos/uruskan/EliteNexus/commits/main --jq .sha)
+          echo "baseline: ${baseline:-none}"
+          echo "upstream: $head"
+          if [ -n "$baseline" ] && [ "$baseline" = "$head" ]; then
+            echo "Upstream is still at the baseline: nothing to do."
+            exit 0
+          fi
+          count=$(gh api "repos/uruskan/EliteNexus/compare/${baseline}...${head}" --jq '.total_commits' 2>/dev/null || echo "many")
+          compare="https://github.com/uruskan/EliteNexus/compare/${baseline}...${head}"
+          body=$(cat <<EOF
+          The original repository has moved past the commit this fork was last synced to.
+
+          * Last synced upstream commit: \`${baseline:-unknown}\`
+          * Upstream now: \`${head}\`
+          * Commits since: **${count}**
+          * What changed: ${compare}
+
+          To bring it over: see "Синхронизация с upstream" in FORK.md. The translation is carried over by
+          key, so only the new strings need translating; \`docs/TRANSLATING.md\` lists the places that need
+          a hand.
+
+          When the sync is done, update \`.github/upstream-baseline\` to \`${head}\` so this issue stops
+          being reopened for the same commits.
+          EOF
+          )
+          existing=$(gh issue list --state open --search 'Upstream moved in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            echo "Commenting on issue #$existing"
+            gh issue comment "$existing" --body "$body"
+          else
+            echo "Opening a new issue"
+            gh issue create --title "Upstream moved: ${count} new commits" --body "$body"
+          fi
