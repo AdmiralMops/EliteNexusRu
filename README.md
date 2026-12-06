@@ -2,6 +2,12 @@
 
 # Nexus RU
 
+<p align="center">
+  <a href="https://github.com/AdmiralMops/EliteNexusRu/actions/workflows/ci.yml"><img src="https://github.com/AdmiralMops/EliteNexusRu/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/AdmiralMops/EliteNexusRu/releases/latest"><img src="https://img.shields.io/github/v/release/AdmiralMops/EliteNexusRu?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-blue" alt="GPL-3.0"></a>
+</p>
+
 **Бесплатный компаньон для Elite Dangerous с открытым кодом для Windows, Linux и macOS.**
 
 Живая торговля, исследование, экзобиология, инженерия, планирование сборок, флот и авианосцы,

@@ -6,7 +6,7 @@ name: CI
 # lists the same.
 on:
   push:
-    branches: [main]
+    branches: [main, ru]
     paths-ignore:
       - "site/**"
       - "tools/site/**"
