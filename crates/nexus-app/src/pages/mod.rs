@@ -70,7 +70,9 @@ impl Page {
     /// Pages that only `--page` opens.
     pub const HIDDEN: &'static [Page] = &[Page::Kit];
 
-    pub fn label(self) -> &'static str {
+    /// The page's name as written, whatever language the interface speaks: what `--page` matches and
+    /// what the tests call the page by.
+    pub fn english_label(self) -> &'static str {
         match self {
             Page::Ask => "Ask",
             Page::Dashboard => "Dashboard",
@@ -95,6 +97,10 @@ impl Page {
             Page::Settings => "Settings",
             Page::Kit => "UI kit",
         }
+    }
+
+    pub fn label(self) -> &'static str {
+        crate::i18n::t(self.english_label())
     }
 
     pub fn icon(self) -> &'static str {

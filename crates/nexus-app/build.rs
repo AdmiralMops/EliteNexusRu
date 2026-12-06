@@ -10,6 +10,10 @@ mod icon;
 use icon::pixel;
 
 fn main() {
+    // `tr!` reads the Russian catalog while the crate is compiled (nexus-i18n-macros): a row added or edited
+    // has to rebuild the pages that show it, or the app would keep the text from the last build.
+    println!("cargo:rerun-if-changed=../../locales/ru.tsv");
+
     println!("cargo:rerun-if-changed=build.rs");
     println!("cargo:rerun-if-changed=src/icon.rs");
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() != Ok("windows") {
@@ -34,13 +38,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Elite Nexus"
-      VALUE "FileDescription", "Elite Nexus - Elite Dangerous companion"
+      VALUE "CompanyName", "Nexus RU"
+      VALUE "FileDescription", "Nexus RU - Elite Dangerous companion"
       VALUE "FileVersion", "{version}"
       VALUE "InternalName", "EliteNexus"
       VALUE "LegalCopyright", "CMDR Alka Uruskan"
       VALUE "OriginalFilename", "EliteNexus.exe"
-      VALUE "ProductName", "Elite Nexus"
+      VALUE "ProductName", "Nexus RU"
       VALUE "ProductVersion", "{version}"
     END
   END
