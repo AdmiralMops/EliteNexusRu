@@ -2920,7 +2920,7 @@ Not updated for {days} days.	Не обновлялось {days} дн.
 Nothing that fits here matches. The list holds only what the game lets you fit in this slot.	Ничего подходящего здесь нет. Список содержит только то, что игра позволяет поставить в этот слот.
 Of the plant, deployed	От энергоустановки, при выпущенном
 On it now, as the game reported it: G{grade} {}{effect}	Сейчас на нём, как сообщила игра: G{grade} {}{effect}
-On your carrier	На вашем авианосце
+On your carrier	На авианосце
 One list of them all, biggest and best first, with each one's figures and price	Один список всего, самое крупное и лучшее сначала, с показателями и ценой каждого
 Only what you moved or traded is in your journal; other members' transfers aren't.	В журнале только то, что вы сами перевозили или продавали; перевозки других участников не учитываются.
 Open carrier management to check the list against the hold's total.	Откройте управление авианосцем, чтобы сверить список с итогом трюма.
@@ -3062,10 +3062,10 @@ Where to sell	Где продать
 Latest prices	Последние цены
 Markets selling {}	Рынки, продающие {}
  Click a row for that market's details and price history.	 Нажмите на строку, чтобы увидеть рынок и историю цен.
-Your ship covers	Покрывает корабль
-Your carrier covers	Покрывает авианосец
-Still to get	Ещё нужно
-In your ship	В вашем корабле
+Your ship covers	В корабле
+Your carrier covers	На авианосце
+Still to get	Ещё получить
+In your ship	В корабле
 colonisation ship	корабль колонизации
 As the game wrote them at your last login ({}).	По последнему входу в игру ({}).
 {}{}: {}. Show zeros lists them.	{}{}: {}. «Показывать нули» перечислит их.

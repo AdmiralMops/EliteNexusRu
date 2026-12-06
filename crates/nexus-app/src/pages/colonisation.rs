@@ -243,8 +243,8 @@ fn summary(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Timesta
     ui.add(Label::new(PARA.paragraph(tr!("{whose}. Updated {}.", ago(d.updated)))).wrap());
     widgets::block_gap(ui);
     let progress = format!("{:.1} %", d.progress * 100.0);
-    let remaining = format!("{} t", group_digits(d.remaining_tons()));
-    let required = format!("{} t", group_digits(d.required_tons()));
+    let remaining = format!("{} {}", group_digits(d.remaining_tons()), crate::i18n::t("t"));
+    let required = format!("{} {}", group_digits(d.required_tons()), crate::i18n::t("t"));
     widgets::figure_row(
         ui,
         &[
@@ -262,10 +262,10 @@ fn summary(ui: &mut Ui, stock: &Stock, d: &Depot, inv: Involvement, now: Timesta
         let carrier: i64 = need().map(|r| stock.carrier(&r.symbol).min((r.remaining() - stock.ship(&r.symbol)).max(0))).sum();
         let to_get: i64 = need().map(|r| stock.to_get(r)).sum();
         widgets::block_gap(ui);
-        let t = |n: i64| format!("{} t", group_digits(n));
+        let t = |n: i64| format!("{} {}", group_digits(n), crate::i18n::t("t"));
         let (ship, carrier, to_get) = (t(ship), t(carrier), t(to_get));
         // Each good counted only up to what it still needs: so these can be lower than the table's columns.
-        widgets::kv_list(ui, [("Your ship covers", egui::RichText::new(ship)), ("Your carrier covers", egui::RichText::new(carrier)), ("Still to get", egui::RichText::new(to_get))]);
+        widgets::kv_list(ui, [(crate::i18n::t("Your ship covers"), egui::RichText::new(ship)), (crate::i18n::t("Your carrier covers"), egui::RichText::new(carrier)), (crate::i18n::t("Still to get"), egui::RichText::new(to_get))]);
     }
     if stale {
         widgets::block_gap(ui);
@@ -285,7 +285,7 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
     let with_carrier = stock.carrier.is_some();
     // A figure in a cell: `DIM` and a dash at 0.
     let tonnes = |ui: &mut Ui, n: i64, strong: bool| {
-        let text = if n > 0 { format!("{} t", group_digits(n)) } else { "—".into() };
+        let text = if n > 0 { format!("{} {}", group_digits(n), crate::i18n::t("t")) } else { "—".into() };
         let r = if strong { role::BODY.semibold() } else { role::BODY };
         widgets::td_num(ui, r.tabular().with_color(if n > 0 { pal::TEXT } else { pal::DIM }).text(text));
     };
@@ -303,14 +303,14 @@ fn needs_table(ui: &mut Ui, stock: &Stock, d: &Depot, res: &[&DepotResource]) {
                 h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("Delivered"))));
                 h.col(|ui| widgets::right(ui, |ui| widgets::th(ui, crate::i18n::t("To go"))));
                 h.col(|ui| {
-                    widgets::right(ui, |ui| widgets::th(ui, if with_carrier { "In your ship" } else { "In your hold" }));
+                    widgets::right(ui, |ui| widgets::th(ui, if with_carrier { crate::i18n::t("In your ship") } else { crate::i18n::t("In your hold") }));
                 });
                 if with_carrier {
                     h.col(|ui| {
                         widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text(crate::i18n::t("On your carrier")))).on_hover_text("What your fleet carrier holds, as Fleet carrier › Cargo keeps it from your journals");
                     });
                     h.col(|ui| {
-                        widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text("Still to get"))).on_hover_text("To go, less what your ship and your carrier hold");
+                        widgets::right(ui, |ui| ui.label(role::LABEL.semibold().text(crate::i18n::t("Still to get")))).on_hover_text("To go, less what your ship and your carrier hold");
                     });
                 }
                 h.col(|ui| {
@@ -450,7 +450,7 @@ fn suppliers_table(ui: &mut Ui, d: &Depot, list: &[Supplier]) {
                             widgets::td_num(ui, widgets::credits(h.price));
                         });
                         row.col(|ui| {
-                            widgets::td_num(ui, format!("{} t", group_digits(h.quantity)));
+                            widgets::td_num(ui, format!("{} {}", group_digits(h.quantity), crate::i18n::t("t")));
                         });
                         row.col(|ui| {
                             widgets::freshness(ui, now.0 - h.updated_unix);
