@@ -52,3 +52,22 @@ cargo run -p nexus-update --example update_sign -- sign out/update.json
 cargo run -p nexus-update --example update_sign -- verify out/update.json
 # 3. к релизу прикладываются: архив, update.json, update.json.minisig
 ```
+
+## Синхронизация с upstream
+
+Раз в сутки GitHub Actions (`.github/workflows/upstream.yml`) сверяет нашу ветку с коммитом
+`uruskan/EliteNexus`, записанным в `.github/upstream-baseline`, и открывает issue, если автор ушёл
+вперёд. Само слияние не автоматическое — это отдельная работа:
+
+1. **Забрать upstream:** `git fetch https://github.com/uruskan/EliteNexus.git main`.
+2. **Найти базу:** коммит из `.github/upstream-baseline` — то, что уже перенесено.
+3. **Оценить объём:** `git diff --stat <base> FETCH_HEAD` и список новых строк для перевода.
+4. **Перенести перевод:** взять новый код как основу, наложить `crates/nexus-app/src/i18n.rs`,
+   `crates/nexus-i18n-macros`, `locales/`, `tools/i18n/`, прогнать обёртку (`wrap.py`) и слить
+   каталоги по ключам: старые переводы переносятся сами, новые строки идут в перевод.
+5. **Переприменить ручные места** по `docs/TRANSLATING.md` (хук модели, помощники виджетов,
+   функции страниц).
+6. **Проверить и выпустить:** `cargo test --workspace`, CI, сборка, манифест с подписью,
+   новый релиз (`0.9.0-beta.2-ru` и далее).
+7. **Обновить базу:** записать новый SHA upstream в `.github/upstream-baseline` — тогда issue
+   про эти коммиты больше не откроется.
