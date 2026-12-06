@@ -1210,7 +1210,7 @@ fn legend_footer(ui: &mut Ui, least: f32) {
             let (dot, words) = FRESHNESS[i];
             p.circle_filled(egui::pos2(x + 3.5, y), 3.5, dot);
             x += 7.0 + 6.0;
-            let g = one_line(ui, words, FOOT, f32::INFINITY);
+            let g = one_line(ui, crate::i18n::td(words), FOOT, f32::INFINITY);
             let gw = g.size().x;
             p.galley(egui::pos2(x, y - g.size().y / 2.0), g, pal::DIM);
             x += gw + 14.0;
@@ -1799,7 +1799,7 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
         Side::Latest => page.latest.len(),
     };
     let mut what = match side {
-        Side::Buy => format!("Markets selling {name}{range}"),
+        Side::Buy => format!("{}{range}", tr!("Markets selling {}", name)),
         Side::Sell => format!("Markets buying {name}{range}"),
         Side::Latest => format!("Every market trading {name}{range}, buying and selling"),
     };

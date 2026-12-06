@@ -5143,7 +5143,7 @@ pub fn results_count(n: usize, took: Option<std::time::Duration>) -> String {
     }
     let count = if n == 1 { "1 result".to_string() } else { format!("{} results", nexus_data::names::group_digits(n as i64)) };
     match took {
-        Some(t) => format!("{count} in {:.1} ms", t.as_secs_f64() * 1000.0),
+        Some(t) => tr!("{} in {:.1} ms", count, t.as_secs_f64() * 1000.0),
         None => count,
     }
 }
