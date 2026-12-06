@@ -2892,3 +2892,21 @@ How fast a hull sheds heat isn't in this data, so the heat level over time and t
 Hull and modules, no fuel or cargo	Корпус и модули, без топлива и груза
 Hull critical	Корпус критичен
 In normal space	В обычном пространстве
+In supercruise	В сверхкруизе
+Inara is asked who the key belongs to, and wants your commander's name with the question. Elite Nexus takes the name from your journals: from a session in the live galaxy, not a beta, Legacy or another commander's ship. It asks as soon as they have one.	У Inara спрашивают, кому принадлежит ключ, и в вопросе нужен ник командира. Elite Nexus берёт его из журналов: из сессии в живой галактике, а не в бете, Legacy или на корабле другого командира. Запрос уйдёт, как только ник появится.
+It shows once the game writes where you are: start the game, or check the journal folder in Settings.	Появится, когда игра запишет, где вы: запустите игру или проверьте папку журналов в Настройках.
+It takes (you have / it needs)	Требуется (есть / нужно)
+Its latest market has no {} {} it. It was {} when pinned.	В последнем рынке нет {} {}. На момент закрепления было {}.
+Its size isn't in the journal	Его размер не записан в журнале
+Like EDMC and EDDiscovery: game data only, no credits, cargo or personal info.	Как EDMC и EDDiscovery: только игровые данные, без кредитов, груза и личных сведений.
+List every module	Список всех модулей
+Mapped, no samples ({mapped})	Нанесено, без образцов ({mapped})
+Matches carrier management's total: {} t, counted {}.	Совпадает с итогом управления авианосцем: {} т, учтено {}.
+Materials for the engineering	Материалы для инженерии
+Measure the plan against	Сравнивать план с
+Module reinforcements take {:.0} % of the damage to modules, {:.0} in all	Усилители модулей берут на себя {:.0} % урона по модулям, всего {:.0}
+More than the power plant makes: the lowest priority groups switch off when you deploy hardpoints. See Power & heat.	Больше, чем даёт энергоустановка: группы с самым низким приоритетом отключаются при выпуске оружия. См. «Энергия и нагрев».
+Next best:\n{}	Следующее лучшее:\n{}
+No engineer who does G{} works for you yet.	Пока ни один инженер с G{} на вас не работает.
+No engineering for this module.	Для этого модуля инженерии нет.
+No goods recorded. Move goods to the carrier while docked on it, or sell to its market, and they show here.	Товары не записаны. Перевозите товары на авианосец, пока пристыкованы к нему, или продавайте на его рынке — и они появятся здесь.
