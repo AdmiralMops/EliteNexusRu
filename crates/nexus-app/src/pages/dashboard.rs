@@ -563,7 +563,7 @@ fn ranks(ui: &mut Ui, c: &Commander) {
                     None => (0.0, "—".to_string(), "Promoted since the game last reported your progress: it does again when you next log in.".to_string()),
                 }
             };
-            rank_row(ui, k.label(), c.rank_name(k), frac, &pct, &tip, with_bar);
+            rank_row(ui, crate::i18n::t(k.label()), crate::i18n::item(c.rank_name(k)), frac, &pct, &tip, with_bar);
         }
     });
 }
@@ -683,7 +683,7 @@ fn whereabouts(gs: &GameState, now: Timestamp) -> LayoutJob {
         put("Landed on ", &plain);
         put(near.unwrap_or("a body"), &strong);
     } else if l.supercruise {
-        put("In supercruise", &plain);
+        put(crate::i18n::t("In supercruise"), &plain);
         if let Some(b) = near {
             put(", near ", &plain);
             put(b, &plain);
@@ -823,7 +823,7 @@ fn game_mode(mode: &str, group: Option<&str>) -> Option<(String, Color32)> {
         "" => None,
         "Open" => Some(("Open play".to_string(), pal::GOOD)),
         "Solo" => Some(("Solo".to_string(), pal::GRAY)),
-        "Group" => Some((group.filter(|g| !g.is_empty()).map_or_else(|| "Private group".to_string(), |g| format!("Private group {g}")), pal::GRAY)),
+        "Group" => Some((group.filter(|g| !g.is_empty()).map_or_else(|| crate::i18n::t("Private group").to_string(), |g| format!("{} {g}", crate::i18n::t("Private group"))), pal::GRAY)),
         other => Some((other.to_string(), pal::GRAY)),
     }
 }

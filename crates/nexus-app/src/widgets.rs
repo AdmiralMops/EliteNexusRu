@@ -3820,6 +3820,7 @@ pub fn card_footer(ui: &mut Ui, note: &str, link_text: &str) -> bool {
 /// A link to another page or tab ("Open the logbook", "Find valuable bodies"): SemiBold accent text, underlined while
 /// hovered, with a pointing hand. An action that changes something is a button, not a link.
 pub fn link(ui: &mut Ui, text: &str) -> Response {
+    let text = crate::i18n::td(text);
     let galley = ui.painter().layout_no_wrap(text.to_owned(), role::SECONDARY.semibold().font(), Color32::PLACEHOLDER);
     let (rect, resp) = ui.allocate_exact_size(galley.size(), Sense::click());
     resp.widget_info(|| WidgetInfo::labeled(WidgetType::Link, ui.is_enabled(), text));
