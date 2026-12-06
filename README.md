@@ -65,3 +65,30 @@ GNU GPL, версия 3 или новее, с дополнительными у�
 Имя «Elite Nexus» и его иконка принадлежат оригинальному проекту.
 
 Elite Dangerous — торговая марка Frontier Developments plc. Проект неофициальный, с Frontier не связан.
+
+## Благодарности
+
+Nexus RU — перевод проекта одного командира. Спасибо авторам и всем, кто помогал Elite Nexus.
+
+**Спонсоры**
+
+* **[sjgarth](https://github.com/sjgarth)** (Alvarrune на форуме Frontier),
+  **[mkulicke](https://github.com/mkulicke)**, **[Joseph-Davila](https://github.com/Joseph-Davila)** и
+  **[ejms07](https://github.com/ejms07)** на GitHub Sponsors, а также спонсоры, пожелавшие остаться анонимными.
+* **yazcamapp** ([yazcam.com](https://yazcam.com/))
+* **NK**
+* **NetworX**
+* **CMDR Robbed**
+* **Fedifensor**
+* **Quwartos Grimmbart**
+* **Matt**
+* **CMDR Suganami**
+* **Ollie**
+* **CMDR Alter Drac**
+* **Turbospark**
+
+  Они купили кофе, как и другие, не назвавшие себя: спасибо и вам.
+
+**Отчёты об ошибках и идеи на GitHub**
+
+* Полные списки — в [английском README](README.en.md#thanks) и в заметках к релизам.
