@@ -630,11 +630,11 @@ pub fn header_line(gs: &GameState) -> String {
             Some((kind, c)) => tr!("Docked at {}", carrier_name(kind, c)),
             None => tr!("Docked at {}", st.name),
         },
-        None if !l.landed && !l.supercruise && l.body.as_deref().is_none_or(str::is_empty) => return if l.system.is_empty() { l.situation() } else { format!("In {}", l.system) },
-        None => l.situation(),
+        None if !l.landed && !l.supercruise && l.body.as_deref().is_none_or(str::is_empty) => return if l.system.is_empty() { crate::i18n::td(&l.situation()).to_string() } else { tr!("In {}", l.system) },
+        None => crate::i18n::td(&l.situation()).to_string(),
     };
     // A body's name starts with its system's, so "Near Orrere 2 g" needs no "in Orrere".
-    if l.system.is_empty() || what.contains(l.system.as_str()) { what } else { format!("{what} in {}", l.system) }
+    if l.system.is_empty() || what.contains(l.system.as_str()) { what } else { format!("{} в {}", what, l.system) }
 }
 
 /// Your own carrier or your squadron's, when it's the station you're docked at.
