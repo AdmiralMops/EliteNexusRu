@@ -1,5 +1,5 @@
 // Licence: GPL-3.0-or-later, with additional terms under its section 7: see LICENSE-ADDITIONAL-TERMS.md at the repository root.
-//! Elite Nexus updates: which release is the newest, whether it's genuine, and putting it in place.
+//! Nexus RU updates: which release is the newest, whether it's genuine, and putting it in place.
 //!
 //! Every release carries `update.json` (the [`Manifest`]: the version and, for each platform, the archive's name,
 //! address, size and SHA-256) and `update.json.minisig`, its signature with the key whose public half is compiled in
@@ -20,7 +20,7 @@ pub use manifest::{Asset, Manifest, ManifestError};
 pub use version::Version;
 
 /// The repository releases come from.
-pub const REPO: &str = "uruskan/EliteNexus";
+pub const REPO: &str = "AdmiralMops/EliteNexusRu";
 /// The manifest's file name in every release.
 pub const MANIFEST: &str = "update.json";
 /// Its signature's.
@@ -29,9 +29,9 @@ pub const SIGNATURE: &str = "update.json.minisig";
 /// `UPDATE_SIGNING_KEY`).
 pub const PUBLIC_KEY: &str = include_str!("minisign.pub");
 /// Every release, newest first.
-pub const RELEASES_PAGE: &str = "https://github.com/uruskan/EliteNexus/releases";
+pub const RELEASES_PAGE: &str = "https://github.com/AdmiralMops/EliteNexusRu/releases";
 /// The releases' feed: stable releases and betas alike, without the API's hourly limit.
-pub const FEED: &str = "https://github.com/uruskan/EliteNexus/releases.atom";
+pub const FEED: &str = "https://github.com/AdmiralMops/EliteNexusRu/releases.atom";
 
 /// A file of the latest stable release: GitHub's download address, not its API, so no hourly limit applies. A beta is
 /// never the latest release.
@@ -83,9 +83,9 @@ mod tests {
 
     #[test]
     fn the_feed_gives_its_tags_and_the_newest_wins() {
-        let feed = r#"<feed><entry><id>tag:github.com,2008:Repository/1/v0.9.0-beta.1</id><link rel="alternate" type="text/html" href="https://github.com/uruskan/EliteNexus/releases/tag/v0.9.0-beta.1"/></entry>
-<entry><link href="https://github.com/uruskan/EliteNexus/releases/tag/v0.8.3"/></entry><entry><link href="https://github.com/uruskan/EliteNexus/releases/tag/v0.8.3"/></entry>
-<entry><link href="https://github.com/uruskan/EliteNexus/releases/tag/nightly"/></entry></feed>"#;
+        let feed = r#"<feed><entry><id>tag:github.com,2008:Repository/1/v0.9.0-beta.1</id><link rel="alternate" type="text/html" href="https://github.com/AdmiralMops/EliteNexusRu/releases/tag/v0.9.0-beta.1"/></entry>
+<entry><link href="https://github.com/AdmiralMops/EliteNexusRu/releases/tag/v0.8.3"/></entry><entry><link href="https://github.com/AdmiralMops/EliteNexusRu/releases/tag/v0.8.3"/></entry>
+<entry><link href="https://github.com/AdmiralMops/EliteNexusRu/releases/tag/nightly"/></entry></feed>"#;
         let tags = feed_tags(feed);
         assert_eq!(tags, ["v0.9.0-beta.1", "v0.8.3", "nightly"]);
         let (v, tag) = newest_tag(&tags).expect("newest");
@@ -95,9 +95,9 @@ mod tests {
 
     #[test]
     fn addresses() {
-        assert_eq!(latest_file(MANIFEST), "https://github.com/uruskan/EliteNexus/releases/latest/download/update.json");
-        assert_eq!(release_file("v0.9.0-beta.1", SIGNATURE), "https://github.com/uruskan/EliteNexus/releases/download/v0.9.0-beta.1/update.json.minisig");
-        assert_eq!(changelog_at("v0.8.3"), "https://raw.githubusercontent.com/uruskan/EliteNexus/v0.8.3/CHANGELOG.md");
+        assert_eq!(latest_file(MANIFEST), "https://github.com/AdmiralMops/EliteNexusRu/releases/latest/download/update.json");
+        assert_eq!(release_file("v0.9.0-beta.1", SIGNATURE), "https://github.com/AdmiralMops/EliteNexusRu/releases/download/v0.9.0-beta.1/update.json.minisig");
+        assert_eq!(changelog_at("v0.8.3"), "https://raw.githubusercontent.com/AdmiralMops/EliteNexusRu/v0.8.3/CHANGELOG.md");
         assert!(FEED.starts_with(RELEASES_PAGE));
         assert_eq!(sha256_hex(b"abc"), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad");
     }

@@ -2558,7 +2558,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-ai"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "reqwest",
  "serde",
@@ -2570,7 +2570,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-app"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "anyhow",
  "arboard",
@@ -2614,7 +2614,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-binds"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "nexus-journal",
  "roxmltree 0.21.1",
@@ -2627,7 +2627,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-data"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "csv",
  "rustc-hash 2.1.3",
@@ -2637,7 +2637,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-eddn"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "crossbeam-channel",
  "flate2",
@@ -2654,7 +2654,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-galaxy"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "crossbeam-channel",
  "flate2",
@@ -2673,7 +2673,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-hud"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "nexus-journal",
  "regex",
@@ -2688,11 +2688,11 @@ dependencies = [
 
 [[package]]
 name = "nexus-i18n-macros"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 
 [[package]]
 name = "nexus-journal"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "chrono",
  "crossbeam-channel",
@@ -2708,7 +2708,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-model"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "chrono",
  "crossbeam-channel",
@@ -2722,7 +2722,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-spansh"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "anyhow",
  "reqwest",
@@ -2737,7 +2737,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-update"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "flate2",
  "minisign",
@@ -2752,7 +2752,7 @@ dependencies = [
 
 [[package]]
 name = "nexus-uplink"
-version = "0.9.0-beta.4"
+version = "0.9.0-beta.4-ru"
 dependencies = [
  "chrono",
  "crossbeam-channel",

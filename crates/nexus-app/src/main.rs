@@ -16,8 +16,8 @@ mod finder;
 mod folders;
 mod follow;
 mod game_process;
-mod i18n;
 mod gpu;
+mod i18n;
 mod icon;
 mod jobs;
 mod layout_dump;
@@ -201,15 +201,21 @@ fn main() -> eframe::Result {
     let arg = |flag: &str| args.iter().position(|a| a == flag).and_then(|i| args.get(i + 1)).cloned();
 
     // --language ru: a screenshot run checks the Russian layout whatever settings.json says.
-    if let Some(language) = arg("--language").as_deref().and_then(crate::i18n::Language::from_code) {
-        crate::i18n::force(language);
+    if let Some(language) = arg("--language").as_deref().and_then(i18n::Language::from_code) {
+        i18n::force(language);
     }
     let start_page = arg("--page").and_then(|p| {
         pages::Page::GROUPS
             .iter()
             .flat_map(|(_, ps)| ps.iter())
             .chain(pages::Page::HIDDEN)
-            .find(|pg| pg.label().replace(' ', "").eq_ignore_ascii_case(&p.replace(' ', "")) || format!("{pg:?}").eq_ignore_ascii_case(&p))
+            // The labels are drawn in the interface's language, so a screenshot run may name a page the way
+            // the sidebar does now or by its own name (`GalaxyMap`), spaces and case aside.
+            .find(|pg| {
+                let key = |s: &str| s.replace(' ', "").to_lowercase();
+                let wanted = key(&p);
+                key(&format!("{pg:?}")) == wanted || key(pg.english_label()) == wanted || key(pg.label()) == wanted
+            })
             .copied()
     });
     let delay = std::time::Duration::from_secs_f64(arg("--shot-delay").and_then(|s| s.parse().ok()).unwrap_or(0.0));
