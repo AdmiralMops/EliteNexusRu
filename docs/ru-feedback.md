@@ -72,3 +72,62 @@ python ~/.dsh/playbook/tools/accept_run.py --pages Accounts --cmd "powershell -N
 
 Проверять снимком любой страницы при включённом EDDN: шапка есть везде.
 
+## Навигация — 4 строки
+
+| status | текст | где |
+|---|---|---|
+| new | `Every jump for your Panther Clipper Mk II: its FSD, fuel and cargo…` (описание планировщика) | описание карточки планировщика, `tr!` с именем корабля |
+| new | `Looking for something to scan? Plan a tour in … and it shows up here.` — гибрид: ссылки русские, хвост английский | подсказка под карточками, `tr!` |
+| new | `The route plotted in the game's galaxy map: plot or clear one there…` | примечание под переключателем |
+| new | `Copy the next system to the clipboard after every jump` | подпись переключателя |
+
+## Рынок → Аномальные цены — 4 строки
+
+| status | текст | где |
+|---|---|---|
+| new | «Stations and carriers buying a commodity… The best 200 are listed.» (вводная строка) | `results_note`, `tr!` |
+| new | `Docking unknown` (бейдж станции) | статус причала на карточке станции |
+| new | `Open` (зелёный чип) | состояние рынка, рядом с `Docking unknown` |
+| new | имена товаров `Titan Drive Compo…`, `Occupied Escape…`, `AI Relics` | `item()` в таблице аномальных цен (третья таблица без хука) |
+
+## Добыча → Сессии и места — 3 строки
+
+| status | текст | где |
+|---|---|---|
+| new | `Where to mine (Rhino)` (вкладка) | подпись вкладки, `t()` |
+| new | `Previous sessions` / `The last ten, newest first.` | заголовок и подпись панели сессий |
+| new | `Place not recorded` | ячейка «Где», когда места нет в журнале |
+
+## Авианосец — 9 строк и 2 единицы
+
+| status | текст | где |
+|---|---|---|
+| new | `30.5 ly from you (you're in Wregoe GT-Z c13-10). Last known position, 6 мин назад.` — гибрид | строка местоположения, `tr!` на каждой части |
+| new | `Docking: squadron and friends` | чип доступа |
+| new | `From carrier management, 13 ч 35 мин назад.` — гибрид | подпись источника, `tr!` |
+| new | `No jump scheduled` + описание | карточка прыжка |
+| new | `Spansh plans the route, on Navigation.` | подвал карточки прыжка |
+| new | `≈ 18 weeks` / `Covered for` | блок финансов, длительность «≈ 18 недель» |
+| new | `0% of the balance` | подпись доли |
+| new | `The journal doesn't record the upkeep: Covered for estimates it…` | сноска финансов |
+| new | `25 000 t in all`, `Cargo`, `100%` | блок «Пространство» |
+| new | `t`, `ly` как отдельные числа в метриках (`926 t`, `500 ly`, `25 000 t`) | единицы рядом с числами в метриках — в игре «т», «св. лет»; либо оставить, либо провести через `tr!` |
+
+## Статистика → Активность — 5 строк и 1 формат даты
+
+| status | текст | где |
+|---|---|---|
+| new | `90 days` (период) | строка периодов, `t()`/`tr!` |
+| new | `Everything below is for the last 30 days: 7 ноя to 6 дек 2026` — гибрид | подпись периода, `tr!` |
+| new | `56 times the 30 days before`, `32 times the 30 days before` | подписи под суммами, `tr!` |
+| new | `44 sessions over 30 days` | там же |
+| new | `91 h 46 m` (пробелы в длительности) | формат длительности: «91 ч 46 мин» |
+| new | `07 Nov`, `14 Nov`, `22 Nov`, `29 Nov`, `06 Dec` (ось X графика) | формат дат на оси не переведён — прогнать через `localise_date`/`DATE_WORDS` |
+
+## Статистика → Активность: вёрстка карточки «Баланс»
+
+| status | что видно | что делать |
+|---|---|---|
+| new | заголовок «Баланс» переносится и обрезается («Бала нс»), подпись «Your credits over the period, a step at each change» идёт **вертикально по букве** | колонка карточки стала слишком узкой; подписи сократить («Баланс», «Кредиты по периодам»), задать минимальную ширину |
+| new | `Chart` / `Table` | сегменты не переведены — добавить строки |
+
