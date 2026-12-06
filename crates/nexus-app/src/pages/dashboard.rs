@@ -621,7 +621,7 @@ pub fn header_line(gs: &GameState) -> String {
     let l = &gs.location;
     if l.hyperspace {
         return match gs.jumping_to() {
-            Some((to, _)) => format!("In hyperspace to {to}"),
+            Some((to, _)) => tr!("In hyperspace to {}", to),
             None => "In hyperspace".to_string(),
         };
     }
