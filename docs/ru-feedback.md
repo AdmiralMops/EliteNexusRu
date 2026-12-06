@@ -131,3 +131,79 @@ python ~/.dsh/playbook/tools/accept_run.py --pages Accounts --cmd "powershell -N
 | new | заголовок «Баланс» переносится и обрезается («Бала нс»), подпись «Your credits over the period, a step at each change» идёт **вертикально по букве** | колонка карточки стала слишком узкой; подписи сократить («Баланс», «Кредиты по периодам»), задать минимальную ширину |
 | new | `Chart` / `Table` | сегменты не переведены — добавить строки |
 
+## Четвёртая партия (скриншоты 0.9.0-beta.4-ru.1)
+
+### Приветствие — 4
+- `Welcome to Elite Nexus` (заголовок листа)
+- `o7 CMDR …, Here's what Elite Nexus found.` (подзаголовок, склейка)
+- `And your carrier` (подпись чипа)
+- `A few choices to start with` (заголовок блока)
+
+### Карточка поддержки — 4
+- `Elite Nexus is free, and stays free` (заголовок)
+- два абзаца («I never started it to earn money…», «It also buys what I can't test yet…»)
+- `Sponsor on GitHub` / `Buy me a coffee` (кнопки: «Спонсировать на GitHub» уже есть — проверить)
+- подвал «Shown at every start. A later version will skip it for supporters…»
+
+### Сайдбар и шапка — 2
+- `Offline` (статус под ником) — рядом с русским «в игре …» строкой
+- `Supercruise in …` (шапка: фаза полёта + система) — второй раз на экране
+
+### Баннер обновления — 2
+- «Вышла версия … You have … Update downloads it, checks it, and puts it in place when you close Elite Nexus…» — гибрид
+- карточка «Что нового»: `What's new in 0.9.0-beta.4-ru.1` и `From the changelog, for every version since 0.9.0-beta.4-ru.`
+
+### Чейнджлог — 1 (баг данных)
+- заголовок версии в «Что нового» показывает литерал `YYYY-MM-DD` вместо даты: в `CHANGELOG.md` запись `## [0.9.0-beta.4-ru.1] - YYYY-MM-DD` — заменить на `2026-12-06`
+
+### Панель — 3
+- `1 engineered module` в чипах корабля («Большая площадка · 1 engineered module»)
+- `Unsold cartographic data`, `Unsold exobiology` (строки карточки «Текущая система»)
+- `Docked at KBL-96Q` в колонке журнала «Где» (правая колонка Activity)
+
+### Спросить — 4
+- `Ask Elite Nexus` + описание («An AI co-pilot that knows your ship…»)
+- `Connect once`
+- `Paste it here`
+- сноска `Your key stays encrypted on this PC. On Google's free tier…`
+
+### Навигация — 12
+- `From`, `To`, `Routing`, `Jump range`, `Efficiency`, `Neutron boost`, `Fuel reserve`, `Options`
+- описания планировщиков «Every jump for your Panther Clipper…» и «Routes through neutron stars…»
+- `Looking for something to scan? Plan a tour in … and it shows up here.`
+- `Copy the next system to the clipboard after every jump`
+- `Route data © Spansh (spansh.co.uk)`
+- «Plans THE ESCORT MISSION's jumps with its tritium … (2 дн. назад).» (гибрид)
+- карточка авианосца: «You're in Pleiades Sector CG-X c1-4 too. Last known position, 6 ч 7 мин назад. No jump scheduled.» (гибрид), «From carrier management, 2 дн. назад.»
+
+### Исследование — 8
+- подзаголовок `375 systems explored · 2 with unsold data, 56 тыс.`
+- `You're here`
+- `118 741 Cr, estimated from your scans`
+- `33 из 33 · all found`
+- `56 тыс. unsold in 2 systems`
+- `if mapped` (в карточке «Самое ценное»)
+- `Planets at what they pay once mapped`
+- `Search` (кнопка) и описание тура («A tour of systems with bodies worth scanning…»)
+
+### Экзобиология — 4
+- `Exobiologist: Geneticist` (подзаголовок: вид ранга + значение)
+- `1 body in … 3 signals in all` (подзаголовок панели сигналов)
+- `Icy body`, `Thin argon` (тип тела и атмосфера — данные, но пользователь просит перевести)
+- чипы родов/видов — латинские имена оставить (согласовано)
+
+### Рынок — 6
+- `0 results in 1.3 ms` / `200 results in 7.4 ms` / `4 stations in 1.1 ms` (счётчики с единицами)
+- «Не учтено, потому что farther than 100 ly.» (гибрид)
+- вводная строка «Stations and carriers buying a commodity…» (Аномальные цены)
+- «Every station with a Raw material trader … from you.» (Услуги, гибрид)
+- экономика станций `Refinery`, `Extraction` (Услуги)
+- сноска услуг «The 25 nearest stations with a Raw material trader…»
+- раскрывашка «Как срабатывают оповещения»: «An alert fires at most once per station an hour…»
+- `Add alert` (кнопка)
+- гибрид «… рынка within 50 ly, который buys его с этими фильтрами.»
+
+### Выпадающие списки товаров — 2
+- подсказки в «Найти товар», «Закупка», «Оповещения»: `Chemicals`, `Helium`, `Helium-3`, `Hydrogen Fuel`, `Hydrogen Peroxide`, `Liquid oxygen`, `Mineral Oil`, `Nerve Agents`, `Pesticides`, `Rockforth Fertiliser`, `Surface Stabilisers`, `Synthetic Reagents`, `Water`, `Consumer Items`, `Clothing`, `Consumer Technology`, `Domestic Appliances`
+- плейсхолдер `A commodity: Cobalt...`
+
