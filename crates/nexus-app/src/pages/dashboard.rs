@@ -606,7 +606,7 @@ fn state_chip(l: &Location) -> Option<(&'static str, &'static str)> {
     if l.hyperspace {
         Some((icon::NAVIGATION_ARROW, "Hyperspace"))
     } else if l.docked && l.station.is_some() {
-        Some((icon::ANCHOR, "Docked"))
+        Some((icon::ANCHOR, crate::i18n::t("Docked")))
     } else if l.landed {
         Some((icon::ARROW_LINE_DOWN, "Landed"))
     } else if l.supercruise {
@@ -627,8 +627,8 @@ pub fn header_line(gs: &GameState) -> String {
     }
     let what = match l.station.as_ref().filter(|_| l.docked) {
         Some(st) => match docked_carrier(gs, st, Timestamp::now()) {
-            Some((kind, c)) => format!("Docked at {}", carrier_name(kind, c)),
-            None => format!("Docked at {}", st.name),
+            Some((kind, c)) => tr!("Docked at {}", carrier_name(kind, c)),
+            None => tr!("Docked at {}", st.name),
         },
         None if !l.landed && !l.supercruise && l.body.as_deref().is_none_or(str::is_empty) => return if l.system.is_empty() { l.situation() } else { format!("In {}", l.system) },
         None => l.situation(),
@@ -772,7 +772,7 @@ fn session_span(s: &Session, now: Timestamp) -> String {
             let from = at(s.start);
             format!("{from} to {}", at(end))
         }
-        None => format!("Since {}", at(s.start)),
+        None => tr!("Since {}", at(s.start)),
     }
 }
 
