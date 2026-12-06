@@ -1676,7 +1676,9 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
                     Some(c) => format!("  {}", c[i]),
                     None => String::new(),
                 };
-                let labels = [format!("Where to buy{}", count(0)), format!("Where to sell{}", count(1)), format!("Latest prices{}", count(2))];
+                let labels = [format!("{}{}", crate::i18n::t("Where to buy"), count(0)),
+                    format!("{}{}", crate::i18n::t("Where to sell"), count(1)),
+                    format!("{}{}", crate::i18n::t("Latest prices"), count(2))];
                 if widgets::segmented(ui, side, &[(Side::Buy, labels[0].as_str()), (Side::Sell, labels[1].as_str()), (Side::Latest, labels[2].as_str())]) {
                     p.side = *side;
                 }
@@ -1783,12 +1785,12 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
     let side = st.side;
     let p = &st.prefs;
     let name = &page.summary.name;
-    let range = if origin.is_some() { format!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
+    let range = if origin.is_some() { tr!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
     let sorted = TableSort::load(ui, if side == Side::Latest { LATEST_TABLE } else { HITS_TABLE }).column.is_some();
     let order = match (side, p.sort) {
-        (Side::Latest, _) | (_, Sort::Freshest) => "newest price first",
-        (_, Sort::Nearest) => "nearest first",
-        (Side::Buy, Sort::BestPrice) => "cheapest first",
+        (Side::Latest, _) | (_, Sort::Freshest) => crate::i18n::t("newest price first"),
+        (_, Sort::Nearest) => crate::i18n::t("nearest first"),
+        (Side::Buy, Sort::BestPrice) => crate::i18n::t("cheapest first"),
         (Side::Sell, Sort::BestPrice) => "best price first",
     };
     let n = match side {
@@ -2116,9 +2118,9 @@ impl Relax {
 fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, have_origin: bool) -> Option<Relax> {
     let s = &page.summary;
     let (title, any, hint, verb) = match side {
-        Side::Buy => (format!("Nobody in range sells {}", s.name), s.sellers, page.buy_hint.as_ref(), "sells"),
-        Side::Sell => (format!("Nobody in range buys {}", s.name), s.buyers, page.sell_hint.as_ref(), "buys"),
-        Side::Latest => (format!("No market in range trades {}", s.name), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), "trades"),
+        Side::Buy => (tr!("Nobody in range sells {}", s.name), s.sellers, page.buy_hint.as_ref(), "sells"),
+        Side::Sell => (tr!("Nobody in range buys {}", s.name), s.buyers, page.sell_hint.as_ref(), "buys"),
+        Side::Latest => (tr!("No market in range trades {}", s.name), s.sellers + s.buyers, page.buy_hint.as_ref().or(page.sell_hint.as_ref()), "trades"),
     };
     let mut relax = None;
     ui.scope(|ui| {
