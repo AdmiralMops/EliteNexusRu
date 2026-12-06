@@ -68,9 +68,9 @@ impl Fresh {
 
     fn words(self) -> &'static str {
         match self {
-            Fresh::Day => "the last 24 hours",
-            Fresh::ThreeDays => "the last 3 days",
-            Fresh::Week => "the last 7 days",
+            Fresh::Day => crate::i18n::t("the last 24 hours"),
+            Fresh::ThreeDays => crate::i18n::t("the last 3 days"),
+            Fresh::Week => crate::i18n::t("the last 7 days"),
         }
     }
 }
@@ -225,8 +225,8 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
     let hits: Vec<&ConflictHit> = scan.hits.iter().filter(|h| h.system_id64 != gs.location.system_address || h.updated_unix > journal).collect();
     let here = scan.hits.len() > hits.len();
     let within = match prefs.range.ly() {
-        Some(ly) => format!("within {ly:.0} ly"),
-        None => "anywhere".to_string(),
+        Some(ly) => tr!("within {} ly", ly as i64),
+        None => crate::i18n::t("anywhere").to_string(),
     };
     let mut note = format!(
         "From the reports of players' game clients that Elite Nexus receives from EDDN while it runs, and your own journal: {} populated systems {within} reported in {}. \
@@ -279,10 +279,10 @@ fn list(ui: &mut Ui, gs: &GameState, scan: &ConflictScan, prefs: CombatPrefs, fe
         let count = if total > hits.len() {
             format!("The {} nearest of {} {many}", hits.len(), nexus_data::names::group_digits(total as i64))
         } else {
-            format!("{} {} in {} {}", hits.len(), if hits.len() == 1 { one } else { many }, systems, if systems == 1 { "system" } else { "systems" })
+            format!("{} · {}", tr!("{} fights", hits.len() as i64), tr!("{} systems", systems as i64))
         };
-        let kinds = if prefs.elections { "Wars, civil wars and elections" } else { "Wars and civil wars" };
-        widgets::results_note(ui, "combat.fights", &tr!("{kinds} {within} reported in {}, nearest first.", prefs.fresh.words()), "", &count);
+        let kinds = if prefs.elections { crate::i18n::t("Wars, civil wars and elections") } else { crate::i18n::t("Wars and civil wars") };
+        widgets::results_note(ui, "combat.fights", &format!("{kinds} {within} — {} {}, {}", crate::i18n::t("reported in"), crate::i18n::td(prefs.fresh.words()), crate::i18n::t("nearest first")), "", &count);
         widgets::page_gap(ui);
         widgets::card(ui, "", |ui| {
             if let Some(a) = fights_table(ui, "combat-fights", &hits, false) {
@@ -371,7 +371,7 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
             }
             h.col(|ui| widgets::th(ui, crate::i18n::t("Conflict")));
             h.col(|ui| {
-                ui.add(Label::new(role::LABEL.semibold().text("Sides and days won"))).on_hover_text(DAYS_TIP);
+                ui.add(Label::new(role::LABEL.semibold().text(crate::i18n::t("Sides and days won")))).on_hover_text(crate::i18n::td(DAYS_TIP));
             });
             if !here {
                 h.col(|ui| {
@@ -418,7 +418,7 @@ fn fights_table(ui: &mut Ui, id: &str, hits: &[&ConflictHit], here: bool) -> Opt
                     row.col(|ui| {
                         // A button is taller than a line of text: its middle on the first line's.
                         let clicked = top(ui, egui::Align::Max, -6.0, |ui| if wide {
-                            widgets::button(ui, &tr!("{}  Plot route", icon::NAVIGATION_ARROW)).on_hover_text("Plan the route on the Navigation page").clicked()
+                            widgets::button(ui, &format!("{}  {}", icon::NAVIGATION_ARROW, crate::i18n::t("Route"))).on_hover_text(crate::i18n::t("Plan the route on the Navigation page")).clicked()
                         } else {
                             widgets::icon_button(ui, icon::NAVIGATION_ARROW, crate::i18n::t("Plot route: plan the route on the Navigation page")).clicked()
                         });
@@ -655,7 +655,7 @@ fn here(ui: &mut Ui, gs: &GameState) {
                 if !signals.is_empty() {
                     // Set apart from the system's own facts by a wider gap.
                     ui.add_space(space::S8);
-                    ui.label(role::LABEL.text("Seen in your scans here"));
+                    ui.label(role::LABEL.text(crate::i18n::t("Seen in your scans here")));
                     for s in &signals {
                         widgets::badge(ui, s, pal::TEXT);
                     }
@@ -944,7 +944,7 @@ fn bullets(ui: &mut Ui, points: &[&str]) {
             ui.horizontal_top(|ui| {
                 ui.spacing_mut().item_spacing.x = space::S8;
                 ui.label(role::SECONDARY.text("•"));
-                ui.add(Label::new(role::SECONDARY.paragraph(*p)).wrap());
+                ui.add(Label::new(role::SECONDARY.paragraph(crate::i18n::td(p))).wrap());
             });
         }
     });

@@ -85,7 +85,7 @@ fn active_list(dir: &PresetDirectory) -> String {
     if PresetCategory::ALL.iter().all(|&c| name(c) == name(PresetCategory::General)) {
         return format!("{} for all its controls", name(PresetCategory::General));
     }
-    PresetCategory::ALL.iter().map(|&c| format!("{} {}", c.label(), name(c))).collect::<Vec<_>>().join(", ")
+    PresetCategory::ALL.iter().map(|&c| format!("{} {}", crate::i18n::td(c.label()), name(c))).collect::<Vec<_>>().join(", ")
 }
 
 /// The contexts the list can be narrowed to, in the select's order.
@@ -150,7 +150,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
             card(ui, crate::i18n::t("Active presets"), |ui| {
                 let rows: Vec<(&str, RichText)> = [PresetCategory::General, PresetCategory::Ship, PresetCategory::Srv, PresetCategory::OnFoot]
                     .into_iter()
-                    .map(|cat| (cat.label(), role::BODY.text(loaded.dir.active_name(cat).unwrap_or("?"))))
+                    .map(|cat| (crate::i18n::td(cat.label()), role::BODY.text(loaded.dir.active_name(cat).unwrap_or("?"))))
                     .collect();
                 widgets::kv_list(ui, rows);
                 widgets::block_gap(ui);
@@ -179,7 +179,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         ui.horizontal_top(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
                             widgets::badge(ui, &cf.input.display(), pal::BAD);
-                            let names: Vec<String> = cf.actions.iter().map(|a| format!("{} ({})", a.name, a.context.label())).collect();
+                            let names: Vec<String> = cf.actions.iter().map(|a| format!("{} ({})", crate::i18n::td(&a.name), crate::i18n::td(a.context.label()))).collect();
                             ui.vertical(|ui| widgets::badge_wrap(ui, names.iter().map(|n| (n.as_str(), pal::TEXT))));
                         });
                     }
@@ -210,8 +210,8 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                         }
                         ui.horizontal(|ui| {
                             ui.spacing_mut().item_spacing.x = space::S12;
-                            widgets::badge(ui, m.context.label(), pal::WARN);
-                            ui.add(egui::Label::new(role::BODY.text(m.label)).wrap());
+                            widgets::badge(ui, crate::i18n::td(m.context.label()), pal::WARN);
+                            ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(m.label))).wrap());
                         });
                     }
                 });
@@ -233,7 +233,7 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                     }
                     ui.scope(|ui| {
                         ui.spacing_mut().item_spacing.y = 2.0;
-                        ui.add(egui::Label::new(role::BODY.text(d.name.to_string())).wrap());
+                        ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(&d.name))).wrap());
                         ui.add(egui::Label::new(role::SECONDARY.with_color(if d.conflicts > 0 { pal::WARN } else { pal::DIM }).text(v)).wrap());
                     });
                 }
@@ -245,10 +245,10 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
     widgets::filter_card(ui, |f| {
         f.field(crate::i18n::t("Search"), "", |ui| widgets::search_field(ui, &mut st.filter, "Search actions or keys", 280.0));
         f.field(crate::i18n::t("Context"), "", |ui| {
-            widgets::select(ui, "bindctx", st.context.map(|c| c.label()).unwrap_or("All contexts"), 200.0, |ui| {
+            widgets::select(ui, "bindctx", st.context.map(|c| crate::i18n::td(c.label())).unwrap_or(crate::i18n::t("All contexts")), 200.0, |ui| {
                 ui.selectable_value(&mut st.context, None, crate::i18n::t("All contexts"));
                 for c in CONTEXTS {
-                    ui.selectable_value(&mut st.context, Some(c), c.label());
+                    ui.selectable_value(&mut st.context, Some(c), crate::i18n::td(c.label()));
                 }
             });
         });
@@ -320,13 +320,13 @@ fn page(ui: &mut Ui, st: &mut BindsUi, data_dir: &std::path::Path, game_dir: &mu
                     body.rows(ROW_H, rows.len(), |mut row| {
                         let (a, info) = &rows[row.index()];
                         row.col(|ui| {
-                            ui.label(role::SECONDARY.text(info.context.label()));
+                            ui.label(role::SECONDARY.text(crate::i18n::td(info.context.label())));
                         });
                         row.col(|ui| {
                             ui.vertical(|ui| {
                                 ui.spacing_mut().item_spacing.y = 2.0;
-                                ui.add(egui::Label::new(role::BODY.text(info.name.as_ref())).truncate());
-                                ui.add(egui::Label::new(role::SECONDARY.text(info.category.label())).truncate());
+                                ui.add(egui::Label::new(role::BODY.text(crate::i18n::td(info.name.as_ref()))).truncate());
+                                ui.add(egui::Label::new(role::SECONDARY.text(crate::i18n::td(info.category.label()))).truncate());
                             });
                         });
                         for slot in [Slot::Primary, Slot::Secondary] {

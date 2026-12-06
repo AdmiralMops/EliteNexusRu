@@ -3098,3 +3098,8 @@ Click to copy the system's name.	Нажмите, чтобы скопироват
 {}. From your FSS or DSS scan of the body. "At least" when the game didn't name a location you worked here: it may be one of those it named.	{}. По вашему сканированию FSS или DSS тела. «Не менее» — если игра не назвала место, где вы работали: возможно, оно из названных.
 it isn't accepting requests from "Elite Nexus" right now, so sync is paused. Inara approved the app in October 2026, so this is unexpected: check Inara for news, or ask its author.	Сейчас он не принимает запросы от «Elite Nexus», поэтому синхронизация на паузе. Inara одобрила приложение в октябре 2026, так что это неожиданно: проверьте новости Inara или спросите автора.
 Spansh measures how far a body is from the straight line between your system and the destination; a plotted route stays close to it. It reads at most 2,000 bodies nearest the line (four pages), which keeps the load on Spansh's server light.	Spansh измеряет, насколько тело удалено от прямой между вашей системой и пунктом назначения; проложенный маршрут держится близко к ней. Он читает не более 2 000 тел у этой прямой (четыре страницы) — так нагрузка на сервер Spansh остаётся небольшой.
+within {} ly	в радиусе {} св. лет
+anywhere	везде
+reported in	сообщено
+Route	Маршрут
+Combat rank	Боевой ранг

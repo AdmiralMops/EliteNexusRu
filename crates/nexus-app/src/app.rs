@@ -1931,7 +1931,7 @@ fn page_heading(page: Page, gs: &nexus_model::GameState) -> (String, String) {
         Page::Engineering => tr!("{} engineers unlocked", gs.cmdr.unlocked_engineers().count()),
         Page::Fleet => tr!("{} ships", gs.fleet.ships.len()),
         Page::Missions => format!("{} active", gs.missions.active.len()),
-        Page::Combat => format!("Combat rank: {}", gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat)),
+        Page::Combat => format!("{}: {}", crate::i18n::t("Combat rank"), crate::i18n::td(gs.cmdr.rank_name(nexus_data::ranks::RankKind::Combat))),
         _ => page_about(page).to_string(),
     };
     (page.label().to_string(), sub)
