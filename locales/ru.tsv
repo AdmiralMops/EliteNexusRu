@@ -3054,3 +3054,7 @@ The arrow on the sidebar's edge switches between page names and icons only, and 
 The agent starts Nexus RU's own program with --mcp, which hands each call to this window over a pipe on this computer, never the network. An agent reads what Ask reads: your commander, ships, cargo, materials, ranks, engineers, journal, the market database and Spansh. It changes nothing in the game or in Nexus RU and plans no routes. One call at a time, at most 30 a minute (10 of them from Spansh or EDGalaxyData).	Агент запускает программу Nexus RU с ключом --mcp: каждый вызов передаётся этому окну через канал на этом компьютере, а не по сети. Агент читает то же, что «Спросить»: командира, корабли, груз, материалы, ранги, инженеров, журнал, базу рынков и Spansh. В игре и в Nexus RU он ничего не меняет и маршрутов не планирует. Один вызов за раз, не больше 30 в минуту (10 из них — Spansh или EDGalaxyData).
 1 engineered	1 инж.
 In hyperspace to {}	В гиперпространстве в {}
+Cheapest	Дешевле всего
+Best sale	Лучшая продажа
+ (fleet carrier)	 (авианосец)
+The nearest market that {} it: {}{} in {}{}, {}{}, {} ago.	Ближайший рынок, который {} это: {}{} в {}{}, {}{}, {} назад.
