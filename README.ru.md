@@ -1,3 +1,5 @@
+> **Nexus RU** — русский перевод [Elite Nexus](https://github.com/uruskan/EliteNexus) (автор CMDR Alka Uruskan). Это изменённая версия с собственным именем; подробности в [FORK.md](FORK.md).
+
 # Elite Nexus — по-русски
 
 Бесплатный компаньон для Elite Dangerous с открытым кодом: один исполняемый файл для Windows, Linux и macOS.
