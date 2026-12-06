@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "version": "0.9.0-beta.1",
+  "tag": "v0.9.0-beta.1",
+  "date": "2026-12-06",
+  "assets": {
+    "windows-x64": {
+      "name": "EliteNexus-v0.9.0-beta.1-windows-x64.zip",
+      "url": "https://github.com/AdmiralMops/EliteNexusRu/releases/download/v0.9.0-beta.1/EliteNexus-v0.9.0-beta.1-windows-x64.zip",
+      "size": 22350539,
+      "sha256": "41c0bb86b76e1a7532aea0d44dfbe7f39c5e9d6f233aab8a9ad46cd34b8d5239"
+    }
+  }
+}
