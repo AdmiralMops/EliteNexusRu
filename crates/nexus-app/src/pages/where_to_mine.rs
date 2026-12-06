@@ -518,7 +518,7 @@ fn ground_cell(ui: &mut Ui, g: Option<Ground>, locations: u32) {
     let cell = match g {
         Some(g) => {
             let under = (g.volcanism != Volcanism::Inactive).then(|| role::SECONDARY.text(g.volcanism.label()));
-            stacked(ui, role::BODY.text(g.class.label()), under, false)
+            stacked(ui, role::BODY.text(crate::i18n::td(g.class.label())), under, false)
         }
         None => stacked(ui, role::BODY.with_color(pal::DIM).text("?"), None, false),
     };
