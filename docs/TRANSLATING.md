@@ -119,3 +119,31 @@ versions refuse the releases it signs, so replace one only deliberately.
 
 Order of a release: build the archives, write the manifest for the tag, sign it, verify it, then
 upload the archives, the manifest and the signature together.
+
+## Приём фидбека
+
+A screenshot is a page ticket, not a list of strings. Turn it into rows of
+`docs/feedback-queue.md` before touching code:
+
+1. Name the page and its tabs (`Market` → `abnormal`, `browse`, `station`;
+   `Engineering` → `rolls`, `list`, `get`; the harness's `-Tab` values).
+2. Run `python tools/i18n/feedback_scan.py --page <Page> [--tabs …]`. It takes
+   the page's shots at 1000x760 and 1480x920, reads the layout dumps and the
+   page's own source, and proposes queue rows for the text that has no Cyrillic.
+3. Answer with the numbered union: the feedback's finds first, then the scan's.
+   The reporter confirms what is missing; only then change code.
+4. Give each item a class (`каталог`, `код`, `данные`, `вёрстка`, `модель`), the
+   place it is drawn, and its expected Russian wording.
+
+## Definition of done
+
+An item is `проверено` only with a shot in `target/shots/` and, for a catalog
+item, its key present in `locales/ru.tsv`. Anything else is `переведено` or
+`подключено`, never done. `tools/i18n/feedback_check.py` enforces this.
+
+## Релизный шлюз
+
+`python tools/i18n/feedback_check.py` must print `открытых 0`; deferred items
+carry their reason. Then tests and clippy. Then two confirmations: one before
+the release build, another before publishing (a draft release is invisible to
+users until published). No release goes out mid-wave.
