@@ -1688,7 +1688,8 @@ fn engineers_line(ui: &mut Ui, gs: &GameState, bp: &nexus_data::engineering::Blu
 
 /// What kind of module it is, for the list's headings: FDevIDs' name without size or mount ("Pulse Laser").
 fn kind_name(m: &ModuleData) -> String {
-    outfitting::module(&m.symbol).map(|x| x.name.clone()).or_else(|| m.name.clone()).unwrap_or_else(|| m.grp.clone())
+    let english = outfitting::module(&m.symbol).map(|x| x.name.clone()).or_else(|| m.name.clone()).unwrap_or_else(|| m.grp.clone());
+    crate::i18n::module_name(&english)
 }
 
 /// The materials the plan's engineering goals take, against what the commander holds.

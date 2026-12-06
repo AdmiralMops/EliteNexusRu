@@ -1786,7 +1786,7 @@ fn sidebar_app(ui: &mut Ui, wide: bool) {
     let p = ui.painter();
     paint_app_tile(p, tile, 1.0);
     if wide {
-        let name = p.layout_job(LayoutJob::single_section("Elite Nexus".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
+        let name = p.layout_job(LayoutJob::single_section("Nexus RU".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
         let version = p.layout_job(LayoutJob::single_section(env!("CARGO_PKG_VERSION").into(), SMALL.format()));
         let top = tile.center().y - (name.size().y + version.size().y) / 2.0;
         let x = row.left() + SIDEBAR_NAME_X;
