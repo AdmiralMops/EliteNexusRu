@@ -1808,7 +1808,7 @@ fn commodity_tab(ui: &mut Ui, gs: &GameState, db: &GalaxyDb, st: &mut MarketUi, 
     }
     what.push('.');
     if n > 0 {
-        what.push_str(" Click a row for that market's details and price history.");
+        what.push_str(crate::i18n::t(" Click a row for that market's details and price history."));
     }
     // A cap is a fact about this result: it stays when the explanation is closed.
     let fact = match (n >= PAGE_LIMIT, sorted) {
@@ -2551,14 +2551,14 @@ fn access_tag(access: Option<&str>) -> (&'static str, Color32) {
 
 /// "4.6 ly" under 10 ly, "204 ly" and "17,272 ly" from there: how far, as a table's Distance column says it.
 fn ly(d: f64) -> String {
-    if d < 10.0 { format!("{d:.1} ly") } else { format!("{} ly", group(d.round() as i64)) }
+    if d < 10.0 { tr!("{:.1} ly", d) } else { tr!("{} ly", group(d.round() as i64)) }
 }
 
 /// A table's Distance cell: how far in light years, right-aligned, and how far the station is from its arrival star
 /// under it (12 pt `DIM`) when that's known.
 fn distance_cell(ui: &mut Ui, ly_away: Option<f64>, dist_ls: Option<f64>) {
     let Some(d) = ly_away else { return };
-    let ls = dist_ls.map(|ls| format!("{} ls", group(ls.round() as i64)));
+    let ls = dist_ls.map(|ls| tr!("{} ls", group(ls.round() as i64)));
     stacked_right(ui, &ly(d), NUM, ls.as_deref(), "From the arrival star");
 }
 
