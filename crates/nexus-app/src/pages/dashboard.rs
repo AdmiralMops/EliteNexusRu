@@ -314,7 +314,7 @@ fn system(ui: &mut Ui, gs: &GameState, high_value: i64, goto: &mut Option<Goto>)
             }
             if l.info.population > 0 && !l.system.is_empty() {
                 widgets::block_gap(ui);
-                let detail = "Every body here was discovered long ago, so scanning pays very little. Explorers earn in unpopulated space.";
+                let detail = crate::i18n::t("Every body here was discovered long ago, so scanning pays very little. Explorers earn in unpopulated space.");
                 if widgets::callout(ui, Tone::Info, &tr!("{} is populated.", l.system), detail, crate::i18n::t("Find valuable bodies")) {
                     *goto = Some(Goto::FindBodies);
                 }
@@ -431,10 +431,10 @@ fn materials(ui: &mut Ui, gs: &GameState) {
     }
     let shares: Vec<charts::Share> = parts
         .iter()
-        .map(|(n, v)| charts::Share { name: (*n).into(), value: *v as f64, detail: format!("{} · {}", group_digits(*v), charts::share_text(*v as f64, total as f64)) })
+        .map(|(n, v)| charts::Share { name: crate::i18n::t(n).into(), value: *v as f64, detail: format!("{} · {}", group_digits(*v), charts::share_text(*v as f64, total as f64)) })
         .collect();
     charts::share_bar(ui, "dashboard-materials", &shares, false);
-    let names: Vec<String> = parts.iter().map(|(n, v)| format!("{} {}", group_digits(*v), n.to_lowercase())).collect();
+    let names: Vec<String> = parts.iter().map(|(n, v)| format!("{} {}", group_digits(*v), crate::i18n::t(n).to_lowercase())).collect();
     charts::legend(ui, &names.iter().enumerate().map(|(i, n)| (i, n.as_str())).collect::<Vec<_>>(), charts::Mark::Square);
 }
 
