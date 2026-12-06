@@ -38,13 +38,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Elite Nexus"
-      VALUE "FileDescription", "Elite Nexus - Elite Dangerous companion"
+      VALUE "CompanyName", "Nexus RU"
+      VALUE "FileDescription", "Nexus RU - Elite Dangerous companion"
       VALUE "FileVersion", "{version}"
       VALUE "InternalName", "EliteNexus"
       VALUE "LegalCopyright", "CMDR Alka Uruskan"
       VALUE "OriginalFilename", "EliteNexus.exe"
-      VALUE "ProductName", "Elite Nexus"
+      VALUE "ProductName", "Nexus RU"
       VALUE "ProductVersion", "{version}"
     END
   END

@@ -135,7 +135,7 @@ pub struct NexusApp {
     game_process: crate::game_process::GameProcess,
     /// The game's process has been seen on this computer since the journals were read: when it goes, so has the game.
     game_seen_here: bool,
-    /// The journal folder in use is the one Elite Nexus found by itself, this computer's own (not one set in Settings or
+    /// The journal folder in use is the one Nexus RU found by itself, this computer's own (not one set in Settings or
     /// on the command line): on Windows, the game's process missing then means the game isn't running.
     own_journals: bool,
     clipboard: Option<arboard::Clipboard>,
@@ -245,7 +245,7 @@ impl NexusApp {
         let kit = pages::kit::KitUi::new(ov.tab.as_deref());
         let mut alert_history = crate::alert_history::AlertHistory::default();
         if demo {
-            // As if Elite Nexus had been running for an hour.
+            // As if Nexus RU had been running for an hour.
             alert_history = crate::alert_history::AlertHistory::since(nexus_journal::Timestamp(nexus_journal::Timestamp::now().0 - 3600));
             for a in demo_alerts() {
                 alert_history.push(&a);
@@ -432,7 +432,7 @@ impl NexusApp {
     }
 
     /// A crash writes no `Shutdown`, so the journal alone would have the game running forever: whether it still runs
-    /// comes from its process on this computer, or from a journal quiet since Elite Nexus started (`game_process::gone`).
+    /// comes from its process on this computer, or from a journal quiet since Nexus RU started (`game_process::gone`).
     /// The verdict goes into the model, where pages, the overlay and Ask's tools read it. Never in a test run.
     fn watch_game(&mut self) {
         let watch = if self.live_run() {
@@ -869,7 +869,7 @@ impl NexusApp {
         // The alert history, at the far right as macOS keeps its notifications.
         let unseen = self.alert_history.unseen();
         let tip = match unseen {
-            0 => "Alerts: every banner shown since Elite Nexus started, newest first, with its time".to_string(),
+            0 => "Alerts: every banner shown since Nexus RU started, newest first, with its time".to_string(),
             1 => "1 new alert since you last looked. Click for the alert history.".to_string(),
             n => format!("{n} new alerts since you last looked. Click for the alert history."),
         };
@@ -884,7 +884,7 @@ impl NexusApp {
         let tip = match (ov.enabled, wayland) {
             (true, _) => "Overlay on: the island at the top of the game's screen. Click to switch it off.",
             (false, true) => {
-                "Overlay: a small island at the top of the game's screen that says what's going on. Wayland doesn't let apps stay on top: to keep it above the game, start Elite Nexus as WAYLAND_DISPLAY= ./EliteNexus (it then runs through XWayland)."
+                "Overlay: a small island at the top of the game's screen that says what's going on. Wayland doesn't let apps stay on top: to keep it above the game, start Nexus RU as WAYLAND_DISPLAY= ./EliteNexus (it then runs through XWayland)."
             }
             (false, false) => "Overlay: a small island at the top of the game's screen that says what's going on",
         };
@@ -1033,7 +1033,7 @@ impl NexusApp {
                 ui.add_space(NO_BAR_TOP);
                 self.banners(ui);
             }
-            let hint = "Start Elite Dangerous: Elite Nexus picks everything up live. If the game runs on another computer, share its journal folder and pick it here.";
+            let hint = "Start Elite Dangerous: Nexus RU picks everything up live. If the game runs on another computer, share its journal folder and pick it here.";
             self.before_commander(ui, &status, icon::USER, "No commander found", hint);
             return;
         };
@@ -1348,7 +1348,7 @@ impl NexusApp {
             self.mcp.apply(on, || agent_tools(&self.core, self.market.db.clone(), self.rt.handle(), &self.agents_spansh), self.rt.handle());
         }
         if test_voice {
-            self.speaker.say("Elite Nexus voice check. All systems nominal, commander.");
+            self.speaker.say("Nexus RU voice check. All systems nominal, commander.");
         }
         if restart {
             self.core = start_core(ctx, self.overrides.journal_dir.as_ref().or(self.settings.journal_dir.as_ref()), self.market.history_sink(), &self.settings);
@@ -1613,7 +1613,7 @@ fn feed_item(connected: bool, per_min: u64, trend: &VecDeque<f64>, short: u8) ->
         let mut item = if short > 1 { CapItem::new(&[(&rate, CAP_FIGURE)]) } else { CapItem::new(&[("EDDN ", CAP_DIM), (&rate, CAP_FIGURE)]) };
         if short == 0 && trend.len() >= 2 {
             item.trend = trend.iter().copied().collect();
-            tip += " The line shows how that went over the last ten minutes (since Elite Nexus started, if that's less).";
+            tip += " The line shows how that went over the last ten minutes (since Nexus RU started, if that's less).";
         }
         item.dot(pal::GOOD)
     } else {
@@ -1754,14 +1754,14 @@ fn sidebar_app(ui: &mut Ui, wide: bool) {
     let (row, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 2.0 + TILE + 10.0), Sense::hover());
     if !wide {
         // The rail has no room for the name and version: the tile says them.
-        resp.on_hover_text(tr!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+        resp.on_hover_text(tr!("Nexus RU {}", env!("CARGO_PKG_VERSION")));
     }
     let left = if wide { row.left() + 8.0 } else { row.center().x - TILE / 2.0 };
     let tile = Rect::from_min_size(egui::pos2(left, row.top() + 2.0), Vec2::splat(TILE));
     let p = ui.painter();
     paint_app_tile(p, tile, 1.0);
     if wide {
-        let name = p.layout_job(LayoutJob::single_section("Elite Nexus".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
+        let name = p.layout_job(LayoutJob::single_section("Nexus RU".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
         let version = p.layout_job(LayoutJob::single_section(env!("CARGO_PKG_VERSION").into(), SMALL.format()));
         let top = tile.center().y - (name.size().y + version.size().y) / 2.0;
         let x = row.left() + SIDEBAR_NAME_X;
@@ -1953,7 +1953,7 @@ impl eframe::App for NexusApp {
             self.nav.planned = Some(route);
         }
         self.watch_game();
-        // While the game runs, a downloaded update waits for Elite Nexus to close (the banner says so).
+        // While the game runs, a downloaded update waits for Nexus RU to close (the banner says so).
         let playing = self.game_process.running() == Some(true);
         if self.update.tick(ctx, &mut self.settings.updates, playing) {
             self.settings_dirty = Some(Instant::now());

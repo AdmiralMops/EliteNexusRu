@@ -177,7 +177,7 @@ fn run(
 ) {
     let Some(dir) = journal_dir.or_else(nexus_journal::default_journal_dir) else {
         tracing::warn!("no journal folder found");
-        status.write().phase = Phase::Error("Elite Nexus couldn't find Elite Dangerous's journal folder on this computer.".into());
+        status.write().phase = Phase::Error("Nexus RU couldn't find Elite Dangerous's journal folder on this computer.".into());
         repaint();
         return;
     };
@@ -189,9 +189,9 @@ fn run(
         Ok(f) => f,
         Err(e) => {
             status.write().phase = Phase::Error(if e.kind() == std::io::ErrorKind::NotFound {
-                format!("Elite Nexus looked for the journals in {}, but that folder doesn't exist on this computer.", dir.display())
+                format!("Nexus RU looked for the journals in {}, but that folder doesn't exist on this computer.", dir.display())
             } else {
-                format!("Elite Nexus can't read the journal folder {} ({e}).", dir.display())
+                format!("Nexus RU can't read the journal folder {} ({e}).", dir.display())
             });
             repaint();
             return;

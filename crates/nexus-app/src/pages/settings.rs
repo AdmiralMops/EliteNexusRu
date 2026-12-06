@@ -556,7 +556,8 @@ fn about(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
         |_| {},
 
         |g| {
-            g.value(crate::i18n::t("Version"), tr!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+            g.value(crate::i18n::t("Version"), tr!("Nexus RU {}", env!("CARGO_PKG_VERSION")));
+            g.value(crate::i18n::t("Based on"), crate::i18n::t("Elite Nexus by CMDR Alka Uruskan, translated into Russian"));
             changed |= cx.update.about_rows(g, &mut cx.settings.updates, cx.live);
             g.row(crate::i18n::t("Support Elite Nexus"), crate::i18n::t("It's free, with no ads. If it helps you, GitHub Sponsors keeps it going."), |ui| {
                 if widgets::link(ui, &tr!("{} Sponsor {}", icon::HEART, icon::ARROW_SQUARE_OUT)).on_hover_text(SPONSOR_URL).clicked() {
@@ -572,7 +573,7 @@ fn about(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             #[cfg(target_os = "linux")]
             app_menu(g);
             g.content(|ui| {
-                footnote(ui, crate::i18n::t("Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/uruskan/EliteNexus. Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool."));
+                footnote(ui, crate::i18n::t("Elite Nexus is free software under the GNU GPL, version 3 or later, and comes with no warranty. A changed version must say that it is one and may not be presented as Elite Nexus (LICENSE-ADDITIONAL-TERMS.md). Source: github.com/AdmiralMops/EliteNexusRu (a Russian translation of Elite Nexus). Elite Dangerous is a trademark of Frontier Developments plc; Elite Nexus is an unofficial community tool."));
             });
         },
     );
