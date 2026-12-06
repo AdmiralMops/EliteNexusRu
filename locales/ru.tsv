@@ -2978,3 +2978,26 @@ Turn on the live feed or run the Spansh import (Market › Database & feed).	В�
 Turns: pitch {:.1}°/s, yaw {:.1}°/s, roll {:.1}°/s	Повороты: тангаж {:.1}°/с, рыскание {:.1}°/с, крен {:.1}°/с
 VR mode: a panel of fixed size	Режим VR: панель фиксированного размера
 Weapons, and against a target	Оружие и против цели
+What came out, and your note	Что получилось, и ваша заметка
+What commanders report	Что сообщают командиры
+What your fleet carrier holds, as Fleet carrier › Cargo keeps it from your journals	Что находится на вашем авианосце — так, как «Авианосец» › «Груз» хранит это из ваших журналов
+Where you are isn't known yet: the game says when you log in and after every jump.	Где вы — пока неизвестно: игра сообщает при входе и после каждого прыжка.
+Which alerts are spoken, by what they're about.	Какие оповещения озвучиваются — по их темам.
+With a new engineer each grade takes 5 rolls until your rank climbs: the pen changes the counts.	У нового инженера каждый грейд требует 5 прокруток, пока ранг не вырастет: перо меняет счётчики.
+With {:.0} t of cargo and {:.1} t of fuel	С {:.0} т груза и {:.1} т топлива
+You have all of it already:	У вас уже есть всё это:
+You have all {}.	У вас есть все {}.
+You have everything it needs	У вас есть всё необходимое
+You have the materials; it also takes {coins} Merc Coins	Материалы у вас есть; ещё нужно {coins} монет наёмников
+You're aboard {ride}.	Вы на борту {ride}.
+You've worked {} mining location{} here	Вы отработали {} мест добычи{} здесь
+Your journal hasn't listed your engineers yet:	В вашем журнале ещё нет инженеров:
+Your last landing here	Ваша последняя посадка здесь
+Your rank with them, as your journal last reported it, and the rolls commanders report at that rank: until it climbs, grades take more	Ваш ранг у них по последнему отчёту журнала и число прокруток, которое сообщают командиры на этом ранге: пока ранг не вырастет, грейды требуют больше
+Your rank with {} is {r} of 5:	Ваш ранг у {} — {r} из 5:
+a cargo rack fits	подходит грузовой отсек
+a core module changed	изменён основной модуль
+a frame shift drive	прыжковый двигатель
+a new mission to clear	новая миссия, которую нужно закрыть
+a problem to show	проблема, которую нужно показать
+a seller for the rest	продавец для остального
