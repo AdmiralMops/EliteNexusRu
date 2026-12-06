@@ -1468,7 +1468,7 @@ fn engineers_table(ui: &mut Ui, gs: &GameState, list: &[&'static Engineer], st: 
                     });
                     row.col(|ui| match next {
                         _ if p == Some("Barred") => two_lines(ui, role::BODY.with_color(pal::BAD_TEXT).text("Your journal says they've barred you."), "Barred"),
-                        Some(s) => two_lines(ui, role::BODY.text(e.step(s)), s.label()),
+                        Some(s) => two_lines(ui, role::BODY.text(crate::i18n::td(&e.step(s))), crate::i18n::td(s.label())),
                         None => two_lines(ui, role::BODY.text(works_on(e).join(" · ")), crate::i18n::t("Works on")),
                     });
                     if row.response().clicked() || name_clicked {
@@ -1785,12 +1785,13 @@ fn recipe_table(ui: &mut Ui, id: &str, rows: &[Recipe<'_>], have: &dyn Fn(&str) 
                     row.col(|ui| {
                         centred(ui, recipe_cell_height(r), |ui| {
                             ui.spacing_mut().item_spacing.y = 2.0;
-                            let name = ui.add(Label::new(NAME.text(&r.name)).truncate());
+                            let shown_name = crate::i18n::td(&r.name);
+        let name = ui.add(Label::new(NAME.text(shown_name)).truncate());
                             if !r.tip.is_empty() {
-                                name.on_hover_text(&r.tip);
+                                name.on_hover_text(crate::i18n::td(&r.tip));
                             }
                             if !r.detail.is_empty() {
-                                ui.add(Label::new(role::SECONDARY.text(&r.detail)).truncate()).on_hover_text(&r.detail);
+                                ui.add(Label::new(role::SECONDARY.text(crate::i18n::td(&r.detail))).truncate()).on_hover_text(crate::i18n::td(&r.detail));
                             }
                             match short {
                                 0 => widgets::status_dot(ui, pal::GOOD, crate::i18n::t("Ready")),
