@@ -2910,3 +2910,27 @@ Next best:\n{}	Следующее лучшее:\n{}
 No engineer who does G{} works for you yet.	Пока ни один инженер с G{} на вас не работает.
 No engineering for this module.	Для этого модуля инженерии нет.
 No goods recorded. Move goods to the carrier while docked on it, or sell to its market, and they show here.	Товары не записаны. Перевозите товары на авианосец, пока пристыкованы к нему, или продавайте на его рынке — и они появятся здесь.
+No one station near it sells the rest, so the rows under it are the nearest seller of each other piece.	Ни одна станция рядом не продаёт остальное, поэтому строки под ней — ближайшие продавцы каждого из остальных компонентов.
+No other modules yet: tap a part of the ship and pick one.	Других модулей пока нет: нажмите на часть корабля и выберите её.
+No record ({no_record})	Нет записи ({no_record})
+No shield generator fitted, or it's switched off.	Генератор щита не установлен или выключен.
+No station Spansh knows near {from} sells:	Ни одна известная Spansh станция рядом с {from} не продаёт:
+Not confirmed yet: waiting for your commander's name	Ещё не подтверждено: ждём ник командира
+Not updated for {days} days.	Не обновлялось {days} дн.
+Nothing that fits here matches. The list holds only what the game lets you fit in this slot.	Ничего подходящего здесь нет. Список содержит только то, что игра позволяет поставить в этот слот.
+Of the plant, deployed	От энергоустановки, при выпущенном
+On it now, as the game reported it: G{grade} {}{effect}	Сейчас на нём, как сообщила игра: G{grade} {}{effect}
+On your carrier	На вашем авианосце
+One list of them all, biggest and best first, with each one's figures and price	Один список всего, самое крупное и лучшее сначала, с показателями и ценой каждого
+Only what you moved or traded is in your journal; other members' transfers aren't.	В журнале только то, что вы сами перевозили или продавали; перевозки других участников не учитываются.
+Open carrier management to check the list against the hold's total.	Откройте управление авианосцем, чтобы сверить список с итогом трюма.
+Optional internals	Дополнительные внутренние слоты
+Or plan changes to one of your ships	Или спланируйте изменения одного из своих кораблей
+Other providers and model	Другие поставщики и модель
+Pick a commodity from the list.	Выберите товар из списка.
+Pick a ship as a shipyard sells it, a saved build or one of yours: how long your weapons take to break its shields and destroy its hull.	Выберите корабль, как его продаёт верфь, сохранённую сборку или один из ваших: сколько времени ваше оружие потратит, чтобы пробить его щиты и уничтожить корпус.
+Pick the folder in the window that opened…	Выберите папку в открывшемся окне…
+Plan a {} from the modules a shipyard sells it with	Спланируйте {} из модулей, с которыми его продаёт верфь
+Plan changes to this ship's modules and see what they come to (jump range, speed, shields, armour, power, cost), then find where to buy what's new	Спланируйте изменения модулей этого корабля и посмотрите, что получится (дальность прыжка, скорость, щиты, броня, мощность, стоимость), затем найдите, где купить новое
+Planets and species on record	Планеты и виды в записях
+Plans this blueprint, grade, roll and experimental effect for the other modules of this kind too. Values typed in for this one aren't copied.	Планирует этот чертёж, грейд, прокрутку и экспериментальный эффект и для других модулей этого вида. Значения, введённые для этого, не копируются.
