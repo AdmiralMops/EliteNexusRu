@@ -2856,3 +2856,21 @@ Choice rows: one of a list, its gain at the right, a tick when picked	Строк
 Choice tiles: a few side by side, each with what it gains or costs and its price	Плитки выбора: несколько рядом, у каждой выгода или цена и стоимость
 Choices that say what they do	Варианты, которые объясняют, что делают
 Click to show it here again.	Нажмите, чтобы снова показать это здесь.
+Click to show it in full again.	Нажмите, чтобы снова показать полностью.
+Correct this figure	Исправить это значение
+DPS over time, reloads included; draw on the weapons capacitor in MJ a second and heat a second, while firing; the range it reaches and how far its damage stays full; clip and reserve, how long they last firing, and the reload.	Урон в секунду во времени, с перезарядками; расход оружейного конденсатора в МДж/с и тепла в секунду при стрельбе; дальность, на которой урон остаётся полным; магазин и запас, сколько они продержатся при стрельбе, и время перезарядки.
+Data scanned before a sale that Universal Cartographics didn't buy. The game keeps refusing it, so it's left out of unsold totals.	Данные, отсканированные до продажи, которые Universal Cartographics не выкупили. Игра продолжает их отклонять, поэтому они не попадают в непроданные.
+Deployed {:.0} %{words} · retracted {:.0} %	Выпущено {:.0} %{words} · убрано {:.0} %
+Deployed, the ship draws more than the plant makes:	При выпущенном оборудовании корабль потребляет больше, чем даёт энергоустановка:
+Depots you only docked at ({})	Склады, где вы только причаливали ({})
+Draw on the weapons capacitor, MJ a second, and heat a second, while firing	Расход оружейного конденсатора, МДж/с, и тепла в секунду при стрельбе
+EDDN isn't connected; they update when it reconnects.	EDDN не подключён; они обновятся, когда он переподключится.
+EDGalaxyData answers	Ответы EDGalaxyData
+EDSM takes nothing without your API key.	EDSM ничего не принимает без вашего ключа API.
+Earlier{when}, since recovered:	Ранее{when}, с тех пор восстановлено:
+Empties the list. Alerts still to come are kept.	Очищает список. Оповещения, которые ещё придут, сохраняются.
+Empty the slot	Освободить слот
+Engineering isn't sold: its materials are under Every material.	Инженерия не продаётся: её материалы — в разделе «Каждый материал».
+Engineering to plan	Инженерия для плана
+Every figure's change, and each dot on the map, is against {}. Pick another: the hull as a shipyard sells it, a saved build or another of your ships.	Каждое изменение показателя и каждая точка на карте — относительно {}. Выберите другое: корпус, как его продаёт верфь, сохранённую сборку или другой ваш корабль.
+Every kind of module that fits this slot, and a search of all {}	Все виды модулей, подходящих в этот слот, и поиск по всем {}
