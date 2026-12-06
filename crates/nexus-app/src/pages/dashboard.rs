@@ -88,7 +88,7 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             let s = &gs.session;
             let delta = c.credits - s.start_credits;
             let amount = signed_credits(delta);
-            let change = (!s.start.is_zero() && delta != 0).then(|| widgets::Change { amount: &amount, good: delta > 0, period: "this session" });
+            let change = (!s.start.is_zero() && delta != 0).then(|| widgets::Change { amount: &amount, good: delta > 0, period: crate::i18n::t("this session") });
             widgets::hero(ui, &widgets::short_credits(c.credits), &widgets::credits(c.credits), change);
             widgets::divider(ui);
             ranks(ui, c);
@@ -107,7 +107,7 @@ fn commander(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
             }
             widgets::block_gap(ui);
             let n = c.unlocked_engineers().count();
-            let unlocked = if n == 1 { "1 engineer unlocked".to_string() } else { format!("{n} engineers unlocked") };
+            let unlocked = tr!("{} engineers unlocked", n as i64);
             if widgets::card_footer(ui, &format!("{} {unlocked}", icon::WRENCH), "Engineering") {
                 *goto = Some(Goto::Engineers);
             }
@@ -195,7 +195,7 @@ fn ship(ui: &mut Ui, gs: &GameState, goto: &mut Option<Goto>) {
                 }
             });
             widgets::block_gap(ui);
-            let seen = if s.loadout_ts.is_zero() { "No loadout seen yet".to_string() } else { format!("Loadout seen {}", s.loadout_ts.to_local_string("%-d %b %Y")) };
+            let seen = if s.loadout_ts.is_zero() { "No loadout seen yet".to_string() } else { tr!("Loadout seen {}", s.loadout_ts.to_local_string("%-d %b %Y")) };
             if widgets::card_footer(ui, &seen, "Fleet") {
                 *goto = Some(Goto::Fleet);
             }
@@ -364,7 +364,7 @@ fn scanned(ui: &mut Ui, sys: &SystemScan, high_value: i64) {
         return;
     }
     widgets::block_gap(ui);
-    ui.label(role::LABEL.text("Worth the most, mapped"));
+    ui.label(role::LABEL.text(crate::i18n::t("Worth the most, mapped")));
     for (b, tags) in worth {
         widgets::kv_line(ui, b.short_name(&sys.name), VALUE.text(widgets::short_credits(b.value.mapped)));
         if !tags.is_empty() {
@@ -387,7 +387,7 @@ fn holdings(ui: &mut Ui, gs: &GameState, hidden_depots: &[u64], now: Timestamp, 
                 ui,
                 [
                     ("Ships owned", RichText::new(format!("{ships} · {}", widgets::short_credits(gs.fleet.total_value())))),
-                    ("Ship locker", quiet(if locker == 1 { "1 item".to_string() } else { format!("{} items", group_digits(locker)) }, locker == 0)),
+                    ("Ship locker", quiet(if locker == 1 { "1 item".to_string() } else { tr!("{} items", locker as i64) }, locker == 0)),
                     ("Active missions", quiet(missions.to_string(), missions == 0)),
                 ],
             );

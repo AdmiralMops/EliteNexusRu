@@ -188,7 +188,7 @@ pub fn thanks(readme: &str) -> Thanks {
             if in_thanks {
                 break;
             }
-            in_thanks = line.starts_with("## Thanks");
+            in_thanks = line.starts_with("## Thanks") || line.starts_with("## Благодарности");
             continue;
         }
         if !in_thanks {
@@ -198,7 +198,7 @@ pub fn thanks(readme: &str) -> Thanks {
         if let Some(group) = trimmed.strip_prefix("**").and_then(|s| s.strip_suffix("**"))
             && !group.contains(['*', '['])
         {
-            sponsors = group.starts_with("Sponsor");
+            sponsors = group.starts_with("Sponsor") || group.starts_with("Спонсор");
             continue;
         }
         let logins = github_logins(line);

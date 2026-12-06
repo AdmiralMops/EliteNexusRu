@@ -577,7 +577,7 @@ impl NexusApp {
                 if wide {
                     // Painted, not a `horizontal` row (rows are at least a button tall).
                     let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), fit.label_top + role::LABEL.line + 6.0), Sense::hover());
-                    ui.painter().text(r.left_top() + Vec2::new(10.0, fit.label_top), Align2::LEFT_TOP, *group, role::LABEL.font(), role::LABEL.color);
+                    ui.painter().text(r.left_top() + Vec2::new(10.0, fit.label_top), Align2::LEFT_TOP, crate::i18n::t(group), role::LABEL.font(), role::LABEL.color);
                 } else if i > 0 {
                     let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), fit.group_gap), Sense::hover());
                     ui.painter().hline(r.x_range().shrink(12.0), r.center().y, Stroke::new(1.0, pal::SEPARATOR));
