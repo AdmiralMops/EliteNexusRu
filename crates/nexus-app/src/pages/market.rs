@@ -2013,7 +2013,7 @@ fn load_page(db: &GalaxyDb, rare: bool, q: &CommodityQuery) -> nexus_galaxy::Res
 /// what the whole database knows of it as the strip's note. One slim row, so the table keeps the height.
 fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origin: bool) {
     let s = &page.summary;
-    let range = if have_origin { format!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
+    let range = if have_origin { tr!(" within {} ly", group(p.max_dist.round() as i64)) } else { String::new() };
     let avg_tip = if s.symbol.is_empty() {
         "Rare goods taken as one: the mean of their galactic averages, each good counted once. Each rare good's own price differs widely: each row compares with its own good's average."
     } else {
