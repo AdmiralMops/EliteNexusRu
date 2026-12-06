@@ -2839,3 +2839,20 @@ Cr	кр.
 ls	св. с
 Based on	Основано на
 Elite Nexus by CMDR Alka Uruskan, translated into Russian	Elite Nexus (автор CMDR Alka Uruskan), русский перевод
+A SLEF export from EDSY or Coriolis, a link from either that opens a build, or a build copied on the Ships tab	Экспорт SLEF из EDSY или Coriolis, ссылка из любого из них, открывающая сборку, или сборка, скопированная на вкладке «Корабли»
+A name for this build	Название этой сборки
+Alerts less important than this aren't spoken, whatever Speak these says.	Оповещения менее важные, чем это, не озвучиваются, что бы ни было включено в «Озвучивать».
+All {} modules that fit this slot, with a search	Все {} модулей, подходящих в этот слот, с поиском
+Also selling:\n{}	Также продаётся:\n{}
+Another ship: pick another hull, ship or saved build	Другой корабль: выберите корпус, корабль или сохранённую сборку
+Armour against each damage type	Броня против каждого типа урона
+At {sys} systems pips: they harden the shields by {:.0} % on top of their resistances and refill the systems capacitor the shields regenerate from. Coming back from broken takes 16 seconds before it starts.	При {sys} пипах на системы: они усиливают щиты на {:.0} % сверх их сопротивлений и пополняют запас систем, из которого щиты восстанавливаются. Возврат из сломанного состояния занимает 16 секунд, прежде чем начнётся.
+At {} engine pips, with what's carried	При {} пипах на двигатели, с учётом груза
+Back to the map of the ship (Esc)	Назад к карте корабля (Esc)
+Bodies with mining locations	Тела с местами добычи
+Can jump again in	Следующий прыжок через
+Carrier management reported a decommission, but the journal didn't record when it completes.	Управление авианосцем сообщило о выводе из эксплуатации, но журнал не записал, когда он завершится.
+Choice rows: one of a list, its gain at the right, a tick when picked	Строки выбора: один из списка, выгода справа, галочка при выборе
+Choice tiles: a few side by side, each with what it gains or costs and its price	Плитки выбора: несколько рядом, у каждой выгода или цена и стоимость
+Choices that say what they do	Варианты, которые объясняют, что делают
+Click to show it here again.	Нажмите, чтобы снова показать это здесь.
