@@ -356,8 +356,8 @@ fn ships_tab(ui: &mut Ui, gs: &GameState, st: &mut FleetUi) -> Option<u64> {
 /// at most `height` tall (None: [`SHIP_ROWS_NARROW`] ships high), its rows scrolling inside it with the scroll bar
 /// showing, as `widgets::capped_list` shows it.
 fn ship_list(ui: &mut Ui, gs: &GameState, ships: &[&Ship], selected: Option<u64>, pick: &mut Option<u64>, height: Option<f32>) {
-    let count = if ships.len() == 1 { "1 ship".to_string() } else { format!("{} ships", ships.len()) };
-    let note = format!("{count} · {} with their modules", short_credits(gs.fleet.total_value()));
+    let count = tr!("{} ships", ships.len() as i64);
+    let note = tr!("{} · {} with their modules", count, short_credits(gs.fleet.total_value()));
     let top = ui.cursor().top();
     widgets::panel(ui, "Your ships", &note, |_| {}, |ui| {
         let gap = ui.spacing().item_spacing.y;
@@ -607,8 +607,8 @@ fn ship_detail(ui: &mut Ui, gs: &GameState, s: &Ship) -> bool {
     modules.sort_by(|a, b| slot_group(&a.slot).0.cmp(&slot_group(&b.slot).0).then(a.slot.cmp(&b.slot)));
     let engineered = modules.iter().filter(|m| m.engineering.is_some()).count();
     let note = match engineered {
-        0 => format!("{} modules, none engineered", modules.len()),
-        n => format!("{} modules, {n} engineered: point at a blueprint for what it changes", modules.len()),
+        0 => tr!("{} modules, none engineered", modules.len() as i64),
+        n => tr!("{} modules, {} engineered: point at a blueprint for what it changes", modules.len() as i64, n as i64),
     };
     widgets::panel(ui, "Modules", &note, |_| {}, |ui| module_table(ui, &modules));
     plan
@@ -617,14 +617,14 @@ fn ship_detail(ui: &mut Ui, gs: &GameState, s: &Ship) -> bool {
 /// The ship's modules (docs/DESIGN.md › Table): each name over its slot, its engineering as chips that wrap (the
 /// blueprint by the game's name with its grade, then the experimental effect), and its value.
 fn module_table(ui: &mut Ui, modules: &[&ShipModule]) {
-    let names: Vec<String> = modules.iter().map(|m| nexus_data::outfitting::display_name(&m.item)).collect();
-    let slots: Vec<String> = modules.iter().map(|m| nexus_data::outfitting::slot_display(&m.slot)).collect();
+    let names: Vec<String> = modules.iter().map(|m| crate::i18n::module_name(&nexus_data::outfitting::display_name(&m.item))).collect();
+    let slots: Vec<String> = modules.iter().map(|m| crate::i18n::module_name(&nexus_data::outfitting::slot_display(&m.slot))).collect();
     // The game's names for blueprints ("G5 Increased FSD Range", not `FSD_LongRange`), as the Engineering page has them.
     let tags: Vec<Vec<(String, egui::Color32)>> = modules
         .iter()
         .map(|m| match &m.engineering {
             Some(e) => {
-                let mut t = vec![(format!("G{} {}", e.level, nexus_data::engineering::blueprint_name(&m.item, &e.blueprint)), pal::TEXT)];
+                let mut t = vec![(format!("G{} {}", e.level, crate::i18n::item(&nexus_data::engineering::blueprint_name(&m.item, &e.blueprint))), pal::TEXT)];
                 t.extend(e.experimental.clone().map(|x| (x, pal::DIM)));
                 t
             }
