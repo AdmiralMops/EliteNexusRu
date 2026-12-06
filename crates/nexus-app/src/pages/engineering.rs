@@ -1345,7 +1345,7 @@ fn works_on(e: &Engineer) -> Vec<String> {
     if e.kind == EngineerKind::OnFoot {
         return e.mods.iter().map(|s| eng::odyssey_mod(s).map_or_else(|| s.clone(), |m| m.name.clone())).collect();
     }
-    e.modules.iter().map(|m| format!("{} G{}", nexus_data::names::split_camel(&m.module), m.max_grade)).collect()
+    e.modules.iter().map(|m| format!("{} G{}", crate::i18n::module_name(&nexus_data::names::split_camel(&m.module)), m.max_grade)).collect()
 }
 
 fn engineer_icon(e: &Engineer) -> &'static str {
