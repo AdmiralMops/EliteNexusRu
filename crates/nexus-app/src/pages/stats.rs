@@ -1743,7 +1743,7 @@ fn all_tab(ui: &mut Ui, gs: &GameState) {
     // When they were written, and which are all at zero, are facts that stay when the explanation is closed.
     let mut fact = if when.is_empty() { String::new() } else { tr!("As the game wrote them at your last login ({}).", when) };
     if !quiet.is_empty() {
-        let lead = if needle.is_empty() { "All at zero" } else { "Matching, but all at zero" };
+        let lead = if needle.is_empty() { crate::i18n::t("All at zero") } else { crate::i18n::t("Matching, but all at zero") };
         fact.push_str(&tr!("{}{}: {}. Show zeros lists them.", if fact.is_empty() { "" } else { " " }, lead, quiet.join(", ")));
     }
     let shown: usize = groups.iter().map(|(_, f, zero)| if zeros { f.len() } else { f.len() - zero }).sum();
