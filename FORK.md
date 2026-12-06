@@ -34,3 +34,21 @@
 Исходный код этой версии: <https://github.com/AdmiralMops/EliteNexusRu>.
 
 Elite Dangerous — торговая марка Frontier Developments plc. Проект неофициальный.
+
+## Подпись обновлений
+
+Fork использует собственный ключ minisign: публичная часть — `crates/nexus-update/src/minisign.pub`
+(отпечаток `FA0ACA4A8069B8C9`), секретная — **вне репозитория**, в `%USERPROFILE%\.nexus-update-keys\elite-nexus-update.key`.
+Секретный ключ нельзя публиковать и нельзя терять: новая пара ключей означает, что уже выпущенные
+версии откажутся принимать новые релизы.
+
+Выпуск релиза:
+
+```powershell
+# 1. собрать архив и положить в outcopy dist\EliteNexus-v0.9.0-beta.1-windows-x64.zip out# 2. манифест и подпись
+cargo run -p nexus-update --example update_sign -- manifest out v0.9.0-beta.1 2026-12-06
+$env:UPDATE_SIGNING_KEY = Get-Content "$env:USERPROFILE\.nexus-update-keys\elite-nexus-update.key" -Raw
+cargo run -p nexus-update --example update_sign -- sign out/update.json
+cargo run -p nexus-update --example update_sign -- verify out/update.json
+# 3. к релизу прикладываются: архив, update.json, update.json.minisig
+```
