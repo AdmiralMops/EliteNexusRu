@@ -15,7 +15,7 @@ $version = (Select-String -Path (Join-Path $root 'Cargo.toml') -Pattern '^versio
 $built = Join-Path $root 'target\release\EliteNexus.exe'
 $dist = Join-Path $root 'dist\EliteNexus'
 New-Item -ItemType Directory -Force -Path $dist | Out-Null
-foreach ($f in 'LICENSE', 'LICENSE-ADDITIONAL-TERMS.md', 'NAME-POLICY.md', 'README.md', 'NOTICE.md', 'docs\USER_GUIDE.md') { Copy-Item (Join-Path $root $f) $dist -Force }
+foreach ($f in 'LICENSE', 'LICENSE-ADDITIONAL-TERMS.md', 'NAME-POLICY.md', 'README.md', 'README.ru.md', 'NOTICE.md', 'docs\USER_GUIDE.md') { Copy-Item (Join-Path $root $f) $dist -Force }
 # The bundled Inter font's licence (SIL OFL) travels with the program.
 Copy-Item (Join-Path $root 'data\fonts\inter\LICENSE.txt') (Join-Path $dist 'Inter-LICENSE.txt') -Force
 
