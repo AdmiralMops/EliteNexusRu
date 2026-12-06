@@ -72,6 +72,13 @@ Each crate ships examples that work on your own journals and database:
 | `powershell -File tools\dev\perf-app.ps1 -Exe <exe> -DataDir <folder> -JournalDir <folder> -Page Market` | Run the app off-screen on one page with a data folder of your own and sample its memory and CPU. |
 | `cargo run -p nexus-update --example update_sign -- manifest <dir> <tag> <date>` | Write a release's `update.json` for the archives in `<dir>`; `sign <file>` signs it with the key in `UPDATE_SIGNING_KEY`, `verify <file>` checks it against the key the app has built in (the release workflow runs all three), `keygen <dir>` makes a new key (only to replace a lost or leaked one: every version already out refuses releases signed with another). |
 
+**Disk space.** Cargo never clears its incremental-compilation cache, and this repository's app crate writes
+0.7–2.7 GB of it per build variant, so `target\debug\incremental` can reach tens of gigabytes within days and fill
+the drive. `tools\dev\clean-target.ps1` drops the oldest sessions until the cache is under 25 GB (and anything older
+than a week), keeping the freshest ones for incremental reuse; `-DryRun` lists what would go, `-MaxGb` changes the
+limit, `-Target` another target folder. `tools\dev\cargo.ps1` runs it once per six hours before a build; a plain
+`cargo` run leaves the cache alone, so run the script by hand after a long editing day.
+
 **Testing updates.** `ELITE_NEXUS_UPDATE_URL` points a build at a folder (or an address) holding `update.json`,
 `update.json.minisig`, the archives it names and optionally a `CHANGELOG.md`, instead of GitHub; the signature is still
 checked against the built-in key, so sign the test manifest with `update_sign`. With the variable set even a debug build

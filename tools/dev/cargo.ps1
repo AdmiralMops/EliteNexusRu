@@ -13,6 +13,13 @@ $root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Set-Location $root
 if ($TargetDir -ne "") { $env:CARGO_TARGET_DIR = $TargetDir }
 $env:CARGO_TERM_COLOR = "never"
+# Keep the incremental cache from filling the disk: cargo never clears it, and this fork's app crate
+# writes gigabytes per build variant. One scan per 6 hours; see clean-target.ps1.
+$prune = Join-Path $PSScriptRoot 'clean-target.ps1'
+if (Test-Path -LiteralPath $prune) {
+    $pruneTarget = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "target" }
+    & $prune -Target $pruneTarget -Quiet
+}
 $logs = Join-Path $root 'target\cc'
 New-Item -ItemType Directory -Force -Path $logs | Out-Null
 $out = Join-Path $logs "$Log.log"
