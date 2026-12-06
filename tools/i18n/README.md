@@ -9,6 +9,7 @@ python tools/i18n/validate.py           # the catalog's own rows
 python tools/i18n/validate.py --coverage # ... and how many interface strings are still English
 python tools/i18n/worklist.py pages/fleet.rs # one file's remaining strings
 python tools/i18n/harvest_items.py     # item names from the game's journals -> locales/items-ru.tsv
+python tools/i18n/feedback_inbox.py    # читает feedback/inbox/ и дописывает пункты в очередь
 ```
 
 `extract.py` reads the sources as text (comments, character literals, raw strings and `#[cfg(test)]` blocks are
