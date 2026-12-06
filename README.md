@@ -1,4 +1,4 @@
-<p align="center"><img src="site/icon.png" width="96" alt="Nexus RU"></p>
+<p align="center"><img src="site/assets/favicon.svg" width="88" alt="Nexus RU"></p>
 
 # Nexus RU
 
