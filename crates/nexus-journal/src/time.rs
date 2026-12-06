@@ -7,6 +7,15 @@
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use std::fmt;
 
+/// The app's localiser for formatted dates: it rewrites the month and day names a format like `%d %b`
+/// leaves in English. Set once at startup; without it dates come out as chrono formats them.
+static DATE_LOCALISER: std::sync::OnceLock<fn(String) -> String> = std::sync::OnceLock::new();
+
+/// Registers the localiser [`Timestamp::to_local_string`] hands every formatted date to.
+pub fn set_date_localiser(localise: fn(String) -> String) {
+    let _ = DATE_LOCALISER.set(localise);
+}
+
 /// Seconds since the Unix epoch (UTC). Journal timestamps have one-second resolution.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Default)]
 pub struct Timestamp(pub i64);
@@ -56,7 +65,13 @@ impl Timestamp {
 
     /// Local-time display string.
     pub fn to_local_string(self, fmt_str: &str) -> String {
-        self.to_chrono().with_timezone(&chrono::Local).format(fmt_str).to_string()
+        let text = self.to_chrono().with_timezone(&chrono::Local).format(fmt_str).to_string();
+        // The app may want the game's language: it registers a localiser (month and day names) once, and
+        // every formatted date goes through it here. The library alone never localises.
+        match DATE_LOCALISER.get() {
+            Some(localise) => localise(text),
+            None => text,
+        }
     }
 
     /// A calendar day in local time from `YYYY-MM-DD` (a date as the commander reads it): its start and the next

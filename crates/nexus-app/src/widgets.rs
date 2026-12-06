@@ -4,6 +4,7 @@
 
 use crate::theme::{corner, display, pal, role, size, space, Role, Weight};
 use egui::{Align, Align2, Color32, CornerRadius, FontId, Frame, Layout, Margin, Pos2, Rect, Response, RichText, Sense, Shadow, Stroke, Ui, Vec2, WidgetInfo, WidgetType};
+use nexus_i18n_macros::tr;
 
 /// A figure in a row of figures ([`stat`]): the canvas's in-card figures, a size between `HEADING` and `PAGE_TITLE`.
 const STAT_VALUE: Role = Role { size: 22.0, line: 28.0, tracking: -0.02, ..role::HEADING };
@@ -38,6 +39,7 @@ pub fn card<R>(ui: &mut Ui, title: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
 pub fn card_with<R>(ui: &mut Ui, title: &str, title_right: impl FnOnce(&mut Ui), add: impl FnOnce(&mut Ui) -> R) -> R {
     card_impl(ui, |ui| {
         if !title.is_empty() {
+            let title = crate::i18n::td(title);
             ui.horizontal(|ui| {
                 ui.label(role::CARD_TITLE.text(title));
                 ui.with_layout(Layout::right_to_left(Align::Center), title_right);
@@ -51,6 +53,8 @@ pub fn card_with<R>(ui: &mut Ui, title: &str, title_right: impl FnOnce(&mut Ui),
 /// A card that holds a chart or a table: its title in `role::PANEL_TITLE` with a line under it saying what it shows,
 /// and `right` (a segmented control, a button) at the right of the title.
 pub fn panel<R>(ui: &mut Ui, title: &str, note: &str, right: impl FnOnce(&mut Ui), add: impl FnOnce(&mut Ui) -> R) -> R {
+    let title = crate::i18n::td(title);
+    let note = crate::i18n::td(note);
     card_impl(ui, |ui| {
         ui.horizontal(|ui| {
             // The control first, from the right, so a long note wraps beside it instead of running under it.
@@ -424,6 +428,9 @@ impl Group<'_> {
 
     /// A row: title (+ optional secondary detail underneath) on the left, `trailing` on the right.
     pub fn row<R>(&mut self, title: &str, detail: &str, trailing: impl FnOnce(&mut Ui) -> R) -> R {
+        // A row's wording can be a literal, a value built at run time or a page's `const`: ask the catalog.
+        let title = crate::i18n::td(title);
+        let detail = crate::i18n::td(detail);
         self.separator();
         let ui = &mut *self.ui;
         ui.add_space(9.0);
@@ -489,6 +496,8 @@ impl Group<'_> {
     /// the title and its `detail` over the control, which gets the row's whole width. Nothing is cut short, as it would
     /// be at the right of a [`Group::row`].
     pub fn stacked<R>(&mut self, title: &str, detail: &str, control: impl FnOnce(&mut Ui) -> R) -> R {
+        let title = crate::i18n::td(title);
+        let detail = crate::i18n::td(detail);
         self.separator();
         let ui = &mut *self.ui;
         ui.add_space(9.0);
@@ -549,6 +558,7 @@ impl ColorIfDefault for RichText {
 
 /// Small secondary heading above a group or a block of cards.
 pub fn section(ui: &mut Ui, title: &str) {
+    let title = crate::i18n::td(title);
     ui.add_space(10.0);
     let (r, _) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 18.0), Sense::hover());
     crate::layout_dump::mark(ui, "section", r);
@@ -559,6 +569,7 @@ pub fn section(ui: &mut Ui, title: &str) {
 /// A source note: where the data comes from and what it can't show, or what a setting does, after an info icon in
 /// `DIM`.
 pub fn footnote(ui: &mut Ui, text: &str) {
+    let text = crate::i18n::td(text);
     ui.add_space(2.0);
     ui.horizontal_top(|ui| {
         ui.spacing_mut().item_spacing.x = space::S8;
@@ -573,6 +584,8 @@ pub fn footnote(ui: &mut Ui, text: &str) {
 /// to this explanation, keeps that across starts). Nothing that changes what to do right now goes here: that is a
 /// [`callout`] or a [`banner`].
 pub fn explain(ui: &mut Ui, key: &str, title: &str, text: &str) {
+    let title = crate::i18n::td(title);
+    let text = crate::i18n::td(text);
     explain_with(ui, key, title, |ui| {
         for para in text.split("\n\n").filter(|p| !p.trim().is_empty()) {
             ui.add(egui::Label::new(role::SECONDARY.paragraph(para.trim())).wrap());
@@ -582,6 +595,7 @@ pub fn explain(ui: &mut Ui, key: &str, title: &str, text: &str) {
 
 /// [`explain`] with content of its own when open (several notes, a list).
 pub fn explain_with(ui: &mut Ui, key: &str, title: &str, add: impl FnOnce(&mut Ui)) {
+    let title = crate::i18n::td(title);
     use egui_phosphor::regular as icon;
     let id = egui::Id::new(("explain", key));
     let mut open = ui.data_mut(|d| *d.get_persisted_mut_or(id, false));
@@ -628,6 +642,7 @@ pub fn explain_with(ui: &mut Ui, key: &str, title: &str, add: impl FnOnce(&mut U
 /// caption in `DIM`. A colour should mean something (a gain, a loss); otherwise pass `pal::TEXT`. Never breaks inside:
 /// measured first, so in a wrapping row the whole figure moves to the next line.
 pub fn stat(ui: &mut Ui, caption: &str, value: impl Into<String>, color: Color32) -> Response {
+    let caption = crate::i18n::td(caption);
     let (v, c) = stat_galleys(ui, caption, &value.into(), color);
     let (rect, resp) = ui.allocate_exact_size(stat_size(&v, &c), Sense::hover());
     if ui.is_rect_visible(rect) {
@@ -918,7 +933,7 @@ const TILE_UNIT: Role = Role { weight: Weight::Medium, color: pal::DIM, ..role::
 impl<'a> StatTile<'a> {
     /// `value` as [`stat`] takes it (`27.63 B Cr`): a unit after the figure is set smaller, in `DIM`.
     pub fn new(label: &'a str, value: &'a str) -> Self {
-        StatTile { label, value, sub: None, trend: &[], detail: None, trend_at_bottom: false }
+        StatTile { label: crate::i18n::td(label), value, sub: None, trend: &[], detail: None, trend_at_bottom: false }
     }
 
     /// A second line in `DIM` under the first, for a tile that has a note as well as its change ("18 sessions over 19
@@ -935,7 +950,7 @@ impl<'a> StatTile<'a> {
 
     /// A line under the figure in `DIM`: what it counts, or how it's made up.
     pub fn note(self, note: &'a str) -> Self {
-        StatTile { sub: Some((note, None)), ..self }
+        StatTile { sub: Some((crate::i18n::td(note), None)), ..self }
     }
 
     /// The change over a named period, with its sign (`+2.1 B Cr in the last 30 days`): SemiBold in `GOOD` when
@@ -1043,6 +1058,7 @@ pub fn kv_list<'a>(ui: &mut Ui, rows: impl IntoIterator<Item = (&'a str, RichTex
         // Rows as tall as their text, not a control's height.
         ui.spacing_mut().interact_size.y = 0.0;
         for (i, (key, value)) in rows.into_iter().enumerate() {
+            let key = crate::i18n::td(key);
             if i > 0 {
                 let r = ui.available_rect_before_wrap();
                 ui.painter().hline(r.x_range(), r.top(), Stroke::new(1.0, pal::CARD_HI));
@@ -1085,11 +1101,11 @@ pub fn freshness_about(ui: &mut Ui, age_secs: i64, what: &str) -> Response {
 /// check before you fly."
 pub fn freshness_says(age_secs: i64) -> String {
     let colour = if age_secs < 3600 {
-        "Green: under 1 h old"
+        crate::i18n::t("Green: under 1 h old")
     } else if age_secs <= 43_200 {
-        "Grey: 1 to 12 h old"
+        crate::i18n::t("Grey: 1 to 12 h old")
     } else {
-        "Yellow: older than 12 h, check before you fly"
+        crate::i18n::t("Yellow: older than 12 h, check before you fly")
     };
     let age = age_text(age_secs);
     let mut age = age.chars();
@@ -1145,20 +1161,24 @@ pub fn facts_line(ui: &mut Ui, system: Option<&str>, facts: &[String], age_secs:
 /// "just now", "41 min ago", "18 h ago", "3 d ago": an age in its largest whole unit, hours up to two days.
 pub fn age_text(secs: i64) -> String {
     match secs.max(0) {
-        0..60 => "just now".into(),
-        s @ 60..3600 => format!("{} min ago", s / 60),
-        s @ 3600..172_800 => format!("{} h ago", s / 3600),
-        s => format!("{} d ago", s / 86_400),
+        0..60 => crate::i18n::t("just now").to_string(),
+        s @ 60..3600 => tr!("{} min ago", s / 60),
+        s @ 3600..172_800 => tr!("{} h ago", s / 3600),
+        s => tr!("{} d ago", s / 86_400),
     }
 }
 
 /// The empty state: an icon in a circle, what's missing, and one line saying how to fill it.
 pub fn empty(ui: &mut Ui, icon: &str, title: &str, hint: &str) {
+    let title = crate::i18n::td(title);
+    let hint = crate::i18n::td(hint);
     empty_with(ui, icon, title, hint, None);
 }
 
 /// [`empty`] with an action under it; true when it's clicked.
 pub fn empty_with(ui: &mut Ui, icon: &str, title: &str, hint: &str, action: Option<&str>) -> bool {
+    let title = crate::i18n::td(title);
+    let hint = crate::i18n::td(hint);
     let mut clicked = false;
     // In a card it sits 32 below what's above it and leaves 24 under it; on the page itself it is a block like any other,
     // [`page_gap`] from its neighbours, which the page writes.
@@ -1224,11 +1244,15 @@ const CLOSE_EASE: f32 = 0.15;
 /// "accounts.promise"; not its words, which may carry figures); a closed banner stays closed across starts until
 /// Settings › Display › Show closed texts again. `gap`: the space under it, which goes with it.
 pub fn info_banner(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     closable_banner(ui, key, title, detail, gap, None);
 }
 
 /// [`info_banner`] held open or closed (the UI kit), whatever the commander closed.
 pub fn info_banner_as(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32, closed: bool) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     closable_banner(ui, key, title, detail, gap, Some(closed));
 }
 
@@ -1253,11 +1277,15 @@ fn closable_banner(ui: &mut Ui, key: &str, title: &str, detail: &str, gap: f32, 
 /// as [`info_banner`].
 #[allow(dead_code)] // No work on main needs it yet; the price index's banner will (the kit shows it).
 pub fn progress_banner(ui: &mut Ui, key: &str, title: &str, detail: &str) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     progress_impl(ui, key, title, detail, None, Sign::Working);
 }
 
 /// [`progress_banner`] held open or closed (the UI kit).
 pub fn progress_banner_as(ui: &mut Ui, key: &str, title: &str, detail: &str, closed: bool) {
+    let title = crate::i18n::td(title);
+    let detail = crate::i18n::td(detail);
     progress_impl(ui, key, title, detail, Some(closed), Sign::Working);
 }
 
@@ -1557,6 +1585,7 @@ pub fn system_name(ui: &mut Ui, name: &str, look: Role) -> Response {
 
 /// "Copy" with its icon: copies `text`, says "Copied" with a check for a moment and raises a toast.
 pub fn copy_button(ui: &mut Ui, text: &str) -> Response {
+    let text = crate::i18n::td(text);
     copy_impl(ui, text, false, None)
 }
 
@@ -1582,7 +1611,7 @@ fn copy_sized(ui: &mut Ui, text: &str, icon_only: bool, still: Option<bool>, sid
     let id = ui.next_auto_id().with("copied");
     let now = ui.input(|i| i.time);
     let copied = still.unwrap_or_else(|| ui.data(|d| d.get_temp::<f64>(id)).is_some_and(|at| now - at < COPIED_FOR));
-    let galley = (!icon_only).then(|| ui.painter().layout_no_wrap(if copied { "Copied" } else { "Copy" }.into(), role::LABEL.semibold().font(), Color32::PLACEHOLDER));
+    let galley = (!icon_only).then(|| ui.painter().layout_no_wrap(if copied { crate::i18n::t("Copied") } else { crate::i18n::t("Copy") }.into(), role::LABEL.semibold().font(), Color32::PLACEHOLDER));
     let size = galley.as_ref().map_or(Vec2::splat(side), |g| Vec2::new(7.0 + 14.0 + 5.0 + g.size().x + 7.0, 26.0));
     let (rect, resp) = ui.allocate_exact_size(size, Sense::click());
     let hovered = resp.hovered() && still.is_none();
@@ -1627,7 +1656,7 @@ fn copy_sized(ui: &mut Ui, text: &str, icon_only: bool, still: Option<bool>, sid
 
 /// A table column heading: 12 pt SemiBold in `DIM`.
 pub fn th(ui: &mut Ui, text: &str) {
-    ui.label(TH.text(text));
+    ui.label(TH.text(crate::i18n::td(text)));
 }
 
 const TH: Role = role::LABEL.semibold();
@@ -1943,6 +1972,7 @@ impl TableSort {
 /// times, so the biggest or newest comes first), the second reverses, the third goes back to the
 /// table's own order. The sorted column shows an arrow. `table` names the table, for remembering.
 pub fn th_sort(ui: &mut Ui, text: &str, column: u8, sort: &mut TableSort, table: &str, desc_first: bool) {
+    let text = crate::i18n::td(text);
     let on = sort.column == Some(column);
     let arrow = match (on, sort.descending) {
         (true, true) => format!(" {}", egui_phosphor::regular::CARET_DOWN),
@@ -2027,6 +2057,7 @@ pub fn step_dots(ui: &mut Ui, steps: usize, done: usize, now: Color32) -> Respon
 /// A small tinted pill (status, count, tag). Never wraps: in a wrapping row the whole pill moves to
 /// the next line.
 pub fn badge(ui: &mut Ui, text: &str, color: Color32) -> Response {
+    let text = crate::i18n::td(text);
     // A state or a tag in 12 pt SemiBold on a small rounded tile, tinted only when the colour means something.
     let (fill, ink) = badge_colours(color);
     badge_impl(ui, text, BADGE_FONT.font(), fill, ink, None)
@@ -2090,7 +2121,9 @@ const TAG_GAP: f32 = 6.0;
 /// (docs/DESIGN.md: tags on a body, say). Each is a badge's text and colour, as [`badge`] takes them. In a table, size
 /// the row with [`badge_wrap_height`].
 pub fn badge_wrap<'a>(ui: &mut Ui, tags: impl IntoIterator<Item = (&'a str, Color32)>) {
-    let tags: Vec<(&str, Color32)> = tags.into_iter().collect();
+    // A list of service names, each a label the catalog may know.
+
+    let tags: Vec<(&str, Color32)> = tags.into_iter().map(|(label, colour)| (crate::i18n::td(label), colour)).collect();
     let sizes: Vec<Vec2> = tags.iter().map(|(t, _)| badge_size(ui, t)).collect();
     let widths: Vec<f32> = sizes.iter().map(|s| s.x).collect();
     let width = ui.available_width();
@@ -2169,6 +2202,10 @@ pub fn segmented<T: PartialEq + Copy>(ui: &mut Ui, value: &mut T, options: &[(T,
 /// [`segmented`]'s control. Returns the segment clicked this frame. Too narrow for one control, the options wrap as
 /// pills instead of overflowing.
 fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    let translated: Vec<(T, &str)> = options.iter().map(|(v, l)| (*v, crate::i18n::td(l))).collect();
+    let options: &[(T, &str)] = &translated;
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     const INSET: f32 = 3.0;
     const H: f32 = 26.0;
     let sel_font = role::SECONDARY.semibold().font();
@@ -2182,7 +2219,7 @@ fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
         ui.horizontal_wrapped(|ui| {
             ui.spacing_mut().item_spacing = Vec2::new(6.0, 6.0);
             for (v, label) in options {
-                if pill(ui, *v == value, label).clicked() {
+                if pill(ui, *v == value, crate::i18n::td(label)).clicked() {
                     clicked = Some(*v);
                 }
             }
@@ -2236,6 +2273,10 @@ fn segments<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
 /// On their own in a compact window ([`compact`]) they are [`tabs_compact`] instead: one row, 32 high, with the tabs
 /// that don't fit in a More menu.
 pub fn tabs<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    // The labels come from the catalog: a page's tabs are a `const` table, so the translation happens here,
+    // where they are drawn (and measured, so the widths match what is painted).
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     const H: f32 = 40.0;
     let alone = !ui.layout().is_horizontal();
     if alone && compact(ui.ctx()) {
@@ -2277,6 +2318,8 @@ pub fn tabs<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -
 /// The selected tab always shows: if it would be in the menu, it takes the last place in the row. Choosing a tab in the
 /// menu returns it as a click would. The Kit calls this directly to show the compact state in any window.
 pub fn tabs_compact<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[(T, &str)]) -> Option<T> {
+    let drawn: Vec<(T, &str)> = options.iter().map(|(v, label)| (*v, crate::i18n::td(label))).collect();
+    let options = &drawn[..];
     let id = ui.id().with(("tabs", ui.next_auto_id()));
     let avail = ui.available_width();
     let (rect, _) = ui.allocate_exact_size(Vec2::new(avail, 32.0), Sense::hover());
@@ -2504,7 +2547,9 @@ pub const BAR_TAB_ROW_GAP: f32 = 4.0;
 const BAR_TAB_GAP: f32 = 0.0;
 
 fn bar_options<'a>(labels: &[&'a str]) -> Vec<(usize, &'a str)> {
-    labels.iter().copied().enumerate().collect()
+    // A page's tabs are a `const` table, so the catalog is asked here: the widths the bar reserves and the
+    // labels it paints both come through this one place.
+    labels.iter().enumerate().map(|(i, label)| (i, crate::i18n::td(label))).collect()
 }
 
 /// The bar's tabs at their natural width: each label with [`TAB_PAD`] each side.
@@ -2719,6 +2764,7 @@ pub enum Look {
 
 /// A button for `kind`, drawn as `look` says, or as the pointer and keyboard leave it.
 pub fn action(ui: &mut Ui, text: &str, kind: Action, look: Option<Look>) -> Response {
+    let text = crate::i18n::td(text);
     let strong = matches!(kind, Action::Primary | Action::Destructive);
     let font = if strong { BUTTON_LABEL.semibold().font() } else { BUTTON_LABEL.font() };
     let galley = ui.painter().layout_no_wrap(text.to_owned(), font, Color32::PLACEHOLDER);
@@ -2848,7 +2894,7 @@ pub fn icon_button(ui: &mut Ui, icon: &str, tip: &str) -> Response {
 pub fn pill(ui: &mut Ui, selected: bool, text: &str) -> Response {
     let (fill, col, stroke) = if selected { (pal::ACCENT_BG, pal::ACCENT, pal::ACCENT.gamma_multiply(0.5)) } else { (pal::CARD_HI, pal::TEXT, pal::CARD_HI) };
     let font = if selected { role::SECONDARY.semibold().font() } else { UNIT.font() };
-    ui.add(egui::Button::new(RichText::new(text).font(font).color(col)).fill(fill).stroke(Stroke::new(1.0, stroke)).corner_radius(corner::CONTROL).min_size(Vec2::new(0.0, CONTROL_H)))
+    ui.add(egui::Button::new(RichText::new(crate::i18n::td(text)).font(font).color(col)).fill(fill).stroke(Stroke::new(1.0, stroke)).corner_radius(corner::CONTROL).min_size(Vec2::new(0.0, CONTROL_H)))
 }
 
 /// A suggestion chip.
@@ -2872,6 +2918,7 @@ pub fn count_chip(ui: &mut Ui, caption: &str, count: &str) -> Response {
 /// A filter chip that switches something on and off: "✓ Fleet carriers" in the accent's tint when on, "+ Fleet
 /// carriers" on grey when off. The response reports `changed()` when flipped.
 pub fn chip_toggle(ui: &mut Ui, on: &mut bool, label: &str) -> Response {
+    let label = crate::i18n::td(label);
     let (glyph, fill, col, stroke) = if *on {
         (egui_phosphor::regular::CHECK, pal::ACCENT_BG, pal::ACCENT, pal::ACCENT.gamma_multiply(0.5))
     } else {
@@ -3015,8 +3062,8 @@ pub fn choices<T: PartialEq + Copy>(ui: &mut Ui, value: T, options: &[Choice<'_,
     let text: Vec<_> = options
         .iter()
         .map(|o| {
-            let title = ui.painter().layout(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT, w - 2.0 * PAD - ICON);
-            let detail = ui.painter().layout(o.detail.to_owned(), CAPTION.font(), pal::DIM, w - 2.0 * PAD);
+            let title = ui.painter().layout(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT, w - 2.0 * PAD - ICON);
+            let detail = ui.painter().layout(crate::i18n::td(o.detail).to_owned(), CAPTION.font(), pal::DIM, w - 2.0 * PAD);
             (title, detail)
         })
         .collect();
@@ -3075,6 +3122,12 @@ pub struct ColourChoice<'a> {
 /// one picked is ringed in the accent colour, as [`choices`] rings its card. Returns each chip's response, in the
 /// options' order, for its click and its context menu.
 pub fn colour_choices(ui: &mut Ui, options: &[ColourChoice<'_>], min_width: f32) -> Vec<Response> {
+    // A theme's name is a label like any other: the presets ship with English names.
+    let options: Vec<ColourChoice<'_>> = options
+        .iter()
+        .map(|o| ColourChoice { title: crate::i18n::td(o.title), ..*o })
+        .collect();
+    let options = &options[..];
     const H: f32 = CONTROL_H + 4.0;
     const PAD: f32 = space::S12;
     const DOT: f32 = 6.0;
@@ -3085,7 +3138,7 @@ pub fn colour_choices(ui: &mut Ui, options: &[ColourChoice<'_>], min_width: f32)
     // Measured in the picked chip's SemiBold, so a chip keeps its width as the pick moves.
     let widths: Vec<f32> = options
         .iter()
-        .map(|o| (left + ui.painter().layout_no_wrap(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT).size().x + PAD).max(min_width).min(avail))
+        .map(|o| (left + ui.painter().layout_no_wrap(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT).size().x + PAD).max(min_width).min(avail))
         .collect();
     let lines = wrap_lines(&widths, avail, gap);
     let mut out = Vec::with_capacity(options.len());
@@ -3144,7 +3197,7 @@ fn search_capsule(ui: &mut Ui, text: &mut String, hint: &str, width: f32, id: Op
             ui.horizontal(|ui| {
                 ui.spacing_mut().item_spacing.x = 6.0;
                 ui.label(RichText::new(egui_phosphor::regular::MAGNIFYING_GLASS).size(14.0).color(pal::DIM));
-                let mut edit = egui::TextEdit::singleline(text).frame(Frame::new().inner_margin(Margin::symmetric(0, 4))).hint_text(hint).vertical_align(Align::Center);
+                let mut edit = egui::TextEdit::singleline(text).frame(Frame::new().inner_margin(Margin::symmetric(0, 4))).hint_text(crate::i18n::td(hint)).vertical_align(Align::Center);
                 if let Some(id) = id {
                     edit = edit.id(id);
                 }
@@ -3465,7 +3518,7 @@ pub fn text_edit_field(ui: &mut Ui, edit: egui::TextEdit<'_>, hint: &str, width:
         edit.frame(Frame::NONE)
             .font(role::BODY.font())
             .text_color(pal::TEXT)
-            .hint_text(role::BODY.with_color(pal::DIM).text(hint))
+            .hint_text(role::BODY.with_color(pal::DIM).text(crate::i18n::td(hint)))
             .desired_width(inner.width())
             .vertical_align(Align::Center),
     );
@@ -3496,6 +3549,7 @@ pub fn limit_field(ui: &mut Ui, value: &mut f64, widest: f64, steps: Steps, deci
 
 /// `any_at_zero`: a [`limit_field`], sized for that range instead of `range`.
 fn number_field_impl(ui: &mut Ui, value: &mut f64, range: std::ops::RangeInclusive<f64>, steps: Steps, decimals: usize, suffix: &str, any_at_zero: Option<std::ops::RangeInclusive<f64>>) -> Response {
+    let suffix = crate::i18n::td(suffix);
     const PAD: f32 = NUMBER_FIELD_PAD;
     const BUTTON: f32 = NUMBER_FIELD_BUTTON;
     let (lo, hi) = (*range.start(), *range.end());
@@ -3609,6 +3663,7 @@ fn field_step(ui: &mut Ui, rect: Rect, id: egui::Id, glyph: &str, enabled: bool)
 /// 14 pt and a chevron at the right; its list opens under it. `add` fills the list (`ui.selectable_value`). `width` is
 /// the whole box's. Returns what `add` returned while the list is open.
 pub fn select<R>(ui: &mut Ui, id_salt: impl egui::AsIdSalt, selected: &str, width: f32, add: impl FnOnce(&mut Ui) -> R) -> Option<R> {
+    let selected = crate::i18n::td(selected);
     ui.scope(|ui| {
         let s = ui.style_mut();
         s.spacing.interact_size.y = FIELD_H;
@@ -3640,6 +3695,7 @@ pub fn select<R>(ui: &mut Ui, id_salt: impl egui::AsIdSalt, selected: &str, widt
 /// A button as tall as the fields beside it ([`FIELD_H`]), for the action at the end of a form's row ("Plot route"):
 /// [`action`]'s look and states at 36 pt.
 pub fn action_tall(ui: &mut Ui, text: &str, kind: Action) -> Response {
+    let text = crate::i18n::td(text);
     let strong = matches!(kind, Action::Primary | Action::Destructive);
     let font = if strong { BUTTON_LABEL.semibold().font() } else { BUTTON_LABEL.font() };
     let galley = ui.painter().layout_no_wrap(text.to_owned(), font, Color32::PLACEHOLDER);
@@ -3868,7 +3924,8 @@ pub struct Figure<'a> {
 
 impl<'a> Figure<'a> {
     pub fn new(value: &'a str, label: &'a str) -> Self {
-        Figure { value, label, color: pal::TEXT, tip: "", key: None }
+        // The label is often put together by the page (`Cheapest{range}`), so the catalog is asked here.
+        Figure { value, label: crate::i18n::td(label), color: pal::TEXT, tip: "", key: None }
     }
 
     /// A colour key before the label in [`key_figures`]: the figure names a chart's series (In, Out), so the figures
@@ -3908,7 +3965,7 @@ pub fn figure_row(ui: &mut Ui, figures: &[Figure<'_>]) {
     let laid: Vec<_> = figures
         .iter()
         .map(|f| {
-            let (v, c) = stat_galleys(ui, f.label, f.value, f.color);
+            let (v, c) = stat_galleys(ui, crate::i18n::td(f.label), f.value, f.color);
             let size = stat_size(&v, &c);
             (v, c, size, f)
         })
@@ -3950,7 +4007,7 @@ pub fn key_figures(ui: &mut Ui, figures: &[Figure<'_>]) {
     let laid: Vec<_> = figures
         .iter()
         .map(|f| {
-            let (v, c) = stat_galleys(ui, f.label, f.value, f.color);
+            let (v, c) = stat_galleys(ui, crate::i18n::td(f.label), f.value, f.color);
             let key = if f.key.is_some() { KEY + KEY_GAP } else { 0.0 };
             let size = Vec2::new(v.size().x.max(key + c.size().x), c.size().y + 2.0 + v.size().y);
             (v, c, size, f)
@@ -4073,7 +4130,7 @@ fn stat_strip(ui: &mut Ui, s: &StatStrip<'_>) {
     let shown = card_frame().inner_margin(pad).show(ui, |ui| {
         ui.set_width(ui.available_width());
         let width = ui.available_width();
-        let title = ui.painter().layout_no_wrap(s.title.to_owned(), role::HEADING.font(), pal::TEXT);
+        let title = ui.painter().layout_no_wrap(crate::i18n::td(s.title).to_owned(), role::HEADING.font(), pal::TEXT);
         let chip_sizes: Vec<Vec2> = s.chips.iter().map(|(t, _)| badge_size(ui, t)).collect();
         let lead_w = title.size().x + chip_sizes.iter().map(|c| space::S8 + c.x).sum::<f32>();
         let lead_h = chip_sizes.iter().map(|c| c.y).fold(title.size().y, f32::max);
@@ -4117,7 +4174,7 @@ fn stat_strip(ui: &mut Ui, s: &StatStrip<'_>) {
         // The title and its chips, centred on the first row.
         let mut lead_ui = ui.new_child(egui::UiBuilder::new().max_rect(Rect::from_min_size(row1.min, Vec2::new(lead_w + 1.0, row1_h))).layout(Layout::left_to_right(Align::Center)));
         lead_ui.spacing_mut().item_spacing.x = space::S8;
-        lead_ui.add(egui::Label::new(role::HEADING.text(s.title)).selectable(false));
+        lead_ui.add(egui::Label::new(role::HEADING.text(crate::i18n::td(s.title))).selectable(false));
         for (text, tip) in &s.chips {
             let r = badge(&mut lead_ui, text, pal::TEXT);
             if !tip.is_empty() {
@@ -4390,6 +4447,8 @@ const FACT_VALUE: Role = Role { weight: Weight::Medium, color: pal::TEXT, ..role
 /// value (13 pt Medium, `TEXT` unless the value is given a colour that means something), 14 apart down and 16 across. A
 /// long value wraps in its column, and the fact beside it keeps its place.
 pub fn facts<'a>(ui: &mut Ui, items: impl IntoIterator<Item = (&'a str, RichText)>) {
+    let items: Vec<(&str, RichText)> = items.into_iter().map(|(label, value)| (crate::i18n::td(label), value)).collect();
+
     let items: Vec<(&str, RichText)> = items.into_iter().collect();
     let avail = ui.available_width();
     let width = ((avail - space::S16) / 2.0).max(0.0);
@@ -4439,6 +4498,7 @@ pub fn divider(ui: &mut Ui) {
 /// value at the right as given. A [`meter`]'s head, a total under a chart; for a list of them with hairlines between,
 /// [`kv_list`].
 pub fn kv_line(ui: &mut Ui, key: &str, value: impl Into<RichText>) {
+    let key = crate::i18n::td(key);
     let value = value.into();
     ui.scope(|ui| {
         ui.spacing_mut().interact_size.y = 0.0;
@@ -4462,6 +4522,7 @@ const METER_VALUE: Role = FACT_VALUE.tabular();
 /// why ("Low · 3.1 / 16 t"); a `BAD` alarm writes the amount in `BAD_TEXT`. The canvas stacks meters 14 apart: set
 /// `item_spacing.y` to 14 around a stack.
 pub fn meter(ui: &mut Ui, label: &str, value: &str, frac: f32, alarm: Option<Color32>) {
+    let label = crate::i18n::td(label);
     let (fill, ink) = match alarm {
         Some(c) if c == pal::BAD => (pal::BAD, pal::BAD_TEXT),
         Some(c) => (c, c),
@@ -4479,6 +4540,9 @@ pub fn meter(ui: &mut Ui, label: &str, value: &str, frac: f32, alarm: Option<Col
 /// isn't empty. True when the link is clicked. For what a card's figures mean here; news about the whole page is a
 /// [`banner`].
 pub fn callout(ui: &mut Ui, tone: Tone, lead: &str, detail: &str, link_text: &str) -> bool {
+    let lead = crate::i18n::td(lead);
+    let detail = crate::i18n::td(detail);
+    let link_text = crate::i18n::td(link_text);
     use egui_phosphor::regular as icon;
     let (glyph, ink) = match tone {
         Tone::Info => (icon::INFO, pal::BLUE),
@@ -4737,6 +4801,8 @@ impl Filters<'_> {
     /// One control under its label (`role::LABEL`); `tip`, over the label, says what it does and its limits (empty for
     /// none). A control that won't fit on the row moves to the next one whole.
     pub fn field<R>(&mut self, label: &str, tip: &str, control: impl FnOnce(&mut Ui) -> R) -> R {
+        let label = crate::i18n::td(label);
+        let tip = crate::i18n::td(tip);
         self.place(label, |ui| {
             let r = ui.add(egui::Label::new(role::LABEL.text(label)).selectable(false));
             if !tip.is_empty() {
@@ -4791,6 +4857,7 @@ impl Filters<'_> {
 /// A control under its label (`role::LABEL`, 8 above it), for a form outside a [`filter_card`] (which lines its
 /// controls up this way itself, and wraps them).
 pub fn labelled<R>(ui: &mut Ui, label: &str, add: impl FnOnce(&mut Ui) -> R) -> R {
+    let label = crate::i18n::td(label);
     ui.vertical(|ui| {
         ui.spacing_mut().item_spacing.y = space::S8;
         ui.add(egui::Label::new(role::LABEL.text(label)).selectable(false));
@@ -5065,6 +5132,14 @@ fn note_icon_at(ui: &Ui, p: &egui::Painter, rect: Rect, id: egui::Id, note: &str
 
 /// "1 result", "12 results", "1,204 results", with the time it took when there's one: "12 results in 160.3 ms".
 pub fn results_count(n: usize, took: Option<std::time::Duration>) -> String {
+    // Russian needs its own plural forms; English keeps "1 result" and the grouped digits it always had.
+    if crate::i18n::is_russian() {
+        let count = tr!("{} results", n as i64);
+        return match took {
+            Some(t) => tr!("{} in {:.1} ms", count, t.as_secs_f64() * 1000.0),
+            None => count,
+        };
+    }
     let count = if n == 1 { "1 result".to_string() } else { format!("{} results", nexus_data::names::group_digits(n as i64)) };
     match took {
         Some(t) => format!("{count} in {:.1} ms", t.as_secs_f64() * 1000.0),
@@ -5208,6 +5283,7 @@ pub fn ratio_bar(ui: &mut Ui, frac: f32, color: Color32) -> Response {
 /// A state in a table cell or a row: a 7-pt dot in the state's colour and the word that says it, 13 pt `DIM` ("Open",
 /// "Next"). The word carries the meaning, the dot helps the eye; [`freshness`] is this for an age.
 pub fn status_dot(ui: &mut Ui, dot: Color32, word: &str) -> Response {
+    let word = crate::i18n::td(word);
     ui.horizontal(|ui| {
         ui.spacing_mut().item_spacing.x = space::S8;
         let (r, _) = ui.allocate_exact_size(Vec2::new(7.0, role::SECONDARY.line), Sense::hover());
@@ -5225,6 +5301,9 @@ pub fn credits(v: i64) -> String {
 }
 
 pub fn short_credits(v: i64) -> String {
+    if crate::i18n::is_russian() {
+        return crate::i18n::short_credits(v);
+    }
     format!("{} Cr", nexus_data::names::compact_credits(v))
 }
 
@@ -5242,20 +5321,20 @@ pub fn signed_credits(v: i64) -> String {
 /// "3 m ago", "2 h ago" for a unix timestamp.
 pub fn ago(ts: nexus_journal::Timestamp) -> String {
     if ts.is_zero() {
-        return "never".into();
+        return crate::i18n::t("never").into();
     }
     let s = (nexus_journal::Timestamp::now().0 - ts.0).max(0);
     match s {
-        0..=59 => format!("{s}s ago"),
-        60..=3599 => format!("{}m ago", s / 60),
-        3600..=86_399 => format!("{}h {}m ago", s / 3600, (s % 3600) / 60),
-        _ => format!("{}d ago", s / 86_400),
+        0..=59 => tr!("{}s ago", s),
+        60..=3599 => tr!("{}m ago", s / 60),
+        3600..=86_399 => tr!("{}h {}m ago", s / 3600, (s % 3600) / 60),
+        _ => tr!("{}d ago", s / 86_400),
     }
 }
 
 pub fn duration(secs: i64) -> String {
     let s = secs.max(0);
-    if s >= 3600 { format!("{}h {:02}m", s / 3600, (s % 3600) / 60) } else { format!("{}m {:02}s", s / 60, s % 60) }
+    if s >= 3600 { tr!("{}h {:02}m", s / 3600, (s % 3600) / 60) } else { tr!("{}m {:02}s", s / 60, s % 60) }
 }
 
 // ---------------------------------------------------------------------------------------------

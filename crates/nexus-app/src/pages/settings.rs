@@ -84,6 +84,7 @@ pub const UI_SCALES: [(f32, &str); 6] = [(0.9, "90 %"), (1.0, "100 %"), (1.1, "1
 enum Section {
     Journal,
     Voice,
+    Language,
     Display,
     Overlay,
     Exploration,
@@ -98,8 +99,8 @@ enum Section {
 fn columns(n: usize) -> Vec<Vec<Section>> {
     use Section::*;
     match n {
-        2 => vec![vec![Journal, Voice, Display, Exploration, About], vec![Game, Overlay, Screenshots, Agents]],
-        _ => vec![vec![Journal, Voice, Display, Exploration, Overlay, Game, Screenshots, Agents, About]],
+        2 => vec![vec![Journal, Voice, Language, Display, Exploration, About], vec![Game, Overlay, Screenshots, Agents]],
+        _ => vec![vec![Journal, Voice, Language, Display, Exploration, Overlay, Game, Screenshots, Agents, About]],
     }
 }
 
@@ -128,6 +129,7 @@ pub fn show(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
             match s {
                 Section::Journal => journal(&mut col, cx),
                 Section::Voice => voice(&mut col, cx),
+                Section::Language => language(&mut col, cx),
                 Section::Display => {
                     let card = col.scope(|ui| display(ui, cx)).response.rect;
                     if std::mem::take(&mut cx.ui.reveal_display) {
@@ -162,6 +164,31 @@ pub(crate) fn say(ui: &mut Ui, tone: Tone, text: &str) {
 }
 
 /// Settings › Voice and alerts.
+/// The interface language: the catalogue's rows are drawn in it, and every string without a row stays English.
+fn language(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
+    let s = &mut *cx.settings;
+    let mut changed = false;
+    widgets::settings_card(ui, crate::i18n::t("Language"), |_| {}, |g| {
+        g.stacked(
+            crate::i18n::t("Interface language"),
+            crate::i18n::t("The Russian interface is a work in progress: strings without a translation stay English."),
+            |ui| {
+                let mut choice = s.ui_language();
+                let options = [
+                    (crate::i18n::Language::English, crate::i18n::Language::English.native_name()),
+                    (crate::i18n::Language::Russian, crate::i18n::Language::Russian.native_name()),
+                ];
+                if widgets::segmented(ui, &mut choice, &options) {
+                    s.language = Some(choice);
+                    crate::i18n::set(choice);
+                    changed = true;
+                }
+            },
+        );
+    });
+    cx.changed |= changed;
+}
+
 fn voice(ui: &mut Ui, cx: &mut SettingsCtx<'_>) {
     let s = &mut *cx.settings;
     let mut changed = false;
