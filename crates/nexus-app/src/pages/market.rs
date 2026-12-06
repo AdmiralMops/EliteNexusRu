@@ -2023,7 +2023,7 @@ fn commodity_card(ui: &mut Ui, page: &CommodityPage, p: &MarketPrefs, have_origi
     let best = page.sell.iter().map(|h| h.price).max();
     let money = |v: Option<i64>| v.map_or_else(|| "—".to_string(), cr);
     let (average, cheap, sale) = (money(s.average), money(cheapest), money(best));
-    let (cheap_label, sale_label) = (format!("Cheapest{range}"), format!("Best sale{range}"));
+    let (cheap_label, sale_label) = (format!("{}{range}", crate::i18n::t("Cheapest")), format!("{}{range}", crate::i18n::t("Best sale")));
     let markets = format!("{} · {}", group(i64::from(s.sellers)), group(i64::from(s.buyers)));
     let markets_tip = format!(
         "Across the whole database, prices up to {:.0} h old: {} markets sell it ({} of them fleet carriers), {} buy it ({} carriers).",
@@ -2149,10 +2149,11 @@ fn empty_side(ui: &mut Ui, page: &CommodityPage, side: Side, p: &MarketPrefs, ha
             }
             if let Some(h) = hint {
                 let r = Relax::for_hit(h, p, have_origin);
-                let qty = if h.quantity > 0 { format!(", {} {}", group(h.quantity), if side == Side::Sell { "wanted" } else { "in stock" }) } else { String::new() };
-                let dist = h.distance_ly.map(|d| format!(", {d:.0} ly away")).unwrap_or_default();
-                let kind = if h.is_carrier { " (fleet carrier)" } else { "" };
-                let nearest = format!("The nearest market that {verb} it: {}{kind} in {}{dist}, {}{qty}, {} ago.", h.station, h.system, cr(h.price), age(h.updated_unix).0);
+                let qty = if h.quantity > 0 { format!(", {} {}", group(h.quantity), if side == Side::Sell { crate::i18n::t("wanted") } else { crate::i18n::t("in stock") }) } else { String::new() };
+                let dist = h.distance_ly.map(|d| if crate::i18n::is_russian() { format!(", {} св. лет", d.round() as i64) } else { format!(", {d:.0} ly away") }).unwrap_or_default();
+                let kind = if h.is_carrier { crate::i18n::t(" (fleet carrier)") } else { "" };
+                let verb = crate::i18n::t(verb);
+                let nearest = tr!("The nearest market that {} it: {}{} in {}{}, {}{}, {} ago.", verb, h.station, kind, h.system, dist, cr(h.price), qty, age(h.updated_unix).0);
                 ui.add(egui::Label::new(role::BODY.paragraph(nearest)).wrap().halign(egui::Align::Center));
                 let why = r.reasons(p);
                 if !why.is_empty() {
