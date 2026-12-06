@@ -3071,3 +3071,30 @@ As the game wrote them at your last login ({}).	По последнему вхо
 {}{}: {}. Show zeros lists them.	{}{}: {}. «Показывать нули» перечислит их.
 All at zero	Все на нуле
 Matching, but all at zero	Подходят, но все на нуле
+Cost	Стоимость
+Hold	Трюм
+M Cr	М кр.
+Mount	Установить
+Changed	Изменено
+Change it	Изменить
+Change {}	Изменить {}
+Merc Coins	Монеты наёмника
+In the hold	В трюме
+More detail	Подробнее
+Speak these	Озвучивать это
+Genome Mapper	Генетический картограф
+Next best: {}	Следующий лучший: {}
+{} / {} t	{} / {} т
+{} Weapons	{} оружия
+{} · {} pad	{} · {} площадка
+short of {}:	не хватает {}:
+Also selling: {}	Также продаёт: {}
++{:.0} % armour · {:.0} t · {}	+{:.0} % броня · {:.0} т · {}
+Inara answered "no access allowed":	Inara ответила «доступ запрещён»:
+No market{range} {side} it with these filters now.	Сейчас нет рынка{range}, который {side} его с этими фильтрами.
+Every commodity to 0 now, after you've emptied the hold	Все товары теперь по 0 — после того как вы опустошили трюм
+Every commodity goes to 0 now; the journal's changes from here on count again.	Все товары обнуляются; изменения журнала с этого момента снова учитываются.
+Click to copy the system's name.	Нажмите, чтобы скопировать имя системы.
+{}. From your FSS or DSS scan of the body. "At least" when the game didn't name a location you worked here: it may be one of those it named.	{}. По вашему сканированию FSS или DSS тела. «Не менее» — если игра не назвала место, где вы работали: возможно, оно из названных.
+it isn't accepting requests from "Elite Nexus" right now, so sync is paused. Inara approved the app in October 2026, so this is unexpected: check Inara for news, or ask its author.	Сейчас он не принимает запросы от «Elite Nexus», поэтому синхронизация на паузе. Inara одобрила приложение в октябре 2026, так что это неожиданно: проверьте новости Inara или спросите автора.
+Spansh measures how far a body is from the straight line between your system and the destination; a plotted route stays close to it. It reads at most 2,000 bodies nearest the line (four pages), which keeps the load on Spansh's server light.	Spansh измеряет, насколько тело удалено от прямой между вашей системой и пунктом назначения; проложенный маршрут держится близко к ней. Он читает не более 2 000 тел у этой прямой (четыре страницы) — так нагрузка на сервер Spansh остаётся небольшой.
