@@ -594,8 +594,8 @@ fn planner_cards(ui: &mut Ui, value: Planner, options: &[Choice<'_, Planner>]) -
     let laid: Vec<_> = options
         .iter()
         .map(|o| {
-            let title = ui.painter().layout_no_wrap(o.title.to_owned(), role::BODY.semibold().font(), pal::TEXT);
-            let detail = ui.painter().layout(o.detail.to_owned(), role::SECONDARY.font(), pal::DIM, w - 2.0 * PAD.x);
+            let title = ui.painter().layout_no_wrap(crate::i18n::td(o.title).to_owned(), role::BODY.semibold().font(), pal::TEXT);
+            let detail = ui.painter().layout(crate::i18n::td(o.detail).to_owned(), role::SECONDARY.font(), pal::DIM, w - 2.0 * PAD.x);
             (title, detail)
         })
         .collect();
@@ -611,7 +611,7 @@ fn planner_cards(ui: &mut Ui, value: Planner, options: &[Choice<'_, Planner>]) -
             let rect = Rect::from_min_size(Pos2::new(band.left() + j as f32 * (w + SIDE), band.top()), Vec2::new(w, h));
             let resp = ui.interact(rect, base.with(i), Sense::click()).on_hover_cursor(egui::CursorIcon::PointingHand);
             let picked = o.value == value;
-            resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::RadioButton, true, picked, o.title));
+            resp.widget_info(|| egui::WidgetInfo::selected(egui::WidgetType::RadioButton, true, picked, crate::i18n::td(o.title)));
             if resp.clicked() {
                 clicked = Some(o.value);
             }

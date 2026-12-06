@@ -6138,14 +6138,14 @@ fn tile_table(ui: &mut Ui, m: &StationMarket, cx: &TileCtx, sort: &mut TableSort
                         }
                     }
                     let clicked = if c.two_line {
-                        let r = ui.add(egui::Label::new(NAME.text(&i.name)).wrap().sense(egui::Sense::click()));
+                        let r = ui.add(egui::Label::new(NAME.text(crate::i18n::item(&i.name))).wrap().sense(egui::Sense::click()));
                         let r = r.on_hover_cursor(egui::CursorIcon::PointingHand).on_hover_text(tip);
                         if r.hovered() {
                             ui.painter().hline(r.rect.x_range(), r.rect.bottom() - 1.0, egui::Stroke::new(1.0, pal::TEXT));
                         }
                         r.clicked()
                     } else {
-                        nav_label(ui, NAME.text(&i.name), &tip)
+                        nav_label(ui, NAME.text(crate::i18n::item(&i.name)), &tip)
                     };
                     if clicked {
                         *action = Some(TileAction::Nav(Nav::Commodity { name: i.symbol.clone(), side: None }));

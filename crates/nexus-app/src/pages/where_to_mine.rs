@@ -297,7 +297,7 @@ fn odds_line(ground: Option<Ground>, locations: u32, material: Option<&str>) -> 
         Some(m) => {
             let s = survey.share(m);
             let likely = if locations > 0 && s.listed > 0 { format!(", {} of its {locations}", likely_text(s.expected(locations))) } else { String::new() };
-            format!("{m}: {} of {} read{likely}", share(s), s.of)
+            format!("{}: {} of {} read{likely}", crate::i18n::item(m), share(s), s.of)
         }
         None => survey.listed.iter().take(3).map(|(m, _)| format!("{m} {}", share(survey.share(m)))).collect::<Vec<_>>().join(" · "),
     })
