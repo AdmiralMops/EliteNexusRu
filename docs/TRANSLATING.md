@@ -98,7 +98,7 @@ free of UI dependencies and covers the journal page, the overlay and the AI tool
 * **Compile check** after a small edit: seconds.
 * **App tests**: a page's own assertions run in English and must keep passing; that is why the
   catalogue falls back rather than returning a placeholder.
-* **Screenshots**: `tools/dev/shot.ps1 -Page Settings -Width 1400 -Height 1000 -Language ru`
+* **Screenshots**: `tools/dev/shot.ps1 -Page Settings -Size 1400x1000 -Language ru`
   renders a page without touching the commander's settings, and writes a layout dump next to the
   image. Use absolute paths for `-File` and `-Exe`; the page selector takes the internal page id.
 * **A screenshot after every batch** is what catches the "row is in the catalogue, screen is still

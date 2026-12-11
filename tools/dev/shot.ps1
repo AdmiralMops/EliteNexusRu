@@ -86,6 +86,7 @@ param(
     [string]$Size = "",
     [string]$Tab = "",
     [switch]$Demo,
+    [string]$Language = "",
     [double]$Delay = 0,
     [string]$Exe = "",
     [string]$JournalDir = "",
@@ -105,6 +106,7 @@ if (Test-Path $png) { Remove-Item $png -Force -Confirm:$false }
 $cmd = "--page `"$Page`" --screenshot `"$png`" --mute"
 if ($Size -ne "") { $cmd += " --size $Size" }
 if ($Tab -ne "") { $cmd += " --tab $Tab" }
+if ($Language -ne "") { $cmd += " --language $Language" }
 if ($Demo) { $cmd += " --demo" }
 if ($Overlay -ne "") { $cmd += " --overlay $Overlay" }
 if ($JournalDir -ne "") { $cmd += " --journal-dir `"$JournalDir`"" }
