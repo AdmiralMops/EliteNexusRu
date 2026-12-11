@@ -1,4 +1,4 @@
-<p align="center"><img src="site/assets/favicon.svg" width="88" alt="Elite Nexus icon"></p>
+<p align="center"><img src="docs/icon.png" width="88" alt="Mayak icon"></p>
 
 <h1 align="center">Elite Nexus</h1>
 
