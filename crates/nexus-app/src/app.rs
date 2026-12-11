@@ -1764,7 +1764,7 @@ fn paint_app_tile(p: &egui::Painter, rect: Rect, fade: f32) {
     // A lighter top half gives the tile some depth.
     let top = Rect::from_min_max(rect.min, egui::pos2(rect.max.x, rect.center().y));
     p.with_clip_rect(top).rect_filled(rect, r, Color32::from_white_alpha((28.0 * fade) as u8));
-    p.text(rect.center(), Align2::CENTER_CENTER, icon::DIAMOND, egui::FontId::proportional(rect.width() * 0.58), pal::ON_ACCENT.gamma_multiply(fade));
+    p.text(rect.center(), Align2::CENTER_CENTER, icon::LIGHTHOUSE, egui::FontId::proportional(rect.width() * 0.58), pal::ON_ACCENT.gamma_multiply(fade));
 }
 
 /// Small text in `DIM`: the version under the app's name, where the commander is.
