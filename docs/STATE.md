@@ -13,7 +13,8 @@
 
 - слой перевода (`crates/nexus-app/src/i18n.rs`, `nexus-i18n-macros`, `locales/*`),
   кодмод-обёртка, хук фраз журнала в `nexus-model`;
-- брендинг Маяк, свой фид обновлений, русские README/гайд/FORK/TRANSLATING;
+- брендинг Маяк: с 2026-12-12 форк переименован, репозиторий `AdmiralMops/Mayak`, своя иконка-маяк;
+  exe и архивы пока `EliteNexus*` — отдельная волна; свой фид обновлений, русские README/гайд/FORK/TRANSLATING;
 - закрыты волны фидбека ru.2 и ru.3 (см. `docs/feedback-queue.md`).
 
 ## Открытое
