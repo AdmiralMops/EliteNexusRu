@@ -1,10 +1,10 @@
-<p align="center"><img src="site/assets/favicon.svg" width="88" alt="Nexus RU"></p>
+<p align="center"><img src="site/assets/favicon.svg" width="88" alt="Маяк"></p>
 
-# Nexus RU
+# Маяк
 
 <p align="center">
-  <a href="https://github.com/AdmiralMops/EliteNexusRu/actions/workflows/ci.yml"><img src="https://github.com/AdmiralMops/EliteNexusRu/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-  <a href="https://github.com/AdmiralMops/EliteNexusRu/releases/latest"><img src="https://img.shields.io/github/v/release/AdmiralMops/EliteNexusRu?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7" alt="Release"></a>
+  <a href="https://github.com/AdmiralMops/Mayak/actions/workflows/ci.yml"><img src="https://github.com/AdmiralMops/Mayak/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/AdmiralMops/Mayak/releases/latest"><img src="https://img.shields.io/github/v/release/AdmiralMops/Mayak?label=%D1%80%D0%B5%D0%BB%D0%B8%D0%B7" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-GPL--3.0-blue" alt="GPL-3.0"></a>
 </p>
 
@@ -20,7 +20,7 @@
 
 ## Что это
 
-Nexus RU читает журнал игры по мере игры и собирает вместе то, что командиры обычно держат под рукой
+Маяк читает журнал игры по мере игры и собирает вместе то, что командиры обычно держат под рукой
 по отдельности: EDDISCOVERY, ED Market Connector, Odyssey Materials Helper, Observatory, Exploration Buddy,
 сигналы тревоги и голосовые оповещения, а также сайты, открытые во вкладках (Inara, Spansh, EDSM, EDSY,
 Coriolis, EDAstro). Работает с Horizons и Odyssey на Windows 10 и 11, на Linux (игра под Proton или Wine)
@@ -43,7 +43,7 @@ GPU-интерфейсом — запускается примерно за се
 
 ## Установка
 
-1. Скачайте `EliteNexus-v*-windows-x64.zip` из [релизов](https://github.com/AdmiralMops/EliteNexusRu/releases)
+1. Скачайте `EliteNexus-v*-windows-x64.zip` из [релизов](https://github.com/AdmiralMops/Mayak/releases)
    или соберите сами: `cargo build --release -p nexus-app`.
 2. Распакуйте в любую папку и запустите `EliteNexus.exe` — установка не нужна.
 3. Журналы игры находятся автоматически; рядом с exe появится папка `nexus-data` с настройками и базой.
@@ -68,7 +68,7 @@ Elite Dangerous — торговая марка Frontier Developments plc. Пр�
 
 ## Благодарности
 
-Nexus RU — перевод проекта одного командира. Спасибо авторам и всем, кто помогал Elite Nexus.
+Маяк — перевод проекта одного командира. Спасибо авторам и всем, кто помогал Elite Nexus.
 
 **Спонсоры**
 

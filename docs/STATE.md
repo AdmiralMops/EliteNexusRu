@@ -5,7 +5,7 @@
 ## Ветка и релиз
 
 - `ru` — база upstream `b8602ca` (0.9.0-beta.4) + перевод; последний релиз
-  **v0.9.0-beta.4-ru.3** (подпись нашим ключом, фид `AdmiralMops/EliteNexusRu`).
+  **v0.9.0-beta.4-ru.3** (подпись нашим ключом, фид `AdmiralMops/Mayak`).
 - Версия в `Cargo.toml` = `0.9.0-beta.4-ru.3`; следующий выпуск — `.4` или `.ru.3.1`.
 - Ключ подписи: `%USERPROFILE%\.nexus-update-keys\elite-nexus-update.key` (в git нет).
 
@@ -13,7 +13,7 @@
 
 - слой перевода (`crates/nexus-app/src/i18n.rs`, `nexus-i18n-macros`, `locales/*`),
   кодмод-обёртка, хук фраз журнала в `nexus-model`;
-- брендинг Nexus RU, свой фид обновлений, русские README/гайд/FORK/TRANSLATING;
+- брендинг Маяк, свой фид обновлений, русские README/гайд/FORK/TRANSLATING;
 - закрыты волны фидбека ru.2 и ru.3 (см. `docs/feedback-queue.md`).
 
 ## Открытое

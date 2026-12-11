@@ -1373,7 +1373,7 @@ impl NexusApp {
             self.mcp.apply(on, || agent_tools(&self.core, self.market.db.clone(), self.rt.handle(), &self.agents_spansh), self.rt.handle());
         }
         if test_voice {
-            self.speaker.say("Elite Nexus voice check. All systems nominal, commander.");
+            self.speaker.say("Mayak voice check. All systems nominal, commander.");
         }
         if restart {
             self.core = start_core(ctx, self.overrides.journal_dir.as_ref().or(self.settings.journal_dir.as_ref()), self.market.history_sink(), &self.settings);
@@ -1779,14 +1779,14 @@ fn sidebar_app(ui: &mut Ui, wide: bool) {
     let (row, resp) = ui.allocate_exact_size(Vec2::new(ui.available_width(), 2.0 + TILE + 10.0), Sense::hover());
     if !wide {
         // The rail has no room for the name and version: the tile says them.
-        resp.on_hover_text(tr!("Elite Nexus {}", env!("CARGO_PKG_VERSION")));
+        resp.on_hover_text(tr!("Mayak {}", env!("CARGO_PKG_VERSION")));
     }
     let left = if wide { row.left() + 8.0 } else { row.center().x - TILE / 2.0 };
     let tile = Rect::from_min_size(egui::pos2(left, row.top() + 2.0), Vec2::splat(TILE));
     let p = ui.painter();
     paint_app_tile(p, tile, 1.0);
     if wide {
-        let name = p.layout_job(LayoutJob::single_section("Nexus RU".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
+        let name = p.layout_job(LayoutJob::single_section("Маяк".into(), Role { tracking: -0.01, ..role::PANEL_TITLE }.format()));
         let version = p.layout_job(LayoutJob::single_section(env!("CARGO_PKG_VERSION").into(), SMALL.format()));
         let top = tile.center().y - (name.size().y + version.size().y) / 2.0;
         let x = row.left() + SIDEBAR_NAME_X;

@@ -1,6 +1,6 @@
-# Nexus RU — русский перевод Elite Nexus
+# Маяк — русский перевод Elite Nexus
 
-**Nexus RU** — это изменённая версия [Elite Nexus](https://github.com/uruskan/EliteNexus)
+**Маяк** — это изменённая версия [Elite Nexus](https://github.com/uruskan/EliteNexus)
 (автор — CMDR Alka Uruskan), переведённая на русский язык.
 
 ## Что изменено относительно оригинальной версии
@@ -28,10 +28,10 @@
 (`LICENSE`, `LICENSE-ADDITIONAL-TERMS.md`). Изменённая версия обязана сообщать, что она
 изменена, и не выдаваться за оригинал. Имя и иконка «Elite Nexus» принадлежат
 оригинальному проекту (`NAME-POLICY.md`), поэтому здесь используется своё имя
-**Nexus RU** и своя иконка; строка «основано на Elite Nexus (CMDR Alka Uruskan)»
+**Маяк** и своя иконка; строка «основано на Elite Nexus (CMDR Alka Uruskan)»
 указана на странице «О программе».
 
-Исходный код этой версии: <https://github.com/AdmiralMops/EliteNexusRu>.
+Исходный код этой версии: <https://github.com/AdmiralMops/Mayak>.
 
 Elite Dangerous — торговая марка Frontier Developments plc. Проект неофициальный.
 

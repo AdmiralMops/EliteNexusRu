@@ -4,7 +4,7 @@ This page is for anyone translating Elite Nexus into another language. It record
 translation run actually needed: where the text lives, which parts of the kit to route through a
 catalogue, how to check the result, and the traps that cost the most time.
 
-The Russian fork ([Nexus RU](https://github.com/AdmiralMops/EliteNexusRu)) is the worked example;
+The Russian fork ([Маяк](https://github.com/AdmiralMops/Mayak)) is the worked example;
 its conventions are the ones described here.
 
 ## The shape of the job

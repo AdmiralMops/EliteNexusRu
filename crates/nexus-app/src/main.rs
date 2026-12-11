@@ -244,7 +244,7 @@ fn main() -> eframe::Result {
         Some([w.parse::<f32>().ok()?, h.parse::<f32>().ok()?])
     });
     let mut viewport = egui::ViewportBuilder::default()
-        .with_title("Nexus RU")
+        .with_title("Маяк")
         .with_app_id("elite-nexus")
         .with_inner_size(size.map_or(window_state::DEFAULT_SIZE, egui::Vec2::from))
         .with_min_inner_size(window_state::MIN_SIZE)
@@ -323,7 +323,7 @@ fn main() -> eframe::Result {
     }
     let data_dir_at_exit = data_dir.clone();
     let result = eframe::run_native(
-        "Nexus RU",
+        "Mayak",
         options,
         Box::new(move |cc| Ok(Box::new(app::NexusApp::new(cc, data_dir, start_page, shot, overrides)))),
     );

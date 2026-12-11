@@ -426,7 +426,7 @@ impl Settings {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return (Settings::default(), None),
             Err(e) => {
                 tracing::warn!("settings.json can't be read: {e}");
-                let what = format!("Elite Nexus couldn't read settings.json ({e}). It started with the default settings and won't save over that file this time; restart it to try again.");
+                let what = format!("Mayak couldn't read settings.json ({e}). It started with the default settings and won't save over that file this time; restart it to try again.");
                 // Not a first start: no welcome.
                 return (Settings { welcomed: true, ..Settings::default() }, Some(LoadProblem { what, ..Default::default() }));
             }

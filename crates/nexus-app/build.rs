@@ -38,13 +38,13 @@ BEGIN
   BEGIN
     BLOCK "040904B0"
     BEGIN
-      VALUE "CompanyName", "Nexus RU"
-      VALUE "FileDescription", "Nexus RU - Elite Dangerous companion"
+      VALUE "CompanyName", "Mayak"
+      VALUE "FileDescription", "Mayak - Elite Dangerous companion, based on Elite Nexus"
       VALUE "FileVersion", "{version}"
       VALUE "InternalName", "EliteNexus"
       VALUE "LegalCopyright", "CMDR Alka Uruskan"
       VALUE "OriginalFilename", "EliteNexus.exe"
-      VALUE "ProductName", "Nexus RU"
+      VALUE "ProductName", "Mayak"
       VALUE "ProductVersion", "{version}"
     END
   END
